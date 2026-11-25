@@ -1,0 +1,2682 @@
+4 Zamon Bo‘yicha Mukammal Metodik Qo‘llanma va Standartlar Bazasi (Present Simple, Present Continuous, Past Simple, Present Perfect)
+
+Ushbu keng qamrovli tahliliy hisobot va o‘quv-standartlar bazasi «pr-4-zamon.txt» dasturiy ko‘rsatmasi talablari asosida, o‘zbek tilida so‘zlashuvchilar uchun mo‘ljallangan bepul ingliz tili o‘quv platformasining metodik poydevori sifatida ishlab chiqildi. Dastur doirasida A1–A2 darajalarining eng muhim to‘rtta ustuni — Present Simple, Present Continuous, Past Simple hamda Present Perfect zamonlari tanlab olingan bo‘lib, ularning har biriga 1 haftalik (7 kunlik) to‘liq o‘quv sikli ajratilgan.
+
+Tadqiqot va metodik ishlanma loyiha daftari tarkibidagi nufuzli akademik manbalar — Destination A1: Grammar and Vocabulary (Malcolm Mann, Steve Taylore-Knowles), Destination A2: Grammar and Vocabulary, Essential Grammar in Use (Raymond Murphy, 4-nashr), English Grammar in Use (Raymond Murphy, 4 va 5-nashrlar) hamda Oxford Guide to English Grammar (John Eastwood) asarlariga qat’iy tayangan holda shakllantirildi. Har bir qoida, sintaktik formula, imlo qonuniyati, mashq turi va test savoli faqat mazkur darsliklardagi dalillarga asoslangan bo‘lib, darsliklarda aks etmagan jihatlar ochiq ravishda [MANBADA YO‘Q] belgisi bilan qayd etildi.
+
+Hujjat 6 ta yirik qismdan iborat bo‘lib, har bir zamon 9 ta qat’iy mezonli sarlavha (Shakl, Qo‘llanish, Imlo va talaffuz, Vaqt signallari, Tipik xatolar, Bilishi kerak, Mashq turlari, Tekshiruv savollari, Manbalar) asosida yoritilgan, shuningdek, umumiy taqqoslash ro‘yxatlari va sayt rejasining chuqur auditi bilan to‘ldirilgan.
+
+1-QISM: SO‘ROV 1 — PRESENT SIMPLE (ODDIY HOZIRGI ZAMON)
+
+Ushbu qismda ingliz tili grammatikasining poydevor zamoni bo‘lmish Present Simple zamoni 7 ta kichik mavzu hamda 7 kunlik amaliy o‘rganish haftaligi doirasida tahlil qilinadi. Har bir mavzu dasturiy mezonlarga ko‘ra 9 ta standart bo‘lim asosida yoritilgan.
+
+1.1 Darak gap: V1 va 3-shaxs birlikda -s / -es / -ies
+
+Shakl
+
+Darak gaplarda ega ko‘plikda yoki I/you olmoshlari bilan kelganda fe’lning boshlang‘ich shakli (Infinitive without to / V1) qo‘llanadi. Ega uchinchi shaxs birlikda (he / she / it yoki birlikdagi ot) bo‘lganda esa fe’l asosiga -s, -es yoki -ies qo‘shimchasi qo‘shiladi (Destination A1, Unit 2, p. 9; Murphy Elem, Unit 5).
+
+Ega (Subject)	Fe’l shakli (Verb Form)	Misol
+I / you / we / they	V1 (asosiy fe’l)	I work in an office. (Men ofisda ishlayman.)
+he / she / it	V1 + -s / -es / -ies	He works in an office. (U ofisda ishlaydi.)
+
+Maxsus o‘zgaruvchi shakllar (Irregular forms):
+
+* have ➔ has (He has a car. — Uning mashinasi bor.) (Murphy Elem, Unit 9)
+* do ➔ does (She does her homework. — U uy vazifasini bajaradi.) (Murphy Elem, Unit 5)
+* go ➔ goes (He goes to school. — U maktabga boradi.) (Destination A1, Unit 2, p. 9)
+
+Qoʻllanish
+
+1. Doimiy yoki uzoq vaqt davom etadigan holatlar:
+  * I live in London. (Men Londonda yashayman.) (Murphy Elem, Unit 5)
+  * My sister works in a bank. (Mening singlim bankda ishlaydi.) (Murphy Elem, Unit 5)
+2. Muntazam takrorlanib turuvchi kundalik harakatlar:
+  * I get up at 7 o'clock every morning. (Men har kuni ertalab soat 7 da o‘rnilarimdan turaman.) (Murphy Elem, Unit 5)
+  * She drinks coffee every day. (U har kuni kofe ichadi.) (Destination A1, Unit 2, p. 9)
+
+Imlo va talaffuz
+
+Imlo qoidalari (Spelling rules):
+
+1. Ko‘pchilik fe’llarga shunchaki -s qo‘shiladi: work ➔ works, live ➔ lives, read ➔ reads (Destination A1, Unit 2, p. 9).
+2. -sh, -ch, -s, -ss, -x, -z va -o bilan tugagan fe’llarga -es qo‘shiladi: watch ➔ watches, finish ➔ finishes, pass ➔ passes, mix ➔ mixes, go ➔ goes, do ➔ does (Murphy Elem, Unit 5; Eastwood, Ch. 11, p. 106).
+3. Undosh + -y bilan tugagan fe’llarda -y harfi -ies ga aylanadi: study ➔ studies, fly ➔ flies, carry ➔ carries (Destination A1, Unit 2, p. 9).
+4. Unli + -y bilan tugaganda bu qoida ishlamaydi, faqat -s qo‘shiladi: play ➔ plays, buy ➔ buys, stay ➔ stays (Murphy Elem, Unit 5).
+
+Talaffuz qoidalari (Pronunciation):
+
+* Jarangsiz undosh tovushlardan (/p/, /t/, /k/, /f/, /θ/) keyin /-s/ deb o‘qiladi: stops /stɒps/, hits /hɪts/, books /bʊks/ (Eastwood, Ch. 11, p. 106).
+* Jarangli undoshlar va barcha unli tovushlardan keyin /-z/ deb o‘qiladi: lives /lɪvz/, plays /pleɪz/, reads /riːdz/ (Eastwood, Ch. 11, p. 106).
+* Shovqinli/sirg‘aluvchi tovushlardan (/s/, /z/, /ʃ/, /tʃ/, /dʒ/) keyin alohida bo‘g‘in bo‘lib /-ɪz/ deb talaffuz qilinadi: watches /ˈwɒtʃɪz/, misses /ˈmɪsɪz/, teaches /ˈtiːtʃɪz/ (Eastwood, Ch. 11, p. 106).
+
+Vaqt signallari
+
+* every day / every week / every morning (har kuni / har hafta / har tong) — gap oxirida yoki boshida keladi: He exercises every day. (Destination A1, Unit 2, p. 9).
+* on Mondays / on Fridays (dushanba kunlari) — gap oxirida: She plays tennis on Saturdays. (Murphy Elem, Unit 5).
+
+Tipik xatolar
+
+* ✗ He work in a hospital. ➔ ✓ He works in a hospital. (Uchinchi shaxs birlikda -s unutilishi — eng ko‘p uchraydigan xato) (Murphy Elem, Unit 5).
+* ✗ She haves a new phone. ➔ ✓ She has a new phone. (have fe’liga noto‘g‘ri -s qo‘shish) (Destination A1, Unit 2, p. 9).
+* ✗ He studys English every evening. ➔ ✓ He studies English every evening. (Undosh + y imlo qoidasini buzish) (Destination A1, Unit 2, p. 9).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilidagi «u ishlaydi» jumlasida maxsus uchinchi shaxs qo‘shimchasi bo‘lmagani yoki «-di» o‘tgan zamon bilan ohangdosh tuyulgani sababli o‘zbek o‘quvchilari ko‘pincha fe’l asosiga -s qo‘shishni unutib qoldiradilar.
+
+Bilishi kerak
+
+1. 3-shaxs birlik olmoshlarini (he, she, it) va birlik otlarni darhol ajrata oladi.
+2. 3-shaxs birlikda fe’llarga -s, -es, -ies qo‘shimchalarini to‘g‘ri imlo bilan yozadi.
+3. have ➔ has, go ➔ goes, do ➔ does o‘zgarishlarini yoddan xatosiz qo‘llaydi.
+4. Fe’llar oxiridagi -s qo‘shimchasini to‘g‘ri talaffuz qila oladi (/-s/, /-z/, /-ɪz/).
+5. O‘zi va uchinchi shaxslarning kasbi, doimiy yashash joyi haqida mustaqil darak gaplar tuza oladi.
+
+Mashq turlari
+
+* Bo‘sh o‘ringa to‘g‘ri fe’l shaklini qo‘yish:
+Topshiriq: She _______ (teach) mathematics at the local school.
+Javob: teaches (Destination A1, Unit 2, p. 10 uslubida).
+* Qavs ichidagi so‘zlar bilan gap tuzish:
+Topshiriq: (my brother / live / in Samarkand)
+Javob: My brother lives in Samarkand. (Murphy Elem, Unit 5 uslubida).
+* Imlo xatosini to‘g‘rilash:
+Topshiriq: Find and correct the mistake: David flys to London every summer.
+Javob: David flies to London every summer. (Destination A1, Unit 2 uslubida).
+
+Tekshiruv savollari
+
+1. I (live / lives) in Tashkent. Qaysi biri to‘g‘ri?
+Javob: live. (1-shaxs bilan asosiy fe’l V1 ishlatilishini tekshiradi).
+2. My father (watch / watches) TV in the evening. To‘g‘ri shaklni tanlang.
+Javob: watches. (Uchinchi shaxs birlikda -es qo‘shilishini tekshiradi).
+3. She (have / has) three brothers. Qaysi fe’l shakli to‘g‘ri?
+Javob: has. (have ning 3-shaxs birlikdagi maxsus shaklini tekshiradi).
+4. Tom (fly) planes. Qavsdagi fe’lning to‘g‘ri imlosini yozing.
+Javob: flies. (Undosh + y ning -ies ga aylanish qoidasini tekshiradi).
+5. They (plays / play) football on Sundays. Xatoni aniqlang.
+Javob: play. (Ko‘plik egalarga ortiqcha -s qo‘shmaslik qoidasini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 2 (pp. 9–10)
+* Essential Grammar in Use (Raymond Murphy): Unit 5 (pp. 20–21)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 11 (pp. 106–107)
+
+1.2 Inkor gap: don't / doesn't + V1
+
+Shakl
+
+Present Simple inkor shakli yordamchi fe’l do / does hamda not inkor yuklamasi vositasida yasaladi. Asosiy fe’l doimo o‘zining asl, o‘zgarmagan V1 shaklida qoladi (Destination A1, Unit 2, p. 9; Murphy Elem, Unit 6).
+
+Ega	Inkor yordamchi fe’li	Asosiy fe’l	Misol
+I / you / we / they	do not (don't)	V1	I don't drink coffee. (Men kofe ichmayman.)
+he / she / it	does not (doesn't)	V1 (hech qanday -s siz!)	She doesn't drink coffee. (U kofe ichmaydi.)
+
+Qisqartmalar:
+
+* do not = don't
+* does not = doesn't
+
+Qoʻllanish
+
+1. Doimiy ravishda bajarilmaydigan harakatlar yoki mavjud bo‘lmagan odatlar:
+  * I drink tea, but I don't drink coffee. (Men choy ichaman, lekin kofe ichmayman.) (Murphy Elem, Unit 6)
+  * He doesn't eat meat because he is a vegetarian. (U go‘sht yemaydi, chunki u vegetarian.) (Destination A1, Unit 2, p. 9)
+2. Uchinchi shaxsga tegishli bo‘lmagan haqiqat yoki doimiy holat:
+  * The weather here isn't warm, and it doesn't rain often. (Bu yerda havo iliq emas va tez-tez yomg‘ir yog‘maydi.) (Murphy Elem, Unit 6)
+
+Imlo va talaffuz
+
+* Qisqartmalarda apostrof joylashuviga qat’iy e’tibor beriladi: don't (/dəʊnt/), doesn't (/ˈdʌznt/) (Murphy Elem, Unit 6).
+* doesn't dan keyin asosiy fe’lga aslo -s, -es, -ies qo‘shilmaydi: doesn't like (aslo doesn't likes emas) (Destination A1, Unit 2, p. 9).
+
+Vaqt signallari
+
+* at all (umuman) — inkor kuchaytiruvchisi: He doesn't like milk at all. (Murphy Elem, Unit 6).
+* on Sundays / on weekdays (yakshanba kunlari / ish kunlari): We don't work on Sundays. (Destination A1, Unit 2, p. 9).
+
+Tipik xatolar
+
+* ✗ She doesn't works here. ➔ ✓ She doesn't work here. (doesn't dan keyin fe’lga yana -s qo‘shib qo‘yish — xalqaro miqyosdagi 1-raqamli xato) (Murphy Elem, Unit 6).
+* ✗ I no like fish. / He not live here. ➔ ✓ I don't like fish. / He doesn't live here. (Yordamchi fe’lsiz faqat no/not ishlatish) (Destination A1, Unit 2, p. 9).
+* ✗ He don't know the answer. ➔ ✓ He doesn't know the answer. (3-shaxs birlik uchun don't ishlatish) (Murphy Elem, Unit 6).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida inkor fe’l negiziga qo‘shiluvchi bitta «-ma» qo‘shimchasi bilan yasalgani sababli (ishlamaydi), o‘quvchilar yordamchi fe’lni tashlab ketishga moyil bo‘ladilar (He not work).
+
+Bilishi kerak
+
+1. don't va doesn't yordamchi fe’llarini shaxslar bo‘yicha to‘g‘ri taqsimlay oladi.
+2. doesn't kelgan gapda asosiy fe’ldan -s qo‘shimchasini olib tashlashni avtomatik ravishda bajaradi.
+3. Darak gapni inkor gapga to‘g‘ri aylantira oladi (He speaks French ➔ He doesn't speak French).
+4. O‘zining yoqtirmaydigan mashg‘ulotlari yoki odatlari haqida inkor gaplar tuza oladi.
+
+Mashq turlari
+
+* Darak gapni inkor shaklga o‘tkazish:
+Topshiriq: Make the sentence negative: Mark plays tennis on Saturdays.
+Javob: Mark doesn't play tennis on Saturdays. (Murphy Elem, Unit 6 uslubida).
+* Qavs ichidagi fe’llardan foydalanib inkor gap tuzish:
+Topshiriq: Complete with don't/doesn't: I _______ (know) his phone number.
+Javob: don't know (Destination A1, Unit 2 uslubida).
+* Xatoni topish va tuzatish:
+Topshiriq: Correct the sentence: Sarah doesn't likes watching horror films.
+Javob: Sarah doesn't like watching horror films. (Murphy Elem, Unit 6 uslubida).
+
+Tekshiruv savollari
+
+1. She (don't / doesn't) drink milk. Qaysi biri to‘g‘ri?
+Javob: doesn't. (3-shaxs birlik uchun inkor shaklini tekshiradi).
+2. My brother doesn't (works / work) on Saturdays. Qaysi shakl to‘g‘ri?
+Javob: work. (doesn't dan so‘ng fe’lning V1 shakli kelishini tekshiradi).
+3. We (not like / don't like) cold weather. Qaysi variant to‘g‘ri?
+Javob: don't like. (Inkor yordamchi fe’li mavjudligini tekshiradi).
+4. Paul speaks Italian, but he (not speak) Spanish. To‘g‘ri inkor shaklni yozing.
+Javob: doesn't speak. (Darak va inkor zidligida 3-shaxs inkorini tekshiradi).
+5. He doesn't has a bicycle. Gapdagi xatoni tuzating.
+Javob: He doesn't have a bicycle. (doesn't dan keyin has emas, have kelishini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 2 (pp. 9–10)
+* Essential Grammar in Use (Raymond Murphy): Unit 6 (pp. 22–23)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 11 (pp. 106–107)
+
+1.3 Umumiy so‘roq va qisqa javoblar: Do / Does
+
+Shakl
+
+Umumiy so‘roq gaplar (Yes/No questions) gap boshiga Do yoki Does yordamchi fe’lini olib chiqish orqali yasaladi. Ega va asosiy fe’l (V1) o‘z o‘rnida qoladi. Qisqa javoblarda asosiy fe’l takrorlanmaydi, faqat yordamchi fe’l ishlatiladi (Destination A1, Unit 2, p. 9; Murphy Elem, Unit 7).
+
+So‘roq formulasi:
+Do / Does + Ega + V1...?
+
+So‘roq shakli	Qisqa tasdiq javob	Qisqa inkor javob
+Do you work? (Ishlaysizmi?)	Yes, I do.	No, I don't.
+Do they live here? (Ular shu yerda yashashadimi?)	Yes, they do.	No, they don't.
+Does he work? (U ishlaydimi?)	Yes, he does.	No, he doesn't.
+Does she like music? (U musiqani yoqtiradimi?)	Yes, she does.	No, she doesn't.
+
+Qoʻllanish
+
+1. Suhbatdoshning doimiy odatlari, qiziqishlari yoki hayotiy holatini aniqlash:
+  * Do you play guitar? — No, I don't. (Siz gitara chalasizmi? — Yo‘q.) (Murphy Elem, Unit 7)
+  * Does your brother live in Paris? — Yes, he does. (Akangiz Parijda yashaydimi? — Ha.) (Murphy Elem, Unit 7)
+2. Umumiy haqiqat va doimiy qoidalarni so‘rash:
+  * Does it snow here in winter? — Yes, it does. (Bu yerda qishda qor yog‘adimi? — Ha.) (Destination A1, Unit 2, p. 9)
+
+Imlo va talaffuz
+
+* So‘roq gaplarda Does boshlanganda intonatsiya gap oxirida ko‘tariladi (Rising intonation) (Eastwood, Ch. 4, p. 26).
+* Qisqa javoblarda to‘liq shakllar qisqartirilmaydi: Yes, I do (aslo Yes, I'd emas) (Murphy Elem, Unit 7).
+
+Vaqt signallari
+
+* often / usually (so‘roqda ega va fe’l o‘rtasida keladi): Do you often go to the cinema? (Murphy Elem, Unit 7).
+* ever (hech / biror marta): Do you ever play tennis? (Murphy Elem, Unit 7).
+
+Tipik xatolar
+
+* ✗ Does he works in an office? ➔ ✓ Does he work in an office? (Does bor so‘roqda fe’lga -s qo‘shib qo‘yish) (Murphy Elem, Unit 7).
+* ✗ Do she like apples? ➔ ✓ Does she like apples? (3-shaxs birlik uchun Do ishlatish) (Destination A1, Unit 2, p. 9).
+* ✗ Do you speak English? — Yes, I speak. ➔ ✓ Yes, I do. (Qisqa javobda asosiy fe’lni takrorlash) (Murphy Elem, Unit 7).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida so‘roq gapi fe’l oxiriga «-mi» qo‘shimchasini qo‘shish orqali yasalgani sababli (ishlaysizmi?), o‘quvchilar gap boshiga yordamchi fe’l Do/Does ni qo‘yishni unutadilar va intonatsiya bilan so‘rashga urinadilar (You work?).
+
+Bilishi kerak
+
+1. Umumiy so‘roq gap tuzishda gap boshiga to‘g‘ri yordamchi fe’lni (Do yoki Does) qo‘ya oladi.
+2. So‘roq gapda asosiy fe’ldan -s qo‘shimchasini olib tashlash qoidasini to‘liq o‘zlashtirgan.
+3. Suhbatdoshning savoliga Yes, I do yoki No, I don't tarzida qisqa javob qaytara oladi.
+4. Uchinchi shaxs haqida savol berganda to‘g‘ri yordamchi fe’lni qo‘llaydi (Does John...?).
+
+Mashq turlari
+
+* Darak gapdan so‘roq gap yasash:
+Topshiriq: Make a question: Alice lives near the park.
+Javob: Does Alice live near the park? (Murphy Elem, Unit 7 uslubida).
+* Qisqa javob yozish:
+Topshiriq: Do your parents speak English? (No)
+Javob: No, they don't. (Destination A1, Unit 2 uslubida).
+* So‘z tartibini to‘g‘rilash:
+Topshiriq: Put the words in order: (you / coffee / drink / in the morning / do / ?)
+Javob: Do you drink coffee in the morning? (Murphy Elem, Unit 7 uslubida).
+
+Tekshiruv savollari
+
+1. (Do / Does) your sister work in a bank? To‘g‘ri so‘zni tanlang.
+Javob: Does. (3-shaxs birlik uchun Does yordamchi fe’lini tekshiradi).
+2. Does he (lives / live) in London? Qaysi shakl to‘g‘ri?
+Javob: live. (So‘roq gapda asosiy fe’l V1 shaklda bo‘lishini tekshiradi).
+3. Do you like classical music? — Yes, I (like / do). Qisqa javobni to‘ldiring.
+Javob: do. (Qisqa javob formulasini tekshiradi).
+4. Do they (speaks / speak) German? Xatoni tuzating.
+Javob: speak. (Ko‘plikdagi so‘roqda fe’lga -s qo‘shilmasligini tekshiradi).
+5. Does Tom play football? — No, he (doesn't / don't). To‘g‘ri inkor javobni tanlang.
+Javob: doesn't. (3-shaxs inkor qisqa javobini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 2 (pp. 9–10)
+* Essential Grammar in Use (Raymond Murphy): Unit 7 (pp. 24–25)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 4 (pp. 25–27)
+
+1.4 Maxsus so‘roqlar: Wh- questions va Subject questions
+
+Shakl
+
+Maxsus so‘roqlar (Information questions) aniq ma’lumot olish uchun xizmat qiladi. Ular so‘roq so‘zlari (What, Where, When, Why, Who, Which, How, How often) bilan boshlanadi. Oddiy maxsus so‘roqlarda so‘roq so‘zidan keyin umumiy so‘roqdagi kabi do / does yordamchi fe’li keladi. Ega so‘roqlarida esa (Subject questions with Who/What) yordamchi fe’l ishlatilmaydi va fe’l darak gap kabi 3-shaxs birlik shaklida keladi (Destination A1, Unit 2, p. 9; Murphy Elem, Unit 7; Eastwood, Ch. 4, p. 28).
+
+Oddiy maxsus so‘roq formulasi:
+Wh- so‘z + do / does + Ega + V1...?
+
+* Where do you live? (Qayerda yashaysiz?) (Murphy Elem, Unit 7)
+* What does he do in his free time? (U bo‘sh vaqtida nima qiladi?) (Destination A1, Unit 2, p. 9)
+
+Ega so‘rog‘i formulasi (Subject questions):
+Who / What + V1(-s/-es)...? (do/does ishlatilmaydi!)
+
+* Who lives in this house? (Bu uyda kim yashaydi?) (Eastwood, Ch. 4, p. 28; Murphy Inter, Unit 49)
+* Who likes chocolate? (Kim shokoladni yoqtiradi?) (Murphy Inter, Unit 49)
+
+Qoʻllanish
+
+1. O‘rin-joy, vaqt, sabab va usulni aniqlash:
+  * Where do your parents live? (Ota-onangiz qayerda yashaydi?) (Murphy Elem, Unit 7)
+  * What time does the film start? (Film soat nechada boshlanadi?) (Murphy Elem, Unit 7)
+  * How often do you go to the gym? (Qanchalik tez-tez sport zaliga borasiz?) (Destination A1, Unit 2, p. 9)
+2. Ega yoki to‘ldiruvchining o‘zini so‘rash:
+  * Who wants an ice cream? (Kim muzqaymoq xohlaydi? — Ega so‘rog‘i) (Eastwood, Ch. 4, p. 28)
+  * Who do you want to see? (Siz kimni ko‘rmoqchisiz? — To‘ldiruvchi so‘rog‘i) (Eastwood, Ch. 4, p. 28)
+
+Imlo va talaffuz
+
+* Wh- so‘roqlarida intonatsiya odatda gap oxirida pasayadi (Falling intonation) (Eastwood, Ch. 4, p. 28).
+* How often birikmasida often so‘zidagi t harfi talaffuz qilinmasligi mumkin: /ˈɒfn/ yoki /ˈɒftn/ (Eastwood, Ch. 4).
+
+Vaqt signallari
+
+* How often (qanchalik tez-tez) — so‘roq boshida keladi: How often do you clean your room? (Destination A1, Unit 2, p. 9).
+* What time / When (qachon / soat nechada): When do you usually wake up? (Murphy Elem, Unit 7).
+
+Tipik xatolar
+
+* ✗ Where you live? ➔ ✓ Where do you live? (Maxsus so‘roqda do/does yordamchi fe’lini tashlab ketish) (Murphy Elem, Unit 7).
+* ✗ What does she wants? ➔ ✓ What does she want? (does bor gapda fe’lga -s qo‘shib qo‘yish) (Destination A1, Unit 2, p. 9).
+* ✗ Who does live in this house? ➔ ✓ Who lives in this house? (Ega so‘rog‘ida keraksiz does yordamchi fe’lini qo‘llash) (Eastwood, Ch. 4, p. 28).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida so‘roq so‘zi fe’ldan bevosita oldin keladi (Siz qayerda yashaysiz?). Ingliz tilida esa so‘roq so‘zi gapning eng birinchi o‘rniga chiqishi shart bo‘lgani uchun so‘z tartibi chalkashib ketadi.
+
+Bilishi kerak
+
+1. Asosiy Wh- so‘roq so‘zlarini (What, Where, When, Why, Who, How often) to‘g‘ri ma’noda tanlay oladi.
+2. Maxsus so‘roqda so‘roq so‘zidan keyin do/does qo‘yish qoidasiga rioya qiladi.
+3. Who egaga tegishli bo‘lganda yordamchi fe’lsiz darak tartib qo‘llanishini ajrata oladi.
+4. Kundalik mavzularda mustaqil axborot so‘rab savollar tuza oladi.
+
+Mashq turlari
+
+* Ajratib ko‘rsatilgan so‘zga savol tuzish:
+Topshiriq: Ask a question for the underlined word: She lives in Rome.
+Javob: Where does she live? (Murphy Elem, Unit 7 uslubida).
+* So‘z tartibini to‘g‘rilash:
+Topshiriq: Put in order: (how / do / go / often / you / to the cinema / ?)
+Javob: How often do you go to the cinema? (Destination A1, Unit 2 uslubida).
+* Ega va to‘ldiruvchi so‘rog‘ini farqlash:
+Topshiriq: Ask a question with Who (subject): Somebody broke the window.
+Javob: Who broke the window? (Eastwood, Ch. 4 uslubida).
+
+Tekshiruv savollari
+
+1. Where (do / does) your uncle work? To‘g‘ri variantni tanlang.
+Javob: does. (3-shaxs birlik maxsus so‘rog‘ida yordamchi fe’lni tekshiradi).
+2. What time (you go / do you go) to bed? Qaysi so‘z tartibi to‘g‘ri?
+Javob: do you go. (Maxsus so‘roqda inversiya va yordamchi fe’lni tekshiradi).
+3. Why (does she cries / does she cry)? Xatoni aniqlang.
+Javob: does she cry. (does dan keyin asosiy fe’l V1 bo‘lishini tekshiradi).
+4. Who (lives / does live) next door to you? Ega so‘rog‘i uchun to‘g‘risini tanlang.
+Javob: lives. (Ega so‘rog‘ida does ishlatilmasligini tekshiradi).
+5. How often (does he plays / does he play) tennis? To‘g‘ri shaklni yozing.
+Javob: does he play. (How often so‘rog‘i sintaksisini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 2 (pp. 9–10)
+* Essential Grammar in Use (Raymond Murphy): Unit 7 (pp. 24–25)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 4 (pp. 28–30)
+
+1.5 Chastota ravishlari: always, usually, often, sometimes, rarely/hardly ever, never
+
+Shakl
+
+Chastota ravishlari (Adverbs of frequency) harakatning qanchalik tez-tez takrorlanishini bildiradi. Ularning gapdagi o‘rni qat’iy sintaktik qoidaga bo‘ysunadi:
+
+1. Asosiy fe’ldan oldin keladi (Before the main verb) (Destination A1, Unit 2, p. 9; Murphy Elem, Unit 94; Eastwood, Ch. 25, p. 268).
+2. to be (am / is / are) fe’lidan keyin keladi (After the verb to be) (Destination A1, Unit 2, p. 9; Murphy Elem, Unit 94).
+3. Yordamchi fe’l va asosiy fe’l o‘rtasida keladi (do/does va V1 o‘rtasida) (Murphy Elem, Unit 94).
+
+Ravish (Adverb)	Ma’nosi va chastotasi	Misol
+always	doimo (100%)	I always get up early. (Men doim barvaqt turaman.)
+usually	odatda (80–90%)	She usually walks to work. (U odatda ishga piyoda boradi.)
+often	tez-tez (60–70%)	We often play tennis. (Biz tez-tez tennis o‘ynaymiz.)
+sometimes	ba’zan (40–50%)	I sometimes watch TV in the evening. (Men ba’zan kechqurun TV ko‘raman.)
+rarely / hardly ever	kamdan-kam, deyarli yo‘q (10–20%)	He rarely drinks milk. (U kamdan-kam sut ichadi.)
+never	hech qachon (0%)	They never eat meat. (Ular hech qachon go‘sht yemaydilar.)
+
+Iborali vaqt signallari (Adverbial phrases of frequency) — odatda gapning eng oxirida keladi:
+
+* every day / every week (har kuni / har hafta)
+* once a week / twice a month / three times a year (haftada bir marta / oyda ikki marta)
+
+Qoʻllanish
+
+1. Odatlar va kun tartibining takrorlanish darajasini ifodalash:
+  * Paul is always late for work. (Pol doimo ishga kechikadi.) (Murphy Elem, Unit 94)
+  * I never drink coffee in the evening. (Men kechqurun hech qachon kofe ichmayman.) (Destination A1, Unit 2, p. 9)
+  * We go to the cinema twice a month. (Biz oyda ikki marta kinoga boramiz.) (Destination A1, Unit 2, p. 9)
+
+Imlo va talaffuz
+
+* never va hardly ever o‘zida inkor ma’nosini mujassam etgani sababli, ular bilan kelgan fe’l tasdiq shaklida bo‘ladi (ikkilamchi inkor qat’iyan taqiqlanadi) (Murphy Elem, Unit 94).
+* usually so‘zi /ˈjuːʒuəli/ tarzida talaffuz qilinadi.
+
+Vaqt signallari
+
+* always, usually, often, sometimes, rarely, hardly ever, never (fe’ldan oldin, to be dan keyin).
+* once a week, twice a day, three times a month, every Saturday (gap oxirida).
+
+Tipik xatolar
+
+* ✗ Always I get up at 7. ➔ ✓ I always get up at 7. (Ravishni gap boshiga noo‘rin qo‘yish) (Murphy Elem, Unit 94).
+* ✗ He is late always. ➔ ✓ He is always late. (to be dan oldinga qo‘yib yuborish) (Destination A1, Unit 2, p. 9).
+* ✗ I don't never eat meat. ➔ ✓ I never eat meat. (Ikkilamchi inkor — never bilan don't ni birga qo‘llash) (Murphy Elem, Unit 94).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «Men doim kechikaman» va «Men kechikaman doim» deb bemalol aytish mumkin. Ingliz tilida esa chastota ravishining joylashuvi qat’iy qoidaga bo‘ysunadi; o‘zbek o‘rganuvchilari ko‘pincha ularni gap oxiriga qo‘yib yuboradilar (He drinks coffee always).
+
+Bilishi kerak
+
+1. 6 ta asosiy chastota ravishini chastota darajasiga ko‘ra (100% dan 0% gacha) to‘g‘ri joylashtira oladi.
+2. Ravishni asosiy fe’ldan oldin qo‘yish qoidasiga rioya qiladi.
+3. Ravishni am/is/are fe’lidan keyin qo‘yish qoidasini xatosiz qo‘llaydi.
+4. never va rarely qatnashgan gapda inkor fe’l qo‘llamaslikni o‘zlashtirgan.
+5. once/twice a week kabi iboralarni gap oxiriga to‘g‘ri joylashtiradi.
+
+Mashq turlari
+
+* Ravishni to‘g‘ri joyga qo‘yish:
+Topshiriq: Put the adverb in the correct position: I drink tea in the morning. (always)
+Javob: I always drink tea in the morning. (Murphy Elem, Unit 94 uslubida).
+* to be fe’li bilan ravishni bog‘lash:
+Topshiriq: (David / be / often / tired after work)
+Javob: David is often tired after work. (Murphy Elem, Unit 94 uslubida).
+* Xatoni topish:
+Topshiriq: Find the mistake: She doesn't never watch horror films.
+Javob: She never watches horror films. (Destination A1, Unit 2 uslubida).
+
+Tekshiruv savollari
+
+1. I (always am / am always) happy to see you. Qaysi biri to‘g‘ri?
+Javob: am always. (to be dan keyin kelish qoidasini tekshiradi).
+2. He (often plays / plays often) football. Qaysi so‘z tartibi to‘g‘ri?
+Javob: often plays. (Asosiy fe’ldan oldin kelish qoidasini tekshiradi).
+3. We (never don't go / never go) to bed late. Xatoni aniqlang.
+Javob: never go. (never bilan ikkilamchi inkor ishlatilmasligini tekshiradi).
+4. She visits her grandmother (once a week / always a week). Qaysi ibora to‘g‘ri?
+Javob: once a week. (Vaqt iborasining gap oxirida kelishini tekshiradi).
+5. Tom (hardly ever / hardly never) eats breakfast. To‘g‘ri ravishni tanlang.
+Javob: hardly ever. (Inkor tusdagi ravishning to‘g‘ri shaklini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 2 (pp. 9–10)
+* Essential Grammar in Use (Raymond Murphy): Unit 94 (pp. 198–199)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 25 (pp. 268–270)
+
+1.6 Qo‘llanish: Odatlar, Doimiy holat, Umumiy haqiqat va Jadval kelasi zamon
+
+Shakl
+
+Qo‘llanish doirasida fe’lning standart Present Simple shakllari (V1 yoki V1+-s) qo‘llanadi. Kelasi zamon ma’nosida ham alohida kelasi zamon qo‘shimchalari emas, balki aynan Present Simple strukturasi saqlanadi (Destination A1, Unit 2, p. 9; Destination A2, Unit 16, p. 66; Murphy Elem, Units 5, 25; Murphy Inter, Units 2, 19).
+
+Qoʻllanish
+
+1. Odatlar va takrorlanuvchi harakatlar (Habits and routines):
+  * I brush my teeth twice a day. (Men tishlarimni kuniga ikki marta tozalayman.) (Destination A1, Unit 2, p. 9)
+  * Alex gets up at 7.30 every morning. (Alek har kuni ertalab 7.30 da uyg‘onadi.) (Murphy Elem, Unit 5)
+2. Doimiy holatlar (Permanent situations):
+  * My parents live in a small village. (Ota-onam kichik qishloqda yashaydilar.) (Murphy Elem, Unit 5)
+  * He works for an international company. (U xalqaro kompaniyada ishlaydi.) (Murphy Inter, Unit 2)
+3. Umumiy haqiqatlar va tabiat qonunlari (General truths / Facts of nature):
+  * The earth goes round the sun. (Yer quyosh atrofida aylanadi.) (Murphy Elem, Unit 5; Murphy Inter, Unit 2)
+  * Water boils at 100 degrees Celsius. (Suv 100 daraja Selsiyda qaynaydi.) (Murphy Inter, Unit 2)
+4. Jadval va qat’iy dastur bo‘yicha kelasi zamon (Timetables and scheduled future events):
+  * Bu ma’no A2 darajasida kiritiladi (Destination A2, Unit 16, p. 66; Murphy Elem, Unit 25; Murphy Inter, Unit 19). Jamoat transporti, poyezdlar, samolyotlar reysi, dars jadvallari va kinoseanslar uchun ishlatiladi:
+  * The train leaves at 7.30 tomorrow morning. (Poyezd ertaga ertalab soat 7.30 da jo‘naydi.) (Murphy Elem, Unit 25; Murphy Inter, Unit 19)
+  * The film starts at 8.15 tonight. (Film bugun kechqurun 8.15 da boshlanadi.) (Destination A2, Unit 16, p. 66)
+
+Imlo va talaffuz
+
+Ushbu bo‘limda yangi imlo qoidalari yo‘q, 1.1 dagi V1+-s imlo qoidalari amal qiladi (Destination A1, Unit 2).
+
+Vaqt signallari
+
+* Odatlar uchun: every day, on Mondays, usually, regularly (Destination A1, Unit 2).
+* Faktlar uchun: always, naturally, scientifically (Eastwood, Ch. 9).
+* Jadval kelasi zamon uchun: tomorrow at 6.00, tonight at 8.00, next Monday at 9.30 (Destination A2, Unit 16).
+
+Tipik xatolar
+
+* ✗ The sun is going round the earth. ➔ ✓ The sun goes round the earth. (Tabiat qonunlariga continuous zamon ishlatish) (Murphy Inter, Unit 2).
+* ✗ The train will leave at 7.30 tomorrow. ➔ ✓ The train leaves at 7.30 tomorrow. (Qat’iy jadvallarga will qo‘llash noo‘rin; Present Simple afzal ko‘riladi) (Murphy Elem, Unit 25).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «Poyezd soat 7 da jo‘naydi» (hozirgi-kelasi zamon) va «Yer aylanadi» kabi gaplar aynan mos kelsa-da, o‘quvchilar ertangi kun so‘zini (tomorrow) ko‘rganda mexanik tarzda will qo‘yishga moyildirlar.
+
+Bilishi kerak
+
+1. Present Simple faqat «hozir» emas, balki doimiy haqiqat va odat ekanini tushunadi.
+2. Tabiat hodisalari va ilmiy faktlarni ifodalashda ushbu zamonni bexato qo‘llay oladi.
+3. Jamoat transporti va rasmiy jadvallar haqida kelasi zamon ma’nosida Present Simple ishlata oladi.
+4. Shaxsiy kelishuv (I am meeting friends) va rasmiy jadval (The train leaves) farqini ajrata oladi.
+
+Mashq turlari
+
+* Zamon ma’nosini aniqlash (Odat / Fakt / Jadval):
+Topshiriq: Identify the use: The museum opens at 10.00 tomorrow.
+Javob: Timetable / Scheduled future event (Destination A2, Unit 16 uslubida).
+* Fe’lni to‘g‘ri shaklda qo‘yish:
+Topshiriq: Water _______ (freeze) at 0 degrees Celsius.
+Javob: freezes (Murphy Inter, Unit 2 uslubida).
+* Jadval bo‘yicha gap tuzish:
+Topshiriq: (what time / the concert / end / tonight?)
+Javob: What time does the concert end tonight? (Murphy Elem, Unit 25 uslubida).
+
+Tekshiruv savollari
+
+1. The plane (leaves / is leaving) at 9.00 tomorrow morning. Jadval bo‘yicha to‘g‘risini tanlang.
+Javob: leaves. (Jadval kelasi zamonida Present Simple ishlatilishini tekshiradi).
+2. Vegetarians (don't eat / aren't eating) meat. Qaysi biri to‘g‘ri?
+Javob: don't eat. (Doimiy haqiqat/odat ifodasini tekshiradi).
+3. What time (does the shop close / will the shop close) today? Jadval bo‘yicha savol bering.
+Javob: does the shop close. (Do‘kon jadvaliga nisbatan Present Simple so‘rog‘ini tekshiradi).
+4. Rivers (flow / flows) into the sea. To‘g‘ri fe’l shaklini tanlang.
+Javob: flow. (Ko‘plikdagi umumiy tabiat faktini tekshiradi).
+5. My train (leaves / leave) in ten minutes. Birlikdagi jadval harakatini to‘ldiring.
+Javob: leaves. (3-shaxs birlikdagi transport jadvalini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 2 (pp. 9–10)
+* Destination A2: Unit 16 (pp. 66–67)
+* Essential Grammar in Use (Raymond Murphy): Units 5, 25 (pp. 20–21, 60–61)
+* English Grammar in Use (Raymond Murphy): Units 2, 19 (pp. 4–5, 38–39)
+
+1.7 «to be» va «do» chalkashligi
+
+Shakl
+
+Ingliz tilida to be (am / is / are) va asosiy harakat fe’llari (do / work / live / go) ikki xil mustaqil grammatik tizimdir. Ular aslo bir-birining vazifasini bajara olmaydi va noo‘rin aralashtirilmaydi (Destination A1, Unit 1, p. 6; Unit 2, p. 9; Murphy Elem, Units 1, 2, 5, 7, 10; Eastwood, Ch. 11, p. 104).
+
+Tizim	Tasdiq shakli	Inkor shakli	So‘roq shakli
+to be (holat, sifat, kasb)	He is a teacher.	He isn't a teacher.	Is he a teacher?
+Harakat fe’llari (do/work)	He works hard.	He doesn't work hard.	Does he work hard?
+
+Qat’iy taqiqlar:
+
+* is / are harakat fe’lining V1 shakli bilan yonma-yon kelmaydi: ✗ He is work ➔ ✓ He works.
+* do / does sifat, ot yoki predlogli iboralar bilan so‘roq yasamaydi: ✗ Do you are tired? ➔ ✓ Are you tired?.
+
+Qoʻllanish
+
+1. to be — shaxsning kimligi, kasbi, sifati, joylashuvi yoki holati haqida gapirilganda qo‘llanadi:
+  * I am a student. (Men talabaman.) (Murphy Elem, Unit 1)
+  * Are you cold? — Yes, I am. (Sovqotyapsizmi? — Ha.) (Murphy Elem, Unit 2)
+2. Harakat fe’llari — shaxs bajaradigan aniq faoliyat, odat va harakatlar uchun qo‘llanadi:
+  * I study at university. (Men universitetda o‘qiyman.) (Destination A1, Unit 2)
+  * Do you live here? — No, I don't. (Shu yerda yashaysizmi? — Yo‘q.) (Murphy Elem, Unit 7)
+
+Imlo va talaffuz
+
+* to be fe’lining qisqargan inkor shakllari: isn't /ˈɪznt/, aren't /ɑːnt/.
+* Harakat fe’llarida: doesn't /ˈdʌznt/, don't /dəʊnt/.
+
+Vaqt signallari
+
+Ikkala tizim ham Present Simple vaqt signallari (every day, always, usually) bilan kelishi mumkin, ammo grammatik tuzilishi qat’iy farqlanadi:
+
+* He is always late. (to be + ravish) (Murphy Elem, Unit 94).
+* He always comes late. (ravish + harakat fe’li) (Murphy Elem, Unit 94).
+
+Tipik xatolar
+
+* ✗ Is he work in a bank? ➔ ✓ Does he work in a bank? (Harakat fe’liga Is bilan savol berish) (Murphy Elem, Unit 7).
+* ✗ He is works every day. ➔ ✓ He works every day. (is va works ni qorishtirib yuborish) (Destination A1, Unit 2).
+* ✗ Do you are angry? ➔ ✓ Are you angry? (Sifatga Do bilan savol berish) (Murphy Elem, Unit 2).
+* ✗ I don't tired. ➔ ✓ I am not tired. (Sifat inkoriga don't qo‘yish) (Murphy Elem, Unit 2).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «U shifokor» (kesimlik qo‘shimchasisiz ham) va «U ishlaydi» jumlalarining ikkalasida ham yordamchi fe’l ko‘zga tashlanmaydi. Natijada o‘quvchilar is ni istalgan joyga ortiqcha qo‘shib yuborishadi (He is work) yoki sifatlar oldidan am/is/are ni butunlay tushirib qoldirib, don't bilan inkor qilishga urinishadi (I don't happy).
+
+Bilishi kerak
+
+1. Gapdagi so‘z turkumini (fe’l vs sifat/ot) darhol ajrata oladi.
+2. Sifat va otlar bilan am/is/are, harakat fe’llari bilan do/does ishlatishni avtomatik farqlaydi.
+3. Is he...? va Does he...? so‘roqlarini to‘g‘ri kontekstda tanlay oladi.
+4. I am not... va I don't... inkorlarini aralashtirmaydi.
+
+Mashq turlari
+
+* am / is / are yoki do / don't / does / doesn't qo‘yish:
+Topshiriq: Complete with is or does: Where _______ he live? and Where _______ he from?
+Javob: does / is (Murphy Elem, Unit 7 uslubida).
+* Xatoni tuzatish:
+Topshiriq: Correct the mistake: Do you thirsty?
+Javob: Are you thirsty? (Murphy Elem, Unit 2 uslubida).
+* Gapni to‘ldirish:
+Topshiriq: I _______ (not / like) cold tea, but I _______ (not / thirsty) now.
+Javob: don't like / am not thirsty (Destination A1, Units 1, 2 uslubida).
+
+Tekshiruv savollari
+
+1. (Do / Are) you like rock music? To‘g‘ri yordamchi fe’lni tanlang.
+Javob: Do. (Harakat fe’li like uchun Do kerakligini tekshiradi).
+2. (Do / Are) you a student? Qaysi yordamchi fe’l to‘g‘ri?
+Javob: Are. (Ot kesim bilan to be ishlatilishini tekshiradi).
+3. Where (is / does) your brother work? Xatoni aniqlang.
+Javob: does. (Harakat fe’li bilan does ishlatilishini tekshiradi).
+4. I (am not / don't) know his address. Qaysi inkor to‘g‘ri?
+Javob: don't. (know fe’li inkorida don't bo‘lishini tekshiradi).
+5. He (is / does) usually tired after the lesson. To‘g‘ri fe’lni qo‘ying.
+Javob: is. (Sifat bilan to be qo‘llanishini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 1 (pp. 6–8), Unit 2 (pp. 9–10)
+* Essential Grammar in Use (Raymond Murphy): Units 1, 2, 7 (pp. 12–15, 24–25)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 11 (pp. 104–106)
+
+Hafta rejasi: Present Simple (7 Kunlik Tizimli Dastur)
+
+Ushbu hafta rejasi manbalardagi metodik murakkablashuv tartibi asosida tuzilgan bo‘lib, o‘quvchiga har kuni 15–30 daqiqa davomida bitta kichik mavzuni nazariya va amaliyot uyg‘unligida o‘zlashtirish imkonini beradi.
+
+Kun	O‘rganiladigan mavzu	Asosiy maqsad va amaliy vazifa	Tavsiya etilgan manba va mashqlar
+1-kun	1.1 Darak gap: V1 va 3-shaxs birlikda -s/-es/-ies	3-shaxs birlikda fe’l imlosini va talaffuzini (/s/, /z/, /ɪz/) avtomatlashtirish. O‘zi va do‘sti haqida 5 ta darak gap yozish.	Destination A1: Unit 2 (Exercises A, B); Murphy Elem: Unit 5 (5.1–5.4).
+2-kun	1.2 Inkor gap: don't va doesn't + V1	doesn't dan keyin fe’ldan -s ni tushirib qoldirishni mashq qilish. Yoqtirmaydigan narsalari haqida 5 ta inkor gap tuzish.	Murphy Elem: Unit 6 (6.1–6.4); Destination A1: Unit 2 (Exercise C).
+3-kun	1.3 Umumiy so‘roq va qisqa javoblar: Do / Does	Do/Does bilan savol berish va qisqa javob (Yes, I do / No, he doesn't) berishni o‘rganish. Partnyoriga 5 ta savol tuzish.	Murphy Elem: Unit 7 (7.1–7.3); Destination A1: Unit 2 (Exercise D).
+4-kun	1.4 Maxsus so‘roqlar: Wh- questions va Subject questions	What, Where, When, Who, How often bilan to‘g‘ri so‘z tartibida savol tuzish. Who lives here? ega so‘rog‘ini farqlash.	Murphy Elem: Unit 7 (7.4); Eastwood: Chapter 4 (Exercises 1–2).
+5-kun	1.5 Chastota ravishlari: always, usually, never...	Ravishlarning fe’ldan oldin va to be dan keyin kelish o‘rnini mustahkamlash. Kun tartibi bo‘yicha 5 ta gap yozish.	Murphy Elem: Unit 94 (94.1–94.3); Destination A1: Unit 2 (Exercise E).
+6-kun	1.6 va 1.7 Birlashtirilgan tahlil: Qo‘llanish doirasi va «to be vs do»	Tabiat qonunlari, odatlar, jadval kelasi zamoni (leaves at 7) hamda am/is/are bilan do/does chalkashligini bartaraf etish.	Destination A2: Unit 16 (16.1); Murphy Elem: Unit 25 (25.1); Murphy Elem: Unit 8 (qiyoslash).
+7-kun	Haftalik takrorlash va Mini-test	Barcha 1.1–1.7 mavzularni qamrab olgan 20 ta aralash test savolini ishlash va xatolar tahlilini amalga oshirish.	Destination A1: Review 1 (Units 1–3); Murphy Elem: Study Guide (Present Simple bo‘limi).
+
+2-QISM: SO‘ROV 2 — PRESENT CONTINUOUS (HOZIRGI DAVOMLI ZAMON)
+
+Ushbu qismda ayni paytda sodir bo‘layotgan jarayonlarni, vaqtinchalik holatlarni va rejalashtirilgan kelajakni ifodalovchi Present Continuous zamoni 6 ta kichik mavzu va 7 kunlik amaliy reja asosida tahlil qilinadi.
+
+2.1 Shakl: am / is / are + V-ing, inkor, so‘roq va qisqa javoblar, Wh- so‘roqlar
+
+Shakl
+
+Present Continuous zamoni to be (am / is / are) yordamchi fe’li hamda asosiy fe’lga -ing qo‘shimchasini (Present Participle / V-ing) qo‘shish orqali yasaladi. Inkor shaklda not yuklamasi am/is/are dan keyin qo‘yiladi. So‘roq shaklda esa am/is/are egadan oldinga o‘tadi (Destination A1, Unit 4, p. 15; Murphy Elem, Units 3–4).
+
+Asosiy formula:
+Ega + am / is / are + V-ing
+
+Ega	Tasdiq shakli (Affirmative)	Inkor shakli (Negative)	So‘roq shakli (Question)	Qisqa javob (Short Answer)
+I	I'm working	I'm not working	Am I working?	Yes, I am. / No, I'm not.
+he / she / it	He's working	He isn't working	Is he working?	Yes, he is. / No, he isn't.
+you / we / they	They're working	They aren't working	Are they working?	Yes, they are. / No, they aren't.
+
+Qisqartmalar:
+
+* I am = I'm, is not = isn't (yoki 's not), are not = aren't (yoki 're not).
+* Eslatma: am not qisqarmaydi (I'm not bo‘ladi, amn't shakli yo‘q).
+
+Maxsus (Wh-) so‘roqlar formulasi:
+Wh- so‘z + am / is / are + Ega + V-ing...?
+
+* What are you doing? (Nima qilyapsiz?) (Murphy Elem, Unit 4)
+* Where is she going? (U qayerga ketyapti?) (Destination A1, Unit 4, p. 15)
+
+Qoʻllanish
+
+1. Gapirilayotgan ayni paytda davom etayotgan harakat:
+  * Please be quiet. I'm working. (Iltimos, tinchroq bo‘ling. Men ishlayapman.) (Murphy Elem, Unit 3)
+  * Look, it's raining. (Qarang, yomg‘ir yog‘yapti.) (Murphy Elem, Unit 3)
+2. So‘roq orqali ayni paytdagi holatni bilish:
+  * Are you listening to me? — Yes, I am. (Meni eshityapsizmi? — Ha.) (Murphy Elem, Unit 4)
+
+Imlo va talaffuz
+
+* Qisqartmalarda apostrof to‘g‘ri qo‘yiladi (isn't /ˈɪznt/, aren't /ɑːnt/).
+* Qisqa tasdiq javoblarda qisqartma ishlatilmaydi: Yes, I am (aslo Yes, I'm emas), Yes, he is (aslo Yes, he's emas) (Murphy Elem, Unit 4).
+
+Vaqt signallari
+
+* now / right now (hozir / ayni damda) — gap oxirida: I'm studying now. (Destination A1, Unit 4).
+* at the moment (ayni paytda) — gap oxirida yoki boshida: She is sleeping at the moment. (Destination A1, Unit 4).
+* Look! / Listen! (Qarang! / Quloq soling!) — undov so‘zlar: Listen! Someone is singing. (Murphy Elem, Unit 3).
+
+Tipik xatolar
+
+* ✗ I working in the garden. ➔ ✓ I am working in the garden. (am/is/are yordamchi fe’lini tushirib qoldirish) (Murphy Elem, Unit 3).
+* ✗ He is work now. ➔ ✓ He is working now. (Fe’ldan -ing qo‘shimchasini tushirib qoldirish) (Destination A1, Unit 4).
+* ✗ What you are doing? ➔ ✓ What are you doing? (So‘roq gapda inversiya qilmaslik) (Murphy Elem, Unit 4).
+* ✗ Are you ready? — Yes, I'm. ➔ ✓ Yes, I am. (Qisqa tasdiq javobda qisqartma ishlatish) (Murphy Elem, Unit 4).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «Men ishlayapman» deyilganda bitta so‘z yetarli bo‘lgani uchun, o‘quvchilar ingliz tilidagi ikki qismli strukturani (am + working) yaxlit eslab qolishda qiyinchilikka duch kelishadi va ko‘pincha am ni tashlab ketishadi (I working).
+
+Bilishi kerak
+
+1. am, is, are yordamchi fe’llarini shaxslar bo‘yicha to‘g‘ri taqsimlay oladi.
+2. Darak, inkor va so‘roq formulalarini bexato qo‘llay oladi.
+3. What are you doing? kabi maxsus so‘roq gaplarni to‘g‘ri so‘z tartibida tuza oladi.
+4. Qisqa javoblarda qisqartma qo‘llamaslik qoidasiga rioya qiladi (Yes, I am).
+5. Ayni daqiqada xonada kim nima qilayotganini tasvirlab bera oladi.
+
+Mashq turlari
+
+* am / is / are + V-ing bilan bo‘sh joyni to‘ldirish:
+Topshiriq: Look at the picture. She _______ (eat) an apple.
+Javob: is eating (Murphy Elem, Unit 3 uslubida).
+* Inkor gap yasash:
+Topshiriq: Make negative: They are watching television.
+Javob: They aren't watching television. (Destination A1, Unit 4 uslubida).
+* So‘z tartibini to‘g‘rilash (Wh- so‘roq):
+Topshiriq: (why / you / crying / are / ?)
+Javob: Why are you crying? (Murphy Elem, Unit 4 uslubida).
+
+Tekshiruv savollari
+
+1. I (am read / am reading) an interesting book now. Qaysi shakl to‘g‘ri?
+Javob: am reading. (am dan keyin V-ing kelishini tekshiradi).
+2. Where (is he going / he is going)? To‘g‘ri so‘z tartibini tanlang.
+Javob: is he going. (Wh- so‘rog‘ida inversiyani tekshiradi).
+3. Listen! The phone (rings / is ringing). To‘g‘ri zamonni tanlang.
+Javob: is ringing. (Listen! signali bilan continuous kelishini tekshiradi).
+4. Are you enjoying the film? — Yes, (I'm / I am). Qisqa javobni to‘ldiring.
+Javob: I am. (Qisqa tasdiqda to‘liq shakl bo‘lishini tekshiradi).
+5. They (aren't / don't) sleeping at the moment. To‘g‘ri inkor yordamchi fe’lini tanlang.
+Javob: aren't. (Continuous inkorda aren't ishlatilishini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 4 (pp. 15–16)
+* Essential Grammar in Use (Raymond Murphy): Units 3, 4 (pp. 16–19)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 9 (pp. 84–86)
+
+2.2 -ing imlosi: -e tushishi, undosh ikkilanishi, -ie ➔ -y va istisnolar
+
+Shakl
+
+Fe’l asosiga -ing qo‘shimchasini qo‘shishda fe’lning oxirgi harflariga qarab to‘rtta asosiy imlo qoidasi mavjud (Destination A1, Unit 4, p. 15; Murphy Elem, Unit 3, Appendix 5; Murphy Inter, Appendix 6; Eastwood, Ch. 11, p. 107).
+
+Qoida turi	Asosiy qoida	Misollar	Istisnolar
+1. Standart holat	Ko‘pchilik fe’llarga shunchaki -ing qo‘shiladi	work ➔ working, sleep ➔ sleeping, play ➔ playing	Yo‘q
+2. O‘qilmaydigan -e	Oxirgi soqov -e tushib qoladi va -ing qo‘shiladi	make ➔ making, write ➔ writing, come ➔ coming, dance ➔ dancing	-ee bilan tugasa tushmaydi: see ➔ seeing, agree ➔ agreeing
+3. Undosh ikkilanishi	Bitta qisqa urg‘uli unli + bitta undosh bilan tugasa, oxirgi undosh ikkilanadi	run ➔ running, sit ➔ sitting, swim ➔ swimming, stop ➔ stopping, plan ➔ planning	w, x, y harflari hech qachon ikkilanmaydi: snow ➔ snowing, box ➔ boxing, play ➔ playing
+4. -ie bilan tugash	Oxirgi -ie harflari -y ga aylanadi va -ing qo‘shiladi	lie ➔ lying (yotmoq/aldamoq), die ➔ dying (o‘lmoq), tie ➔ tying (bog‘lamoq)	Ushbu 3 ta asosiy fe’l manbalarda keltirilgan
+
+Urg‘u qoidasi (Ikki bo‘g‘inli fe’llar):
+
+* Agar urg‘u oxirgi bo‘g‘inga tushsa, undosh ikkilanadi: be'gin ➔ be'ginning, pre'fer ➔ pre'ferring (Murphy Inter, Appendix 6; Eastwood, Ch. 11).
+* Agar urg‘u birinchi bo‘g‘inga tushsa, undosh ikkilanmaydi: 'visit ➔ 'visiting, 'happen ➔ 'happening, 'open ➔ 'opening, 'listen ➔ 'listening (Murphy Inter, Appendix 6).
+* Britaniya ingliz tili istisnosi: Urg‘u tushmasa ham, -l harfi bilan tugagan fe’llarda -l harfi doimo ikkilanadi: travel ➔ travelling, cancel ➔ cancelling (Murphy Inter, Appendix 6; Eastwood, Ch. 11).
+
+Qoʻllanish
+
+Ushbu qoidalar Present Continuous zamonida barcha yozma mashqlar va matnlarda fe’llarni imloviy jihatdan savodli ifodalash uchun qo‘llanadi (Destination A1, Unit 4; Murphy Elem, Unit 3).
+
+Imlo va talaffuz
+
+* -ing qo‘shimchasi fonetik jihatdan burun tovushi / -ɪŋ / tarzida o‘qiladi. Oxirgi g harfi alohida jarangdor /g/ deb aytilmaydi (Eastwood, Ch. 11).
+
+Vaqt signallari
+
+[MANBADA YOʻQ] (Imlo qoidalari alohida vaqt signallariga ega emas, umumiy Present Continuous signallari bilan ishlatiladi).
+
+Tipik xatolar
+
+* ✗ makeing ➔ ✓ making (Oxirgi -e ni qoldirib ketish) (Destination A1, Unit 4).
+* ✗ runing ➔ ✓ running (Undoshni ikkilanmasdan yozish) (Murphy Elem, Unit 3).
+* ✗ openning ➔ ✓ opening (Urg‘u 1-bo‘g‘inda bo‘lgan fe’lda noto‘g‘ri ikkilantirish) (Murphy Inter, Appendix 6).
+* ✗ lieing ➔ ✓ lying (-ie ni -y ga aylantirmaslik) (Destination A1, Unit 4).
+* ✗ playying ➔ ✓ playing (y harfini ikkilantirish — w, x, y aslo ikkilanmaydi) (Murphy Inter, Appendix 6).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek alifbosida so‘z o‘zagiga qo‘shimcha qo‘shilganda harflar tushib qolishi yoki ikkilanishi kam uchragani sababli, o‘quvchilar fe’lni qanday eshitsalar, shunday yozishga (comeing, stoping) odatlanib qolishadi.
+
+Bilishi kerak
+
+1. -e bilan tugagan fe’llarda -e ni tushirib qoldirib -ing yoza oladi (write ➔ writing).
+2. Qisqa bir bo‘g‘inli fe’llarda oxirgi undoshni ikkilantirishni biladi (swim ➔ swimming).
+3. w, x, y harflarini ikkilanmasligini esda saqlaydi (snowing, playing).
+4. lie, die, tie fe’llarida -ie ➔ -y o‘zgarishini yoddan xatosiz yozadi (lying).
+5. visit ➔ visiting va travel ➔ travelling farqini tushunadi.
+
+Mashq turlari
+
+* Fe’llarga -ing qo‘shish (Spelling drill):
+Topshiriq: Add -ing to the following verbs: dance, swim, lie, listen, travel.
+Javob: dancing, swimming, lying, listening, travelling (Destination A1, Unit 4 uslubida).
+* Imlo xatolarini to‘g‘rilash:
+Topshiriq: Correct the spelling: He is runing and makeing a lot of noise.
+Javob: He is running and making a lot of noise. (Murphy Elem, Unit 3 uslubida).
+* Qavsni ochib to‘g‘ri imlo bilan yozish:
+Topshiriq: Look! The sun _______ (shine) and a bird _______ (sit) on the tree.
+Javob: is shining / is sitting (Murphy Elem, Unit 3 uslubida).
+
+Tekshiruv savollari
+
+1. write fe’liga -ing qo‘shilganda qaysi shakl to‘g‘ri: writing yoki writeing?
+Javob: writing. (Soqov -e ning tushib qolish qoidasini tekshiradi).
+2. swim fe’liga -ing qo‘shilganda to‘g‘ri imloni yozing.
+Javob: swimming. (Qisqa unlidan keyingi undoshning ikkilanishini tekshiradi).
+3. lie fe’lining to‘g‘ri -ing shakli qaysi: lieing yoki lying?
+Javob: lying. (-ie ning -y ga aylanish qoidasini tekshiradi).
+4. happen fe’liga -ing qo‘shilganda: happening yoki happenning?
+Javob: happening. (Urg‘u 1-bo‘g‘inga tushganda undosh ikkilanmasligini tekshiradi).
+5. play fe’liga -ing qo‘shing.
+Javob: playing. (y harfi hech qachon ikkilanmasligini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 4 (p. 15)
+* Essential Grammar in Use (Raymond Murphy): Unit 3, Appendix 5 (pp. 16, 252)
+* English Grammar in Use (Raymond Murphy): Appendix 6 (p. 302)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 11 (p. 107)
+
+2.3 Qo‘llanish: Hozir/ayni damda, Shu kunlarda/vaqtinchalik holat va O‘zgarib borayotgan jarayonlar
+
+Shakl
+
+Standart Present Continuous strukturasi: Ega + am/is/are + V-ing (Destination A1, Unit 4, p. 15; Murphy Elem, Unit 3; Murphy Inter, Unit 1).
+
+Qoʻllanish
+
+1. Ayni nutq so‘zlanayotgan paytda sodir bo‘layotgan harakat (Action happening now):
+  * I am typing an email right now. (Men hozir xat yozayapman.) (Destination A1, Unit 4, p. 15)
+  * The water is boiling. Can you turn it off? (Suv qaynayapti. Uni o‘chirib yubora olasizmi?) (Murphy Inter, Unit 1)
+2. Shu kunlarda davom etayotgan vaqtinchalik harakat (Action happening around now / Temporary situation):
+  * Harakat ayni gapirilayotgan soniyada sodir bo‘lmayotgan bo‘lishi mumkin, ammo umumiy jarayon shu kunlarda davom etmoqda:
+  * Steve is reading a very good book at the moment. He hasn't finished it. (Stiv shu kunlarda juda yaxshi kitob o‘qiyapti. U hali tugatgani yo‘q.) (Murphy Inter, Unit 1)
+  * I'm living with some friends until I find a flat. (Kvartira topgunimcha do‘stlarim bilan yashab turibman.) (Murphy Inter, Unit 1)
+3. O‘zgarib va rivojlanib borayotgan holatlar (Changing and developing situations):
+  * Manbalarda get, change, become, increase, rise, fall, grow, improve, begin, start kabi o‘zgarish fe’llari bilan Present Continuous ishlatilishi qayd etilgan (Murphy Inter, Unit 1; Eastwood, Ch. 9, p. 85):
+  * The population of the world is increasing very fast. (Dunyo aholisi juda tez o‘sib bormoqda.) (Murphy Inter, Unit 1)
+  * Is your English getting better? (Ingliz tilingiz yaxshilanib boryaptimi?) (Murphy Inter, Unit 1)
+
+Imlo va talaffuz
+
+2.2 bo‘limdagi -ing imlo qoidalariga rioya qilinadi (Destination A1, Unit 4).
+
+Vaqt signallari
+
+* Ayni payt uchun: now, right now, at the moment, currently, at present (Destination A1, Unit 4).
+* Vaqtinchalik holat uchun: these days, this week, this month, this term (Murphy Inter, Unit 1).
+* Undov signallari: Look!, Listen!, Be quiet!, Hurry up! (Murphy Elem, Unit 3).
+
+Tipik xatolar
+
+* ✗ I read a great book these days. ➔ ✓ I am reading a great book these days. (Shu kunlardagi vaqtinchalik jarayonga Present Simple ishlatish) (Murphy Inter, Unit 1).
+* ✗ The climate changes fast. ➔ ✓ The climate is changing fast. (Rivojlanayotgan, o‘zgaruvchan jarayonga Present Continuous o‘rniga Simple ishlatish) (Murphy Inter, Unit 1).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «Shu kunlarda yangi loyiha ustida ishlayapman» deyilganda odatdagi harakat kabi qabul qilinib, ingliz tiliga tarjima qilishda I work these days deb Simple zamonga o‘tib ketiladi.
+
+Bilishi kerak
+
+1. Present Continuous faqat «ayni shu soniya» bilan cheklanmasdan, shu kunlardagi vaqtinchalik jarayonlarni ham ifodalashini tushunadi.
+2. this week / these days kabi iboralar bilan Continuous qo‘llay oladi.
+3. is getting better / is increasing kabi o‘zgaruvchan holatlarni ifodalovchi gaplar tuza oladi.
+4. Vaqtinchalik turar joy (living temporarily) va doimiy yashash (live permanently) farqini idrok etadi.
+
+Mashq turlari
+
+* Vaqtinchalik va ayni paytdagi holatga gap tuzish:
+Topshiriq: (you / work / on any special projects these days?)
+Javob: Are you working on any special projects these days? (Murphy Inter, Unit 1 uslubida).
+* O‘zgaruvchan fe’llar bilan gapni to‘ldirish:
+Topshiriq: The weather _______ (get) colder day by day.
+Javob: is getting (Murphy Inter, Unit 1 uslubida).
+* Ko‘p tanlovli test (Multiple choice):
+Topshiriq: Hurry up! The bus (comes / is coming).
+Javob: is coming (Murphy Elem, Unit 3 uslubida).
+
+Tekshiruv savollari
+
+1. Look! Somebody (is climbing / climbs) that tree. To‘g‘ri zamonni tanlang.
+Javob: is climbing. (Look! signali bilan ayni damdagi harakatni tekshiradi).
+2. I (live / am living) with my brother this week until my flat is ready. Qaysi biri to‘g‘ri?
+Javob: am living. (Vaqtinchalik holatni tekshiradi).
+3. The cost of living (is rising / rises) every year. O‘zgaruvchan jarayon uchun to‘g‘risini tanlang.
+Javob: is rising. (O‘zgarish fe’li bilan continuous ishlatilishini tekshiradi).
+4. Don't make so much noise. I (try / am trying) to work. To‘g‘ri fe’l shaklini qo‘ying.
+Javob: am trying. (Ayni paytda xalaqit berilayotgan jarayonni tekshiradi).
+5. Are you (study / studying) English this term? Xatoni tuzating.
+Javob: studying. (Vaqtinchalik o‘quv davri so‘rog‘ini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 4 (pp. 15–16)
+* Essential Grammar in Use (Raymond Murphy): Unit 3 (pp. 16–17)
+* English Grammar in Use (Raymond Murphy): Unit 1 (pp. 2–3)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 9 (pp. 84–86)
+
+2.4 Present Simple va Present Continuous farqi (Juft misollar bilan)
+
+Shakl
+
+Present Simple (V1 / V1+-s) va Present Continuous (am/is/are + V-ing) shakllarining qiyosiy taqqoslanishi (Destination A1, Unit 5, p. 18; Murphy Elem, Unit 8; Murphy Inter, Units 3–4).
+
+Taqqoslash mezoni	Present Simple	Present Continuous
+Formula	Ega + V1 / V1(-s)	Ega + am/is/are + V-ing
+Asosiy ma’nosi	Odat, doimiy holat, umumiy haqiqat	Ayni paytda sodir bo‘layotgan yoki vaqtinchalik jarayon
+Vaqt ko‘lami	O‘tmishda bor edi, hozir bor, kelajakda ham bo‘ladi	Hozirgi payt atrofida cheklangan muddat
+
+Qoʻllanish (Juft misollar tahlili)
+
+Manbalardagi ayni bir xil fe’llarning ikki xil zamonda ishlatilishi va ma’no tafovuti (Destination A1, Unit 5, p. 18; Murphy Elem, Unit 8; Murphy Inter, Unit 3):
+
+1. work (ishlamoq):
+  * Present Simple: Tom works in a bank. (Tom bankda ishlaydi. — Bu uning doimiy kasbi va doimiy hayoti.) (Murphy Elem, Unit 8)
+  * Present Continuous: Tom is working hard today. (Tom bugun qattiq ishlayapti. — Faqat bugungi vaqtinchalik holat.) (Murphy Elem, Unit 8)
+2. rain (yomg‘ir yog‘moq):
+  * Present Simple: It rains a lot in winter. (Qishda ko‘p yomg‘ir yog‘adi. — Umumiy iqlimiy fakt va takrorlanuvchi hodisa.) (Murphy Elem, Unit 8)
+  * Present Continuous: Look out of the window. It is raining now. (Derazadan qarang. Hozir yomg‘ir yog‘yapti. — Ayni daqiqadagi jarayon.) (Murphy Elem, Unit 8)
+3. live (yashamoq):
+  * Present Simple: My parents live in London. They have lived there all their lives. (Ota-onam Londonda yashaydilar. — Doimiy turar joy.) (Murphy Inter, Unit 3)
+  * Present Continuous: I'm living with some friends for a few weeks. (Men bir necha haftaga do‘stlarim bilan yashab turibman. — Qisqa muddatli, vaqtinchalik holat.) (Murphy Inter, Unit 3)
+4. speak (gapirmoq):
+  * Present Simple: She speaks four languages. (U to‘rtta tilda gapira oladi. — Doimiy qobiliyat.) (Murphy Elem, Unit 8)
+  * Present Continuous: Listen! Who is speaking in the next room? (Eshiting! Qo‘shni xonada kim gapiryapti? — Ayni paytdagi tovush.) (Destination A1, Unit 5, p. 18)
+
+Imlo va talaffuz
+
+Har bir zamon o‘zining imlo qoidalariga (1.1 va 2.2 bo‘limlar) amal qiladi.
+
+Vaqt signallari
+
+* Present Simple signallari: always, usually, often, sometimes, never, every day, on Mondays, once a week (Destination A1, Unit 5).
+* Present Continuous signallari: now, at the moment, right now, today, this week, Look!, Listen! (Destination A1, Unit 5).
+
+Tipik xatolar
+
+* ✗ Water is boiling at 100 degrees Celsius. ➔ ✓ Water boils at 100 degrees Celsius. (Doimiy tabiat qonuniga continuous ishlatish) (Murphy Inter, Unit 3).
+* ✗ Look! The bus comes. ➔ ✓ Look! The bus is coming. (Ayni ko‘z o‘ngidagi jarayonga simple ishlatish) (Murphy Elem, Unit 8).
+* ✗ I am usually getting up at 7 o'clock. ➔ ✓ I usually get up at 7 o'clock. (usually kabi odat signaliga continuous qo‘shish) (Destination A1, Unit 5).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilidagi «-yapti» qo‘shimchasi ba’zan odat tusidagi harakatlarga ham qo‘llanadi («U har kuni darsga kechikib kelyapti»). Bu esa o‘quvchilarning ingliz tilida He is coming late every day deb xato tuzishlariga sabab bo‘ladi.
+
+Bilishi kerak
+
+1. Doimiy odat (Simple) va ayni paytdagi jarayon (Continuous) farqini bir qarashda ajrata oladi.
+2. Vaqt signallariga qarab to‘g‘ri zamonni tanlay oladi (every day vs at the moment).
+3. Bir xil fe’lni ikki xil kontekstda to‘g‘ri qo‘llab, ma’no farqini tushuntira oladi.
+4. Vaqtinchalik va doimiy hayotiy vaziyatlarni ifodalashda zamonlarni to‘g‘ri almashtiradi.
+
+Mashq turlari
+
+* Qavsdagi fe’lni Simple yoki Continuous ga qo‘yish:
+Topshiriq: I usually _______ (drive) to work, but this week I _______ (walk) because my car is broken.
+Javob: drive / am walking (Murphy Inter, Unit 3 uslubida).
+* Xatoni topish va tuzatish:
+Topshiriq: The moon is going round the earth.
+Javob: The moon goes round the earth. (Murphy Inter, Unit 3 uslubida).
+* Savol-javobda zamonni to‘g‘ri tanlash:
+Topshiriq: What (do you do / are you doing)? — I am an architect.
+Javob: do you do (kasbni so‘raganda Present Simple bo‘ladi) (Murphy Elem, Unit 8 uslubida).
+
+Tekshiruv savollari
+
+1. Listen! Somebody (plays / is playing) the piano. Qaysi zamon to‘g‘ri?
+Javob: is playing. (Listen! signali ayni paytdagi jarayonni ko‘rsatadi).
+2. He (speaks / is speaking) English very well. Doimiy qobiliyat uchun to‘g‘risini tanlang.
+Javob: speaks. (Doimiy sifat/qobiliyat uchun Present Simple kerakligini tekshiradi).
+3. Why (are you wearing / do you wear) a coat today? It isn't cold. Qaysi biri to‘g‘ri?
+Javob: are you wearing. (Faqat bugungi vaqtinchalik harakatni tekshiradi).
+4. I usually (finish / am finishing) work at 5.00. Odat ifodasi uchun tanlang.
+Javob: finish. (usually bilan Present Simple kelishini tekshiradi).
+5. Excuse me, (do you speak / are you speaking) English? To‘g‘ri savolni tanlang.
+Javob: do you speak. (Doimiy qobiliyatni so‘rashni tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 5 (pp. 18–19)
+* Essential Grammar in Use (Raymond Murphy): Unit 8 (pp. 26–27)
+* English Grammar in Use (Raymond Murphy): Units 3, 4 (pp. 6–9)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 9 (pp. 84–87)
+
+2.5 Holat fe’llari (Stative verbs) va Ikki ma’noli fe’llar
+
+Shakl
+
+Holat fe’llari (Stative verbs) jismoniy harakatni emas, balki aqliy faoliyat, his-tuyg‘u, egalik va sezgi holatlarini ifodalaydi. Qat’iy qoida: Holat fe’llari hatto harakat ayni paytda sodir bo‘layotgan bo‘lsa ham, odatda Continuous (-ing) zamonlarida ishlatilmaydi; ularning o‘rniga Present Simple qo‘llanadi (Destination A1, Unit 5, p. 18; Murphy Elem, Unit 8; Murphy Inter, Unit 4; Eastwood, Ch. 9, pp. 86–87).
+
+Manbalardagi to‘liq holat fe’llari ro‘yxati (Guruhlar bo‘yicha):
+
+1. Fikr va aqliy faoliyat (Thinking / Mental states):
+  * know (bilmoq), understand (tushunmoq), believe (ishonmoq), remember (eslamoq), forget (unutmoq), mean (anglatmoq), realise (anglab yetmoq), recognise (taniydi) (Murphy Inter, Unit 4; Eastwood, Ch. 9).
+2. His-tuyg‘u va xohish-istak (Feelings and attitudes):
+  * like (yoqtirmoq), love (sevmoq), hate (nafratlanmoq), want (xohlamoq), need (muhtoj bo‘lmoq), prefer (afzal ko‘rmoq), dislike (yoqtirmaslik) (Destination A1, Unit 5; Murphy Elem, Unit 8).
+3. Egalik va aloqadorlik (Possession):
+  * have (egalik ma’nosida), belong (tegishli bo‘lmoq), own (egalik qilmoq), possess (ega bo‘lmoq) (Murphy Inter, Unit 4; Eastwood, Ch. 9).
+4. Sezgi va tashqi ko‘rinish (Senses and appearance):
+  * see (ko‘rmoq), hear (eshitmoq), smell (hid taratmoq), taste (ta’mga ega bo‘lmoq), seem (tuyulmoq), appear (ko‘rinmoq) (Murphy Inter, Unit 4).
+
+Ikki ma’noli fe’llar (Dual-meaning verbs — Simple vs Continuous): Ayrim fe’llar holat ma’nosida Simple, harakat jarayoni ma’nosida esa Continuous bo‘la oladi (Murphy Inter, Unit 4; Eastwood, Ch. 9, p. 87):
+
+* think:
+  * Holat (fikr bildirmoq / deb hisoblamoq): I think Mary is Canadian. (Menimcha, Meri kanadalik.) (Murphy Inter, Unit 4)
+  * Harakat (miyasida o‘ylamoq / fikr qilmoq): I'm thinking about what you said. (Men siz aytgan gap haqida o‘ylayapman.) (Murphy Inter, Unit 4)
+* have:
+  * Holat (egalik qilmoq): We have a nice room in the hotel. (Mehmonxonada chiroyli xonamiz bor.) (Murphy Inter, Unit 4)
+  * Harakat (iste’mol qilmoq / vaqt o‘tkazmoq): We're having lunch right now. (Biz hozir tushlik qilyapmiz.) (Murphy Inter, Unit 4)
+* see:
+  * Holat (ko‘z bilan ko‘rmoq / tushunmoq): Do you see that man over there? (Anavi yerdagi odamni ko‘ryapsizmi?) (Murphy Inter, Unit 4)
+  * Harakat (uchrashmoq / shifokor qabulida bo‘lmoq): I'm seeing the doctor tomorrow. (Men ertaga shifokor bilan uchrashyapman.) (Murphy Inter, Unit 4)
+* taste / smell:
+  * Holat (ta’mi/hidi shunday bo‘lmoq): The soup tastes delicious. (Sho‘rva juda mazali.) (Murphy Inter, Unit 4)
+  * Harakat (ta’mini/hidini tatib ko‘rmoq): The chef is tasting the soup. (Oshpaz sho‘rvani tatib ko‘ryapti.) (Murphy Inter, Unit 4)
+
+Qoʻllanish
+
+* I am thirsty. I want a glass of water. (Chanqadim. Bir stakan suv xohlayman.) (aslo I am wanting emas) (Murphy Elem, Unit 8)
+* Do you understand what I mean? (Nima demoqchi ekanligimni tushunyapsizmi?) (aslo Are you understanding emas) (Destination A1, Unit 5)
+
+Imlo va talaffuz
+
+Standart imlo qoidalariga bo‘ysunadi.
+
+Vaqt signallari
+
+Hatto now, at the moment, right now kabi ayni dam signallari kelsa ham, holat fe’llari bilan faqat Present Simple qo‘llanadi (Destination A1, Unit 5).
+
+Tipik xatolar
+
+* ✗ I am knowing him very well. ➔ ✓ I know him very well. (know fe’liga -ing qo‘shish) (Murphy Inter, Unit 4).
+* ✗ Are you wanting some coffee? ➔ ✓ Do you want some coffee? (want fe’lini continuous da ishlatish) (Murphy Elem, Unit 8).
+* ✗ I am having two brothers. ➔ ✓ I have two brothers. (Egalik ma’nosidagi have ga -ing qo‘shish) (Murphy Inter, Unit 4).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «Men tushunyapman», «Men xohlayapman», «Unga ishonyapman» deb bemalol aytiladi. O‘quvchilar bu gaplarni to‘g‘ridan-to‘g‘ri ingliz tiliga tarjima qilib, I am understanding, I am wanting, I am believing deb jiddiy xatoga yo‘l qo‘yadilar.
+
+Bilishi kerak
+
+1. Asosiy 15 ta holat fe’lini yoddan biladi va ularga hech qachon -ing qo‘shmaslikni o‘zlashtirgan.
+2. now so‘zi tursa ham, want/know/like fe’llari bilan Present Simple ishlata oladi.
+3. think va have fe’llarining holat va harakat ma’nolarini aniq ajrata oladi.
+4. O‘zbekcha «tushunyapman» iborasini inglizchada I understand deb xatosiz ayta oladi.
+
+Mashq turlari
+
+* To‘g‘ri variantni tanlash (Holat fe’llari):
+Topshiriq: I (don't understand / am not understanding) this sentence.
+Javob: don't understand (Destination A1, Unit 5 uslubida).
+* Ikki ma’noli fe’lni to‘g‘ri qo‘yish:
+Topshiriq: Complete with have or am having: Please be quiet, I _______ breakfast. vs I _______ a new bicycle.
+Javob: am having / have (Murphy Inter, Unit 4 uslubida).
+* Xatoni topish:
+Topshiriq: Find the mistake: Are you liking this music?
+Javob: Do you like this music? (Murphy Elem, Unit 8 uslubida).
+
+Tekshiruv savollari
+
+1. I (need / am needing) some help right now. To‘g‘ri shaklni tanlang.
+Javob: need. (need holat fe’li ekanligini tekshiradi).
+2. Do you (believe / believing) in ghosts? To‘g‘ri shaklni qo‘ying.
+Javob: believe. (believe fe’li continuous da ishlatilmasligini tekshiradi).
+3. What (do you think / are you thinking) about my new car? (Fikr so‘rash).
+Javob: do you think. (think ning holat ma’nosini tekshiradi).
+4. Be quiet! I (think / am thinking). (Miyasida mulohaza yuritish).
+Javob: am thinking. (think ning harakat ma’nosini tekshiradi).
+5. This book (belongs / is belonging) to Sarah. Xatoni tuzating.
+Javob: belongs. (belong egalik holat fe’li ekanligini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 5 (pp. 18–19)
+* Essential Grammar in Use (Raymond Murphy): Unit 8 (pp. 26–27)
+* English Grammar in Use (Raymond Murphy): Unit 4 (pp. 8–9)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 9 (pp. 86–87)
+
+2.6 Kelasi zamon ma’nosi: Oldindan kelishilgan aniq reja
+
+Shakl
+
+Present Continuous formulasi (am / is / are + V-ing) kelasi zamon vaqt signallari (tomorrow, next week, tonight) bilan birgalikda qo‘llanadi (Destination A2, Unit 16, p. 66; Murphy Elem, Unit 25; Murphy Inter, Unit 19).
+
+Qoʻllanish
+
+Bu ma’no A2 darajasida kiritiladi va kengaytiriladi. U oldindan boshqa shaxs bilan kelishilgan, chiptasi olingan yoki vaqti qat’iy belgilangan shaxsiy rejalar va kelishuvlar (Arrangements) uchun qo‘llanadi:
+
+* I'm meeting Alex at the café tomorrow afternoon. (Men ertaga tushdan keyin Aleks bilan kafeda uchrashyapman. — Ular oldindan vaqtni kelishib olishgan.) (Destination A2, Unit 16, p. 66)
+* What are you doing on Saturday evening? — I'm going to the theatre. (Shanba oqshomida nima qilyapsiz? — Men teatrga boryapman. — Chipta xarid qilingan.) (Murphy Elem, Unit 25; Murphy Inter, Unit 19)
+* Alex isn't playing football on Sunday. He has hurt his leg. (Aleks yakshanba kuni futbol o‘ynamayapti.) (Murphy Inter, Unit 19)
+
+Imlo va talaffuz
+
+Standart Continuous imlo qoidalariga rioya qilinadi (Destination A1, Unit 4).
+
+Vaqt signallari
+
+* tomorrow / tomorrow evening (ertaga / ertaga oqshomda) (Destination A2, Unit 16).
+* tonight (bugun kechqurun) (Murphy Elem, Unit 25).
+* next Monday / next weekend (kelasi dushanba / kelasi dam olish kunlari) (Murphy Inter, Unit 19).
+* on Friday (jumada) (Murphy Elem, Unit 25).
+
+Tipik xatolar
+
+* ✗ I meet my friend tomorrow. ➔ ✓ I am meeting my friend tomorrow. (Shaxsiy kelishuvga Present Simple ishlatish xatodir; Simple faqat jamoat transporti va rasmiy jadvallarga xos) (Murphy Inter, Unit 19).
+* ✗ I will go to the dentist tomorrow morning. ➔ ✓ I am going to the dentist tomorrow morning. (Shifokor qabuliga yozilib qo‘yilgan qat’iy rejaga noo‘rin will qo‘llash; rejalashtirilgan harakatlarga Present Continuous tabiiy hisoblanadi) (Murphy Elem, Unit 25).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «Ertaga do‘stim bilan uchrashaman» deb oddiy kelasi zamon qo‘llaniladi. Ingliz tilida esa bu harakat oldindan tayyorgarlik ko‘rilgan bo‘lsa, qat’iy ravishda Present Continuous talab etiladi.
+
+Bilishi kerak
+
+1. Present Continuous kelajakdagi aniq rejalashtirilgan harakatlarni ifodalay olishini tushunadi.
+2. Shaxsiy reja (I am flying to Paris) bilan poyezd jadvali (The train leaves) farqini ajrata oladi.
+3. Shanba yoki yakshanba kunidagi rejalari haqida Continuous da gapirib bera oladi.
+4. What are you doing tonight? savoliga to‘g‘ri javob qaytara oladi.
+
+Mashq turlari
+
+* Kundalik rejalar bo‘yicha gap tuzish:
+Topshiriq: Look at Sarah's diary for next week. (Friday: play tennis with Mark). Write a sentence.
+Javob: She is playing tennis with Mark on Friday. (Murphy Elem, Unit 25 uslubida).
+* To‘g‘ri kelasi zamon shaklini tanlash:
+Topshiriq: (Are you going / Do you go) out tonight?
+Javob: Are you going (Murphy Inter, Unit 19 uslubida).
+* Xatoni to‘g‘rilash:
+Topshiriq: I will have dinner with my parents tomorrow; we booked the table yesterday.
+Javob: I am having dinner with my parents tomorrow; we booked the table yesterday. (Destination A2, Unit 16 uslubida).
+
+Tekshiruv savollari
+
+1. I (am leaving / leave) for London tomorrow morning; here is my ticket. Qaysi biri to‘g‘ri?
+Javob: am leaving. (Oldindan tayyorgarligi bor shaxsiy rejani tekshiradi).
+2. What time (are you meeting / do you meet) John tonight? To‘g‘ri shaklni tanlang.
+Javob: are you meeting. (Shaxsiy uchrashuv so‘rog‘ini tekshiradi).
+3. We (have / are having) a party next Saturday. Would you like to come? Qaysi zamon to‘g‘ri?
+Javob: are having. (Rejalashtirilgan ziyofat ifodasini tekshiradi).
+4. Tom (doesn't play / isn't playing) football tomorrow because he is ill. To‘g‘ri shaklni qo‘ying.
+Javob: isn't playing. (Kelajakdagi rejaning inkorini tekshiradi).
+5. The concert (starts / is starting) at 7.30 tomorrow. Jadval va shaxsiy reja farqini tekshiring.
+Javob: starts. (Rasmiy konsert dasturi jadval bo‘lgani uchun Present Simple bo‘lishini tekshiradi).
+
+Manbalar
+
+* Destination A2: Unit 16 (pp. 66–67)
+* Essential Grammar in Use (Raymond Murphy): Unit 25 (pp. 60–61)
+* English Grammar in Use (Raymond Murphy): Unit 19 (pp. 38–39)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 10 (pp. 96–97)
+
+Hafta rejasi: Present Continuous (7 Kunlik Tizimli Dastur)
+
+Ushbu hafta rejasi Present Continuous zamonining shakl, imlo, ayni paytdagi va kelajakdagi qo‘llanishini hamda Present Simple bilan aralash zidliklarini chuqur o‘zlashtirishga yo‘naltirilgan.
+
+Kun	O‘rganiladigan mavzu	Asosiy maqsad va amaliy vazifa	Tavsiya etilgan manba va mashqlar
+1-kun	2.1 Shakl: am/is/are + V-ing, inkor, so‘roq va Wh-	Formulalarni yodlash, am/is/are va V-ing bog‘liqligini avtomatlashtirish. Hozir atrofda nima bo‘layotgani haqida 5 ta gap yozish.	Destination A1: Unit 4 (Exercises A, B); Murphy Elem: Units 3, 4 (3.1–3.3, 4.1).
+2-kun	2.2 -ing imlosi: -e tushishi, ikkilanish, -ie ➔ -y	20 ta asosiy fe’lga xatosiz -ing qo‘shishni mashq qilish. Imlo qoidalarini mustahkamlash.	Destination A1: Unit 4 (Exercise C); Murphy Elem: Appendix 5; Murphy Inter: Appendix 6.
+3-kun	2.3 Qo‘llanish: Hozir, vaqtinchalik va o‘zgaruvchan holatlar	this week, these days va getting, increasing kabi o‘zgaruvchan fe’llar bilan gap tuzish. Vaqtinchalik loyihalar haqida 4 ta gap yozish.	Murphy Elem: Unit 3 (3.4); Murphy Inter: Unit 1 (1.1–1.4); Destination A1: Unit 4 (Exercise D).
+4-kun	2.4 Present Simple va Continuous farqi (Zidlik)	Odat va ayni paytdagi jarayonni farqlash. Juft misollar (work, rain, live) ustida tahliliy mashqlar bajarish.	Destination A1: Unit 5 (Exercises A, B); Murphy Elem: Unit 8 (8.1–8.3); Murphy Inter: Unit 3.
+5-kun	2.5 Holat fe’llari (Stative verbs): like, know, want...	Holat fe’llariga -ing qo‘shmaslik qoidasini va think/have ikki ma’noli fe’llarini o‘rganish. 15 ta fe’l bilan xatosiz gaplar tuzish.	Destination A1: Unit 5 (Exercises C, D); Murphy Inter: Unit 4 (4.1–4.4); Eastwood: Chapter 9.
+6-kun	2.6 Kelasi zamon ma’nosi (Kelishilgan reja)	tomorrow, tonight, next week bilan kelishilgan shaxsiy rejalarni ifodalash. Kelasi hafta kun tartibi bo‘yicha 5 ta gap tuzish.	Destination A2: Unit 16 (16.1–16.3); Murphy Elem: Unit 25 (25.1–25.4); Murphy Inter: Unit 19.
+7-kun	Haftalik takrorlash va Mini-test (Simple + Continuous aralash)	Ikkala haftada o‘tilgan Present Simple va Present Continuous zamonlarini aralashtirgan 20 ta qiyosiy testni ishlash.	Destination A1: Review 2 (Units 4–6); Murphy Elem: Additional Exercises 1–4.
+
+3-QISM: SO‘ROV 3 — PAST SIMPLE (ODDIY O‘TGAN ZAMON)
+
+Ushbu qismda o‘tmishda aniq vaqtda sodir bo‘lib, to‘liq yakunlangan harakat va holatlarni ifodalovchi Past Simple zamoni 7 ta kichik mavzu hamda noto‘g‘ri fe’llarni bosqichma-bosqich yodlashni o‘z ichiga olgan 7 kunlik amaliy reja asosida tahlil qilinadi.
+
+3.1 was / were: Darak, Inkor, So‘roq, Qisqa javoblar va «was born» iborasi
+
+Shakl
+
+to be fe’lining o‘tgan zamon shakllari ikkita: was (I, he, she, it uchun) va were (you, we, they uchun). Inkor shakli not yuklamasi bilan yasaladi (wasn't, weren't). So‘roq shaklida esa was / were egadan oldinga o‘tadi (Destination A1, Unit 7, p. 24; Murphy Elem, Unit 10).
+
+Ega	Darak shakli	Inkor shakli	So‘roq shakli	Qisqa javob
+I / he / she / it	He was tired	He wasn't tired	Was he tired?	Yes, he was. / No, he wasn't.
+you / we / they	They were tired	They weren't tired	Were they tired?	Yes, they were. / No, they weren't.
+
+Qisqartmalar:
+
+* was not = wasn't (/ˈwɒznt/)
+* were not = weren't (/wɜːnt/)
+
+«was / were born» iborasi:
+Tug‘ilish harakati doimo o‘tmishda sodir bo‘lgani sababli, ingliz tilida faqat o‘tgan zamonda qo‘llanadi:
+Ega + was / were born (Murphy Elem, Unit 10).
+
+* I was born in Samarkand in 1998. (Men 1998-yilda Samarqandda tug‘ilganman.)
+* Where were you born? (Siz qayerda tug‘ilgansiz?)
+
+Qoʻllanish
+
+1. O‘tmishdagi holat, sifat, kasb yoki joylashuvni ifodalash:
+  * I was tired last night, but I wasn't ill. (Men kecha kechqurun charchagan edim, lekin kasal emasdim.) (Murphy Elem, Unit 10)
+  * They were in London last week. (Ular o‘tgan hafta Londonda edilar.) (Destination A1, Unit 7, p. 24)
+2. Ob-havoning o‘tmishdagi holati:
+  * The weather was nice yesterday. (Kecha havo yaxshi edi.) (Murphy Elem, Unit 10)
+
+Imlo va talaffuz
+
+* were so‘zi /wɜː/ deb cho‘ziq talaffuz qilinadi; uni where /weə/ (qayerda) bilan chalkashtirmaslik kerak (Eastwood, Ch. 11).
+* Qisqa tasdiq javobda qisqartma ishlatilmaydi: Yes, I was (qisqartma yo‘q).
+
+Vaqt signallari
+
+* yesterday (kecha) (Destination A1, Unit 7).
+* last night / last week / last year (o‘tgan kecha / o‘tgan hafta / o‘tgan yil) (Murphy Elem, Unit 10).
+* in 2015 / in the 19th century (2015-yilda / 19-asrda) (Murphy Elem, Unit 10).
+
+Tipik xatolar
+
+* ✗ We was very tired yesterday. ➔ ✓ We were very tired yesterday. (we, you, they bilan was ishlatish) (Murphy Elem, Unit 10).
+* ✗ I am born in Tashkent. ➔ ✓ I was born in Tashkent. (Tug‘ilishga hozirgi zamon am born qo‘llash) (Murphy Elem, Unit 10).
+* ✗ Did you were at home yesterday? ➔ ✓ Were you at home yesterday? (was/were ga Did yordamchi fe’lini qo‘shish) (Destination A1, Unit 7).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «Biz kecha uyda edik» deyilganda bitta o‘tgan zamon ko‘rsatkichi bor. Ingliz tilida birlik va ko‘plik uchun ikki xil so‘z (was va were) bo‘lgani sababli, o‘quvchilar ko‘plikdagi egalar bilan ham avtomatik tarzda was ni qo‘llab qo‘yadilar (My parents was happy).
+
+Bilishi kerak
+
+1. was va were shakllarini shaxslar bo‘yicha to‘g‘ri taqsimlay oladi.
+2. Inkor (wasn't, weren't) va so‘roq (Was he...? Were they...?) gaplarni bexato tuza oladi.
+3. Where were you born? va I was born in... jumlalarini xatosiz qo‘llaydi.
+4. was/were qatnashgan so‘roqlarda aslo did ishlatilmasligini o‘zlashtirgan.
+
+Mashq turlari
+
+* was / were yoki wasn't / weren't qo‘yish:
+Topshiriq: Yesterday _______ a public holiday, so the banks _______ closed.
+Javob: was / were (Murphy Elem, Unit 10 uslubida).
+* So‘roq gap tuzish va javob berish:
+Topshiriq: (you / at home / at 10 o'clock yesterday?)
+Javob: Were you at home at 10 o'clock yesterday? (Destination A1, Unit 7 uslubida).
+* «was born» bilan gap tuzish:
+Topshiriq: Write about Shakespeare: (William Shakespeare / born / in Stratford / in 1564).
+Javob: William Shakespeare was born in Stratford in 1564. (Murphy Elem, Unit 10 uslubida).
+
+Tekshiruv savollari
+
+1. Where (was / were) your parents yesterday? To‘g‘ri shaklni tanlang.
+Javob: were. (Ko‘plikdagi ega bilan were kelishini tekshiradi).
+2. I (was born / am born) in Bukhara. Qaysi biri to‘g‘ri?
+Javob: was born. (born iborasida faqat o‘tgan zamon bo‘lishini tekshiradi).
+3. (Did you be / Were you) late for work this morning? To‘g‘ri so‘roqni tanlang.
+Javob: Were you. (to be so‘rog‘ida did ishlatilmasligini tekshiradi).
+4. The hotel was comfortable, but it (wasn't / weren't) expensive. Inkor shaklni to‘ldiring.
+Javob: wasn't. (3-shaxs birlikdagi it bilan wasn't kelishini tekshiradi).
+5. Why (were you / you were) angry yesterday? To‘g‘ri so‘z tartibini tanlang.
+Javob: were you. (Wh- so‘roq gapida inversiyani tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 7 (pp. 24–25)
+* Essential Grammar in Use (Raymond Murphy): Unit 10 (pp. 30–31)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 11 (pp. 104–105)
+
+3.2 there was / there were (+ inkor va so‘roq)
+
+Shakl
+
+O‘tmishda biror narsa yoki shaxsning mavjud bo‘lganligini (yoki mavjud bo‘lmaganligini) ifodalash uchun there is / there are ning o‘tgan zamon shakli — there was (birlik otlar va sanalmaydigan otlar bilan) hamda there were (ko‘plik otlar bilan) qo‘llanadi (Destination A1, Unit 7, p. 24; Murphy Elem, Unit 38).
+
+Turi	Birlik / Sanalmaydigan otlar	Ko‘plik otlar
+Darak (Affirmative)	There was a book on the table. (Stol ustida kitob bor edi.)	There were many people in the park. (Parkda ko‘p odamlar bor edi.)
+Inkor (Negative)	There wasn't a bank near here. / There was no water.	There weren't any letters for you. / There were no chairs.
+So‘roq (Question)	Was there a bank near here?	Were there many people?
+Qisqa javob	Yes, there was. / No, there wasn't.	Yes, there were. / No, there weren't.
+
+Qoʻllanish
+
+1. O‘tmishdagi mavjudlik yoki yo‘qlikni ifodalash:
+  * There was an accident on this road yesterday. (Kecha bu yo‘lda avariya bo‘ldi/bor edi.) (Murphy Elem, Unit 38)
+  * There weren't any empty seats in the restaurant. (Restoranda birorta ham bo‘sh joy yo‘q edi.) (Destination A1, Unit 7, p. 24)
+2. O‘tmishdagi narsalar haqida axborot so‘rash:
+  * Was there any coffee left? — No, there wasn't. (Qahva qolganmidi? — Yo‘q, qolmagandi.) (Murphy Elem, Unit 38)
+
+Imlo va talaffuz
+
+* there was /ðeə wɒz/, there were /ðeə wɜː/.
+* no bilan inkor yasalganda qo‘shimcha not qo‘yilmaydi: There was no problem. (Murphy Elem, Unit 38).
+
+Vaqt signallari
+
+* yesterday, last night, two days ago, in the past (Destination A1, Unit 7).
+
+Tipik xatolar
+
+* ✗ There was many mistakes in your test. ➔ ✓ There were many mistakes in your test. (Ko‘plik ot oldidan there was ishlatish) (Murphy Elem, Unit 38).
+* ✗ It was a big party yesterday. (agar mavjudlik nazarda tutilsa) ➔ ✓ There was a big party yesterday. (there was o‘rniga noo‘rin it was qo‘yish) (Murphy Elem, Unit 38).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «Stol ustida kitoblar bor edi» va «Kitob bor edi» jumlalarida faqat «bor edi» so‘zi ishlatiladi. Ingliz tilida otning birlik yoki ko‘plikdaligiga qarab there was va there were qat’iy farqlanishi kerak.
+
+Bilishi kerak
+
+1. Birlik va sanalmaydigan otlar bilan there was, ko‘plik otlar bilan there were ishlatishni biladi.
+2. Inkor shaklini there wasn't / weren't yoki there was/were no... orqali to‘g‘ri yozadi.
+3. So‘roq shaklida Was there...? va Were there...? inversiyasini to‘g‘ri qo‘llaydi.
+4. O‘tgan zamonda xonada yoki shaharda nimalar bo‘lganini mustaqil tasvirlay oladi.
+
+Mashq turlari
+
+* there was / there were bilan to‘ldirish:
+Topshiriq: _______ only five students in the classroom yesterday.
+Javob: There were (Murphy Elem, Unit 38 uslubida).
+* So‘roq va qisqa javob tuzish:
+Topshiriq: (a supermarket in this town ten years ago? - Yes)
+Javob: Was there a supermarket in this town ten years ago? — Yes, there was. (Destination A1, Unit 7 uslubida).
+* Inkor gap yasash:
+Topshiriq: (not / any taxis at the airport last night)
+Javob: There weren't any taxis at the airport last night. (Murphy Elem, Unit 38 uslubida).
+
+Tekshiruv savollari
+
+1. (There was / There were) a lot of noise last night. Sanalmaydigan ot bilan to‘g‘risini tanlang.
+Javob: There was. (noise sanalmaydigan ot bo‘lgani uchun birlikda kelishini tekshiradi).
+2. (Was there / Were there) any letters for me yesterday? Qaysi so‘roq to‘g‘ri?
+Javob: Were there. (Ko‘plikdagi letters bilan were bo‘lishini tekshiradi).
+3. There (wasn't / weren't) any chairs, so we sat on the floor. To‘g‘ri inkor shaklini qo‘ying.
+Javob: weren't. (Ko‘plik inkorini tekshiradi).
+4. There (were / was) no water in the bottle. To‘g‘ri fe’lni tanlang.
+Javob: was. (water sanalmaydigan ot bilan was kelishini tekshiradi).
+5. Was there a problem? — No, there (wasn't / weren't). Qisqa javobni to‘ldiring.
+Javob: wasn't. (Birlikdagi qisqa inkor javobni tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 7 (pp. 24–25)
+* Essential Grammar in Use (Raymond Murphy): Unit 38 (pp. 86–87)
+
+3.3 To‘g‘ri fe’llar: -ed / -d / -ied, Undosh ikkilanishi va /t/ /d/ /ɪd/ talaffuzi
+
+Shakl
+
+Past Simple tasdiq shaklida to‘g‘ri fe’llarga (Regular verbs) barcha shaxslar uchun bir xil bo‘lgan -ed qo‘shimchasi qo‘shiladi (V2 shakli). Hech qanday shaxsga ko‘ra o‘zgarish bo‘lmaydi (I worked, he worked, they worked) (Destination A1, Unit 8, p. 27; Murphy Elem, Unit 11).
+
+Imlo qoidalari (Spelling rules for -ed):
+
+1. Ko‘pchilik fe’llarga shunchaki -ed qo‘shiladi: work ➔ worked, clean ➔ cleaned, help ➔ helped (Destination A1, Unit 8, p. 27).
+2. -e harfi bilan tugagan fe’llarga faqat -d qo‘shiladi: live ➔ lived, dance ➔ danced, close ➔ closed (Murphy Elem, Unit 11).
+3. Undosh + -y bilan tugasa, -y harfi -ied ga aylanadi: study ➔ studied, carry ➔ carried, cry ➔ cried (Destination A1, Unit 8).
+4. Unli + -y bilan tugasa, o‘zgarishsiz qoladi: play ➔ played, enjoy ➔ enjoyed, stay ➔ stayed (Murphy Elem, Unit 11).
+5. Bitta qisqa urg‘uli unli + bitta undosh bilan tugasa, oxirgi undosh ikkilanadi: stop ➔ stopped, plan ➔ planned, rob ➔ robbed (Murphy Elem, Unit 11).
+  * Urg‘u 1-bo‘g‘inga tushsa, ikkilanmaydi: 'visit ➔ visited, 'open ➔ opened (Murphy Inter, Appendix 6).
+  * Britaniya ingliz tilida -l doim ikkilanadi: travel ➔ travelled (Murphy Inter, Appendix 6).
+
+Talaffuz qoidalari (Pronunciation of -ed):
+-ed qo‘shimchasining talaffuzi fe’l o‘zagining oxirgi tovushiga qarab uch xil o‘qiladi (Murphy Elem, Unit 11; Eastwood, Ch. 11, p. 108):
+
+1. /t/ deb o‘qiladi — jarangsiz undosh tovushlardan (/p/, /k/, /f/, /s/, /ʃ/, /tʃ/) keyin:
+  * stopped /stɒpt/, looked /lʊkt/, washed /wɒʃt/, watched /wɒtʃt/, helped /helpt/.
+2. /d/ deb o‘qiladi — jarangli undoshlar (/b/, /g/, /v/, /z/, /m/, /n/, /l/) va barcha unli tovushlardan keyin:
+  * cleaned /kliːnd/, lived /lɪvd/, played /pleɪd/, stayed /steɪd/, opened /əʊpənd/.
+3. /ɪd/ deb alohida bo‘g‘in bo‘lib o‘qiladi — faqat /t/ va /d/ tovushlari bilan tugagan fe’llardan keyin:
+  * wanted /ˈwɒntɪd/, needed /ˈniːdɪd/, started /ˈstɑːtɪd/, decided /dɪˈsaɪdɪd/, painted /ˈpeɪntɪd/.
+
+Qoʻllanish
+
+O‘tmishda boshlanib, o‘tmishdayoq to‘liq yakunlangan bir martalik yoki takroriy harakatlar:
+
+* I cleaned my teeth three times yesterday. (Men kecha tishlarimni uch marta yuvdim.) (Murphy Elem, Unit 11)
+* We lived in a small house when we were children. (Biz bolaligimizda kichik uyda yashaganmiz.) (Destination A1, Unit 8, p. 27)
+
+Imlo va talaffuz
+
+Yuqoridagi 5 ta imlo va 3 ta fonetik talaffuz qoidasiga to‘liq amal qilinadi.
+
+Vaqt signallari
+
+* yesterday morning, yesterday afternoon (Destination A1, Unit 8).
+* last night, last Tuesday, last month, last year (Murphy Elem, Unit 11).
+* three days ago, ten minutes ago (Murphy Elem, Unit 11).
+
+Tipik xatolar
+
+* ✗ stoped ➔ ✓ stopped (Undosh ikkilanishini unutish) (Destination A1, Unit 8).
+* ✗ studyed ➔ ✓ studied (Undosh + y qoidasini buzish) (Destination A1, Unit 8).
+* ✗ played ni /pleɪɪd/ deb noto‘g‘ri talaffuz qilish ➔ ✓ /pleɪd/ deb o‘qish (Har bir -ed ni alohida bo‘g‘in deb o‘ylash — xalqaro talaffuzdagi eng katta xato; faqat /t/ va /d/ dan keyingina /ɪd/ deb o‘qiladi) (Eastwood, Ch. 11).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida so‘z oxiridagi jarangsizlanish tufayli o‘quvchilar barcha -ed larni mexanik tarzda /ed/ yoki /id/ deb o‘qishga moyil bo‘ladilar (clean-id, work-id).
+
+Bilishi kerak
+
+1. To‘g‘ri fe’llarga -ed qo‘shish imlo qoidalarini (ikkilanish, -ied, -d) biladi.
+2. -ed qo‘shimchasini to‘g‘ri /t/, /d/, /ɪd/ fonetik variantlariga ajrata oladi.
+3. Barcha shaxslar uchun fe’l shakli bir xil qolishini biladi (I played, she played).
+4. O‘tmishda bajarilgan ishlar haqida to‘g‘ri fe’llar bilan darak gaplar yoza oladi.
+
+Mashq turlari
+
+* Fe’llarni o‘tgan zamon shaklida yozish:
+Topshiriq: Write the past simple of: plan, carry, decide, visit, wash.
+Javob: planned, carried, decided, visited, washed (Destination A1, Unit 8 uslubida).
+* Talaffuziga ko‘ra ustunlarga ajratish (/t/, /d/, /ɪd/):
+Topshiriq: Put these verbs into 3 columns: helped, cleaned, wanted, arrived, watched, painted.
+Javob: /t/: helped, watched; /d/: cleaned, arrived; /ɪd/: wanted, painted (Murphy Elem, Unit 11 uslubida).
+* Gapni to‘ldirish:
+Topshiriq: It was hot in the room, so I _______ (open) the window.
+Javob: opened (Murphy Elem, Unit 11 uslubida).
+
+Tekshiruv savollari
+
+1. study fe’lining o‘tgan zamon shaklini to‘g‘ri yozing.
+Javob: studied. (Undosh + y imlosini tekshiradi).
+2. stop fe’lining o‘tgan zamon shaklini yozing.
+Javob: stopped. (Undosh ikkilanishini tekshiradi).
+3. watched so‘zidagi -ed qanday talaffuz qilinadi: /t/, /d/ yoki /ɪd/?
+Javob: /t/. (Jarangsiz tovushdan keyingi talaffuzni tekshiradi).
+4. started so‘zidagi -ed qanday talaffuz qilinadi?
+Javob: /ɪd/. (/t/ tovushidan keyin /ɪd/ bo‘lishini tekshiradi).
+5. play fe’lining o‘tgan zamoni qaysi: plaied yoki played?
+Javob: played. (Unli + y o‘zgarmasligini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 8 (pp. 27–28)
+* Essential Grammar in Use (Raymond Murphy): Unit 11 (pp. 32–33)
+* English Grammar in Use (Raymond Murphy): Appendix 6 (p. 302)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 11 (p. 108)
+
+3.4 Noto‘g‘ri fe’llar: Bazaviy ro‘yxat va Guruhlab yodlash metodikasi
+
+Shakl
+
+Noto‘g‘ri fe’llar (Irregular verbs) o‘tgan zamonda -ed olmaydi; ularning V2 shakli tarixiy fonetik o‘zgarishlar asosida tubdan o‘zgaradi yoki o‘z holicha qoladi. Ularni yodlash talab etiladi (Destination A1, Unit 8, p. 27; Murphy Elem, Unit 11, Appendix 2–3).
+
+Guruhlab yodlash usuli (4 ta mantiqiy guruh):
+
+1. 1-guruh: Shakli umuman o‘zgarmaydigan fe’llar (V1 = V2):
+  * cost ➔ cost (turmoq / narxga ega bo‘lmoq)
+  * cut ➔ cut (kesmoq)
+  * hit ➔ hit (urmoq)
+  * hurt ➔ hurt (og‘rimoq / jarohatlamoq)
+  * let ➔ let (ruxsat bermoq)
+  * put ➔ put (qo‘ymoq)
+  * shut ➔ shut (yopmoq)
+2. 2-guruh: O‘zak unlisi o‘zgaruvchi fe’llar:
+  * i ➔ a: begin ➔ began, drink ➔ drank, ring ➔ rang, sing ➔ sang, sit ➔ sat, swim ➔ swam
+  * i ➔ o: drive ➔ drove, ride ➔ rode, write ➔ wrote, shine ➔ shone
+  * o‘zak o‘zgarishi: come ➔ came, become ➔ became, run ➔ ran, give ➔ gave
+3. 3-guruh: -ought / -aught shakliga o‘tuvchi fe’llar (/ɔːt/ talaffuzi bilan):
+  * buy ➔ bought (xarid qilmoq)
+  * bring ➔ brought (olib kelmoq)
+  * catch ➔ caught (tutib olmoq)
+  * fight ➔ fought (kurashmoq)
+  * teach ➔ taught (o‘qitmoq)
+  * think ➔ thought (o‘ylamoq)
+4. 4-guruh: O‘ziga xos o‘zgaruvchi eng faol fe’llar:
+  * go ➔ went (bormoq)
+  * have ➔ had (ega bo‘lmoq)
+  * make ➔ made (yasamoq / qilmoq)
+  * see ➔ saw (ko‘rmoq)
+  * take ➔ took (olmoq)
+  * say ➔ said (aytmoq — /sed/ deb talaffuz qilinadi)
+  * find ➔ found (topmoq)
+  * leave ➔ left (tark etmoq)
+  * meet ➔ met (uchrashmoq)
+  * sleep ➔ slept (uxlamoq)
+
+Qoʻllanish
+
+O‘tmishda bajarilgan barcha kundalik harakatlarni ifodalashda qo‘llanadi:
+
+* I saw Maria in town yesterday, but she didn't see me. (Men kecha shaharda Mariyani ko‘rdim, lekin u meni ko‘rmadi.) (Murphy Elem, Unit 11)
+* We went to the cinema last night. (Biz kecha oqshom kinoga bordik.) (Destination A1, Unit 8, p. 27)
+* He bought a new car three weeks ago. (U uch hafta oldin yangi mashina sotib oldi.) (Murphy Elem, Unit 11)
+
+Imlo va talaffuz
+
+* read fe’li V1 da /riːd/, lekin V2 da qizil rang (red) kabi /red/ deb talaffuz qilinadi (imlosida harf o‘zgarmaydi: read ➔ read) (Murphy Elem, Unit 11).
+* said so‘zi /seɪd/ emas, /sed/ deb aytiladi (Eastwood, Ch. 11).
+
+Vaqt signallari
+
+* yesterday, last month, ago, in 2005 (Destination A1, Unit 8).
+
+Tipik xatolar
+
+* ✗ I goed to school. ➔ ✓ I went to school. (Noto‘g‘ri fe’lga -ed qo‘shish) (Destination A1, Unit 8).
+* ✗ He buyed a phone. ➔ ✓ He bought a phone. (Notekis fe’lni to‘g‘ri fe’l deb o‘ylash) (Murphy Elem, Unit 11).
+* ✗ She writed a letter. ➔ ✓ She wrote a letter. (Murphy Elem, Unit 11).
+* O‘zbek tilida so‘zlashuvchilar xatosi: Noto‘g‘ri fe’llar tizimi o‘zbek tiliga butunlay yot hodisadir (chunki o‘zbek tilida o‘tgan zamon faqat qo‘shimcha qo‘shish bilan yasaladi). Shu sababli o‘quvchilar barcha fe’llarga odatlanib qolgan -ed qo‘shimchasini qo‘shib yuboradilar (seed, eated, drinked).
+
+Bilishi kerak
+
+1. A1 darajasidagi eng asosiy 30–40 ta noto‘g‘ri fe’lning V2 shaklini yoddan biladi.
+2. Noto‘g‘ri fe’llarni guruhlar bo‘yicha ajrata oladi (o‘zgarmas, unlisi o‘zgaruvchi, -ought li).
+3. read fe’lining V2 talaffuzini (/red/) xatosiz qo‘llaydi.
+4. O‘tmishdagi kundalik voqealarni hikoya qilib bera oladi.
+
+Mashq turlari
+
+* V2 shaklini yozish:
+Topshiriq: Write the past simple form of: buy, go, take, see, make, write.
+Javob: bought, went, took, saw, made, wrote (Destination A1, Unit 8 uslubida).
+* Gapdagi fe’llarni o‘tgan zamonga o‘tkazish:
+Topshiriq: Yesterday I _______ (get) up early, _______ (have) a cup of tea, and _______ (leave) home at 8.00.
+Javob: got / had / left (Murphy Elem, Unit 11 uslubida).
+* Xatoni to‘g‘rilash:
+Topshiriq: She comed to my party last Saturday.
+Javob: She came to my party last Saturday. (Destination A1, Unit 8 uslubida).
+
+Tekshiruv savollari
+
+1. buy fe’lining o‘tgan zamon shakli qaysi: buyed yoki bought?
+Javob: bought. (Noto‘g‘ri fe’l shaklini tekshiradi).
+2. cost fe’lining o‘tgan zamoni qanday bo‘ladi?
+Javob: cost. (Shakli o‘zgarmaydigan fe’llar qoidasini tekshiradi).
+3. Yesterday I (see / saw) a great film. To‘g‘ri fe’lni tanlang.
+Javob: saw. (V2 shaklini tekshiradi).
+4. We (catched / caught) the morning train. Xatoni aniqlang.
+Javob: caught. (catch ning noto‘g‘ri shaklini tekshiradi).
+5. He (read) three books last week. Fe’lning talaffuz transkripsiyasini ayting.
+Javob: /red/. (read ning V2 talaffuzini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 8 (pp. 27–28)
+* Essential Grammar in Use (Raymond Murphy): Unit 11, Appendix 2 (pp. 32–33, 246–247)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 11 (pp. 108–109)
+
+3.5 Inkor va so‘roq: didn't + V1 va Did + ega + V1...?
+
+Shakl
+
+Past Simple inkor va so‘roq shakllari barcha fe’llar uchun (to‘g‘ri va noto‘g‘ri fe’llar uchun, was/were dan tashqari) bitta umumiy o‘tgan zamon yordamchi fe’li — did vositasida yasaladi. Oltin qoida: didn't yoki Did gapda paydo bo‘lishi bilan asosiy fe’l o‘zining asl boshlang‘ich V1 shakliga qaytadi (Destination A1, Unit 8, p. 27; Murphy Elem, Unit 12).
+
+Shakl	Formula	Misol
+Inkor gap (Negative)	Ega + didn't + V1	I didn't watch TV yesterday. (Kecha TV ko‘rmadim.)
+Umumiy so‘roq (Question)	Did + Ega + V1...?	Did you go out last night? (Kecha oqshom ko‘chaga chiqdingizmi?)
+Qisqa tasdiq javob	Yes, + Ega + did.	Yes, I did.
+Qisqa inkor javob	No, + Ega + didn't.	No, I didn't.
+
+Qisqartma:
+
+* did not = didn't (/ˈdɪdnt/)
+
+Qoʻllanish
+
+1. O‘tmishda sodir bo‘lmagan harakatlarni ifodalash:
+  * I saw Barbara, but I didn't see Jane. (Men Barbarani ko‘rdim, lekin Jeynni ko‘rmadim.) (Murphy Elem, Unit 12)
+  * They didn't invite us to their party. (Ular bizni ziyofatlariga chaqirishmadi.) (Destination A1, Unit 8, p. 27)
+2. Suhbatdoshning o‘tmishdagi harakatini so‘rash:
+  * Did it rain on Sunday? — No, it didn't. (Yakshanba kuni yomg‘ir yog‘dimi? — Yo‘q.) (Murphy Elem, Unit 12)
+
+Imlo va talaffuz
+
+* didn't dan keyin hech qachon V2 (o‘tgan zamon shakli) yozilmaydi va talaffuz qilinmaydi: didn't go (aslo didn't went emas) (Murphy Elem, Unit 12).
+
+Vaqt signallari
+
+* yesterday, last night, last week, ago, in 2018 (Destination A1, Unit 8).
+
+Tipik xatolar
+
+* ✗ I didn't went to school yesterday. ➔ ✓ I didn't go to school yesterday. (didn't dan keyin V2 ishlatish — eng keng tarqalgan xato!) (Murphy Elem, Unit 12).
+* ✗ Did you saw him? ➔ ✓ Did you see him? (So‘roqda Did bor bo‘lsa ham fe’lga V2 qo‘llash) (Destination A1, Unit 8).
+* ✗ Did you enjoyed the party? ➔ ✓ Did you enjoy the party? (Did bor so‘roqda -ed ni qoldirish) (Murphy Elem, Unit 12).
+* ✗ Did you have a car? — Yes, I had. ➔ ✓ Yes, I did. (Qisqa javobda yordamchi fe’l o‘rniga asosiy fe’lni aytish) (Murphy Elem, Unit 12).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida inkor va so‘roq fe’lning aynan o‘tgan zamon negiziga qo‘shiladi (bormadim, bordingizmi?). Shuning uchun o‘quvchilar ingliz tilida ham fe’lni o‘tgan zamonda qoldirib, didn't went yoki Did you went? deb gap tuzadilar.
+
+Bilishi kerak
+
+1. Past Simple inkorida barcha shaxslar uchun didn't ishlatilishini biladi.
+2. didn't dan keyin fe’l V1 ga aylanishini avtomatik qo‘llaydi.
+3. Did bilan so‘roq berganda asosiy fe’lning V1 shaklini qo‘yadi.
+4. Yes, I did / No, I didn't qisqa javoblarini to‘g‘ri bera oladi.
+
+Mashq turlari
+
+* Darak gapni inkor shaklga aylantirish:
+Topshiriq: Change to negative: We enjoyed our holiday.
+Javob: We didn't enjoy our holiday. (Murphy Elem, Unit 12 uslubida).
+* So‘roq gap tuzish:
+Topshiriq: (you / arrive / on time yesterday?)
+Javob: Did you arrive on time yesterday? (Destination A1, Unit 8 uslubida).
+* Xatoni to‘g‘rilash:
+Topshiriq: He didn't ate dinner because he wasn't hungry.
+Javob: He didn't eat dinner because he wasn't hungry. (Murphy Elem, Unit 12 uslubida).
+
+Tekshiruv savollari
+
+1. I (didn't see / didn't saw) you at the party. Qaysi biri to‘g‘ri?
+Javob: didn't see. (didn't dan keyin V1 kelishini tekshiradi).
+2. Did you (went / go) out last night? To‘g‘ri fe’l shaklini tanlang.
+Javob: go. (Did li so‘roqda fe’l V1 bo‘lishini tekshiradi).
+3. She (didn't called / didn't call) me yesterday. Xatoni tuzating.
+Javob: didn't call. (didn't dan keyin -ed qo‘shilmasligini tekshiradi).
+4. Did they finish the work? — Yes, they (did / finished). Qisqa javobni to‘ldiring.
+Javob: did. (Qisqa javob formulasini tekshiradi).
+5. Why (did you tell / did you told) him the secret? To‘g‘risini tanlang.
+Javob: did you tell. (Maxsus so‘roqda V1 shaklini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 8 (pp. 27–28)
+* Essential Grammar in Use (Raymond Murphy): Unit 12 (pp. 34–35)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 11 (pp. 108–109)
+
+3.6 Wh- so‘roqlar va Ega so‘roqlari (Who called you?)
+
+Shakl
+
+Maxsus so‘roqlar Wh- so‘roq so‘zlari bilan boshlanadi:
+
+1. Oddiy to‘ldiruvchi va holat so‘roqlari: Wh- so‘z + did + Ega + V1...? (Destination A1, Unit 8, p. 27; Murphy Elem, Unit 12).
+  * Where did you go? (Qayerga bordingiz?)
+  * What did you do yesterday? (Kecha nima qildingiz?)
+2. Ega so‘roqlari (Subject questions): Agar so‘roq gapning egasiga berilsa, did ishlatilmaydi, fe’l to‘g‘ridan-to‘g‘ri V2 (o‘tgan zamon) shaklida keladi (Murphy Inter, Unit 49; Eastwood, Ch. 4, p. 28):
+  * Who phoned you? (Sizga kim qo‘ng‘iroq qildi?) (Murphy Inter, Unit 49)
+  * What happened last night? (Kecha kechqurun nima sodir bo‘ldi?) (Murphy Elem, Unit 12; Murphy Inter, Unit 49)
+  * Who wrote this book? (Bu kitobni kim yozgan?) (Eastwood, Ch. 4, p. 28)
+
+Taqqoslash (Ega so‘rog‘i vs To‘ldiruvchi so‘rog‘i):
+
+* Who saw you? — Ega so‘rog‘i (Kim sizni ko‘rdi? ➔ Tom saw me.) — did yo‘q!
+* Who did you see? — To‘ldiruvchi so‘rog‘i (Siz kimni ko‘rdingiz? ➔ I saw Tom.) — did bor!
+
+Qoʻllanish
+
+O‘tmishdagi voqea-hodisalarning tafsilotlarini yoki voqeada kim ishtirok etganini aniqlashda qo‘llanadi:
+
+* What time did you get up this morning? (Bugun ertalab soat nechada turdingiz?) (Murphy Elem, Unit 12)
+* Something happened. What happened? (Nimadir bo‘ldi. Nima sodir bo‘ldi?) (Murphy Elem, Unit 12)
+
+Imlo va talaffuz
+
+Wh- so‘roqlarida odatda tushuvchi intonatsiya (Falling intonation) qo‘llanadi (Eastwood, Ch. 4).
+
+Vaqt signallari
+
+* yesterday, last night, last summer, ago (Destination A1, Unit 8).
+
+Tipik xatolar
+
+* ✗ Where you went yesterday? ➔ ✓ Where did you go yesterday? (did yordamchi fe’lini tashlab ketish) (Murphy Elem, Unit 12).
+* ✗ Who did call you? ➔ ✓ Who called you? (Ega so‘rog‘iga noto‘g‘ri did tiqishtirish) (Murphy Inter, Unit 49).
+* ✗ What did happen? ➔ ✓ What happened? (Ega so‘rog‘ida did happen deb tuzish) (Murphy Elem, Unit 12).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «Senga kim telefon qildi?» va «Sen kimgadir telefon qildingmi?» gaplarida sintaksis deyarli bir xil ko‘ringani sababli, ingliz tilidagi Who called you? va Who did you call? o‘rtasidagi jiddiy strukturaviy farqni anglashda chalkashlik yuz beradi.
+
+Bilishi kerak
+
+1. Oddiy Wh- so‘roqlarida Wh- + did + ega + V1 formulasini qo‘llay oladi.
+2. Ega so‘rog‘ida (Who / What) did ishlatilmasdan to‘g‘ridan-to‘g‘ri V2 kelishini biladi.
+3. Who phoned you? va Who did you phone? gaplarining ma’no farqini tushunadi.
+4. O‘tmishdagi voqealar haqida mustaqil ravishda batafsil savollar bera oladi.
+
+Mashq turlari
+
+* Ajratilgan so‘zga savol tuzish:
+Topshiriq: (they / spend / their holiday / where / did / ?)
+Javob: Where did they spend their holiday? (Destination A1, Unit 8 uslubida).
+* Ega yoki to‘ldiruvchi so‘rog‘ini tanlash:
+Topshiriq: Ask a question: Somebody broke the vase. (Who...?)
+Javob: Who broke the vase? (Murphy Inter, Unit 49 uslubida).
+* Gapni to‘ldirish:
+Topshiriq: How much _______ (this jacket / cost)?
+Javob: How much did this jacket cost? (Murphy Elem, Unit 12 uslubida).
+
+Tekshiruv savollari
+
+1. Where (did you buy / you bought) this shirt? To‘g‘ri so‘z tartibini tanlang.
+Javob: did you buy. (Wh- so‘rog‘ida inversiya va V1 ni tekshiradi).
+2. Who (did write / wrote) Hamlet? Ega so‘rog‘i uchun to‘g‘risini tanlang.
+Javob: wrote. (Ega so‘rog‘ida did bo‘lmasligini tekshiradi).
+3. What (happened / did happen) after the accident? Qaysi shakl to‘g‘ri?
+Javob: happened. (What happened? ega so‘rog‘ini tekshiradi).
+4. Who (did you see / saw you) at the party? — I saw David. To‘g‘ri so‘roqni tanlang.
+Javob: did you see. (To‘ldiruvchi so‘rog‘ida did bo‘lishini tekshiradi).
+5. What time (did the plane arrive / arrived the plane)? So‘z tartibini tuzating.
+Javob: did the plane arrive. (Yordamchi fe’l egadan oldin kelishini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 8 (pp. 27–28)
+* Essential Grammar in Use (Raymond Murphy): Unit 12 (pp. 34–35)
+* English Grammar in Use (Raymond Murphy): Unit 49 (pp. 98–99)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 4 (pp. 28–29)
+
+3.7 Vaqt signallari: yesterday, last night/week/year, ... ago, in 2010, when I was a child
+
+Shakl
+
+Past Simple ning o‘ziga xos asosiy belgisi — gapda aniq o‘tgan vaqt (Definite finished past time) ifodalovchi so‘z va iboralarning mavjudligidir (Destination A1, Unit 8, p. 27; Murphy Elem, Units 11, 19, 20; Murphy Inter, Unit 5, 14).
+
+Asosiy vaqt signallari tizimi:
+
+1. yesterday (kecha):
+  * yesterday morning, yesterday afternoon, yesterday evening (Destination A1, Unit 8).
+  * Eslatma: «Kecha kechqurun» uchun yesterday night emas, last night ishlatiladi (Murphy Elem, Unit 11).
+2. last ... (o‘tgan ...):
+  * last night, last week, last month, last year, last summer, last Tuesday (Murphy Elem, Unit 11).
+  * Qoida: last dan oldin hech qanday predlog (in, on, at) qo‘yilmaydi (Murphy Elem, Unit 103).
+3. ... ago (... oldin):
+  * ago har doim vaqt oralig‘idan keyin keladi (Time period + ago):
+  * ten minutes ago (o‘n daqiqa oldin), three hours ago (uch soat oldin), two days ago (ikki kun oldin), a long time ago (uzoq vaqt muqaddam) (Murphy Elem, Unit 19; Destination A1, Unit 8).
+4. in + o‘tgan yil / sana:
+  * in 1995, in 2010, in the 20th century (Murphy Elem, Unit 11).
+5. when-ergash gaplari (aniq o‘tgan zamon payti):
+  * when I was a child, when we lived in Paris, when she arrived (Murphy Inter, Unit 14; Destination A1, Unit 8).
+
+Qoʻllanish
+
+Ushbu signallar harakatning hozirgi zamon bilan hech qanday aloqasi qolmaganini, aniq tugallangan tarixiy vaqt oralig‘ida yuz berganini bildirish uchun qo‘llanadi:
+
+* I got up at 6.30 yesterday morning. (Men kecha ertalab 6.30 da uyg‘ondim.) (Murphy Elem, Unit 11)
+* Tom left the room five minutes ago. (Tom besh daqiqa oldin xonadan chiqib ketdi.) (Murphy Elem, Unit 19)
+* We bought this house in 2012. (Biz bu uyni 2012-yilda sotib olganmiz.) (Murphy Inter, Unit 14)
+
+Imlo va talaffuz
+
+* ago so‘zi /əˈɡəʊ/ deb talaffuz qilinadi.
+* Gapdagi o‘rni: Bu signallar odatda gapning eng oxirida (yoki urg‘u berilganda eng boshida) keladi (Eastwood, Ch. 11).
+
+Vaqt signallari
+
+* yesterday, last..., ...ago, in 2010, on 5th May, when... (Destination A1, Unit 8).
+
+Tipik xatolar
+
+* ✗ ago two days ➔ ✓ two days ago (ago ni vaqt oldiga qo‘yib yuborish) (Murphy Elem, Unit 19).
+* ✗ in last week ➔ ✓ last week (last oldidan in predlogini ishlatish) (Murphy Elem, Unit 103).
+* ✗ yesterday night ➔ ✓ last night (Murphy Elem, Unit 11).
+* ✗ I have seen him yesterday. ➔ ✓ I saw him yesterday. (Aniq o‘tgan vaqt signali bilan xato ravishda Present Perfect ishlatish — eng jiddiy xato) (Murphy Inter, Unit 14).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «ikki kun oldin» tartibi aynan two days ago bilan mos tushsa-da, o‘quvchilar ko‘pincha «oldin» so‘zining lug‘aviy tarjimasi bo‘lgan before ni qo‘llashga urinishadi (two days before).
+
+Bilishi kerak
+
+1. Aniq o‘tgan vaqt signallarini darhol taniy oladi va ularni Past Simple bilan bog‘laydi.
+2. ago so‘zini vaqt miqdoridan keyin qo‘yish qoidasiga to‘liq rioya qiladi (ten days ago).
+3. last oldidan predlog ishlatilmasligini biladi (last summer).
+4. yesterday night o‘rniga last night deyishga odatlangan.
+
+Mashq turlari
+
+* ago bilan vaqtni ifodalash:
+Topshiriq: It is 10 o'clock now. Dan arrived at 9.30. Write with ago.
+Javob: Dan arrived 30 minutes ago. (Murphy Elem, Unit 19 uslubida).
+* To‘g‘ri vaqt signalini tanlash:
+Topshiriq: I saw Helen _______ (last week / in last week / ago a week).
+Javob: last week (Murphy Elem, Unit 103 uslubida).
+* Gapni to‘ldirish:
+Topshiriq: (when / you / lose / your key?)
+Javob: When did you lose your key? (Murphy Inter, Unit 14 uslubida).
+
+Tekshiruv savollari
+
+1. I arrived in London (two weeks ago / ago two weeks). Qaysi biri to‘g‘ri?
+Javob: two weeks ago. (ago ning gapdagi o‘rnini tekshiradi).
+2. We went to the theatre (last night / yesterday night). To‘g‘ri birikmani tanlang.
+Javob: last night. (last night turg‘un birikmasini tekshiradi).
+3. Did you play football (in last Saturday / last Saturday)? To‘g‘risini tanlang.
+Javob: last Saturday. (last bilan predlog ishlatilmasligini tekshiradi).
+4. Shakespeare died (in 1616 / on 1616). To‘g‘ri yil predlogini qo‘ying.
+Javob: in 1616. (Yillar bilan in kelishini tekshiradi).
+5. I (have met / met) him three days ago. Zamonni to‘g‘ri tanlang.
+Javob: met. (ago bilan Past Simple ishlatilishini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 8 (pp. 27–28)
+* Essential Grammar in Use (Raymond Murphy): Units 11, 19 (pp. 32–33, 48–49)
+* English Grammar in Use (Raymond Murphy): Units 5, 14 (pp. 10–11, 28–29)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 11 (pp. 108–109)
+
+Hafta rejasi: Past Simple (7 Kunlik Tizimli Dastur)
+
+Ushbu hafta rejasi Past Simple zamonini to‘g‘ri o‘zlashtirish uchun noto‘g‘ri fe’llarni har kuni kichik guruhlarga (kuniga 6–8 tadan) bo‘lib yodlash hamda nazariy qoidalarni amaliyotga tatbiq etishga asoslanadi.
+
+Kun	O‘rganiladigan mavzu va Noto‘g‘ri fe’llar guruhi	Asosiy maqsad va amaliy vazifa	Tavsiya etilgan manba va mashqlar
+1-kun	3.1 was / were va was born  
+(Fe’llar: be ➔ was/were, cost ➔ cost, cut ➔ cut, put ➔ put, shut ➔ shut)	was/were ning shaxslar bo‘yicha qo‘llanishi va was born iborasi. Kechagi kun qayerda bo‘lgani haqida 5 ta gap yozish.	Murphy Elem: Unit 10 (10.1–10.4); Destination A1: Unit 7 (Exercises A–C).
+2-kun	3.2 there was / there were  
+(Fe’llar: bring ➔ brought, buy ➔ bought, catch ➔ caught, teach ➔ taught, think ➔ thought)	O‘tmishdagi mavjudlik/yo‘qlik ifodasi va -ought/-aught fe’llarini yodlash. Shaharning 50 yil oldingi holati haqida 4 ta gap.	Murphy Elem: Unit 38 (38.1–38.3); Destination A1: Unit 7 (Exercise D).
+3-kun	3.3 To‘g‘ri fe’llar (-ed) va Talaffuz (/t/, /d/, /ɪd/)  
+(Fe’llar: come ➔ came, become ➔ became, run ➔ ran, give ➔ gave)	Imlo qoidalari (ikkilanish, -ied) va 3 xil talaffuzni farqlash. 15 ta to‘g‘ri fe’lni fonetik guruhlarga ajratish.	Destination A1: Unit 8 (Exercises A, B); Murphy Elem: Unit 11 (11.1–11.3); Eastwood: Chapter 11.
+4-kun	3.4 Noto‘g‘ri fe’llar (Unlisi o‘zgaruvchilar)  
+(Fe’llar: drink ➔ drank, swim ➔ swam, begin ➔ began, write ➔ wrote, drive ➔ drove, see ➔ saw)	O‘zak unlisi o‘zgaruvchi fe’llarni yodlash. Kecha bajargan 5 ta harakati haqida ketma-ket darak gaplar tuzish.	Murphy Elem: Unit 11 (11.4); Murphy Elem: Appendix 2; Destination A1: Unit 8.
+5-kun	3.5 Inkor va so‘roq (didn't + V1 / Did...?)  
+(Fe’llar: go ➔ went, have ➔ had, make ➔ made, take ➔ took, leave ➔ left, meet ➔ met)	didn't va Did dan keyin fe’lni V1 ga qaytarish refleksini shakllantirish. O‘tgan dam olish kuni haqida 5 ta inkor va 5 ta so‘roq gap.	Murphy Elem: Unit 12 (12.1–12.3); Destination A1: Unit 8 (Exercise C).
+6-kun	3.6 va 3.7 Wh- so‘roqlar va Vaqt signallari  
+(Fe’llar: find ➔ found, lose ➔ lost, sleep ➔ slept, tell ➔ told, speak ➔ spoke)	Ega so‘rog‘i (Who called?) va ago, last, yesterday signallarini to‘g‘ri joylashtirish. Do‘stiga kechagi kun haqida 5 ta savol berish.	Murphy Elem: Unit 12 (12.4); Murphy Elem: Unit 19 (19.1–19.3); Murphy Inter: Unit 49.
+7-kun	Haftalik takrorlash va Noto‘g‘ri fe’llar testi	Hafta davomida yodlangan 35 ta noto‘g‘ri fe’l bo‘yicha diktant va Past Simple bo‘yicha 20 ta aralash test savolini ishlash.	Destination A1: Review 3 (Units 7–9); Murphy Elem: Additional Exercises 5–8.
+
+4-QISM: SO‘ROV 4 — PRESENT PERFECT (HOZIRGI TUGALLANGAN ZAMON)
+
+Ushbu qismda o‘tmishda boshlangan yoki sodir bo‘lib, natijasi bevosita hozirgi zamon bilan bog‘liq bo‘lgan eng nozik grammatik hodisa — Present Perfect zamoni 7 ta kichik mavzu va 7 kunlik intensiv metodik dastur asosida tahlil qilinadi.
+
+4.1 Shakl: have / has + V3 (Past Participle), Qisqartmalar, Inkor, So‘roq va Qisqa javoblar
+
+Shakl
+
+Present Perfect zamoni yordamchi fe’l have / has hamda asosiy fe’lning 3-shakli (V3 / Past Participle) vositasida yasaladi. Inkor shaklda not yuklamasi have/has dan keyin qo‘yiladi (haven't / hasn't). So‘roq shaklida esa Have / Has egadan oldinga o‘tadi (Destination A1, Unit 13, p. 44; Destination A2, Unit 10, p. 42; Murphy Elem, Unit 15; Murphy Inter, Unit 7).
+
+Asosiy formula:
+Ega + have / has + V3 (Past Participle)
+
+Ega	Tasdiq shakli (Affirmative)	Inkor shakli (Negative)	So‘roq shakli (Question)	Qisqa javob
+I / you / we / they	I have worked (I've worked)	I haven't worked	Have you worked?	Yes, I have. / No, I haven't.
+he / she / it	He has worked (He's worked)	He hasn't worked	Has he worked?	Yes, he has. / No, he hasn't.
+
+Qisqartmalar va ularning farqi:
+
+* I have = I've, we have = we've, they have = they've.
+* he has = he's, she has = she's, it has = it's.
+* Muhim qoida («'s» ning ikki xil ma’nosi):
+  * He's a student. ➔ Bu yerda 's = is (orqasidan ot/sifat kelgan).
+  * He's working. ➔ Bu yerda 's = is (orqasidan V-ing kelgan).
+  * He's gone home. ➔ Bu yerda 's = has (orqasidan V3 fe’li kelgan) (Murphy Elem, Unit 15; Murphy Inter, Unit 7).
+
+Qoʻllanish
+
+1. O‘tmishda bajarilgan, ammo natijasi ayni paytda ko‘rinib turgan harakat:
+  * I've lost my passport. (Men pasportimni yo‘qotib qo‘ydim. — Natijada hozir pasportim yo‘q.) (Murphy Inter, Unit 7)
+  * She has washed her hair. (U sochini yuvdi. — Hozir sochi toza/ho‘l.) (Murphy Elem, Unit 15)
+2. So‘roq orqali natijani aniqlash:
+  * Have you locked the door? — Yes, I have. (Eshikni qulfladingizmi? — Ha.) (Destination A2, Unit 10, p. 42)
+
+Imlo va talaffuz
+
+* haven't /ˈhævnt/, hasn't /ˈhæznt/.
+* Qisqa tasdiq javoblarda qisqartma ishlatilmaydi: Yes, I have (aslo Yes, I've emas), Yes, he has (aslo Yes, he's emas) (Murphy Elem, Unit 15).
+
+Vaqt signallari
+
+* recently, lately (yaqinda, so‘nggi paytlarda) (Murphy Inter, Unit 7).
+* so far (hozirgacha): We haven't had any problems so far. (Murphy Inter, Unit 7).
+
+Tipik xatolar
+
+* ✗ He have finished his work. ➔ ✓ He has finished his work. (3-shaxs birlikda have ishlatish) (Destination A2, Unit 10).
+* ✗ I've lost my key yesterday. ➔ ✓ I lost my key yesterday. (Aniq o‘tgan vaqt bilan Present Perfect qo‘llash) (Murphy Inter, Unit 7).
+* ✗ Have you seen John? — Yes, I've. ➔ ✓ Yes, I have. (Qisqa javobda noto‘g‘ri qisqartirish) (Murphy Elem, Unit 15).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «yo‘qotdim» (oddiy o‘tgan zamon) va «yo‘qotib qo‘yganman» ma’nolari ko‘pincha bir-birining o‘rnida qo‘llanadi. Natijada o‘quvchilar hozirgi natijaga ega bo‘lgan gaplarda ham oddiygina I lost deb ketishadi.
+
+Bilishi kerak
+
+1. have va has yordamchi fe’llarini shaxslar bo‘yicha to‘g‘ri ajratadi.
+2. Gapdagi 's ning is yoki has ekanligini keyingi so‘zga qarab darhol farqlay oladi.
+3. Darak, inkor (haven't/hasn't) va so‘roq gaplarni to‘g‘ri formulada tuza oladi.
+4. Qisqa javoblarda to‘liq shaklni saqlaydi (Yes, they have).
+
+Mashq turlari
+
+* have / has + V3 bilan bo‘sh joyni to‘ldirish:
+Topshiriq: Look! Somebody _______ (break) that window.
+Javob: has broken (Murphy Elem, Unit 15 uslubida).
+* 's ning ma’nosini aniqlash (is yoki has):
+Topshiriq: What does 's mean in: 1. He's very tired. / 2. He's bought a car.?
+Javob: 1. is / 2. has (Murphy Elem, Unit 15 uslubida).
+* Inkor gap yasash:
+Topshiriq: (they / not / finish / their breakfast yet)
+Javob: They haven't finished their breakfast yet. (Destination A2, Unit 10 uslubida).
+
+Tekshiruv savollari
+
+1. My parents (have / has) arrived. To‘g‘ri yordamchi fe’lni tanlang.
+Javob: have. (Ko‘plik ega bilan have kelishini tekshiradi).
+2. She's cleaned the room. Gapdagi 's nima: is yoki has?
+Javob: has. (V3 oldidan has qisqarganini tekshiradi).
+3. Have you seen my glasses? — Yes, I (have / 've). To‘g‘ri qisqa javobni yozing.
+Javob: have. (Qisqa tasdiqda to‘liq shakl bo‘lishini tekshiradi).
+4. He (hasn't / haven't) done his homework. Inkor shaklni to‘ldiring.
+Javob: hasn't. (3-shaxs birlik inkorini tekshiradi).
+5. Where (have you put / you have put) the keys? So‘z tartibini tanlang.
+Javob: have you put. (Wh- so‘rog‘ida inversiyani tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 13 (pp. 44–45)
+* Destination A2: Unit 10 (pp. 42–43)
+* Essential Grammar in Use (Raymond Murphy): Unit 15 (pp. 40–41)
+* English Grammar in Use (Raymond Murphy): Unit 7 (pp. 14–15)
+
+4.2 V3 shakllari: To‘g‘ri fe’llarda (V2 = V3) va Noto‘g‘ri fe’llarda V3
+
+Shakl
+
+Present Participle (V3) — fe’lning uchinchi shakli bo‘lib, Present Perfect zamonini tuzishda asosiy mazmuniy o‘zak hisoblanadi (Destination A1, Unit 13, p. 44; Destination A2, Unit 10, p. 42; Murphy Elem, Unit 15, Appendix 2–3).
+
+1. To‘g‘ri fe’llarda (Regular verbs):
+V2 (Past Simple) va V3 (Past Participle) shakllari mutlaqo bir xil bo‘ladi va -ed bilan yasaladi:
+  * clean ➔ cleaned (V2) ➔ cleaned (V3)
+  * finish ➔ finished (V2) ➔ finished (V3)
+  * study ➔ studied (V2) ➔ studied (V3)
+2. Noto‘g‘ri fe’llarda (Irregular verbs):
+V3 shakli V2 bilan bir xil bo‘lishi yoki undan tubdan farq qilishi mumkin:
+  * V2 va V3 bir xil bo‘lgan fe’llar:
+    * buy ➔ bought ➔ bought
+    * have ➔ had ➔ had
+    * make ➔ made ➔ made
+    * find ➔ found ➔ found
+    * pay ➔ paid ➔ paid
+    * bring ➔ brought ➔ brought
+  * V1, V2 va V3 uchalasi ham har xil bo‘lgan fe’llar:
+    * do ➔ did ➔ done
+    * go ➔ went ➔ gone
+    * see ➔ saw ➔ seen
+    * write ➔ wrote ➔ written
+    * take ➔ took ➔ taken
+    * eat ➔ ate ➔ eaten
+    * give ➔ gave ➔ given
+    * break ➔ broke ➔ broken
+    * drive ➔ drove ➔ driven
+    * speak ➔ spoke ➔ spoken
+  * Uchalasi ham bir xil bo‘lgan fe’llar (V1 = V2 = V3):
+    * cost ➔ cost ➔ cost
+    * cut ➔ cut ➔ cut
+    * hit ➔ hit ➔ hit
+    * put ➔ put ➔ put
+
+Qoʻllanish
+
+Present Perfect va barcha passiv zamonlar formulasini tuzish uchun xizmat qiladi:
+
+* I have written three letters. (Men uchta xat yozdim.) (Murphy Elem, Unit 15)
+* Someone has broken the window. (Kimdir derazani sindirib qo‘yibdi.) (Murphy Inter, Unit 7)
+
+Imlo va talaffuz
+
+* written /ˈrɪtn/ so‘zida t harfi ikkilanadi va qisqa /ɪ/ bilan o‘qiladi.
+* done /dʌn/, gone /ɡɒn/, seen /siːn/.
+
+Vaqt signallari
+
+[MANBADA YOʻQ] (Fe’l shakllarining o‘zi alohida signalga ega emas).
+
+Tipik xatolar
+
+* ✗ I have wrote a letter. ➔ ✓ I have written a letter. (V3 o‘rniga adashib V2 shaklini ishlatish) (Murphy Elem, Unit 15).
+* ✗ He has went to the bank. ➔ ✓ He has gone to the bank. (have dan keyin went qo‘yish) (Destination A2, Unit 10).
+* ✗ She has breaked the cup. ➔ ✓ She has broken the cup. (Noto‘g‘ri fe’lga -ed qo‘shish) (Destination A1, Unit 13).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘quvchilar ko‘pincha V2 va V3 ni bitta narsa deb hisoblaydilar. V2 va V3 farq qiladigan fe’llarda (wrote / written, saw / seen, went / gone) xotiraga birinchi kelgan V2 ni have dan keyin qo‘llab qo‘yadilar (I have saw).
+
+Bilishi kerak
+
+1. To‘g‘ri fe’llarda V2 va V3 bir xilligini (cleaned - cleaned) biladi.
+2. Eng ko‘p uchraydigan 30 ta noto‘g‘ri fe’lning V3 shaklini yoddan xatosiz aytadi va yozadi.
+3. have dan keyin aslo V2 ishlatmaslikni (have went ❌) qat’iy o‘zlashtirgan.
+4. write ➔ written, break ➔ broken kabi so‘zlarning to‘g‘ri imlosiga amal qiladi.
+
+Mashq turlari
+
+* V3 (Past Participle) shaklini yozish:
+Topshiriq: Write the past participle (V3) of: see, write, speak, go, break, take.
+Javob: seen, written, spoken, gone, broken, taken (Destination A2, Unit 10 uslubida).
+* Gapdagi xatoni tuzatish:
+Topshiriq: I have never saw such a big dog.
+Javob: I have never seen such a big dog. (Murphy Elem, Unit 15 uslubida).
+* Fe’l shakllari jadvalini to‘ldirish:
+Topshiriq: Fill the gap: do ➔ _______ ➔ done
+Javob: did (Destination A1, Unit 13 uslubida).
+
+Tekshiruv savollari
+
+1. speak fe’lining V3 shakli qaysi: spoke yoki spoken?
+Javob: spoken. (V2 va V3 farqini tekshiradi).
+2. I have (ate / eaten) breakfast. To‘g‘ri shaklni tanlang.
+Javob: eaten. (have dan keyin V3 bo‘lishini tekshiradi).
+3. put fe’lining V3 shakli qanday bo‘ladi?
+Javob: put. (O‘zgarmas fe’llar qoidasini tekshiradi).
+4. She has (took / taken) my umbrella. Xatoni aniqlang.
+Javob: taken. (take fe’lining V3 shaklini tekshiradi).
+5. He has (paid / payed) the bill. To‘g‘ri imloni tanlang.
+Javob: paid. (pay fe’lining V3 imlosini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 13 (pp. 44–45)
+* Destination A2: Unit 10 (pp. 42–43)
+* Essential Grammar in Use (Raymond Murphy): Unit 15, Appendix 2 (pp. 40–41, 246–247)
+* English Grammar in Use (Raymond Murphy): Unit 7, Appendix 1 (pp. 14–15, 292–293)
+
+4.3 Hayotiy tajriba: ever / never, Have you ever...? va «the first time»
+
+Shakl
+
+Hayotiy tajribani (inson butun umri davomida biror ishni qilgan yoki qilmaganligini) ifodalash uchun ever va never ravishlari qo‘llanadi.
+
+* ever (hech, biror marta) — so‘roq gaplarda, ega va V3 o‘rtasida keladi:
+Have / Has + Ega + ever + V3...? (Destination A2, Unit 10, p. 42; Murphy Elem, Unit 17; Murphy Inter, Unit 8).
+* never (hech qachon) — tasdiq ko‘rinishidagi inkor gaplarda, have/has va V3 o‘rtasida keladi (fe’l tasdiq shaklida bo‘ladi!):
+Ega + have / has + never + V3 (Destination A2, Unit 10; Murphy Elem, Unit 17).
+* the first time konstruksiyasi:
+It’s the first time something has happened iborasi faqat Present Perfect bilan keladi (Murphy Inter, Unit 8):
+It's the first time + Ega + have/has + V3
+
+Qoʻllanish
+
+1. Hayotdagi umumiy tajriba haqida so‘rash:
+  * Have you ever been to China? — No, never. (Hech Xitoyda bo‘lganmisiz? — Yo‘q, hech qachon.) (Murphy Elem, Unit 17)
+  * Have you ever eaten caviar? — Yes, once. (Hech ikra yeganmisiz? — Ha, bir marta.) (Murphy Inter, Unit 8)
+2. Hayotda biror ishni mutlaqo qilmaganlikni bildirish:
+  * I have never played golf in my life. (Men umrimda hech qachon golf o‘ynamaganman.) (Murphy Elem, Unit 17)
+  * She has never seen snow. (U hech qachon qor ko‘rmagan.) (Destination A2, Unit 10, p. 42)
+3. Harakat hayotida ilk bor sodir bo‘layotganini ifodalash:
+  * It's the first time he has driven a car. (U umrida birinchi marta mashina haydayapti.) (Murphy Inter, Unit 8)
+
+Imlo va talaffuz
+
+* never bor gapda ikkinchi inkor (not) ishlatilmaydi (Murphy Elem, Unit 17).
+
+Vaqt signallari
+
+* ever (so‘roqda), never (tasdiqda), in my life (hayotimda), once / twice (bir marta / ikki marta) (Destination A2, Unit 10).
+
+Tipik xatolar
+
+* ✗ Did you ever eat sushi? ➔ ✓ Have you ever eaten sushi? (Umumiy hayotiy tajriba so‘ralganda Past Simple ishlatish noo‘rin; Present Perfect talab qilinadi) (Murphy Inter, Unit 8).
+* ✗ I haven't never seen him. ➔ ✓ I have never seen him. (Ikkilamchi inkor — haven't va never ni birga qo‘llash) (Murphy Elem, Unit 17).
+* ✗ Ever have you been to Rome? ➔ ✓ Have you ever been to Rome? (ever ni gap boshiga qo‘yib yuborish) (Destination A2, Unit 10).
+* ✗ It's the first time I drive a car. ➔ ✓ It's the first time I have driven a car. (the first time dan keyin Present Simple ishlatish) (Murphy Inter, Unit 8).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «Siz hech samolyotda uchganmisiz?» deb oddiygina «-gan» bilan aytiladi va o‘quvchilar buni o‘tgan zamon deb tushunib, Did you fly...? deb so‘rashadi.
+
+Bilishi kerak
+
+1. Hayotiy tajriba so‘ralganda qat’iy ravishda Present Perfect ishlatilishini biladi.
+2. Have you ever...? savol qolipini avtomatik tuza oladi.
+3. never ning o‘rni have/has dan keyin bo‘lishini va qo‘shimcha inkor talab qilmasligini biladi.
+4. It's the first time I've... konstruksiyasini to‘g‘ri qo‘llay oladi.
+
+Mashq turlari
+
+* Have you ever...? bilan savol tuzish:
+Topshiriq: (you / ever / ride / a horse?)
+Javob: Have you ever ridden a horse? (Murphy Elem, Unit 17 uslubida).
+* never bilan gap tuzish:
+Topshiriq: (she / never / fly / in a plane)
+Javob: She has never flown in a plane. (Destination A2, Unit 10 uslubida).
+* The first time bilan gapni davom ettirish:
+Topshiriq: Bill is playing tennis. He is very bad at it and doesn't know the rules. (first time)
+Javob: It's the first time he has played tennis. (Murphy Inter, Unit 8 uslubida).
+
+Tekshiruv savollari
+
+1. (Have you ever been / Did you ever be) to Paris? To‘g‘ri savolni tanlang.
+Javob: Have you ever been. (Hayotiy tajriba so‘rog‘ini tekshiradi).
+2. I (have never seen / haven't never seen) an elephant. Inkor shaklini tanlang.
+Javob: have never seen. (Ikkilamchi inkor taqiqlanishini tekshiradi).
+3. Has he (ever / never) met a famous person? So‘roq gapga to‘g‘ri ravishni qo‘ying.
+Javob: ever. (So‘roq gapda ever kelishini tekshiradi).
+4. It's the second time I (lose / have lost) my keys today. Zamonni tanlang.
+Javob: have lost. (the second time bilan Present Perfect kelishini tekshiradi).
+5. Have you ever (drived / driven) a sports car? Fe’l shaklini to‘g‘rilang.
+Javob: driven. (drive ning V3 shaklini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 13 (pp. 44–45)
+* Destination A2: Unit 10 (pp. 42–43)
+* Essential Grammar in Use (Raymond Murphy): Unit 17 (pp. 44–45)
+* English Grammar in Use (Raymond Murphy): Unit 8 (pp. 16–17)
+
+4.4 Yaqindagi natija: just, already va yet
+
+Shakl
+
+Present Perfect ning eng ko‘p qo‘llanadigan signallari bo‘lmish just, already, yet so‘zlari gapda qat’iy belgilangan o‘rinlarda keladi (Destination A1, Unit 13, p. 44; Destination A2, Unit 10, p. 42; Murphy Elem, Unit 16; Murphy Inter, Unit 7).
+
+Ravish	Ma’nosi	Gap turi	Gapdagi o‘rni	Misol
+just	hozirgina, yaqindagina	Tasdiq gaplarda	have/has va V3 o‘rtasida	I've just had lunch. (Men hozirgina tushlik qildim.)
+already	allaqachon (kutilgandan oldin)	Tasdiq gaplarda	have/has va V3 o‘rtasida	I've already paid the bill. (Men hisobni allaqachon to‘lab bo‘ldim.)
+yet	hali (hali ham emas)	Inkor gaplarda	Gapning eng oxirida	I haven't finished yet. (Men hali tugatmadim.)
+yet	allaqachon, shu vaqtgacha	So‘roq gaplarda	Gapning eng oxirida	Have you finished yet? (Tugatib bo‘ldingizmi?)
+
+Qoʻllanish
+
+1. just — harakat bir necha daqiqa yoki soniyalar oldin sodir bo‘lganini bildiradi:
+  * Are you hungry? — No, I've just had dinner. (Qorningiz ochmi? — Yo‘q, hozirgina ovqatlandim.) (Murphy Elem, Unit 16)
+  * Look! That car has just stopped. (Qarang! Anavi mashina hozirgina to‘xtadi.) (Destination A1, Unit 13, p. 44)
+2. already — harakat kutilgandan ko‘ra ertaroq yoki allaqachon bajarilib bo‘lganini bildiradi:
+  * Don't forget to pay the bill. — I've already paid it. (Hisobni to‘lashni unutmang. — Allaqachon to‘lab bo‘ldim.) (Murphy Elem, Unit 16)
+  * The train has already left. (Poyezd allaqachon jo‘nab ketdi.) (Murphy Inter, Unit 7)
+3. yet — so‘zlovchi harakatning yuz berishini kutayotganini bildiradi:
+  * It's 10 o'clock and Tom hasn't woken up yet. (Soat 10 bo‘ldi, Tom esa hali ham uyg‘ongani yo‘q.) (Murphy Elem, Unit 16)
+  * Has it stopped raining yet? (Yomg‘ir to‘xtadimi?) (Murphy Elem, Unit 16)
+
+Imlo va talaffuz
+
+* yet doimo gap oxiriga qo‘yiladi (o‘rtaga qo‘yish noo‘rin).
+* already /ɔːlˈredi/.
+
+Vaqt signallari
+
+* just, already (have/has dan keyin).
+* yet (inkor va so‘roq gap oxirida).
+
+Tipik xatolar
+
+* ✗ I haven't yet finished. ➔ ✓ I haven't finished yet. (yet ni noto‘g‘ri gap o‘rtasiga qo‘yish) (Murphy Elem, Unit 16).
+* ✗ Have you eaten already? (so‘roqda kutilmagan hayrat bo‘lmasa) ➔ ✓ Have you eaten yet? (Oddiy so‘roqda yet o‘rniga already ishlatish) (Murphy Inter, Unit 7).
+* ✗ I have just finished yesterday. ➔ ✓ I have just finished. (Aniq o‘tgan kun bilan just ni aralashtirish; just Present Perfect ga xos, yesterday esa Past Simple ga) (Murphy Elem, Unit 16).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «hali» so‘zi gap boshida yoki o‘rtasida keladi (Men hali tugatmadim). Shuning uchun o‘quvchilar ingliz tilida ham uni gap boshiga qo‘yib, Yet I haven't finished deb xato qiladilar.
+
+Bilishi kerak
+
+1. just va already ning have/has va V3 o‘rtasida kelishini avtomatik qo‘llaydi.
+2. yet faqat inkor va so‘roq gap oxirida kelish qoidasiga to‘liq rioya qiladi.
+3. Hozirgina sodir bo‘lgan voqeani just bilan ayta oladi (He has just left).
+4. Allaqachon bajarilgan ish uchun already ni o‘rinli tanlaydi.
+
+Mashq turlari
+
+* just bilan gap tuzish:
+Topshiriq: (they / just / arrive / at the airport)
+Javob: They have just arrived at the airport. (Murphy Elem, Unit 16 uslubida).
+* already bilan javob qaytarish:
+Topshiriq: What time is Mark leaving? — He _______ (already / go).
+Javob: He has already gone. (Murphy Elem, Unit 16 uslubida).
+* yet bilan inkor va so‘roq tuzish:
+Topshiriq: (you / decide / where to go on holiday / yet / ?)
+Javob: Have you decided where to go on holiday yet? (Murphy Inter, Unit 7 uslubida).
+
+Tekshiruv savollari
+
+1. I have (just / yet) heard the news. To‘g‘ri ravishni tanlang.
+Javob: just. (Gap o‘rtasida kelgan tasdiq signalini tekshiradi).
+2. Has the postman come (already / yet)? So‘roq oxiriga to‘g‘risini tanlang.
+Javob: yet. (So‘roq gap oxirida yet bo‘lishini tekshiradi).
+3. No, he hasn't arrived (already / yet). Inkor gap oxiriga to‘g‘risini qo‘ying.
+Javob: yet. (Inkor gap oxirida yet kelishini tekshiradi).
+4. We have (already / yet) booked our tickets. To‘g‘ri so‘zni tanlang.
+Javob: already. (Kutilgandan oldin bajarilgan tasdiq harakatini tekshiradi).
+5. Where is Sarah? — She has just (went / gone) out. Fe’l shaklini tekshiring.
+Javob: gone. (has just dan keyin V3 kelishini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 13 (pp. 44–45)
+* Destination A2: Unit 10 (pp. 42–43)
+* Essential Grammar in Use (Raymond Murphy): Unit 16 (pp. 42–43)
+* English Grammar in Use (Raymond Murphy): Unit 7 (pp. 14–15)
+
+4.5 Davomiylik: for va since farqi, How long have you...? va ago bilan zidlik
+
+Shakl
+
+O‘tmishda boshlanib, hozirgi daqiqagacha davom etib kelayotgan harakat va holatlar uchun Present Perfect qo‘llanadi. Davomiylikni ko‘rsatish uchun ikkita asosiy predlog xizmat qiladi: for va since (Destination A2, Unit 11, p. 45; Murphy Elem, Units 18–19; Murphy Inter, Units 11–12).
+
+Predlog	Ma’nosi va vazifasi	Formula / Misollar
+for	Vaqt davomiyligi, muddat (Period of time — qancha vaqt davomida)	for + vaqt oralig‘i: for three days, for two hours, for ten years, for a long time, for six months
+since	Boshlang‘ich vaqt nuqtasi (Starting point — qachondan beri)	since + aniq boshlang‘ich sana/voqea: since 2015, since Monday, since 9 o'clock, since I was a child
+
+«How long have you...?» so‘rog‘i:
+Biror holat yoki ishning qancha vaqtdan beri davom etayotganini so‘rash uchun qo‘llanadi (Murphy Elem, Unit 18):
+How long + have / has + Ega + V3 / been...?
+
+* How long have you lived here? — I've lived here for five years. (Qancha vaqtdan beri bu yerda yashaysiz? — Besh yildan beri.) (Murphy Elem, Unit 18)
+* How long has she known him? — Since last year. (U uni qachondan beri taniydi? — O‘tgan yildan beri.) (Murphy Inter, Unit 11)
+
+for vs since vs ago taqqoslashi (Uchlik farqi):
+
+* for 3 days (uch kun davomida) — vaqt oralig‘i (Present Perfect yoki Past Simple bilan).
+* since Monday (dushanbadan beri) — faqat boshlang‘ich nuqta (qat’iy ravishda Present Perfect bilan).
+* three days ago (uch kun oldin) — o‘tmishdagi tugallangan nuqta (qat’iy ravishda Past Simple bilan!) (Murphy Elem, Unit 19).
+
+Qoʻllanish
+
+1. O‘tmishdan hozirgacha davom etayotgan doimiy holat:
+  * They have been married for twenty years. (Ular yigirma yildan beri turmush qurganlar.) (Murphy Elem, Unit 18)
+  * I haven't seen Tom since Monday. (Dushanbadan beri Tomni ko‘rganim yo‘q.) (Murphy Elem, Unit 18)
+2. Qachondan boshlanganini aniqlash:
+  * How long have you had your car? (Mashinangiz borligiga qancha bo‘ldi?) (Murphy Elem, Unit 18)
+
+Imlo va talaffuz
+
+* since /sɪns/ (oxirgi e o‘qilmaydi).
+
+Vaqt signallari
+
+* for two days / for a week / for ages (Destination A2, Unit 11).
+* since yesterday / since 2010 / since breakfast (Destination A2, Unit 11).
+* How long...? (Murphy Elem, Unit 18).
+
+Tipik xatolar
+
+* ✗ I live here since five years. ➔ ✓ I have lived here for five years. (1) Davomiylikda Present Simple ishlatish xatodir; 2) Muddat oldidan since ishlatish xato) (Murphy Elem, Unit 18).
+* ✗ She has been ill since two weeks. ➔ ✓ She has been ill for two weeks. (Vaqt oralig‘iga since qo‘yish) (Murphy Elem, Unit 19).
+* ✗ How long do you know him? ➔ ✓ How long have you known him? (How long so‘rog‘ini Present Simple da berish) (Murphy Inter, Unit 11).
+* ✗ I have known him since two years ago. ➔ ✓ I have known him for two years. (since va ago ni noo‘rin qorishtirish) (Murphy Elem, Unit 19).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «Men 5 yildan beri bu yerda yashayapman» (hozirgi zamon) deyiladi. Natijada o‘quvchilar ingliz tilida ham Present Simple yoki Continuous qo‘llab, I live here for 5 years deb tuzadilar. Ingliz tilida harakat o‘tmishdan hozirgacha cho‘zilsa, albatta Present Perfect talab qilinadi.
+
+Bilishi kerak
+
+1. for (muddat) va since (boshlang‘ich nuqta) farqini to‘liq ajrata oladi.
+2. «...dan beri davom etyapti» ma’nosida Present Simple emas, Present Perfect qo‘llaydi.
+3. How long have you had/known...? savolini xatosiz bera oladi.
+4. three days ago (Past Simple) bilan for three days (Present Perfect) farqiga rioya qiladi.
+
+Mashq turlari
+
+* for yoki since qo‘yish:
+Topshiriq: Fill with for or since: 1. _______ 2018 / 2. _______ six months / 3. _______ yesterday / 4. _______ a long time.
+Javob: 1. since / 2. for / 3. since / 4. for (Murphy Elem, Unit 19 uslubida).
+* How long...? bilan savol tuzish:
+Topshiriq: (you / know / Sarah?)
+Javob: How long have you known Sarah? (Murphy Elem, Unit 18 uslubida).
+* Xatoni to‘g‘rilash:
+Topshiriq: I am a teacher since three years.
+Javob: I have been a teacher for three years. (Destination A2, Unit 11 uslubida).
+
+Tekshiruv savollari
+
+1. I have lived here (for / since) three months. Qaysi biri to‘g‘ri?
+Javob: for. (Vaqt oralig‘i bilan for kelishini tekshiradi).
+2. We have been friends (for / since) we were at school. To‘g‘ri predlogni tanlang.
+Javob: since. (Voqea-nuqta bilan since kelishini tekshiradi).
+3. How long (are you / have you been) married? To‘g‘ri zamonni tanlang.
+Javob: have you been. (How long bilan Present Perfect bo‘lishini tekshiradi).
+4. He has worked in this bank (since / for) 2012. To‘g‘ri so‘zni qo‘ying.
+Javob: since. (Yil bilan boshlang‘ich nuqta since bo‘lishini tekshiradi).
+5. Dan arrived in Paris three days (ago / since). Tanlang.
+Javob: ago. (Past Simple da vaqt oralig‘idan keyin ago kelishini tekshiradi).
+
+Manbalar
+
+* Destination A2: Unit 11 (pp. 45–46)
+* Essential Grammar in Use (Raymond Murphy): Units 18, 19 (pp. 46–49)
+* English Grammar in Use (Raymond Murphy): Units 11, 12 (pp. 22–25)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 9 (pp. 89–90)
+
+4.6 been to va gone to farqi
+
+Shakl
+
+Present Perfect zamonida go fe’lining ikkita turli ma’nodagi o‘tgan zamon sifatdoshi (V3) qo‘llanadi: been to va gone to (Destination A2, Unit 11, p. 45; Murphy Elem, Unit 17; Murphy Inter, Unit 7; Eastwood, Ch. 9, p. 89).
+
+Konstruksiya	Grammatik ma’nosi	Hozirgi holati	Misol
+have / has been to	Borib kelgan (sayohat yakunlangan)	Hozir u yerdan qaytib kelgan, shu yerda	Jane has been to Italy. (Jeyn Italiyada bo‘lib qaytgan. — Hozir u uyida.)
+have / has gone to	Ketgan (safarda)	Hozir u yerga ketgan va hali qaytmagan	Jane has gone to Italy. (Jeyn Italiyaga ketgan. — Hozir u Italiyada yoki yo‘lda.)
+
+Qoʻllanish
+
+1. been to — shaxsning hayotiy tajribasi yoki sayohati tugaganini ifodalash:
+  * I've been to the bank, and now I have some money. (Men bankka borib keldim, hozir pulim bor.) (Murphy Elem, Unit 17)
+  * Have you ever been to Mexico? — Yes, twice. (Hech Meksikada bo‘lganmisiz? — Ha, ikki marta.) (Murphy Inter, Unit 7)
+2. gone to — shaxs ayni paytda yo‘qligini, o‘sha yerda ekanligini ifodalash:
+  * Where is Tom? — He's gone to the shops. He'll be back in an hour. (Tom qayerda? — U do‘konga ketgan. Bir soatda qaytadi.) (Destination A2, Unit 11, p. 45)
+  * Hello! Where have you been? — I've been to the dentist. (Salom! Qayerda edingiz? — Tish shifokorida edim.) (Murphy Elem, Unit 17)
+
+Imlo va talaffuz
+
+* been /biːn/ yoki /bɪn/.
+* gone /ɡɒn/.
+* E’tibor bering: Ikkala konstruksiyada ham yo‘nalish predlogi sifatida to ishlatiladi (been to Paris, aslo been in Paris emas) (Murphy Elem, Unit 17).
+
+Vaqt signallari
+
+* been to ko‘pincha ever, never, twice, three times, recently bilan keladi (Murphy Elem, Unit 17).
+* gone to ayni paytda shaxsning yo‘qligini ko‘rsatuvchi kontekst bilan keladi (Murphy Inter, Unit 7).
+
+Tipik xatolar
+
+* ✗ Where is David? — He has been to London. ➔ ✓ He has gone to London. (Hozir Londonda bo‘lgan odam haqida gapirganda been to ishlatish xatodir) (Murphy Inter, Unit 7).
+* ✗ I have been in Paris three times. ➔ ✓ I have been to Paris three times. (Tashrif buyurish tajribasida to o‘rniga in qo‘llash) (Eastwood, Ch. 9).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «U mehmonga ketdi» (hali qaytmadi) va «U mehmonga borib keldi» (qaytib keldi) aniq farqlanadi. Ammo ingliz tilidagi been va gone fe’llari har ikkisi ham «borgan» deb tarjima qilinishi mumkinligi tufayli o‘quvchilar ularni doimo almashtirib qo‘yishadi.
+
+Bilishi kerak
+
+1. been to — «borib qaytgan» (hozir shu yerda) ekanligini to‘liq tushunadi.
+2. gone to — «ketgan va hali qaytmagan» (hozir o‘sha yerda) ekanligini tushunadi.
+3. Where have you been? savolining mohiyatini biladi.
+4. Shahar va mamlakatlar oldidan been to predlogini xatosiz qo‘llaydi.
+
+Mashq turlari
+
+* been yoki gone qo‘yish:
+Topshiriq: 1. 'Where is Maria?' — 'She isn't here. She has _______ to the supermarket.' / 2. 'Hello, Sarah! Where have you _______?' — 'I've _______ to the post office.'
+Javob: 1. gone / 2. been / been (Murphy Elem, Unit 17 uslubida).
+* Kontekstga qarab to‘g‘ri fe’lni tanlash:
+Topshiriq: Look at Paul. He has a great suntan. He has (been / gone) to Spain on holiday.
+Javob: been (chunki u qaytib kelgan, ko‘z o‘ngimizda turibdi) (Murphy Inter, Unit 7 uslubida).
+* Xatoni to‘g‘rilash:
+Topshiriq: My parents are not at home. They have been to the theatre.
+Javob: They have gone to the theatre. (Destination A2, Unit 11 uslubida).
+
+Tekshiruv savollari
+
+1. Richard is away on holiday. He has (been / gone) to Italy. Qaysi biri to‘g‘ri?
+Javob: gone. (Hozir safarda ekanligini tekshiradi).
+2. Welcome back! Have you (been / gone) to Paris? To‘g‘ri fe’lni tanlang.
+Javob: been. (Qaytib kelgan shaxsga nisbatan been bo‘lishini tekshiradi).
+3. I have (been to / been in) London three times in my life. To‘g‘ri predlogni tanlang.
+Javob: been to. (Tashrif tajribasida to ishlatilishini tekshiradi).
+4. The house is empty. Everyone has (been / gone) out. To‘g‘ri so‘zni qo‘ying.
+Javob: gone. (Uyda hech kim yo‘qligini tekshiradi).
+5. Has she (been / gone) to the dentist? Her tooth doesn't hurt anymore. Tanlang.
+Javob: been. (Borib davolanib qaytganini tekshiradi).
+
+Manbalar
+
+* Destination A2: Unit 11 (pp. 45–46)
+* Essential Grammar in Use (Raymond Murphy): Unit 17 (pp. 44–45)
+* English Grammar in Use (Raymond Murphy): Unit 7 (pp. 14–15)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 9 (p. 89)
+
+4.7 Present Perfect va Past Simple farqi (Zidlik, Tugallanmagan vaqt va Aniq o‘tgan vaqt)
+
+Shakl
+
+Ingliz tili grammatikasidagi eng asosiy va eng muhim qarama-qarshilik — bu Present Perfect (hozirgi natija va bog‘liqlik) hamda Past Simple (tugallangan tarixiy o‘tmish) o‘rtasidagi farqdir (Destination A1, Unit 14, p. 48; Destination A2, Unit 11, p. 45; Murphy Elem, Unit 20; Murphy Inter, Units 13–14).
+
+Mezon	Present Perfect	Past Simple
+Formula	have / has + V3	V2 (-ed yoki noto‘g‘ri fe’l)
+Vaqt tabiati	Tugallanmagan vaqt / Vaqti aytilmagan / Hozirga bog‘liq	Aniq tugallangan o‘tgan vaqt (Finished past time)
+Savol turi	Have you ever...? / How long have you...?	When did you...? / What time did you...?
+Asosiy signallari	just, already, yet, ever, never, for, since, so far, today, this morning (hali tong bo‘lsa)	yesterday, last night, two days ago, in 2015, when I was young, at 5 o'clock
+
+Qoʻllanish (Chuqur tahliliy taqqoslash)
+
+1. Aniq vaqt vs Vaqti noma’lum/muhim emas:
+  * Past Simple: I lost my key yesterday. (Men kalitimni kecha yo‘qotdim. — Aniq vaqt yesterday ko‘rsatilgan.) (Murphy Inter, Unit 13)
+  * Present Perfect: I have lost my key. (Men kalitimni yo‘qotib qo‘ydim. — Vaqti aytilmagan, muhimi hozir uyga kira olmayapman, natijasi bor.) (Murphy Inter, Unit 13)
+2. When / What time savollaridagi qat’iy farq:
+When yoki What time bilan savol berilganda, harakat qachon yuz bergan aniq o‘tgan daqiqa so‘raladi. Shuning uchun When bilan hech qachon Present Perfect ishlatilmaydi, faqat Past Simple qo‘llanadi (Murphy Elem, Unit 20; Murphy Inter, Unit 14):
+  * ✗ When have you arrived? ➔ ✓ When did you arrive? (Qachon yetib keldingiz?)
+  * ✗ What time have they finished? ➔ ✓ What time did they finish? (Ular soat nechada tugatishdi?)
+3. Tugallangan va Tugallanmagan davrlar (today, this morning, this week):
+  * Agar aytilayotgan paytda o‘sha vaqt oralig‘i hali tugamagan bo‘lsa — Present Perfect; agar tugab bo‘lgan bo‘lsa — Past Simple (Murphy Inter, Unit 14):
+  * Ertalab soat 10 da (hali tong davom etmoqda):
+I haven't seen Tom this morning. (Bugun ertalab Tomni ko‘rmadim. — Hali ko‘rishim mumkin.)
+  * Tushdan keyin soat 15 da (ertalabki vaqt allaqachon tugagan):
+I didn't see Tom this morning. (Bugun ertalab Tomni ko‘rmadim. — Ertalab o‘tib ketdi, endi ko‘ra olmayman.)
+
+Imlo va talaffuz
+
+Har bir zamon o‘zining imlo qoidalariga rioya qiladi.
+
+Vaqt signallari
+
+* Faqat Past Simple bilan keladiganlar: yesterday, last week, 3 days ago, in 1999, when I was a child (Destination A1, Unit 14).
+* Faqat Present Perfect bilan keladiganlar: just, already, yet, ever, so far, since 2015 (Destination A2, Unit 11).
+* Ikkalasida ham kelishi mumkin bo‘lganlar (kontekstga qarab): today, this week, this morning, for two years (Murphy Inter, Unit 14).
+
+Tipik xatolar
+
+* ✗ I have seen him yesterday. ➔ ✓ I saw him yesterday. (Present Perfect bilan yesterday ishlatish — eng jiddiy xato!) (Murphy Inter, Unit 14).
+* ✗ When have you bought this car? ➔ ✓ When did you buy this car? (When bilan Present Perfect ishlatish) (Murphy Elem, Unit 20).
+* ✗ Where were you? — I have been to the shops. (agar aniq o‘tgan voqea hikoya qilinsa) ➔ ✓ I went to the shops. (Murphy Inter, Unit 13).
+* ✗ Shakespeare has written many plays. ➔ ✓ Shakespeare wrote many plays. (Vafot etgan tarixiy shaxslar harakatiga Present Perfect qo‘llash xatodir, chunki ularning hayotiy davri yakunlangan) (Murphy Inter, Unit 13).
+* O‘zbek tilida so‘zlashuvchilar xatosi: O‘zbek tilida «Kecha kinoga bordim» va «Men bu kinoni ko‘rganman» jumlalarining ikkalasida ham o‘tgan zamon fe’l shakli qo‘llaniladi. Shu sababli o‘quvchilar gapda yesterday bo‘lsa ham I have seen yesterday deb tarjima qilishadi.
+
+Bilishi kerak
+
+1. yesterday, ago, in 2010 kabi aniq o‘tgan vaqt ko‘rsatkichlari bilan faqat Past Simple ishlatishni biladi.
+2. When...? so‘rog‘i bilan qat’iy ravishda Past Simple qo‘llaydi (When did you...?).
+3. Hozirgi payt bilan bog‘liq natija (I have lost my key) va o‘tgan zamon hikoyasi (I lost it yesterday) farqini tushuntira oladi.
+4. this morning iborasining kunning ayni qaysi qismida aytilishiga qarab zamonni to‘g‘ri tanlay oladi.
+
+Mashq turlari
+
+* Zamonni to‘g‘ri tanlash (Past Simple vs Present Perfect):
+Topshiriq: I _______ (wash) my hands, so they are clean now. vs I _______ (wash) my car yesterday.
+Javob: have washed / washed (Murphy Elem, Unit 20 uslubida).
+* When bilan to‘g‘ri savol tuzish:
+Topshiriq: Ask a question: They have arrived. (When...?)
+Javob: When did they arrive? (Murphy Inter, Unit 14 uslubida).
+* Xatoni to‘g‘rilash:
+Topshiriq: My grandfather has died in 2005.
+Javob: My grandfather died in 2005. (Murphy Inter, Unit 13 uslubida).
+
+Tekshiruv savollari
+
+1. I (saw / have seen) David yesterday. To‘g‘ri zamonni tanlang.
+Javob: saw. (yesterday bilan faqat Past Simple kelishini tekshiradi).
+2. (When have you arrived / When did you arrive)? Qaysi so‘roq to‘g‘ri?
+Javob: When did you arrive. (When bilan Past Simple ishlatilishini tekshiradi).
+3. Look! Somebody (has spilled / spilled) milk on the carpet. Qaysi biri to‘g‘ri?
+Javob: has spilled. (Look! signali va hozirgi natijani tekshiradi).
+4. Shakespeare (has written / wrote) Hamlet. To‘g‘ri shaklni tanlang.
+Javob: wrote. (Tarixiy vafot etgan shaxsga Past Simple kerakligini tekshiradi).
+5. I (lost / have lost) my key, so I can't open the door now. Tanlang.
+Javob: have lost. (Hozirgi paytdagi natija bog‘liqligini tekshiradi).
+
+Manbalar
+
+* Destination A1: Unit 14 (pp. 48–49)
+* Destination A2: Unit 11 (pp. 45–46)
+* Essential Grammar in Use (Raymond Murphy): Unit 20 (pp. 50–51)
+* English Grammar in Use (Raymond Murphy): Units 13, 14 (pp. 26–29)
+* Oxford Guide to English Grammar (John Eastwood): Chapter 9 (pp. 88–92)
+
+Hafta rejasi: Present Perfect (7 Kunlik Intensiv Dastur)
+
+Ushbu hafta rejasi eng murakkab va o‘zbek tilida so‘zlashuvchilar uchun eng ko‘p qiyinchilik tug‘diradigan Present Perfect zamonini chuqur o‘zlashtirish, 4.7 dagi Past Simple bilan zidlikka alohida kun ajratish hamda 7-kunda barcha 4 zamonni jamlagan yakuniy sinovga bag‘ishlangan.
+
+Kun	O‘rganiladigan mavzu	Asosiy maqsad va amaliy vazifa	Tavsiya etilgan manba va mashqlar
+1-kun	4.1 Shakl: have/has + V3, qisqartmalar, inkor va so‘roq	have/has va V3 bog‘liqligini, 's ning is/has farqini o‘zlashtirish. Hozirgi natijaga ega 5 ta gap yozish.	Destination A2: Unit 10 (10.1–10.3); Murphy Elem: Unit 15 (15.1–15.4).
+2-kun	4.2 V3 shakllari: To‘g‘ri va Noto‘g‘ri fe’llar	30 ta asosiy noto‘g‘ri fe’lning V3 shaklini yodlash va mashq qilish. Fe’llar bilan jadval to‘ldirish.	Destination A1: Unit 13; Murphy Elem: Appendix 2; Murphy Inter: Appendix 1.
+3-kun	4.3 Hayotiy tajriba: ever / never va the first time	Have you ever...? savollarini berish va never bilan javob qaytarish. Hayotiy tajribalar haqida 5 ta savol-javob.	Murphy Elem: Unit 17 (17.1–17.4); Destination A2: Unit 10 (Exercise D); Murphy Inter: Unit 8.
+4-kun	4.4 Yaqindagi natija: just, already va yet	just/already ning fe’l o‘rtasida, yet ning esa inkor va so‘roq oxirida kelishini mashq qilish. 6 ta gap tuzish.	Murphy Elem: Unit 16 (16.1–16.4); Destination A1: Unit 13 (Exercise C); Murphy Inter: Unit 7.
+5-kun	4.5 va 4.6 Davomiylik va Harakat: for/since hamda been/gone	for (muddat) va since (nuqta) hamda been to (qaytgan) va gone to (ketgan) farqini amalda mustahkamlash.	Destination A2: Unit 11 (11.1–11.4); Murphy Elem: Units 17, 18, 19; Eastwood: Chapter 9.
+6-kun	4.7 Alohida chuqurlashtirilgan kun: Present Perfect vs Past Simple	Aniq o‘tgan vaqt (yesterday, ago) va hozirgi natija zidligi. When did you...? savol qolipi bo‘yicha 10 ta qiyosiy mashq.	Murphy Elem: Unit 20 (20.1–20.4); Murphy Inter: Units 13, 14 (13.1–14.4); Destination A1: Unit 14.
+7-kun	4 ZAMON BO‘YICHA YAKUNIY ARALASH BOSQICH (GRAND REVIEW)	Barcha 4 ta zamonni (Present Simple, Continuous, Past Simple, Present Perfect) qamrab olgan 30 ta aralash test va yozma insho.	Murphy Elem: Additional Exercises 18–24; Murphy Inter: Additional Exercises 1–6.
+
+5-QISM: SO‘ROV 5 — UMUMIY RO‘YXATLAR VA TAQQOSLASH (MASTER COMPARATIVE TABLES)
+
+Ushbu qismda 4 ta asosiy zamonni o‘zlashtirishda zarur bo‘lgan barcha universal ma’lumotnomalar, noto‘g‘ri fe’llar bazasi, holat fe’llari klassifikatsiyasi, qiyosiy jadvallar, 5 ta eng chalkash juftlik tahlili, 20 ta aralash nazorat testi hamda manbalardagi qo‘shimcha resurslar tizimlashtirilgan.
+
+Notoʻgʻri feʼllar jadvali
+
+Quyidagi jadvalda A1–A2 darajalarida eng faol va ko‘p qo‘llanadigan 50 ta asosiy noto‘g‘ri fe’l o‘zbekcha tarjimasi va manbadagi joylashuvi bilan keltirilgan. Jadval chastotasi eng yuqori bo‘lgan fe’llardan boshlab tartiblangan (Destination A1, Unit 8, 13; Essential Grammar in Use, Appendix 2; English Grammar in Use, Appendix 1).
+
+№	V1 (Infinitive)	V2 (Past Simple)	V3 (Past Participle)	O‘zbekcha ma’nosi	Asosiy manba
+1	be	was / were	been	bo‘lmoq	Murphy Elem, Unit 10; Dest. A1, Unit 7
+2	have	had	had	ega bo‘lmoq	Murphy Elem, Units 9, 11; Dest. A1, Unit 8
+3	do	did	done	bajarmoq, qilmoq	Murphy Elem, Units 5, 12; Dest. A1, Unit 8
+4	go	went	gone	bormoq	Murphy Elem, Units 11, 15; Dest. A1, Unit 8
+5	say	said	said	aytmoq (/sed/)	Murphy Elem, Unit 11; Dest. A1, Unit 8
+6	get	got	got	olmoq, yetib bormoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+7	make	made	made	yasamoq, qilmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+8	know	knew	known	bilmoq, tanimoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+9	take	took	taken	olmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+10	see	saw	seen	ko‘rmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+11	come	came	come	kelmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+12	think	thought	thought	o‘ylamoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+13	give	gave	given	bermoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+14	find	found	found	topmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+15	tell	told	told	aytib bermoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+16	become	became	become	bo‘lmoq, aylanmoq	Murphy Elem, Appendix 2; Dest. A2, Unit 5
+17	leave	left	left	tark etmoq, ketmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+18	feel	felt	felt	his qilmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+19	put	put	put	qo‘ymoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+20	bring	brought	brought	olib kelmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+21	begin	began	begun	boshlamoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+22	keep	kept	kept	saqlamoq	Murphy Elem, Appendix 2; Dest. A2, Unit 5
+23	hold	held	held	ushlab turmoq	Murphy Elem, Appendix 2; Dest. A2, Unit 5
+24	write	wrote	written	yozmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+25	stand	stood	stood	tik turmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+26	hear	heard	heard	eshitmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+27	let	let	let	ruxsat bermoq	Murphy Elem, Appendix 2; Dest. A2, Unit 5
+28	mean	meant	meant	anglatmoq	Murphy Elem, Appendix 2; Dest. A2, Unit 5
+29	set	set	set	o‘rnatmoq, qo‘ymoq	Murphy Elem, Appendix 2; Dest. A2, Unit 5
+30	meet	met	met	uchrashmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+31	run	ran	run	yugurmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+32	pay	paid	paid	to‘lamoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+33	sit	sat	sat	o‘tirmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+34	speak	spoke	spoken	gapirmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+35	lie	lay	lain	yotmoq	Murphy Inter, Appendix 1
+36	read	read (/red/)	read (/red/)	o‘qimoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+37	grow	grew	grown	o‘smoq	Murphy Elem, Appendix 2; Dest. A2, Unit 5
+38	lose	lost	lost	yo‘qotmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+39	fall	fell	fallen	yiqilmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+40	send	sent	sent	yubormoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+41	build	built	built	qurmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+42	understand	understood	understood	tushunmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+43	draw	drew	drawn	rasm chizmoq	Murphy Elem, Appendix 2; Dest. A1, Unit 8
+44	break	broke	broken	sindirmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+45	spend	spent	spent	sarflamoq, o‘tkazmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+46	cut	cut	cut	kesmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+47	rise	rose	risen	ko‘tarilmoq	Murphy Inter, Appendix 1
+48	drive	drove	driven	haydamoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+49	buy	bought	bought	sotib olmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+50	wear	wore	worn	kiyib yurmoq	Murphy Elem, Unit 11; Dest. A1, Unit 8
+
+Holat feʼllari roʻyxati
+
+Manbalarda (Destination A1, Unit 5; Murphy Elem, Unit 8; Murphy Inter, Unit 4; Oxford Guide, Ch. 9) qayd etilgan va Continuous (-ing) shaklida ishlatilmaydigan holat fe’llarining to‘liq, mavzuiy guruhlangan klassifikatsiyasi:
+
+1. Fikr va aqliy faoliyat fe’llari (Thinking / Mental state verbs)
+
+* know — bilmoq, tanimoq
+* understand — tushunmoq
+* believe — ishonmoq
+* remember — eslamoq
+* forget — unutmoq
+* mean — anglatmoq, nazarda tutmoq
+* realise — anglab yetmoq
+* recognise — tanimoq (ko‘rinishidan)
+* suppose — taxmin qilmoq
+* doubt — shubhalanmoq
+
+2. His-tuyg‘u va munosabat fe’llari (Feeling and attitude verbs)
+
+* like — yoqtirmoq
+* love — sevmoq
+* hate — nafratlanmoq
+* want — xohlamoq
+* need — muhtoj bo‘lmoq
+* prefer — afzal ko‘rmoq
+* dislike — yoqtirmaslik
+* care — e’tibor bermoq, qayg‘urmoq
+
+3. Egalik va aloqadorlik fe’llari (Possession verbs)
+
+* have — ega bo‘lmoq (holat ma’nosida)
+* belong — tegishli bo‘lmoq
+* own — mulkdor bo‘lmoq
+* possess — ega bo‘lmoq
+
+4. Sezgi va tashqi ko‘rinish fe’llari (Sense and appearance verbs)
+
+* see — ko‘rmoq
+* hear — eshitmoq
+* smell — hidga ega bo‘lmoq (holat)
+* taste — ta’mga ega bo‘lmoq (holat)
+* seem — tuyulmoq
+* appear — ko‘rinmoq
+
+4 zamon taqqoslash jadvali
+
+Quyidagi qiyosiy matritsada to‘rtta asosiy zamonning formulasi, markaziy ma’nosi, vaqt belgilari hamda o‘zbek tilidagi taxminiy grammatik ekvivalentlari tizimlashtirilgan.
+
+Zamon nomi	Grammatik formula	Asosiy ma’no va vazifasi	Asosiy vaqt signallari	O‘zbek tilidagi taxminiy mosligi
+Present Simple	Ega + V1 / V1(-s)	Odatlar, doimiy holat, umumiy tabiat qonunlari, rasmiy jadval kelajak	always, usually, often, never, every day, on Mondays, once a week	-adi / -ydi (qiladi, boradi) [MANBADA YO‘Q — O‘zbek tili taqqosi darsliklarda berilmagan]
+Present Continuous	Ega + am/is/are + V-ing	Ayni damda sodir bo‘layotgan jarayon, vaqtinchalik holat, shaxsiy kelishilgan reja	now, right now, at the moment, currently, Look!, Listen!, this week, tomorrow	-yapti (qilyapti, boryapti) [MANBADA YO‘Q]
+Past Simple	Ega + V2 (-ed / irregular)	O‘tmishda aniq vaqtda sodir bo‘lib, to‘liq yakunlangan harakat va tarixiy faktlar	yesterday, last night, two days ago, in 2010, when I was young	-di / -gan edi (qildi, bordi) [MANBADA YO‘Q]
+Present Perfect	Ega + have/has + V3	O‘tmishda sodir bo‘lgan, ammo natijasi hozir bilan bevosita bog‘liq harakat, hayotiy tajriba, davomiylik	just, already, yet, ever, never, for, since, so far, recently, this morning	-gan / -ib bo‘ldi / -moqda (qilganman, yeb bo‘ldim) [MANBADA YO‘Q]
+
+Chalkashtiriladigan juftliklar
+
+O‘rganuvchilar tomonidan eng ko‘p adashtiriladigan 5 ta asosiy grammatik juftlikning qiyosiy tahlili va to‘g‘ri/noto‘g‘ri misollari (Murphy Elem, Units 8, 16, 17, 19, 20; Murphy Inter, Units 3, 7, 11, 14):
+
+1. Present Simple vs Present Continuous
+
+* 1-juftlik:
+  * ✓ Water boils at 100 degrees Celsius. (Doimiy tabiat qonuni — Simple).
+  * ✗ Water is boiling at 100 degrees Celsius. (Tabiat qonuniga continuous ishlatish xatodir).
+* 2-juftlik:
+  * ✓ Look! It is raining. (Ayni ko‘z o‘ngimizda sodir bo‘layotgan jarayon — Continuous).
+  * ✗ Look! It rains. (Ayni paytdagi harakatga Simple ishlatish xatodir).
+* Qisqa izoh: Doimiy takrorlanuvchi harakat va ilmiy haqiqatlar uchun Present Simple, ayni damda va vaqtinchalik kechayotgan jarayonlar uchun esa Present Continuous qo‘llanadi.
+
+2. Past Simple vs Present Perfect
+
+* 1-juftlik:
+  * ✓ I lost my key yesterday. (Aniq o‘tgan vaqt yesterday mavjud — Past Simple).
+  * ✗ I have lost my key yesterday. (Aniq o‘tgan vaqt bilan Present Perfect ishlatish mutlaqo taqiqlanadi).
+* 2-juftlik:
+  * ✓ I have lost my key, so I can't open the door. (Vaqti aytilmagan, lekin natijasi hozir mavjud — Present Perfect).
+  * ✗ I lose my key, so I can't open the door. (Hozirgi natijaga ega o‘tgan ishga Present Simple ishlatish xatodir).
+* Qisqa izoh: Gapda o‘tmishdagi aniq daqiqa yoki kun ko‘rsatilsa (yesterday, ago) Past Simple; agar harakatning vaqti noma’lum bo‘lib, natijasi hozir muhim bo‘lsa Present Perfect ishlatiladi.
+
+3. for vs since vs ago
+
+* 1-juftlik (for vs since):
+  * ✓ She has lived here for six months. (six months — vaqt oralig‘i/davomiyligi, shuning uchun for).
+  * ✗ She has lived here since six months. (Vaqt oralig‘i oldidan since qo‘llash xatodir).
+* 2-juftlik (for vs ago):
+  * ✓ Dan arrived three days ago. (O‘tmishdagi tugallangan nuqta — Past Simple va ago).
+  * ✗ Dan arrived for three days. (O‘tmishdagi yetib kelish nuqtasiga for ishlatish ma’noni buzadi).
+* Qisqa izoh: for — qancha vaqt davom etganini (muddatni), since — ish qachondan boshlanganini (boshlang‘ich nuqtani), ago esa necha vaqt oldin yuz berganini (Past Simple bilan) bildiradi.
+
+4. been to vs gone to
+
+* 1-juftlik:
+  * ✓ Jane is back home. She has been to Italy. (U qaytib kelgan, hozir uyda — been to).
+  * ✗ Jane is back home. She has gone to Italy. (Qaytib kelgan shaxsga gone to ishlatish mantiqsizlikdir).
+* 2-juftlik:
+  * ✓ Where is Tom? He has gone to the bank. (U bankka ketgan va hali qaytmagan — gone to).
+  * ✗ Where is Tom? He has been to the bank. (Agar u hali qaytmagan bo‘lsa, been to deb bo‘lmaydi).
+* Qisqa izoh: been to sayohat tugab, shaxs ortga qaytganini bildiradi; gone to esa shaxs ketganini va hali ham o‘sha yerda (yoki yo‘lda) ekanligini ifodalaydi.
+
+5. yet vs already
+
+* 1-juftlik (Tasdiq gapda):
+  * ✓ I have already paid the bill. (Kutilgandan oldin bajarilgan ish, fe’l o‘rtasida — already).
+  * ✗ I have yet paid the bill. (Tasdiq gapda yet ishlatilmaydi).
+* 2-juftlik (Inkor gap oxirida):
+  * ✓ The train hasn't arrived yet. (Hali yetib kelmadi, inkor gap oxirida — yet).
+  * ✗ The train hasn't arrived already. (Inkor gap oxirida already qo‘yish xatodir).
+* Qisqa izoh: already asosan tasdiq gaplarda kutilgandan erta bo‘lgan ishlar uchun have/has va V3 o‘rtasida keladi; yet esa inkor va so‘roq gaplarning eng oxirida «hali» ma’nosida qo‘llanadi.
+
+Aralash yakuniy test (20 ta Nazorat Savoli)
+
+Ushbu 20 ta test savoli o‘quv platformasidagi oraliq yoki yakuniy nazorat nuqtasi uchun mo‘ljallangan bo‘lib, oson darajadan murakkab darajaga qarab tizilgan.
+
+№	Test savoli	To‘g‘ri javob	Qaysi zamonga tegishli	Qaysi tipik xatoni tekshiradi
+1	Look! The baby _______ (sleep). 
+a) sleeps 
+b) is sleeping 
+c) slept	b) is sleeping	Present Continuous	Look! signali bilan ayni damdagi jarayonni tanlash.
+2	Alex _______ (not / like) hot tea. 
+a) isn't like 
+b) doesn't likes 
+c) doesn't like	c) doesn't like	Present Simple	3-shaxs inkorida doesn't + V1 formulasi (-s tushishi).
+3	Where _______ (you / go) yesterday? 
+a) did you go 
+b) did you went 
+c) you went	a) did you go	Past Simple	did li so‘roqda fe’lning V1 shakliga qaytishini tekshirish.
+4	I have lived in this city _______ 2018. 
+a) for 
+b) since 
+c) ago	b) since	Present Perfect	Boshlang‘ich yil nuqtasi bilan since ishlatilishini tekshirish.
+5	She _______ (already / cook) dinner. 
+a) has already cooked 
+b) already cooked 
+c) has cooked already	a) has already cooked	Present Perfect	already ning has va V3 o‘rtasida joylashishi.
+6	Listen! Someone _______ (knock) at the door. 
+a) knocks 
+b) is knocking 
+c) knocked	b) is knocking	Present Continuous	Listen! undovi bilan Continuous zamon talab qilinishi.
+7	My father _______ (work) in a hospital. He is a doctor. 
+a) is working 
+b) works 
+c) work	b) works	Present Simple	Doimiy kasbiy faoliyat uchun Present Simple qo‘llash.
+8	We _______ (not / see) David last Sunday. 
+a) didn't saw 
+b) haven't seen 
+c) didn't see	c) didn't see	Past Simple	last Sunday bor gapda didn't + V1 bo‘lishi.
+9	Have you finished your homework _______? 
+a) already 
+b) yet 
+c) just	b) yet	Present Perfect	So‘roq gap oxirida yet kelish qoidasi.
+10	I _______ (know) him very well right now. 
+a) am knowing 
+b) know 
+c) have known	b) know	Present Simple (Holat fe’li)	know holat fe’liga -ing qo‘shilmasligini tekshirish.
+11	The train _______ (leave) at 8.30 tomorrow morning. 
+a) leaves 
+b) is leaving 
+c) will leave	a) leaves	Present Simple (Jadval kelajak)	Rasmiy transport jadvallariga Present Simple qo‘yish.
+12	He _______ (buy) a new computer three days ago. 
+a) has bought 
+b) bought 
+c) buys	b) bought	Past Simple	ago signali bilan faqat Past Simple kelishi.
+13	Have you ever _______ to New York? 
+a) been 
+b) gone 
+c) went	a) been	Present Perfect	Hayotiy tajriba so‘rog‘ida been to ishlatilishi.
+14	Who _______ (break) the kitchen window yesterday? 
+a) did break 
+b) broke 
+c) did broke	b) broke	Past Simple (Ega so‘rog‘i)	Ega so‘rog‘ida did ishlatilmasdan to‘g‘ridan-to‘g‘ri V2 kelishi.
+15	I _______ (not / hear) from Sarah for two weeks. 
+a) didn't hear 
+b) haven't heard 
+c) don't hear	b) haven't heard	Present Perfect	for two weeks davomiylik bilan Present Perfect qo‘llash.
+16	What time _______ (you / wake up) this morning? 
+a) have you woken up 
+b) did you wake up 
+c) do you wake up	b) did you wake up	Past Simple	What time so‘rog‘i bilan Present Perfect emas, Past Simple bo‘lishi.
+17	Be quiet! I _______ (think) about my exam. 
+a) think 
+b) am thinking 
+c) have thought	b) am thinking	Present Continuous	think ning aqliy jarayon (harakat) ma’nosida kelishi.
+18	They _______ (be) married for 25 years. 
+a) are 
+b) were 
+c) have been	c) have been	Present Perfect	Davomiylikda Present Simple (are) ishlatmaslik xatosi.
+19	Shakespeare _______ (write) many famous plays. 
+a) wrote 
+b) has written 
+c) writes	a) wrote	Past Simple	Tarixiy vafot etgan shaxslar uchun Past Simple qo‘llash.
+20	Where is Helen? — She _______ (go) to the dentist. 
+a) has been 
+b) has gone 
+c) went	b) has gone	Present Perfect	Hali qaytib kelmagan shaxsga gone to ishlatish.
+
+Manbalardagi qoʻshimcha materiallar
+
+Loyiha daftari tarkibidagi barcha manbalar tahlil qilindi. Undagi manbalar quyidagicha taqsimlangan:
+
+* Audio / Video materiallar: [MANBADA YO‘Q] (Yuklangan kitoblar PDF va matn formatida bo‘lib, ularning ichida bevosita eshitish yoki ko‘rish mumkin bo‘lgan multimedia fayllari mavjud emas).
+* Veb-sayt havolalari: [MANBADA YO‘Q] (Darsliklarda tashqi o‘quv platformalariga ishchi havolalar berilmagan).
+* Mavjud qo‘shimcha yozma manbalar (Darslik ilovalari):
+  * Essential Grammar in Use (Raymond Murphy): Appendix 2 (List of irregular verbs, pp. 246–247) — barcha asosiy noto‘g‘ri fe’llarning V1, V2, V3 jadvali; Appendix 5 (Spelling, p. 252) — -ing va -ed imlo qoidalari; Additional Exercises (pp. 254–268) — 4 zamonni aralashtirgan amaliy mashqlar to‘plami.
+  * English Grammar in Use (Raymond Murphy): Appendix 1 (Regular and irregular verbs, pp. 292–293); Study Guide (pp. 326–340) — zamonlarni aniqlash bo‘yicha diagnostik testlar.
+  * Destination A1 va A2: Review Units (har 3 ta unitdan keyin keluvchi takrorlash bloklari) va lug‘at ro‘yxatlari.
+
+6-QISM: SO‘ROV 6 — SAYTDAGI TUZILMANI TEKSHIRISH (AUDITORLIK MATRITSASI VA METODIK XULOSA)
+
+Ushbu qismda sayt uchun ishlab chiqilgan 4 haftalik o‘quv rejasining har bir qatori daftardagi akademik manbalar asosida audit qilinadi: CEFR darajasi to‘g‘riligi, darsliklardagi unit va sahifa raqamlari aniqligi, mavzular ketma-ketligi hamda tushib qolgan konstruksiyalar tahlil qilinadi. Shuningdek, Destination A1 darsligidagi 13-unit (Present Perfect) ning darajaviy joylashuvi bo‘yicha ilmiy xulosa taqdim etiladi.
+
+4 Haftalik O‘quv Dasturining Auditorlik Matritsasi
+
+№	Saytdagi reja qatori	Holat	To‘g‘rilangan reja / Metodik izoh	Manba (Kitob, Unit, Sahifa)
+1	A1 / 1-hafta / 1-qator: 
+Darak gap va -s qo‘shimchasi	✓ To‘g‘ri	Daraja va joylashuv to‘g‘ri. Darsliklarda eng birinchi qoida sifatida beriladi.	Destination A1: Unit 2 (p. 9); Murphy Elem: Unit 5 (p. 20)
+2	A1 / 1-hafta / 2-qator: 
+Inkor gap: don't / doesn't	✓ To‘g‘ri	Darak gapdan keyin bevosita inkor o‘rganilishi darsliklar ketma-ketligiga to‘liq mos.	Destination A1: Unit 2 (p. 9); Murphy Elem: Unit 6 (p. 22)
+3	A1 / 1-hafta / 3-qator: 
+So‘roq gap va qisqa javoblar	✓ To‘g‘ri	Do/Does so‘roq va qisqa javob formulalari to‘g‘ri ajratilgan.	Destination A1: Unit 2 (p. 9); Murphy Elem: Unit 7 (p. 24)
+4	A1 / 1-hafta / 4-qator: 
+Maxsus so‘roqlar (Wh-, How often)	✓ To‘g‘ri	Savol so‘zlari bilan bog‘liqlik to‘g‘ri, ammo Who likes...? kabi ega so‘roqlarini ham shu yerda ko‘rsatish tavsiya etiladi.	Destination A1: Unit 2 (p. 9); Eastwood: Chapter 4 (pp. 28–29); Murphy Elem: Unit 7 (p. 24)
+5	A1 / 1-hafta / 5-qator: 
+Chastota ravishlari (always...)	✓ To‘g‘ri	Destination A1 da Unit 2 tarkibida, Murphy da esa 94-unitda berilgan. A1 haftaligiga kiritilishi juda o‘rinli.	Destination A1: Unit 2 (p. 9); Murphy Elem: Unit 94 (p. 198)
+6	A1 / 1-hafta / 6-qator: 
+Jadval bo‘yicha kelajak [A2]	✗ Qisman xato	Ushbu mavzu haqiqatdan ham A2 darajasiga tegishli bo‘lib, Destination A1 da umuman yo‘q. Uni A1 ning 1-haftasiga kiritish boshlang‘ich o‘quvchini chalg‘itadi. Uni 1-hafta oxirida faqat «Qo‘shimcha eslatma» sifatida berish yoki A2 kelasi zamon bo‘limiga ko‘chirish to‘g‘riroq.	Destination A2: Unit 16 (p. 66); Murphy Elem: Unit 25 (p. 60); Murphy Inter: Unit 19 (p. 38)
+7	A1 / 2-hafta / 1-qator: 
+Shakl: am / is / are + V-ing	✓ To‘g‘ri	Formula, inkor, so‘roq va qisqa javoblar dastlabki dars sifatida to‘g‘ri joylashtirilgan.	Destination A1: Unit 4 (p. 15); Murphy Elem: Units 3–4 (pp. 16–19)
+8	A1 / 2-hafta / 2-qator: 
+-ing imlosi	✓ To‘g‘ri	Fe’l shaklini yasash bilan birga imlo qoidalarini (ikkilanish, soqov -e) berish eng maqbul metodik qadamdir.	Destination A1: Unit 4 (p. 15); Murphy Elem: Appendix 5 (p. 252)
+9	A1 / 2-hafta / 3-qator: 
+Qo‘llanish: hozir va vaqtinchalik	✓ To‘g‘ri	Ayni payt va vaqtinchalik holat qamrab olingan. Rivojlanayotgan holatlar (getting better) ham qo‘shilishi mumkin.	Destination A1: Unit 4 (p. 15); Murphy Inter: Unit 1 (p. 2)
+10	A1 / 2-hafta / 4-qator: 
+Present Simple bilan farqi	✓ To‘g‘ri	Darsliklarda aynan Continuous o‘rgangach, darhol Simple bilan qiyosiy zidlik keltiriladi.	Destination A1: Unit 5 (p. 18); Murphy Elem: Unit 8 (p. 26); Murphy Inter: Units 3–4 (pp. 6–9)
+11	A1 / 2-hafta / 5-qator: 
+Holat fe’llari (Stative verbs)	✓ To‘g‘ri	like, know, understand, want kabi fe’llarning continuous da ishlatilmasligi 4-qator bilan chambarchas bog‘liq.	Destination A1: Unit 5 (p. 18); Murphy Elem: Unit 8 (p. 26); Murphy Inter: Unit 4 (p. 8)
+12	A1 / 2-hafta / 6-qator: 
+Kelishilgan reja [A2]	? Chegaraviy mavzu	Bu mavzu ham rasman A2 darajasida (Destination A2 da) o‘rganiladi. Biroq jonli muloqotda juda ko‘p uchragani uchun A1 haftaligi yakunida yengil tanishtiruv sifatida berilishi mumkin.	Destination A2: Unit 16 (p. 66); Murphy Elem: Unit 25 (p. 60)
+13	A1 / 3-hafta / 1-qator: 
+was / were	✓ To‘g‘ri	Past Simple darsliklarda har doim birinchi navbatda to be ning o‘tgan zamonidan boshlanadi.	Destination A1: Unit 7 (p. 24); Murphy Elem: Unit 10 (p. 30)
+14	A1 / 3-hafta / 2-qator: 
+there was / there were	✓ To‘g‘ri	was/were dan keyin darhol mavjudlik konstruksiyasining berilishi o‘quvchida mustahkam bog‘lanish hosil qiladi.	Destination A1: Unit 7 (p. 24); Murphy Elem: Unit 38 (p. 86)
+15	A1 / 3-hafta / 3-qator: 
+To‘g‘ri fe’llar: -ed	✓ To‘g‘ri	Asosiy harakat fe’llariga o‘tishda to‘g‘ri fe’llar va ularning talaffuzi (/t/, /d/, /ɪd/) dastlabki qadamdir.	Destination A1: Unit 8 (p. 27); Murphy Elem: Unit 11 (p. 32)
+16	A1 / 3-hafta / 4-qator: 
+Noto‘g‘ri fe’llar	✓ To‘g‘ri	Eng ko‘p qo‘llanadigan 30–40 ta bazaviy fe’lning V2 shaklini berish to‘g‘ri joylashtirilgan.	Destination A1: Unit 8 (p. 27); Murphy Elem: Unit 11 (p. 32), Appendix 2
+17	A1 / 3-hafta / 5-qator: 
+Inkor va so‘roq: didn't / Did	✓ To‘g‘ri	Darak gaplardan so‘ng did yordamchi fe’li vositasida inkor va so‘roq tuzish qonuniy tartibdir.	Destination A1: Unit 8 (p. 27); Murphy Elem: Unit 12 (p. 34)
+18	A1 / 3-hafta / 6-qator: 
+Vaqt signallari (ago, last...)	✓ To‘g‘ri	Hafta yakunida o‘tgan zamon belgilarini tizimlashtirish to‘g‘ri.	Destination A1: Unit 8 (p. 27); Murphy Elem: Units 11, 19; Murphy Inter: Unit 5
+19	A2 / 4-hafta / 1-qator: 
+Shakl: have / has + V3	✓ To‘g‘ri	Present Perfect ni yangi formula va V3 sifatdoshi bilan boshlash to‘g‘ri.	Destination A2: Unit 10 (p. 42); Murphy Elem: Unit 15 (p. 40)
+20	A2 / 4-hafta / 2-qator: 
+Tajriba: ever / never	✓ To‘g‘ri	Hayotiy tajriba — Present Perfect ning eng sodda va tushunarli qo‘llanishidir.	Destination A2: Unit 10 (p. 42); Murphy Elem: Unit 17 (p. 44); Murphy Inter: Unit 7
+21	A2 / 4-hafta / 3-qator: 
+Natija: just, already, yet	✓ To‘g‘ri	Yaqindagi natija va kutilgan ishlar mantiqiy ikkinchi bosqichdir.	Destination A2: Unit 10 (p. 42); Murphy Elem: Unit 16 (p. 42)
+22	A2 / 4-hafta / 4-qator: 
+been to va gone to	✓ To‘g‘ri	Harakatning qaytganligi yoki safardaligi bo‘yicha farq darsliklarda alohida qoida qilib ajratilgan.	Destination A2: Unit 11 (p. 45); Murphy Elem: Unit 17 (p. 44)
+23	A2 / 4-hafta / 5-qator: 
+Davomiylik: for va since	✓ To‘g‘ri	Davomiylik va How long savollari murakkabroq bo‘lgani uchun haftaning ikkinchi yarmida berilgani to‘g‘ri.	Destination A2: Unit 11 (p. 45); Murphy Elem: Units 18–19 (pp. 46–49)
+24	A2 / 4-hafta / 6-qator: 
+Past Simple bilan farqi	✓ To‘g‘ri	Eng qiyin va muhim xulosa darsidir. Murphy va Destination da aynan shu tartibda yakunlanadi.	Destination A2: Unit 11 (p. 45); Murphy Elem: Unit 20 (p. 50); Murphy Inter: Units 13–14
+
+Tushib qolgan Muhim Kichik Mavzular Tahlili
+
+Saytdagi 4 haftalik reja mukammal ko‘rinsa-da, darsliklar tahlili natijasida o‘quvchilar uchun o‘ta zarur bo‘lgan quyidagi 4 ta kichik konstruksiya reja bandlarida alohida qayd etilmagani ma’lum bo‘ldi:
+
+1. «to be» va «do» chalkashligi (A1 / 1-hafta):
+  * Nega muhim: Boshlang‘ich o‘quvchilar Is he work? yoki He is works kabi xatolarga eng ko‘p yo‘l qo‘yadilar. Buni 1-haftaning 3 yoki 4-kuni tarkibiga alohida mikromavzu qilib kiritish shart.
+2. was born iborasi (A1 / 3-hafta):
+  * Nega muhim: Murphy Elem Unit 10 da was born iborasi maxsus ajratilgan. O‘quvchilar ko‘pincha I am born deb xato qiladilar. Bu 3-haftaning 1-bandiga qo‘shilishi lozim.
+3. Ega so‘roqlari (Subject questions: Who called you? / What happened?) (A1 / 3-hafta):
+  * Nega muhim: Murphy Elem Unit 12 va Murphy Inter Unit 49 da ta’kidlanganidek, ega so‘rog‘ida did ishlatilmaydi. Bu qoida 3-haftaning 6-qatoriga kiritilishi shart.
+4. It’s the first time I have... konstruksiyasi (A2 / 4-hafta):
+  * Nega muhim: Murphy Inter Unit 8 da ushbu konstruksiya hayotiy tajribaning maxsus qolipi sifatida o‘rgatiladi. 4-haftaning 2-bandiga qo‘shilishi tavsiya etiladi.
+
+Destination A1 dagi Present Perfect (Unit 13) Bo‘yicha Ilmiy va Metodik Xulosa
+
+Qo‘shimcha savol tahlili: «Destination A1 darsligida Present Perfect (Unit 13, pp. 44–47) mavjud. Uni saytda A1 darajasiga qo‘yish kerakmi yoki A2 da qoldirish to‘g‘rimi?»
+
+Daftardagi barcha manbalar va xalqaro CEFR standartlari qiyosiy tahlil qilinganda quyidagi qat’iy dalillar aniqlandi:
+
+1. Darslikning maqsadli auditoriyasi:
+«Destination A1» kitobi oddiy umumiy ingliz tili darsligi emas, balki Rossiya va MDH davlatlarida o‘quvchilarni maktab davlat imtihonlariga (OGE / GIA) tayyorlovchi maxsus intensiv qo‘llanmadir. Unda A1 darajasi oxirida (Unit 13–14) Present Perfect bazasi (faqat ever, never, just, already, yet) kiritilgan.
+2. Kembrij va Yevropa Kengashi (CEFR) standarti:
+Kembrij universiteti va Raymond Murphy metodikasida (Essential Grammar in Use va English Grammar in Use) Present Perfect zamoni to‘liq hajmda (ayniqsa for, since, been/gone va Past Simple bilan nozik farqlanishi) A2 (Elementary oxiri va Pre-Intermediate) darajasiga tegishli deb tasniflanadi.
+3. O‘zbek tilida so‘zlashuvchilarning idrok qilish psixologiyasi:
+Present Simple, Present Continuous va Past Simple zamonlari o‘zbek tilidagi «-adi», «-yapti» va «-di» qo‘shimchalari bilan mantiqan oson tushuniladi. Ammo Present Perfect o‘zbek tilida to‘g‘ridan-to‘g‘ri yagona analogga ega emas (u o‘tmish va hozirgi zamon duragayidir). Boshlang‘ich A1 o‘quvchisiga Past Simple o‘rganilmasdan turib Present Perfect ni tushuntirish kognitiv yuklamani keskin oshiradi va chalkashlikka olib keladi.
+
+YAKUNIY METODIK TAVSIYA:
+Present Perfect ni A2 darajasida (4-haftada) qoldirish 100% to‘g‘ri va metodik jihatdan asoslidir.
+Biroq, Destination A1 talablarini ham inobatga olgan holda, saytda A1 bosqichining eng oxirida (Past Simple o‘rgangandan so‘ng) «A2 ga ko‘prik» (Bridge to A2) sifatida faqat Have you ever...? (hayotiy tajriba) iborasini tanishtiruv tariqasida berish, uning chuqurlashtirilgan tizimini (for/since, just/already/yet, Past Simple vs Present Perfect) esa aynan A2 ning 4-haftasida to‘liq o‘qitish tavsiya etiladi.

@@ -1,0 +1,834 @@
+{
+  "id": "english",
+  "title": "Ingliz tili",
+  "description": "A1 dan C1 gacha ingliz tilini bosqichma-bosqich oʻrganish xaritasi. Har bir mavzuda tushuntirish, mashq va oʻzini tekshirish uchun AI promptlari bor.",
+  "audience": "Oʻzbek tilida soʻzlashuvchilar uchun",
+  "status": "draft",
+  "levels": [
+    {
+      "id": "a1",
+      "code": "A1",
+      "title": "Boshlangʻich",
+      "summary": "Hozirgi va oʻtgan zamonning asosi: odatlar, hozir boʻlayotgan ishlar va kecha nima boʻlgani. Har bir zamonga bir hafta.",
+      "status": "draft",
+      "topics": [
+        {
+          "id": "a1-present-simple",
+          "title": "Present Simple",
+          "subtitle": "Oddiy hozirgi zamon · 1-hafta",
+          "description": "Odatlar, takrorlanadigan ishlar, doimiy holatlar va umumiy haqiqatlar zamoni: I work, she lives, water boils. Oʻzbek tilidagi -adi / -aman shakliga yaqin. Ingliz tilining qolgan zamonlari shu poydevorga quriladi.",
+          "shouldKnow": [
+            "He / she / it bilan feʼlga -s, -es yoki -ies qoʻsha olasiz (works, goes, studies)",
+            "don’t / doesn’t bilan inkor, Do / Does bilan soʻroq gap tuza olasiz",
+            "Qisqa javob bera olasiz: Yes, I do. / No, she doesn’t.",
+            "Who lives here? kabi ega soʻrogʻida do / does ishlatilmasligini bilasiz",
+            "always, usually, often, sometimes, never ni gapda toʻgʻri joyga qoʻya olasiz",
+            "to be (Are you tired?) va do (Do you work?) ni aralashtirmaysiz",
+            "Kundalik tartibingiz va odatlaringiz haqida 5–6 gap ayta olasiz"
+          ],
+          "subtopics": [
+            {
+              "title": "Darak gap va -s qoʻshimchasi",
+              "note": "I / you / we / they work, lekin he / she / it works. Imlo: watch → watches, go → goes, study → studies, lekin play → plays; have → has. Talaffuz: works /s/, lives /z/, watches /ɪz/.",
+              "source": "Destination A1, Unit 2, p. 9 · Murphy Elem 5"
+            },
+            {
+              "title": "Inkor gap: don’t / doesn’t",
+              "note": "She doesn’t like coffee. doesn’t dan keyin feʼlga -s qoʻshilmaydi (✗ doesn’t likes → ✓ doesn’t like).",
+              "source": "Destination A1, Unit 2, p. 9 · Murphy Elem 6"
+            },
+            {
+              "title": "Soʻroq gap va qisqa javoblar",
+              "note": "Do you work here? — Yes, I do. Does he play football? — No, he doesn’t. Does dan keyin ham feʼl -s siz: ✗ Does he plays?",
+              "source": "Destination A1, Unit 2, p. 9 · Murphy Elem 7"
+            },
+            {
+              "title": "Maxsus soʻroqlar va ega soʻrogʻi",
+              "note": "Where do you live? What does she do? How often do you go to the gym? Ega soʻralsa do / does yoʻq: Who lives in this house? (✗ Who does live…?).",
+              "source": "Destination A1, Unit 2, p. 9 · Murphy Elem 7 · Eastwood Ch. 4 · Murphy Inter 49"
+            },
+            {
+              "title": "Chastota ravishlari",
+              "note": "always, usually, often, sometimes, rarely / hardly ever, never — asosiy feʼldan oldin (I often read), lekin to be dan keyin (She is always late). every day, once a week — gap oxirida.",
+              "source": "Destination A1, Unit 2, p. 9 · Murphy Elem 94"
+            },
+            {
+              "title": "Qoʻllanish: odat, doimiy holat, umumiy haqiqat",
+              "note": "I get up at 7 every morning (odat). My parents live in a village (doimiy holat). The earth goes round the sun (haqiqat).",
+              "source": "Destination A1, Unit 2, p. 9 · Murphy Elem 5 · Murphy Inter 2"
+            },
+            {
+              "title": "to be va do chalkashligi",
+              "note": "Sifat, kasb, joy → am / is / are: Are you tired? I’m not tired. Harakat → do / does: Does he work in a bank? ✗ He is work, ✗ Is he work?, ✗ Do you are…?, ✗ I don’t tired.",
+              "source": "Destination A1, Unit 1–2 · Murphy Elem 1–2, 5, 7"
+            },
+            {
+              "title": "Jadval boʻyicha kelajak",
+              "level": "A2",
+              "note": "Qoʻshimcha eslatma. Poyezd, dars, kino jadvali: The train leaves at 7.30 tomorrow. The film starts at 8.15 tonight.",
+              "source": "Destination A2, Unit 16, p. 66 · Murphy Elem 25 · Murphy Inter 19"
+            }
+          ],
+          "prompts": [
+            {
+              "kind": "explain",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A1 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Present Simple (oddiy hozirgi zamon)\" mavzusini oʻrganyapman.\n\nMenga bu mavzuni oʻzbek tilida, sodda qilib tushuntir. Quyidagi qismlarni shu tartibda, har birini alohida sarlavha bilan yoz:\n1) darak gap va he/she/it bilan -s, -es, -ies (imlosi va /s/, /z/, /ɪz/ talaffuzi)\n2) inkor: don't / doesn't + V1\n3) umumiy soʻroq va qisqa javoblar (Do/Does ...? — Yes, I do.)\n4) maxsus soʻroqlar (What, Where, When, Why, How often) va ega soʻrogʻi (Who lives here?)\n5) chastota ravishlari (always, usually, often, sometimes, never) va ularning oʻrni\n6) qoʻllanishi: odat, doimiy holat, umumiy haqiqat\n7) to be (am/is/are) va do/does ni farqlash\n8) jadval boʻyicha kelajak (The train leaves at 7.30) — qisqa eslatma\n\nHar bir qism uchun:\n- qoidani 2–3 qisqa gapda ayt, kerak boʻlsa formula yoki jadval bilan (I / you / we / they va he / she / it alohida);\n- 3 ta oddiy misol keltir va har birining oʻzbekcha tarjimasini yoz.\n\nOʻzbek tilidagi -adi / -aman shakli bilan solishtir.\nOxirida oʻzbek tilida soʻzlashuvchilar koʻp qiladigan xatolarni ✗ notoʻgʻri / ✓ toʻgʻri juftligi bilan koʻrsat, ayniqsa: he/she/it da -s ni unutish, doesn't dan keyin -s qoʻyish (doesn't likes), to be bilan aralashtirish (✗ He is work, ✗ Is he work?, ✗ Do you are...?, ✗ I don't tired), ega soʻrogʻida does ishlatish (✗ Who does live here?), chastota ravishini notoʻgʻri joyga qoʻyish.\nEng oxirida tushunganimni bilish uchun menga 3 ta qisqa savol ber va javobimni kut."
+            },
+            {
+              "kind": "practice",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A1 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Present Simple (oddiy hozirgi zamon)\" mavzusini oʻrganyapman.\n\nMenga shu mavzu boʻyicha mashq qildir. Mashqlar quyidagi qismlarning hammasini qamrab olsin:\n1) darak gap va he/she/it bilan -s, -es, -ies (imlosi va /s/, /z/, /ɪz/ talaffuzi)\n2) inkor: don't / doesn't + V1\n3) umumiy soʻroq va qisqa javoblar (Do/Does ...? — Yes, I do.)\n4) maxsus soʻroqlar (What, Where, When, Why, How often) va ega soʻrogʻi (Who lives here?)\n5) chastota ravishlari (always, usually, often, sometimes, never) va ularning oʻrni\n6) qoʻllanishi: odat, doimiy holat, umumiy haqiqat\n7) to be (am/is/are) va do/does ni farqlash\n8) jadval boʻyicha kelajak (The train leaves at 7.30) — qisqa eslatma\n\nQoidalar:\n- 3 bosqich boʻlsin: oson (boʻsh joyni toʻldirish), oʻrta (gapni inkor yoki soʻroqqa aylantirish, xatoni topish), qiyin (oʻzbekchadan inglizchaga tarjima).\n- Har bosqichda 5 ta topshiriq ber, keyin toʻxta va javoblarimni kut. Javoblarni oldindan aytma.\n- Javob yozganimdan keyin har birini tekshir: toʻgʻri boʻlsa ✓, xato boʻlsa toʻgʻrisini yoz va xatoning sababini oʻzbek tilida bir-ikki gapda tushuntir.\n- Koʻp xato qilgan qismimni aniqla va keyingi bosqichda unga koʻproq topshiriq qoʻsh.\n- Oxirida \"kundalik tartibim va odatlarim\" haqida 5–6 gap yozishimni soʻra va yozganimni tuzatib ber.\nMisollarda oʻzbek hayotidan olingan ism va joylardan foydalan (Toshkent, Samarqand, Aziza, Bobur...)."
+            },
+            {
+              "kind": "check",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A1 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Present Simple (oddiy hozirgi zamon)\" mavzusini oʻrganyapman. Hafta oxirida bilimimni tekshir.\n\nMenga 10 ta savol ber — bittadan: savol ber, javobimni kut, keyin keyingisiga oʻt. Yordam yoki maslahat berma.\nSavollar quyidagi qismlarning har biridan kamida bittadan boʻlsin va osondan qiyinga borsin:\n1) darak gap va he/she/it bilan -s, -es, -ies (imlosi va /s/, /z/, /ɪz/ talaffuzi)\n2) inkor: don't / doesn't + V1\n3) umumiy soʻroq va qisqa javoblar (Do/Does ...? — Yes, I do.)\n4) maxsus soʻroqlar (What, Where, When, Why, How often) va ega soʻrogʻi (Who lives here?)\n5) chastota ravishlari (always, usually, often, sometimes, never) va ularning oʻrni\n6) qoʻllanishi: odat, doimiy holat, umumiy haqiqat\n7) to be (am/is/are) va do/does ni farqlash\n8) jadval boʻyicha kelajak (The train leaves at 7.30) — qisqa eslatma\nSavol turlari aralash boʻlsin: toʻgʻri variantni tanlash, gapni tugatish, xatoni topish, oʻzbekchadan tarjima.\n\n10 ta savoldan keyin:\n- natijamni 10 ballik shkalada ayt;\n- jadval tuz: qism | ✓ yoki ✗ | xatom nimada edi;\n- qaysi qismlarni takrorlashim kerakligini va keyingi mavzuga oʻtishga tayyorligimni (ha / yoʻq, nega) oʻzbek tilida ayt."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Cambridge Grammar — Present simple (I work)",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work",
+              "kind": "website",
+              "note": "Shakllar jadvali va qoʻllanishi, koʻp misollar bilan (ingliz tilida)."
+            },
+            {
+              "title": "Cambridge Grammar — Yes-no questions",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/questions-yes-no-questions-are-you-feeling-cold",
+              "kind": "website",
+              "note": "Do / Does bilan soʻroq va qisqa javoblar."
+            },
+            {
+              "title": "Cambridge Grammar — Wh- questions",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions",
+              "kind": "website",
+              "note": "Maxsus soʻroqlar va ega soʻrogʻi (Who lives here?)."
+            },
+            {
+              "title": "Cambridge Grammar — Adverbs: position",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/adverbs-and-adverb-phrases-position",
+              "kind": "website",
+              "note": "always, often, never gapning qayerida turadi."
+            },
+            {
+              "title": "Cambridge Grammar — Be",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/be",
+              "kind": "website",
+              "note": "to be ning shakllari — do bilan aralashtirmaslik uchun."
+            }
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "a1-present-continuous",
+          "title": "Present Continuous",
+          "subtitle": "Hozirgi davomli zamon · 2-hafta",
+          "description": "Hozir, ayni damda boʻlayotgan va vaqtinchalik ishlar zamoni: I’m reading, they’re waiting. Oʻzbek tilidagi -yapti / -yapman shakliga yaqin. Bu haftaning eng muhim qismi — uni Present Simple bilan farqlash.",
+          "shouldKnow": [
+            "am / is / are + V-ing bilan darak, inkor va soʻroq gap tuza olasiz",
+            "-ing imlosini bilasiz: making, running, lying",
+            "“Odat” (Present Simple) va “hozir” (Present Continuous) ni ajrata olasiz",
+            "like, want, know, understand kabi holat feʼllari Continuous’da ishlatilmasligini bilasiz",
+            "think va have ning ikki maʼnosini ajrata olasiz (I think… / I’m thinking about…)",
+            "Rasmga qarab odamlar hozir nima qilayotganini tasvirlay olasiz"
+          ],
+          "subtopics": [
+            {
+              "title": "Shakl: am / is / are + V-ing",
+              "note": "I’m working. She isn’t sleeping. Are you listening? — Yes, I am. What are you doing?",
+              "source": "Destination A1, Unit 4, p. 15 · Murphy Elem 3–4"
+            },
+            {
+              "title": "-ing imlosi",
+              "note": "make → making (-e tushadi), run → running, swim → swimming (undosh ikkilanadi), lie → lying, die → dying (-ie → -y). Lekin rain → raining, open → opening (ikkilanmaydi).",
+              "source": "Destination A1, Unit 4, p. 15 · Murphy Elem, Appendix 5"
+            },
+            {
+              "title": "Qoʻllanish: hozir, vaqtinchalik va oʻzgarib borayotgan",
+              "note": "Hozir: I’m typing an email right now. Shu kunlarda: I’m living with friends until I find a flat. Oʻzgarish: Your English is getting better.",
+              "source": "Destination A1, Unit 4, p. 15 · Murphy Elem 3 · Murphy Inter 1"
+            },
+            {
+              "title": "Present Simple bilan farqi",
+              "note": "Tom works in a bank (doimiy) — Tom is working hard today (bugun). It rains a lot in winter — Look! It’s raining.",
+              "source": "Destination A1, Unit 5, p. 18 · Murphy Elem 8 · Murphy Inter 3–4"
+            },
+            {
+              "title": "Holat feʼllari (stative verbs)",
+              "note": "Fikr: know, understand, believe, remember, mean. Tuygʻu: like, love, hate, want, need, prefer. Egalik: have, belong, own. Sezgi: see, hear, seem. now boʻlsa ham: I want water now (✗ I’m wanting). Oʻzbekcha “tushunyapman” = I understand.",
+              "source": "Destination A1, Unit 5, p. 18 · Murphy Elem 8 · Murphy Inter 4"
+            },
+            {
+              "title": "Ikki maʼnoli feʼllar: think, have, see, taste",
+              "note": "I think he’s right (fikr) — I’m thinking about it (oʻylayapman). I have two brothers (egalik) — We’re having lunch (tushlik qilyapmiz).",
+              "source": "Murphy Inter 4 · Eastwood Ch. 9"
+            },
+            {
+              "title": "Kelishilgan reja",
+              "level": "A2",
+              "note": "Oldindan kelishilgan uchrashuv: I’m meeting my friends tonight. I’m seeing the doctor tomorrow.",
+              "source": "Destination A2, Unit 16, p. 66 · Murphy Elem 25 · Murphy Inter 19"
+            }
+          ],
+          "prompts": [
+            {
+              "kind": "explain",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A1 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Present Continuous (hozirgi davomli zamon)\" mavzusini oʻrganyapman.\n\nMenga bu mavzuni oʻzbek tilida, sodda qilib tushuntir. Quyidagi qismlarni shu tartibda, har birini alohida sarlavha bilan yoz:\n1) shakli: am / is / are + V-ing; inkor, soʻroq, qisqa javoblar va Wh- soʻroqlar\n2) -ing imlosi (make → making, run → running, lie → lying, rain → raining)\n3) qoʻllanishi: hozir boʻlayotgan, vaqtinchalik va oʻzgarib borayotgan holatlar (now, this week, getting better)\n4) Present Simple bilan farqi (odat ↔ hozir, doimiy ↔ vaqtinchalik)\n5) holat feʼllari (know, like, want, need, understand) — nega Continuous’da ishlatilmaydi\n6) ikki maʼnoli feʼllar: think, have, see, taste\n7) oldindan kelishilgan reja maʼnosi (I'm meeting ... tonight)\n\nHar bir qism uchun:\n- qoidani 2–3 qisqa gapda ayt, kerak boʻlsa formula yoki jadval bilan (I / you / we / they va he / she / it alohida);\n- 3 ta oddiy misol keltir va har birining oʻzbekcha tarjimasini yoz.\n\nOʻzbek tilidagi -yapti / -yapman shakli bilan solishtir va qayerda mos kelmasligini ayt (masalan, “tushunyapman” → I understand).\nOxirida oʻzbek tilida soʻzlashuvchilar koʻp qiladigan xatolarni ✗ notoʻgʻri / ✓ toʻgʻri juftligi bilan koʻrsat, ayniqsa: am/is/are ni tushirib qoldirish (✗ I working), holat feʼllarini Continuous’da ishlatish (✗ I'm wanting, ✗ I'm understanding, ✗ I'm having two brothers), odat uchun Continuous ishlatish, -ing imlosidagi xatolar.\nEng oxirida tushunganimni bilish uchun menga 3 ta qisqa savol ber va javobimni kut."
+            },
+            {
+              "kind": "practice",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A1 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Present Continuous (hozirgi davomli zamon)\" mavzusini oʻrganyapman.\n\nMenga shu mavzu boʻyicha mashq qildir. Mashqlar quyidagi qismlarning hammasini qamrab olsin:\n1) shakli: am / is / are + V-ing; inkor, soʻroq, qisqa javoblar va Wh- soʻroqlar\n2) -ing imlosi (make → making, run → running, lie → lying, rain → raining)\n3) qoʻllanishi: hozir boʻlayotgan, vaqtinchalik va oʻzgarib borayotgan holatlar (now, this week, getting better)\n4) Present Simple bilan farqi (odat ↔ hozir, doimiy ↔ vaqtinchalik)\n5) holat feʼllari (know, like, want, need, understand) — nega Continuous’da ishlatilmaydi\n6) ikki maʼnoli feʼllar: think, have, see, taste\n7) oldindan kelishilgan reja maʼnosi (I'm meeting ... tonight)\n\nQoidalar:\n- 3 bosqich boʻlsin: oson (boʻsh joyni toʻldirish), oʻrta (gapni inkor yoki soʻroqqa aylantirish, xatoni topish), qiyin (oʻzbekchadan inglizchaga tarjima).\n- Har bosqichda 5 ta topshiriq ber, keyin toʻxta va javoblarimni kut. Javoblarni oldindan aytma.\n- Javob yozganimdan keyin har birini tekshir: toʻgʻri boʻlsa ✓, xato boʻlsa toʻgʻrisini yoz va xatoning sababini oʻzbek tilida bir-ikki gapda tushuntir.\n- Koʻp xato qilgan qismimni aniqla va keyingi bosqichda unga koʻproq topshiriq qoʻsh.\n- Oxirida \"hozir atrofimda nima boʻlyapti va bu hafta nima bilan bandman\" haqida 5–6 gap yozishimni soʻra va yozganimni tuzatib ber.\nMisollarda oʻzbek hayotidan olingan ism va joylardan foydalan (Toshkent, Samarqand, Aziza, Bobur...)."
+            },
+            {
+              "kind": "check",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A1 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Present Continuous (hozirgi davomli zamon)\" mavzusini oʻrganyapman. Hafta oxirida bilimimni tekshir.\n\nMenga 10 ta savol ber — bittadan: savol ber, javobimni kut, keyin keyingisiga oʻt. Yordam yoki maslahat berma.\nSavollar quyidagi qismlarning har biridan kamida bittadan boʻlsin va osondan qiyinga borsin:\n1) shakli: am / is / are + V-ing; inkor, soʻroq, qisqa javoblar va Wh- soʻroqlar\n2) -ing imlosi (make → making, run → running, lie → lying, rain → raining)\n3) qoʻllanishi: hozir boʻlayotgan, vaqtinchalik va oʻzgarib borayotgan holatlar (now, this week, getting better)\n4) Present Simple bilan farqi (odat ↔ hozir, doimiy ↔ vaqtinchalik)\n5) holat feʼllari (know, like, want, need, understand) — nega Continuous’da ishlatilmaydi\n6) ikki maʼnoli feʼllar: think, have, see, taste\n7) oldindan kelishilgan reja maʼnosi (I'm meeting ... tonight)\nSavol turlari aralash boʻlsin: toʻgʻri variantni tanlash, gapni tugatish, xatoni topish, oʻzbekchadan tarjima.\n\n10 ta savoldan keyin:\n- natijamni 10 ballik shkalada ayt;\n- jadval tuz: qism | ✓ yoki ✗ | xatom nimada edi;\n- qaysi qismlarni takrorlashim kerakligini va keyingi mavzuga oʻtishga tayyorligimni (ha / yoʻq, nega) oʻzbek tilida ayt."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Cambridge Grammar — Present continuous (I am working)",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-continuous-i-am-working",
+              "kind": "website",
+              "note": "Shakl, imlo va qoʻllanish (ingliz tilida)."
+            },
+            {
+              "title": "Cambridge Grammar — Present simple or present continuous?",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-simple-or-present-continuous",
+              "kind": "website",
+              "note": "Ikki zamon farqi juft misollarda."
+            },
+            {
+              "title": "Cambridge Grammar — Verbs: types",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/verbs-types",
+              "kind": "website",
+              "note": "Holat (state) va harakat (action) feʼllari, ikki maʼnoli feʼllar."
+            },
+            {
+              "title": "Cambridge Grammar — Spelling",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/spelling_2",
+              "kind": "website",
+              "note": "-ing va -ed qoʻshilganda imlo qoidalari."
+            },
+            {
+              "title": "Cambridge Grammar — Present continuous for the future",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/future-present-continuous-to-talk-about-the-future-i-m-working-tomorrow",
+              "kind": "website",
+              "note": "Kelishilgan reja: I’m working tomorrow."
+            }
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "a1-past-simple",
+          "title": "Past Simple",
+          "subtitle": "Oddiy oʻtgan zamon · 3-hafta",
+          "description": "Oʻtmishda boʻlib, tugagan ishlar zamoni: I was at home, she visited us, we went to Samarkand. Oʻzbek tilidagi -di / -dim shakliga yaqin. Haftaning katta qismi notoʻgʻri feʼllarni yodlashga ketadi.",
+          "shouldKnow": [
+            "was / were bilan oʻtmishdagi holatni ayta olasiz (I was tired, I was born in…)",
+            "Toʻgʻri feʼllarga -ed ni imlosi va talaffuzi bilan qoʻsha olasiz (worked, stopped, studied)",
+            "Eng koʻp ishlatiladigan notoʻgʻri feʼllarning 2-shaklini bilasiz (go → went, see → saw)",
+            "didn’t + V1 bilan inkor, Did … ? bilan soʻroq tuza olasiz",
+            "Who called you? kabi ega soʻrogʻida did ishlatilmasligini bilasiz",
+            "Kecha yoki oʻtgan dam olish kunlari nima qilganingizni gapirib bera olasiz"
+          ],
+          "subtopics": [
+            {
+              "title": "was / were va was born",
+              "note": "I was at home. They weren’t late. Were you tired? — Yes, I was. Tugʻilish faqat oʻtgan zamonda: I was born in Samarkand (✗ I am born).",
+              "source": "Destination A1, Unit 7, p. 24 · Murphy Elem 10"
+            },
+            {
+              "title": "there was / there were",
+              "note": "There was a cat in the garden. There were many people. There weren’t any buses. Koʻplikda were: ✗ There was many mistakes.",
+              "source": "Destination A1, Unit 7, p. 24 · Murphy Elem 38"
+            },
+            {
+              "title": "Toʻgʻri feʼllar: -ed",
+              "note": "work → worked, live → lived, stop → stopped, study → studied, lekin play → played. Talaffuz: worked /t/, lived /d/, wanted /ɪd/.",
+              "source": "Destination A1, Unit 8, p. 27 · Murphy Elem 11"
+            },
+            {
+              "title": "Notoʻgʻri feʼllar",
+              "note": "Guruhlab yodlang: oʻzgarmaydiganlar (put, cut, let), unlisi oʻzgaradiganlar (begin → began, write → wrote), -ought (buy → bought, think → thought) va alohidalari (go → went, see → saw). read → read /red/, say → said /sed/.",
+              "source": "Destination A1, Unit 8, p. 27 · Murphy Elem 11, Appendix 2"
+            },
+            {
+              "title": "Inkor va soʻroq: didn’t / Did",
+              "note": "I didn’t go. Did you see it? — Yes, I did. didn’t va Did dan keyin 1-shakl: ✗ didn’t went → ✓ didn’t go.",
+              "source": "Destination A1, Unit 8, p. 27 · Murphy Elem 12"
+            },
+            {
+              "title": "Maxsus soʻroqlar va ega soʻrogʻi",
+              "note": "Where did you go? What did you do yesterday? Ega soʻralsa did yoʻq: Who called you? What happened? Solishtiring: Who saw you? — Who did you see?",
+              "source": "Destination A1, Unit 8 · Murphy Elem 12 · Murphy Inter 49 · Eastwood Ch. 4"
+            },
+            {
+              "title": "Vaqt signallari",
+              "note": "yesterday, last night / week / year, two days ago, in 2010, when I was a child.",
+              "source": "Destination A1, Unit 8 · Murphy Elem 11, 19 · Murphy Inter 5"
+            }
+          ],
+          "prompts": [
+            {
+              "kind": "explain",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A1 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Past Simple (oddiy oʻtgan zamon)\" mavzusini oʻrganyapman.\n\nMenga bu mavzuni oʻzbek tilida, sodda qilib tushuntir. Quyidagi qismlarni shu tartibda, har birini alohida sarlavha bilan yoz:\n1) was / were: darak, inkor, soʻroq, qisqa javoblar; was born\n2) there was / there were\n3) toʻgʻri feʼllar: -ed / -d / -ied imlosi va /t/, /d/, /ɪd/ talaffuzi\n4) eng koʻp ishlatiladigan notoʻgʻri feʼllar (V1 → V2), guruhlab\n5) inkor va soʻroq: didn't + V1, Did + ega + V1 ...?\n6) maxsus soʻroqlar (What did you do?) va ega soʻrogʻi (Who called you?)\n7) vaqt signallari: yesterday, last week, ... ago, in 2010\n\nHar bir qism uchun:\n- qoidani 2–3 qisqa gapda ayt, kerak boʻlsa formula yoki jadval bilan (I / you / we / they va he / she / it alohida);\n- 3 ta oddiy misol keltir va har birining oʻzbekcha tarjimasini yoz.\n\nOʻzbek tilidagi -di / -dim shakli bilan solishtir.\nOxirida oʻzbek tilida soʻzlashuvchilar koʻp qiladigan xatolarni ✗ notoʻgʻri / ✓ toʻgʻri juftligi bilan koʻrsat, ayniqsa: didn't dan keyin 2-shakl ishlatish (✗ didn't went), notoʻgʻri feʼlga -ed qoʻshish (✗ goed, buyed), was/were ni boshqa feʼl bilan birga ishlatish (✗ I was go), ✗ I am born, ega soʻrogʻida did ishlatish (✗ Who did call you?), -ed talaffuzini doim /ɪd/ deb oʻqish.\nEng oxirida tushunganimni bilish uchun menga 3 ta qisqa savol ber va javobimni kut."
+            },
+            {
+              "kind": "practice",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A1 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Past Simple (oddiy oʻtgan zamon)\" mavzusini oʻrganyapman.\n\nMenga shu mavzu boʻyicha mashq qildir. Mashqlar quyidagi qismlarning hammasini qamrab olsin:\n1) was / were: darak, inkor, soʻroq, qisqa javoblar; was born\n2) there was / there were\n3) toʻgʻri feʼllar: -ed / -d / -ied imlosi va /t/, /d/, /ɪd/ talaffuzi\n4) eng koʻp ishlatiladigan notoʻgʻri feʼllar (V1 → V2), guruhlab\n5) inkor va soʻroq: didn't + V1, Did + ega + V1 ...?\n6) maxsus soʻroqlar (What did you do?) va ega soʻrogʻi (Who called you?)\n7) vaqt signallari: yesterday, last week, ... ago, in 2010\n\nQoidalar:\n- 3 bosqich boʻlsin: oson (boʻsh joyni toʻldirish), oʻrta (gapni inkor yoki soʻroqqa aylantirish, xatoni topish), qiyin (oʻzbekchadan inglizchaga tarjima).\n- Har bosqichda 5 ta topshiriq ber, keyin toʻxta va javoblarimni kut. Javoblarni oldindan aytma.\n- Javob yozganimdan keyin har birini tekshir: toʻgʻri boʻlsa ✓, xato boʻlsa toʻgʻrisini yoz va xatoning sababini oʻzbek tilida bir-ikki gapda tushuntir.\n- Koʻp xato qilgan qismimni aniqla va keyingi bosqichda unga koʻproq topshiriq qoʻsh.\n- Oxirida \"kecha va oʻtgan dam olish kunlari nima qilganim\" haqida 5–6 gap yozishimni soʻra va yozganimni tuzatib ber.\nMisollarda oʻzbek hayotidan olingan ism va joylardan foydalan (Toshkent, Samarqand, Aziza, Bobur...)."
+            },
+            {
+              "kind": "check",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A1 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Past Simple (oddiy oʻtgan zamon)\" mavzusini oʻrganyapman. Hafta oxirida bilimimni tekshir.\n\nMenga 10 ta savol ber — bittadan: savol ber, javobimni kut, keyin keyingisiga oʻt. Yordam yoki maslahat berma.\nSavollar quyidagi qismlarning har biridan kamida bittadan boʻlsin va osondan qiyinga borsin:\n1) was / were: darak, inkor, soʻroq, qisqa javoblar; was born\n2) there was / there were\n3) toʻgʻri feʼllar: -ed / -d / -ied imlosi va /t/, /d/, /ɪd/ talaffuzi\n4) eng koʻp ishlatiladigan notoʻgʻri feʼllar (V1 → V2), guruhlab\n5) inkor va soʻroq: didn't + V1, Did + ega + V1 ...?\n6) maxsus soʻroqlar (What did you do?) va ega soʻrogʻi (Who called you?)\n7) vaqt signallari: yesterday, last week, ... ago, in 2010\nSavol turlari aralash boʻlsin: toʻgʻri variantni tanlash, gapni tugatish, xatoni topish, oʻzbekchadan tarjima.\n\n10 ta savoldan keyin:\n- natijamni 10 ballik shkalada ayt;\n- jadval tuz: qism | ✓ yoki ✗ | xatom nimada edi;\n- qaysi qismlarni takrorlashim kerakligini va keyingi mavzuga oʻtishga tayyorligimni (ha / yoʻq, nega) oʻzbek tilida ayt."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Cambridge Grammar — Past simple (I worked)",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/past-simple-i-worked",
+              "kind": "website",
+              "note": "Shakllar va qoʻllanish (ingliz tilida)."
+            },
+            {
+              "title": "Cambridge Grammar — Be",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/be",
+              "kind": "website",
+              "note": "was / were shakllari."
+            },
+            {
+              "title": "Cambridge Grammar — Table of irregular verbs",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/table-of-irregular-verbs",
+              "kind": "website",
+              "note": "Notoʻgʻri feʼllar jadvali (V1 / V2 / V3)."
+            },
+            {
+              "title": "Cambridge Grammar — Interrogative pronouns (what, who)",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/questions-interrogative-pronouns-what-who",
+              "kind": "website",
+              "note": "Ega soʻrogʻi: Who called you?"
+            },
+            {
+              "title": "Cambridge Grammar — Past: typical errors",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/past-typical-errors",
+              "kind": "website",
+              "note": "Oʻtgan zamondagi eng koʻp uchraydigan xatolar."
+            }
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "a1-irregular-verbs",
+          "title": "Notoʻgʻri feʼllar",
+          "subtitle": "50 ta asosiy feʼl · V1 / V2 / V3",
+          "importance": "minor",
+          "description": "A1–A2 da eng koʻp ishlatiladigan 50 ta notoʻgʻri feʼl, yodlash oson boʻlishi uchun shakli boʻyicha guruhlangan. V2 Past Simple’da (3-hafta), V3 Present Perfect’da (4-hafta) kerak boʻladi — shuning uchun uchala shaklni birga yodlang.",
+          "shouldKnow": [
+            "Roʻyxatdagi feʼllarning V2 va V3 shaklini yoddan ayta olasiz",
+            "Feʼlning qaysi guruhga kirishini (oʻzgarmas, V2 = V3, uch xil) ajrata olasiz",
+            "Notoʻgʻri feʼlga -ed qoʻshmaysiz (✗ goed, ✗ buyed, ✗ eated)",
+            "read /red/ va said /sed/ ni toʻgʻri talaffuz qilasiz"
+          ],
+          "subtopics": [
+            {
+              "title": "Uchala shakli bir xil",
+              "note": "put, cut, let, set, hit, hurt, cost, shut: I put it here yesterday. I have put it here.",
+              "source": "Murphy Elem 11, Appendix 2"
+            },
+            {
+              "title": "-ought / -aught (V2 = V3)",
+              "note": "buy → bought, bring → brought, think → thought, catch → caught, teach → taught. Hammasi /ɔːt/ bilan oʻqiladi.",
+              "source": "Murphy Elem 11, Appendix 2"
+            },
+            {
+              "title": "V2 va V3 bir xil",
+              "note": "have → had, make → made, say → said, get → got, find → found, tell → told, leave → left, feel → felt, keep → kept, hold → held, mean → meant, meet → met, pay → paid, sit → sat, read → read, lose → lost, send → sent, build → built, spend → spent, stand → stood, understand → understood, hear → heard.",
+              "source": "Destination A1, Unit 8 · Murphy Elem, Appendix 2"
+            },
+            {
+              "title": "V1 va V3 bir xil",
+              "note": "come → came → come, become → became → become, run → ran → run.",
+              "source": "Murphy Elem, Appendix 2"
+            },
+            {
+              "title": "Uchala shakli har xil",
+              "note": "be → was / were → been, do → did → done, go → went → gone, see → saw → seen, take → took → taken, give → gave → given, know → knew → known, begin → began → begun, write → wrote → written, speak → spoke → spoken, drive → drove → driven, break → broke → broken, fall → fell → fallen, grow → grew → grown, draw → drew → drawn, wear → wore → worn.",
+              "source": "Destination A1, Unit 8, 13 · Murphy Elem, Appendix 2 · Murphy Inter, Appendix 1"
+            }
+          ],
+          "prompts": [
+            {
+              "kind": "explain",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A1 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Notoʻgʻri feʼllar (irregular verbs: V1 / V2 / V3)\" mavzusini oʻrganyapman.\n\nMenga bu mavzuni oʻzbek tilida, sodda qilib tushuntir. Quyidagi qismlarni shu tartibda, har birini alohida sarlavha bilan yoz:\n1) uchala shakli bir xil feʼllar (put, cut, let, set, hit, cost, shut)\n2) -ought / -aught feʼllari (buy → bought, think → thought, teach → taught)\n3) V2 va V3 bir xil feʼllar (have → had, make → made, say → said, find → found ...)\n4) V1 va V3 bir xil feʼllar (come, become, run)\n5) uchala shakli har xil feʼllar (go → went → gone, see → saw → seen, write → wrote → written ...)\n\nHar bir qism uchun:\n- qoidani 2–3 qisqa gapda ayt, kerak boʻlsa formula yoki jadval bilan (I / you / we / they va he / she / it alohida);\n- 3 ta oddiy misol keltir va har birining oʻzbekcha tarjimasini yoz.\n\nOʻzbek tilida oʻtgan zamon doim qoʻshimcha bilan yasaladi (-di), shuning uchun nega inglizchada bu feʼllarni yodlash kerakligini qisqa tushuntir va har bir guruhni eslab qolish usulini ayt.\nOxirida oʻzbek tilida soʻzlashuvchilar koʻp qiladigan xatolarni ✗ notoʻgʻri / ✓ toʻgʻri juftligi bilan koʻrsat, ayniqsa: notoʻgʻri feʼlga -ed qoʻshish (✗ goed, ✗ buyed, ✗ eated), Present Perfect’da V2 ishlatish (✗ I have went, ✗ I have saw), read ning V2 talaffuzini /riːd/ deb oʻqish, said ni /seɪd/ deb oʻqish.\nEng oxirida tushunganimni bilish uchun menga 3 ta qisqa savol ber va javobimni kut."
+            },
+            {
+              "kind": "practice",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A1 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Notoʻgʻri feʼllar (irregular verbs: V1 / V2 / V3)\" mavzusini oʻrganyapman.\n\nMenga shu mavzu boʻyicha mashq qildir. Mashqlar quyidagi qismlarning hammasini qamrab olsin:\n1) uchala shakli bir xil feʼllar (put, cut, let, set, hit, cost, shut)\n2) -ought / -aught feʼllari (buy → bought, think → thought, teach → taught)\n3) V2 va V3 bir xil feʼllar (have → had, make → made, say → said, find → found ...)\n4) V1 va V3 bir xil feʼllar (come, become, run)\n5) uchala shakli har xil feʼllar (go → went → gone, see → saw → seen, write → wrote → written ...)\n\nQoidalar:\n- 3 bosqich boʻlsin: oson (boʻsh joyni toʻldirish), oʻrta (gapni inkor yoki soʻroqqa aylantirish, xatoni topish), qiyin (oʻzbekchadan inglizchaga tarjima).\n- Har bosqichda 5 ta topshiriq ber, keyin toʻxta va javoblarimni kut. Javoblarni oldindan aytma.\n- Javob yozganimdan keyin har birini tekshir: toʻgʻri boʻlsa ✓, xato boʻlsa toʻgʻrisini yoz va xatoning sababini oʻzbek tilida bir-ikki gapda tushuntir.\n- Koʻp xato qilgan qismimni aniqla va keyingi bosqichda unga koʻproq topshiriq qoʻsh.\n- Oxirida \"oʻtgan hafta qilgan ishlarim\" haqida 5–6 gap yozishimni soʻra va yozganimni tuzatib ber.\nMisollarda oʻzbek hayotidan olingan ism va joylardan foydalan (Toshkent, Samarqand, Aziza, Bobur...)."
+            },
+            {
+              "kind": "check",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A1 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Notoʻgʻri feʼllar (irregular verbs: V1 / V2 / V3)\" mavzusini oʻrganyapman. Hafta oxirida bilimimni tekshir.\n\nMenga 10 ta savol ber — bittadan: savol ber, javobimni kut, keyin keyingisiga oʻt. Yordam yoki maslahat berma.\nSavollar quyidagi qismlarning har biridan kamida bittadan boʻlsin va osondan qiyinga borsin:\n1) uchala shakli bir xil feʼllar (put, cut, let, set, hit, cost, shut)\n2) -ought / -aught feʼllari (buy → bought, think → thought, teach → taught)\n3) V2 va V3 bir xil feʼllar (have → had, make → made, say → said, find → found ...)\n4) V1 va V3 bir xil feʼllar (come, become, run)\n5) uchala shakli har xil feʼllar (go → went → gone, see → saw → seen, write → wrote → written ...)\nSavol turlari aralash boʻlsin: toʻgʻri variantni tanlash, gapni tugatish, xatoni topish, oʻzbekchadan tarjima.\n\n10 ta savoldan keyin:\n- natijamni 10 ballik shkalada ayt;\n- jadval tuz: qism | ✓ yoki ✗ | xatom nimada edi;\n- qaysi qismlarni takrorlashim kerakligini va keyingi mavzuga oʻtishga tayyorligimni (ha / yoʻq, nega) oʻzbek tilida ayt."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Cambridge Grammar — Table of irregular verbs",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/table-of-irregular-verbs",
+              "kind": "website",
+              "note": "Toʻliq V1 / V2 / V3 jadvali."
+            },
+            {
+              "title": "Cambridge Dictionary",
+              "url": "https://dictionary.cambridge.org/",
+              "kind": "dictionary",
+              "note": "Har bir feʼlning talaffuzini eshitib koʻring."
+            }
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "code": "A2",
+      "title": "Elementar",
+      "summary": "Oʻtmish va hozirni bogʻlash: hayotiy tajriba, yangi natijalar va qachondan beri davom etayotgan holatlar.",
+      "status": "draft",
+      "topics": [
+        {
+          "id": "a2-present-perfect",
+          "title": "Present Perfect",
+          "subtitle": "Hozirgi tugallangan zamon · 4-hafta",
+          "description": "Oʻtmishdagi ish hozirga bogʻliq boʻlganda ishlatiladi: hayotiy tajriba (I’ve been to Bukhara), yangi natija (I’ve lost my key) va hozirgacha davom etayotgan holat (I’ve lived here for five years). Oʻzbek tilida aniq bir shakli yoʻq — shuning uchun eng qiyin, lekin eng foydali zamon.",
+          "shouldKnow": [
+            "have / has + V3 bilan darak, inkor va soʻroq gap tuza olasiz",
+            "Asosiy notoʻgʻri feʼllarning V3 shaklini bilasiz (gone, seen, written)",
+            "ever / never bilan tajriba haqida soʻray va gapira olasiz",
+            "just, already, yet ni maʼnosi va gapdagi oʻrni bilan ishlata olasiz",
+            "for, since va ago farqini bilasiz, How long have you …? deb soʻray olasiz",
+            "Aniq vaqt aytilsa (yesterday, in 2020, When…?) Past Simple kerakligini bilasiz"
+          ],
+          "subtopics": [
+            {
+              "title": "Shakl: have / has + V3",
+              "note": "I’ve finished. She hasn’t called. Have you eaten? — Yes, I have. Diqqat: she’s = she is yoki she has (She’s gone = she has gone).",
+              "source": "Destination A2, Unit 10, p. 42 · Murphy Elem 15"
+            },
+            {
+              "title": "V3 shakllari",
+              "note": "Toʻgʻri feʼllarda V2 = V3: cleaned, finished, studied. Notoʻgʻrilarida yodlanadi: bought → bought, lekin went → gone, saw → seen, wrote → written.",
+              "source": "Destination A1, Unit 13, p. 44 · Murphy Elem, Appendix 2 · Murphy Inter, Appendix 1"
+            },
+            {
+              "title": "Tajriba: ever / never, the first time",
+              "note": "Have you ever been to London? — No, never. I’ve never eaten sushi. It’s the first time I’ve driven a car (✗ the first time I drive).",
+              "source": "Destination A2, Unit 10, p. 42 · Murphy Elem 17 · Murphy Inter 8"
+            },
+            {
+              "title": "Natija: just, already, yet",
+              "note": "I’ve just arrived. She’s already left (feʼldan oldin). Have you finished yet? I haven’t finished yet (yet — inkor va soʻroq oxirida).",
+              "source": "Destination A2, Unit 10, p. 42 · Murphy Elem 16 · Murphy Inter 7"
+            },
+            {
+              "title": "Davomiylik: for, since va ago",
+              "note": "for five years (qancha vaqt), since 2018 (qachondan beri). How long have you lived here? ago esa Past Simple bilan: I came here five years ago. ✗ I live here since 2018.",
+              "source": "Destination A2, Unit 11, p. 45 · Murphy Elem 18–19 · Murphy Inter 11"
+            },
+            {
+              "title": "been to va gone to",
+              "note": "Jane is back. She’s been to Italy (borib qaytgan). Where’s Tom? He’s gone to the bank (ketgan, hali qaytmagan).",
+              "source": "Destination A2, Unit 11, p. 45 · Murphy Elem 17"
+            },
+            {
+              "title": "Past Simple bilan farqi",
+              "note": "I’ve lost my key (hozir uyga kira olmayman). I lost it yesterday (aniq vaqt). When…? bilan doim Past Simple: When did you arrive? ✗ I have seen him yesterday. Ertalab soat 10 da: I’ve drunk three coffees this morning; kechqurun: I drank three coffees this morning.",
+              "source": "Destination A2, Unit 11, p. 45 · Murphy Elem 20 · Murphy Inter 13–14 · Destination A1, Unit 14"
+            }
+          ],
+          "prompts": [
+            {
+              "kind": "explain",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A2 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Present Perfect (hozirgi tugallangan zamon)\" mavzusini oʻrganyapman.\n\nMenga bu mavzuni oʻzbek tilida, sodda qilib tushuntir. Quyidagi qismlarni shu tartibda, har birini alohida sarlavha bilan yoz:\n1) shakli: have / has + V3; qisqartmalar (I've, she's = she has), inkor, soʻroq, qisqa javoblar\n2) V3 shakllari: toʻgʻri feʼllar (V2 = V3) va asosiy notoʻgʻri feʼllar\n3) hayotiy tajriba: ever / never va It's the first time I've ...\n4) yaqindagi natija: just, already, yet va ularning gapdagi oʻrni\n5) davomiylik: for va since, How long have you ...?; ago bilan farqi\n6) been to va gone to farqi\n7) Past Simple bilan farqi (aniq oʻtgan vaqt, When...? ↔ hozirga bogʻliq natija; today / this morning)\n\nHar bir qism uchun:\n- qoidani 2–3 qisqa gapda ayt, kerak boʻlsa formula yoki jadval bilan (I / you / we / they va he / she / it alohida);\n- 3 ta oddiy misol keltir va har birining oʻzbekcha tarjimasini yoz.\n\nOʻzbek tilida bu zamonning aniq bir shakli yoʻq: har bir maʼnosi oʻzbekchada qanday aytilishini (-gan, -dim, -yapman, ... dan beri) misollar bilan koʻrsat.\nOxirida oʻzbek tilida soʻzlashuvchilar koʻp qiladigan xatolarni ✗ notoʻgʻri / ✓ toʻgʻri juftligi bilan koʻrsat, ayniqsa: aniq vaqt bilan Present Perfect ishlatish (✗ I have seen him yesterday, ✗ When have you arrived?), V3 oʻrniga V2 (✗ I have went), has/have ni aralashtirish, for va since ni chalkashtirish, davomiylik uchun Present Simple ishlatish (✗ I live here since 2018, ✗ How long do you know him?), tasdiq gapda yet ishlatish.\nEng oxirida tushunganimni bilish uchun menga 3 ta qisqa savol ber va javobimni kut."
+            },
+            {
+              "kind": "practice",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A2 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Present Perfect (hozirgi tugallangan zamon)\" mavzusini oʻrganyapman.\n\nMenga shu mavzu boʻyicha mashq qildir. Mashqlar quyidagi qismlarning hammasini qamrab olsin:\n1) shakli: have / has + V3; qisqartmalar (I've, she's = she has), inkor, soʻroq, qisqa javoblar\n2) V3 shakllari: toʻgʻri feʼllar (V2 = V3) va asosiy notoʻgʻri feʼllar\n3) hayotiy tajriba: ever / never va It's the first time I've ...\n4) yaqindagi natija: just, already, yet va ularning gapdagi oʻrni\n5) davomiylik: for va since, How long have you ...?; ago bilan farqi\n6) been to va gone to farqi\n7) Past Simple bilan farqi (aniq oʻtgan vaqt, When...? ↔ hozirga bogʻliq natija; today / this morning)\n\nQoidalar:\n- 3 bosqich boʻlsin: oson (boʻsh joyni toʻldirish), oʻrta (gapni inkor yoki soʻroqqa aylantirish, xatoni topish), qiyin (oʻzbekchadan inglizchaga tarjima).\n- Har bosqichda 5 ta topshiriq ber, keyin toʻxta va javoblarimni kut. Javoblarni oldindan aytma.\n- Javob yozganimdan keyin har birini tekshir: toʻgʻri boʻlsa ✓, xato boʻlsa toʻgʻrisini yoz va xatoning sababini oʻzbek tilida bir-ikki gapda tushuntir.\n- Koʻp xato qilgan qismimni aniqla va keyingi bosqichda unga koʻproq topshiriq qoʻsh.\n- Oxirida \"hayotimdagi tajribalar va qachondan beri nima qilayotganim\" haqida 5–6 gap yozishimni soʻra va yozganimni tuzatib ber.\nMisollarda oʻzbek hayotidan olingan ism va joylardan foydalan (Toshkent, Samarqand, Aziza, Bobur...)."
+            },
+            {
+              "kind": "check",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A2 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"Present Perfect (hozirgi tugallangan zamon)\" mavzusini oʻrganyapman. Hafta oxirida bilimimni tekshir.\n\nMenga 10 ta savol ber — bittadan: savol ber, javobimni kut, keyin keyingisiga oʻt. Yordam yoki maslahat berma.\nSavollar quyidagi qismlarning har biridan kamida bittadan boʻlsin va osondan qiyinga borsin:\n1) shakli: have / has + V3; qisqartmalar (I've, she's = she has), inkor, soʻroq, qisqa javoblar\n2) V3 shakllari: toʻgʻri feʼllar (V2 = V3) va asosiy notoʻgʻri feʼllar\n3) hayotiy tajriba: ever / never va It's the first time I've ...\n4) yaqindagi natija: just, already, yet va ularning gapdagi oʻrni\n5) davomiylik: for va since, How long have you ...?; ago bilan farqi\n6) been to va gone to farqi\n7) Past Simple bilan farqi (aniq oʻtgan vaqt, When...? ↔ hozirga bogʻliq natija; today / this morning)\nSavol turlari aralash boʻlsin: toʻgʻri variantni tanlash, gapni tugatish, xatoni topish, oʻzbekchadan tarjima.\n\n10 ta savoldan keyin:\n- natijamni 10 ballik shkalada ayt;\n- jadval tuz: qism | ✓ yoki ✗ | xatom nimada edi;\n- qaysi qismlarni takrorlashim kerakligini va keyingi mavzuga oʻtishga tayyorligimni (ha / yoʻq, nega) oʻzbek tilida ayt."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Cambridge Grammar — Present perfect simple (I have worked)",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-simple-i-have-worked",
+              "kind": "website",
+              "note": "Shakl va barcha maʼnolari (ingliz tilida)."
+            },
+            {
+              "title": "Cambridge Grammar — Ever",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/ever",
+              "kind": "website",
+              "note": "Have you ever…? va ever ning boshqa ishlatilishi."
+            },
+            {
+              "title": "Cambridge Grammar — Already, still or yet?",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/already-still-or-yet",
+              "kind": "website"
+            },
+            {
+              "title": "Cambridge Grammar — For or since?",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/for-or-since",
+              "kind": "website"
+            },
+            {
+              "title": "Cambridge Grammar — Go, gone and been",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/word-choice-go-gone-and-been",
+              "kind": "website",
+              "note": "been to va gone to farqi."
+            },
+            {
+              "title": "Cambridge Grammar — Past simple or present perfect?",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/past-simple-or-present-perfect",
+              "kind": "website",
+              "note": "Ikki zamon farqi juft misollarda."
+            },
+            {
+              "title": "Cambridge Grammar — Present perfect: typical errors",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-typical-errors",
+              "kind": "website"
+            }
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "a2-four-tenses-review",
+          "title": "4 zamonni taqqoslash",
+          "subtitle": "Takrorlash · 4-hafta oxiri",
+          "importance": "minor",
+          "description": "Toʻrt hafta yakunida toʻrt zamonni yonma-yon koʻrish: formulasi, asosiy maʼnosi, vaqt signallari va oʻzbek tilidagi taxminiy mosligi. Soʻng eng koʻp chalkashtiriladigan beshta juftlik.",
+          "shouldKnow": [
+            "Gapdagi vaqt signaliga qarab toʻgʻri zamonni tanlay olasiz",
+            "Toʻrt zamonning formulasini yoddan ayta olasiz",
+            "Simple ↔ Continuous va Past Simple ↔ Present Perfect farqini misol bilan tushuntira olasiz",
+            "for / since / ago, been / gone, already / yet ni chalkashtirmaysiz"
+          ],
+          "subtopics": [
+            {
+              "title": "Present Simple",
+              "note": "Ega + V1 / V1-s. Odat, doimiy holat, haqiqat. always, usually, every day, once a week. ≈ -adi (boradi)."
+            },
+            {
+              "title": "Present Continuous",
+              "note": "Ega + am / is / are + V-ing. Hozir, vaqtinchalik holat, kelishilgan reja. now, at the moment, Look!, this week. ≈ -yapti (boryapti)."
+            },
+            {
+              "title": "Past Simple",
+              "note": "Ega + V2 (-ed yoki notoʻgʻri). Oʻtmishda aniq vaqtda tugagan ish. yesterday, last week, two days ago, in 2010. ≈ -di (bordi)."
+            },
+            {
+              "title": "Present Perfect",
+              "note": "Ega + have / has + V3. Tajriba, hozirgi natija, davomiylik. just, already, yet, ever, never, for, since. ≈ -gan (borganman); aniq mosi yoʻq."
+            },
+            {
+              "title": "Simple ↔ Continuous",
+              "note": "✓ Water boils at 100 °C (haqiqat). ✓ Look! It’s raining (hozir). ✗ Look! It rains.",
+              "source": "Murphy Elem 8 · Murphy Inter 3"
+            },
+            {
+              "title": "Past Simple ↔ Present Perfect",
+              "note": "✓ I lost my key yesterday. ✓ I’ve lost my key, so I can’t open the door. ✗ I have lost my key yesterday.",
+              "source": "Murphy Elem 20 · Murphy Inter 14"
+            },
+            {
+              "title": "for ↔ since ↔ ago",
+              "note": "She has lived here for six months (✗ since six months). Dan arrived three days ago (✗ for three days).",
+              "source": "Murphy Elem 19 · Murphy Inter 11"
+            },
+            {
+              "title": "been ↔ gone",
+              "note": "Jane is back home. She has been to Italy. Where is Tom? He has gone to the bank.",
+              "source": "Murphy Elem 17"
+            },
+            {
+              "title": "already ↔ yet",
+              "note": "✓ I have already paid (✗ I have yet paid). ✓ The train hasn’t arrived yet (✗ hasn’t arrived already).",
+              "source": "Murphy Elem 16 · Murphy Inter 7"
+            }
+          ],
+          "prompts": [
+            {
+              "kind": "explain",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A2 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"4 zamonni taqqoslash (Present Simple, Present Continuous, Past Simple, Present Perfect)\" mavzusini oʻrganyapman.\n\nMenga bu mavzuni oʻzbek tilida, sodda qilib tushuntir. Quyidagi qismlarni shu tartibda, har birini alohida sarlavha bilan yoz:\n1) toʻrt zamonning formulasi, asosiy maʼnosi va vaqt signallari — jadvalda\n2) Present Simple ↔ Present Continuous\n3) Past Simple ↔ Present Perfect\n4) for ↔ since ↔ ago\n5) been to ↔ gone to\n6) already ↔ yet\n\nHar bir qism uchun:\n- qoidani 2–3 qisqa gapda ayt, kerak boʻlsa formula yoki jadval bilan (I / you / we / they va he / she / it alohida);\n- 3 ta oddiy misol keltir va har birining oʻzbekcha tarjimasini yoz.\n\nHar bir zamonni oʻzbek tilidagi taxminiy mosligi bilan solishtir (-adi, -yapti, -di, -gan) va bu moslik qayerda ishlamasligini ayt.\nOxirida oʻzbek tilida soʻzlashuvchilar koʻp qiladigan xatolarni ✗ notoʻgʻri / ✓ toʻgʻri juftligi bilan koʻrsat, ayniqsa: odat uchun Continuous, hozir boʻlayotgan ish uchun Simple ishlatish, aniq oʻtgan vaqt bilan Present Perfect (✗ I have seen him yesterday), muddat oldidan since (✗ since six months), qaytib kelgan odam haqida gone, tasdiq gapda yet.\nEng oxirida tushunganimni bilish uchun menga 3 ta qisqa savol ber va javobimni kut."
+            },
+            {
+              "kind": "practice",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A2 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"4 zamonni taqqoslash (Present Simple, Present Continuous, Past Simple, Present Perfect)\" mavzusini oʻrganyapman.\n\nMenga shu mavzu boʻyicha mashq qildir. Mashqlar quyidagi qismlarning hammasini qamrab olsin:\n1) toʻrt zamonning formulasi, asosiy maʼnosi va vaqt signallari — jadvalda\n2) Present Simple ↔ Present Continuous\n3) Past Simple ↔ Present Perfect\n4) for ↔ since ↔ ago\n5) been to ↔ gone to\n6) already ↔ yet\n\nQoidalar:\n- 3 bosqich boʻlsin: oson (boʻsh joyni toʻldirish), oʻrta (gapni inkor yoki soʻroqqa aylantirish, xatoni topish), qiyin (oʻzbekchadan inglizchaga tarjima).\n- Har bosqichda 5 ta topshiriq ber, keyin toʻxta va javoblarimni kut. Javoblarni oldindan aytma.\n- Javob yozganimdan keyin har birini tekshir: toʻgʻri boʻlsa ✓, xato boʻlsa toʻgʻrisini yoz va xatoning sababini oʻzbek tilida bir-ikki gapda tushuntir.\n- Koʻp xato qilgan qismimni aniqla va keyingi bosqichda unga koʻproq topshiriq qoʻsh.\n- Oxirida \"oʻzim haqimda: odatlarim, hozir nima bilan bandligim, oʻtgan yil nima qilganim va hayotimdagi tajribalar\" haqida 5–6 gap yozishimni soʻra va yozganimni tuzatib ber.\nMisollarda oʻzbek hayotidan olingan ism va joylardan foydalan (Toshkent, Samarqand, Aziza, Bobur...)."
+            },
+            {
+              "kind": "check",
+              "text": "Men oʻzbek tilida soʻzlashuvchi, ingliz tilini A2 darajada oʻrganayotgan oʻquvchiman. Bu hafta \"4 zamonni taqqoslash (Present Simple, Present Continuous, Past Simple, Present Perfect)\" mavzusini oʻrganyapman. Hafta oxirida bilimimni tekshir.\n\nMenga 10 ta savol ber — bittadan: savol ber, javobimni kut, keyin keyingisiga oʻt. Yordam yoki maslahat berma.\nSavollar quyidagi qismlarning har biridan kamida bittadan boʻlsin va osondan qiyinga borsin:\n1) toʻrt zamonning formulasi, asosiy maʼnosi va vaqt signallari — jadvalda\n2) Present Simple ↔ Present Continuous\n3) Past Simple ↔ Present Perfect\n4) for ↔ since ↔ ago\n5) been to ↔ gone to\n6) already ↔ yet\nSavol turlari aralash boʻlsin: toʻgʻri variantni tanlash, gapni tugatish, xatoni topish, oʻzbekchadan tarjima.\n\n10 ta savoldan keyin:\n- natijamni 10 ballik shkalada ayt;\n- jadval tuz: qism | ✓ yoki ✗ | xatom nimada edi;\n- qaysi qismlarni takrorlashim kerakligini va keyingi mavzuga oʻtishga tayyorligimni (ha / yoʻq, nega) oʻzbek tilida ayt."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Cambridge Grammar — Present: typical errors",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-typical-errors",
+              "kind": "website"
+            },
+            {
+              "title": "Cambridge Grammar — Past simple or present perfect?",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/past-simple-or-present-perfect",
+              "kind": "website"
+            },
+            {
+              "title": "Cambridge Grammar — Ago",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/ago",
+              "kind": "website",
+              "note": "ago faqat Past Simple bilan."
+            }
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "code": "B1",
+      "title": "Oʻrta",
+      "summary": "Tajriba, rejalar va shartli gaplar.",
+      "status": "draft",
+      "topics": [
+        {
+          "id": "b1-conditionals",
+          "title": "Shartli gaplar",
+          "subtitle": "First & second conditional",
+          "description": "“Agar… boʻlsa” turidagi gaplar: real va xayoliy vaziyatlar.",
+          "shouldKnow": [
+            "If + Present Simple, … will …",
+            "If + Past Simple, … would …",
+            "Real va xayoliy shart farqi"
+          ],
+          "prompts": [
+            {
+              "kind": "explain",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (B1 daraja). Menga \"First and second conditionals\" mavzusini oʻzbek tilida sodda qilib tushuntirib ber. Asosiy qoidalarni qisqa yoz, 5 ta oddiy misol keltir va har bir misolning oʻzbekcha tarjimasini ber. Oʻzbek tilida soʻzlashuvchilar koʻp qiladigan xatolarni ham ayt."
+            },
+            {
+              "kind": "practice",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (B1 daraja). \"First and second conditionals\" mavzusi boʻyicha menga 10 ta mashq ber — osondan qiyinga qarab. Javoblarni oldindan aytma. Men javob yozganimdan keyin har birini tekshir va xatolarimni oʻzbek tilida tushuntir."
+            },
+            {
+              "kind": "check",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (B1 daraja). \"First and second conditionals\" mavzusini qanchalik bilishimni tekshir. Menga bittadan 5 ta savol ber va har bir javobimdan keyin baho ber. Oxirida kuchli va zaif tomonlarimni hamda keyingi qadamda nimani takrorlashim kerakligini ayt."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Cambridge Dictionary — Grammar",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+              "kind": "website",
+              "note": "Grammatika qoidalari misollar bilan."
+            },
+            {
+              "title": "BBC Learning English",
+              "url": "https://www.bbc.co.uk/learningenglish",
+              "kind": "video",
+              "note": "Qisqa video va audio darslar."
+            }
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "code": "B2",
+      "title": "Oʻrtadan yuqori",
+      "summary": "Murakkabroq grammatika va erkin muloqot.",
+      "status": "draft",
+      "topics": [
+        {
+          "id": "b2-passive",
+          "title": "Majhul nisbat",
+          "subtitle": "Passive voice",
+          "description": "Ishni kim qilgani emas, ishning oʻzi muhim boʻlganda ishlatiladi.",
+          "shouldKnow": [
+            "be + feʼlning 3-shakli",
+            "Turli zamonlarda passive",
+            "by bilan bajaruvchini koʻrsatish"
+          ],
+          "prompts": [
+            {
+              "kind": "explain",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (B2 daraja). Menga \"Passive voice\" mavzusini oʻzbek tilida sodda qilib tushuntirib ber. Asosiy qoidalarni qisqa yoz, 5 ta oddiy misol keltir va har bir misolning oʻzbekcha tarjimasini ber. Oʻzbek tilida soʻzlashuvchilar koʻp qiladigan xatolarni ham ayt."
+            },
+            {
+              "kind": "practice",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (B2 daraja). \"Passive voice\" mavzusi boʻyicha menga 10 ta mashq ber — osondan qiyinga qarab. Javoblarni oldindan aytma. Men javob yozganimdan keyin har birini tekshir va xatolarimni oʻzbek tilida tushuntir."
+            },
+            {
+              "kind": "check",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (B2 daraja). \"Passive voice\" mavzusini qanchalik bilishimni tekshir. Menga bittadan 5 ta savol ber va har bir javobimdan keyin baho ber. Oxirida kuchli va zaif tomonlarimni hamda keyingi qadamda nimani takrorlashim kerakligini ayt."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Cambridge Dictionary — Grammar",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+              "kind": "website",
+              "note": "Grammatika qoidalari misollar bilan."
+            },
+            {
+              "title": "British Council — LearnEnglish",
+              "url": "https://learnenglish.britishcouncil.org/",
+              "kind": "website",
+              "note": "Grammatika va lugʻat boʻyicha bepul darslar."
+            }
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "b2-reported-speech",
+          "title": "Oʻzlashtirma gap",
+          "subtitle": "Reported speech",
+          "description": "Boshqa birovning gapini oʻz soʻzlaringiz bilan yetkazish.",
+          "shouldKnow": [
+            "Zamonlarning “bir qadam orqaga” siljishi",
+            "say va tell farqi",
+            "Soʻroq gaplarni yetkazish"
+          ],
+          "prompts": [
+            {
+              "kind": "explain",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (B2 daraja). Menga \"Reported speech\" mavzusini oʻzbek tilida sodda qilib tushuntirib ber. Asosiy qoidalarni qisqa yoz, 5 ta oddiy misol keltir va har bir misolning oʻzbekcha tarjimasini ber. Oʻzbek tilida soʻzlashuvchilar koʻp qiladigan xatolarni ham ayt."
+            },
+            {
+              "kind": "practice",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (B2 daraja). \"Reported speech\" mavzusi boʻyicha menga 10 ta mashq ber — osondan qiyinga qarab. Javoblarni oldindan aytma. Men javob yozganimdan keyin har birini tekshir va xatolarimni oʻzbek tilida tushuntir."
+            },
+            {
+              "kind": "check",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (B2 daraja). \"Reported speech\" mavzusini qanchalik bilishimni tekshir. Menga bittadan 5 ta savol ber va har bir javobimdan keyin baho ber. Oxirida kuchli va zaif tomonlarimni hamda keyingi qadamda nimani takrorlashim kerakligini ayt."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Cambridge Dictionary — Grammar",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+              "kind": "website",
+              "note": "Grammatika qoidalari misollar bilan."
+            },
+            {
+              "title": "BBC Learning English",
+              "url": "https://www.bbc.co.uk/learningenglish",
+              "kind": "video",
+              "note": "Qisqa video va audio darslar."
+            }
+          ],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "code": "C1",
+      "title": "Yuqori",
+      "summary": "Akademik va rasmiy til, nozik maʼnolar.",
+      "status": "draft",
+      "topics": [
+        {
+          "id": "c1-inversion",
+          "title": "Inversiya",
+          "subtitle": "Inversion for emphasis",
+          "description": "Gapga taʼkid berish uchun soʻz tartibini oʻzgartirish: Never have I seen…",
+          "shouldKnow": [
+            "Never, rarely, not only bilan inversiya",
+            "Inversiya qachon rasmiy eshitiladi"
+          ],
+          "prompts": [
+            {
+              "kind": "explain",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (C1 daraja). Menga \"Inversion for emphasis\" mavzusini oʻzbek tilida sodda qilib tushuntirib ber. Asosiy qoidalarni qisqa yoz, 5 ta oddiy misol keltir va har bir misolning oʻzbekcha tarjimasini ber. Oʻzbek tilida soʻzlashuvchilar koʻp qiladigan xatolarni ham ayt."
+            },
+            {
+              "kind": "practice",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (C1 daraja). \"Inversion for emphasis\" mavzusi boʻyicha menga 10 ta mashq ber — osondan qiyinga qarab. Javoblarni oldindan aytma. Men javob yozganimdan keyin har birini tekshir va xatolarimni oʻzbek tilida tushuntir."
+            },
+            {
+              "kind": "check",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (C1 daraja). \"Inversion for emphasis\" mavzusini qanchalik bilishimni tekshir. Menga bittadan 5 ta savol ber va har bir javobimdan keyin baho ber. Oxirida kuchli va zaif tomonlarimni hamda keyingi qadamda nimani takrorlashim kerakligini ayt."
+            }
+          ],
+          "resources": [
+            {
+              "title": "Cambridge Dictionary — Grammar",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+              "kind": "website",
+              "note": "Grammatika qoidalari misollar bilan."
+            },
+            {
+              "title": "Oxford Learner’s Dictionaries",
+              "url": "https://www.oxfordlearnersdictionaries.com/",
+              "kind": "dictionary"
+            }
+          ],
+          "status": "draft"
+        },
+        {
+          "id": "c1-formal-writing",
+          "title": "Rasmiy yozuv",
+          "subtitle": "Formal & academic writing",
+          "description": "Esse, xat va hisobotlarni rasmiy uslubda, aniq tuzilma bilan yozish.",
+          "shouldKnow": [
+            "Bogʻlovchi iboralar (however, moreover, consequently)",
+            "Rasmiy va norasmiy uslub farqi",
+            "Abzaslarni mantiqiy tuzish"
+          ],
+          "prompts": [
+            {
+              "kind": "explain",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (C1 daraja). Menga \"Formal and academic writing\" mavzusini oʻzbek tilida sodda qilib tushuntirib ber. Asosiy qoidalarni qisqa yoz, 5 ta oddiy misol keltir va har bir misolning oʻzbekcha tarjimasini ber. Oʻzbek tilida soʻzlashuvchilar koʻp qiladigan xatolarni ham ayt."
+            },
+            {
+              "kind": "practice",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (C1 daraja). \"Formal and academic writing\" mavzusi boʻyicha menga 10 ta mashq ber — osondan qiyinga qarab. Javoblarni oldindan aytma. Men javob yozganimdan keyin har birini tekshir va xatolarimni oʻzbek tilida tushuntir."
+            },
+            {
+              "kind": "check",
+              "text": "Men ingliz tilini oʻrganayotgan, oʻzbek tilida soʻzlashuvchi oʻquvchiman (C1 daraja). \"Formal and academic writing\" mavzusini qanchalik bilishimni tekshir. Menga bittadan 5 ta savol ber va har bir javobimdan keyin baho ber. Oxirida kuchli va zaif tomonlarimni hamda keyingi qadamda nimani takrorlashim kerakligini ayt."
+            }
+          ],
+          "resources": [
+            {
+              "title": "British Council — LearnEnglish",
+              "url": "https://learnenglish.britishcouncil.org/",
+              "kind": "website",
+              "note": "Grammatika va lugʻat boʻyicha bepul darslar."
+            },
+            {
+              "title": "Oxford Learner’s Dictionaries",
+              "url": "https://www.oxfordlearnersdictionaries.com/",
+              "kind": "dictionary"
+            }
+          ],
+          "status": "draft"
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp-after-a2",
+      "title": "Boshlangʻich bosqich testi",
+      "description": "A1 va A2 mavzularini tekshiruvchi test.",
+      "afterLevelId": "a2",
+      "status": "coming-soon"
+    },
+    {
+      "id": "cp-after-b2",
+      "title": "Oʻrta bosqich testi",
+      "description": "B1 va B2 mavzularini tekshiruvchi test.",
+      "afterLevelId": "b2",
+      "status": "coming-soon"
+    }
+  ]
+}

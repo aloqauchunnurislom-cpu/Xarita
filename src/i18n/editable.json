@@ -1,0 +1,80 @@
+{
+  "home": {
+    "eyebrow": "Bepul · Oʻzbek tilida · A1 → C1",
+    "title": "Ingliz tili — bitta aniq marshrutda",
+    "titleEn": "English — one clear route",
+    "text": "Xarita har bir mavzuni oʻz bekatiga qoʻyadi: qayerda turganingizni va keyingi qadamni doim koʻrasiz. Har bir bekatda tayyor AI promptlari bor.",
+    "features": [
+      {
+        "title": "Hamma narsa bir xaritada",
+        "text": "Darajalar, mavzular va nazorat nuqtalari aniq tartibda — tarqoq video va PDFlar oʻrniga."
+      },
+      {
+        "title": "Har bekatda AI",
+        "text": "Tushuntir, mashq qildir, meni tekshir — har mavzu uchun tayyor promptlar."
+      },
+      {
+        "title": "Bepul",
+        "text": "Xarita hammaga ochiq. Profil bepul va bir daqiqada yaratiladi."
+      }
+    ],
+    "rideWords": [
+      {
+        "en": "step",
+        "ipa": "/step/",
+        "uz": "qadam"
+      },
+      {
+        "en": "level",
+        "ipa": "/ˈlev.əl/",
+        "uz": "daraja"
+      },
+      {
+        "en": "ask",
+        "ipa": "/ɑːsk/",
+        "uz": "soʻramoq"
+      },
+      {
+        "en": "arrive",
+        "ipa": "/əˈraɪv/",
+        "uz": "yetib kelmoq"
+      }
+    ],
+    "announcements": [
+      {
+        "en": "Next stop: Present Simple",
+        "uz": "Keyingi bekat: Present Simple"
+      },
+      {
+        "en": "Mind the gap",
+        "uz": "Oraliqqa ehtiyot boʻling"
+      },
+      {
+        "en": "I'm learning English every day",
+        "uz": "Har kuni ingliz tilini oʻrganyapman"
+      },
+      {
+        "en": "Where are you from?",
+        "uz": "Qayerdansiz?"
+      },
+      {
+        "en": "Could you say that again, please?",
+        "uz": "Yana bir bor aytib bera olasizmi?"
+      },
+      {
+        "en": "How long does it take?",
+        "uz": "Qancha vaqt oladi?"
+      },
+      {
+        "en": "Practice makes perfect",
+        "uz": "Takrorlash — ilm onasi"
+      },
+      {
+        "en": "Let's go!",
+        "uz": "Ketdik!"
+      }
+    ],
+    "finalTitle": "Birinchi bekat — bitta bosishda.",
+    "finalText": "Xarita, promptlar va manbalar bepul. A1 dan boshlang yoki oʻz liniyangizni tanlang."
+  }
+}

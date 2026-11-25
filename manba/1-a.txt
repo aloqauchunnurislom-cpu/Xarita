@@ -1,0 +1,434 @@
+Ingliz Tili A1, A2 va B1 Grammatik Mavzularining Tizimlashtirilgan Manbalar Bazasi
+
+Ushbu tahliliy hisobot «pr.txt» dasturiy talabnomasi asosida shakllantirildi. Hujjatning bosh maqsadi — loyiha manbalaridagi barcha nufuzli ingliz tili grammatika qo‘llanmalarini chuqur tahlil qilish, ulardagi grammatik mavzularni kichik konstruksiyalarigacha ajratish hamda ularni Yevropa Kengashining umumiy til mezonlari (CEFR — A1, A2, B1) darajalari bo‘yicha yagona, takrorlanishlardan tozalangan tizimga keltirishdir.
+
+Tahlil davomida mutlaq manbaga sodiqlik prinsipi asos qilib olindi: darsliklarda bevosita berilmagan, sun’iy taxmin qilingan yoki tashqi manbalardan olingan qoidalar ro‘yxatga kiritilmadi; manbalarda uchramagan yoki darajasi bahsli bo‘lgan jihatlar esa alohida ilmiy izoh bilan qayd etildi.
+
+1. Tahlil Qilingan Manbalar Ro‘yxati va Ularning Xususiyatlari
+
+NotebookLM loyihasida mavjud bo‘lgan manbalar ichidan grammatika nazariyasi va amaliyotini o‘z ichiga olgan asosiy akademik manbalar ajratib olindi va ularning CEFR darajasi hamda strukturaviy qamrovi tahlil qilindi:
+
+1. Destination A1: Grammar and Vocabulary (Malcolm Mann, Steve Taylore-Knowles)
+  * CEFR darajasi: A1 / A1+ (Darslik muqovasi va kirish qismida qat’iy belgilangan).
+  * Tuzilishi: 42 ta tematik blokdan iborat bo‘lib, shundan 28 tasi sof grammatika darslari, 14 tasi esa leksik mavzulardir (har 2 ta grammatika darsidan so‘ng 1 ta leksika darsi va takrorlash testi keladi).
+  * Xususiyati: Elementar darajadagi sintaktik va morfologik qoidalarni eng sodda ko‘rinishda, jadvallar va qisqa misollar yordamida tizimlashtiradi.
+2. Destination A2: Grammar and Vocabulary (Malcolm Mann, Steve Taylore-Knowles)
+  * CEFR darajasi: A2 (Darslikning rasmiy darajasi sifatida qayd etilgan).
+  * Tuzilishi: 42 ta tematik blokdan iborat bo‘lib, 28 ta grammatik unit va 14 ta leksik bo‘limni o‘z ichiga oladi.
+  * Xususiyati: A1 darajasidagi asosiy tushunchalarni kengaytiradi va yangi sintaktik konstruksiyalarni (masalan, Passiv, Second Conditional, Relative Clauses, Reported Speech) A2 darajasiga moslashtirilgan hajmda kiritadi.
+3. Essential Grammar in Use, 4th Edition (Raymond Murphy, Cambridge University Press — aa.pdf)
+  * CEFR darajasi: Elementary / A1–A2 (Darslikning «To the student» va «To the teacher» bo‘limlarida boshlang‘ich va quyi-o‘rta daraja o‘quvchilari uchun mo‘ljallangani ko‘rsatilgan).
+  * Tuzilishi: 115 ta mustaqil unit, 7 ta ilova (Appendices), qo‘shimcha aralash mashqlar (Additional exercises) va o‘quv qo‘llanmasi (Study guide).
+  * Xususiyati: Har bir mavzu chap betda nazariy qoida va o‘ng betda amaliy mashq tarzida berilgan. Mavzular qat’iy murakkablashuv tartibida emas, balki grammatik turkumlar (Tenses, Modals, Nouns/Articles, Prepositions) bo‘yicha joylashtirilgan.
+4. English Grammar in Use, 4th & 5th Editions (Raymond Murphy, Cambridge University Press — GRAMMAR - INTERMEDIATE, murphy_raymond, MUCLecture)
+  * CEFR darajasi: Intermediate / B1–B2 (Darslikda boshlang‘ich bilimlarga ega bo‘lgan o‘rta daraja o‘rganuvchilari uchun ekanligi, elementar o‘quvchilarga to‘g‘ri kelmasligi ochiq yozilgan).
+  * Tuzilishi: 145 ta unit, 7 ta ilova, Study Guide va kengaytirilgan indeks.
+  * Xususiyati: Grammatik qoidalarning nozik ma’no farqlari, qo‘llanish kontekstlari, kollokatsiyalar va zamonlararo zidliklarni (Present Perfect vs Past Simple, Used to vs Be used to) chuqur tahlil qiladi.
+5. Oxford Guide to English Grammar (John Eastwood, Oxford University Press)
+  * CEFR darajasi: Intermediate to Advanced / B1–C1 (Ma’lumotnoma manba bo‘lib, B1 darajasidagi tushunchalarni akademik tahlil qilish va B2/C1 darajalariga qiyoslash uchun xizmat qiladi).
+  * Tuzilishi: 39 ta tizimli bob, jumlalar va matn grammatikasi (Sentence and text), so‘z turkumlari, sintaktik aloqalar.
+6. Oxford English Grammar Course: Advanced (Michael Swan, Catherine Walter)
+  * CEFR darajasi: C1–C2 (Darslikning kirish qismida qat’iy ravishda C1/C2 darajalari va IELTS/Cambridge Advanced imtihonlari uchun mo‘ljallangani ko‘rsatilgan. Shu sababli, ushbu manba A1–B1 doirasidan yuqori bo‘lgani uchun chegaralovchi filtr sifatida tahlil qilindi).
+7. Boshqa manbalar (Grammatika darsligi bo‘lmagan manbalar):
+  * 4000 Essential English Words (1–6-kitoblar): Sof leksik darsliklar bo‘lib, ularda grammatik unitlar mavjud emas.
+  * Badiiy asarlar (Mark Manson, O‘tkir Hoshimov, Remarque) va Gemini Chat qaydlari: Mavzular ro‘yxatini shakllantirishda nazariy manba sifatida qo‘llanilmaydi.
+
+2. A1 Darajasidagi Barcha Grammatik Mavzular va Konstruksiyalar
+
+A1 darajasi til o‘rganishning poydevori bo‘lib, manbalarda («Destination A1» va «Essential Grammar in Use»ning 1–30-unitlari oralig‘i) quyidagi mavzular va ularning kichik tarkibiy qismlari aniqlandi:
+
+2.1. Fe’l Shakllari va Zamonaviy Konstruksiyalar
+
+* To be (Hozirgi zamon):
+  * Tasdiq (Affirmative): am, is, are va ularning qisqargan shakllari (I'm, he's, they're).
+  * Inkor (Negative): am not, is not (isn't), are not (aren't).
+  * So‘roq (Questions): Inversiya (Am I...?, Is he...?, Are you...?).
+  * Qisqa javoblar (Short answers): Yes, I am. / No, he isn't.
+  * Qo‘llanish doirasi: yosh (age), ism (name), kasb (job), millat (nationality), his-tuyg‘u va holat.
+* There is / There are:
+  * Birlik va ko‘plik otlar bilan joylashuvni ko‘rsatish.
+  * Inkor shakllari: There isn't / There aren't hamda There is no...
+  * So‘roq va qisqa javob: Is there...? / Are there...? — Yes, there is. / No, there aren't.
+* It’s konstruksiyasi:
+  * Tabiat hodisalari va ob-havo (It's cold / It isn't dark yet).
+  * Vaqt, kun va masofa ifodalari (It's 9 o'clock, It's Friday, It's far away).
+  * Fikr va baholash (It's nice, It's a new house).
+* Present Simple (Oddiy hozirgi zamon):
+  * Darak gaplar: fe’lning asosiy shakli (V1), 3-shaxs birlik qo‘shimchalari (-s, -es, -ies imlo qoidalari).
+  * Inkor gaplar: do not (don't) / does not (doesn't) + V1.
+  * So‘roq gaplar: Do / Does + ega + V1...?
+  * Maxsus so‘roqlar (Wh-questions): Where, What, When, Why, How often.
+  * Chastota ravishlari (Adverbs of frequency): always, usually, often, sometimes, never va ularning gapdagi o‘rni (asosiy fe’ldan oldin, to be dan keyin).
+  * Qo‘llanish doirasi: doimiy holatlar, umumiy qonuniyatlar, takrorlanuvchi kundalik odatlar.
+* Present Continuous (Hozirgi davomli zamon):
+  * Formulalari: am/is/are + V-ing.
+  * Imlo qoidalari: oxirgi undoshning ikkilanishi (run -> running), -e tushib qolishi (make -> making), -ie -> -y (lie -> lying).
+  * Inkor va so‘roq tuzilishi.
+  * Vaqt signallari: now, at the moment, right now, today.
+  * Holat fe’llari (Stative verbs) bilan qo‘llanmaslik cheklovi (like, love, hate, know, understand, want).
+* Present Simple va Present Continuous farqlanishi:
+  * Doimiy odat vs Ayni paytda sodir bo‘layotgan jarayon.
+* Have / Have got:
+  * Egalik ma’nosi: have/has va have/has got.
+  * Inkor va so‘roq shakllari: don't have / doesn't have vs haven't got / hasn't got.
+* Past Simple (Oddiy o‘tgan zamon - Boshlang‘ich):
+  * To be fe’lining o‘tgan zamoni: was/were, wasn't/weren't, Was he...?, Were you...?
+  * There was / There were (O‘tgan zamonda mavjudlik).
+  * To‘g‘ri fe’llar (Regular verbs): -ed, -d, -ied qo‘shimchalari.
+  * Noto‘g‘ri fe’llar (Irregular verbs): bazaviy 50 ta noto‘g‘ri fe’l (V2).
+  * Inkor va so‘roq: did not (didn't) + V1, Did + ega + V1...?
+  * Vaqt signallari: yesterday, last night/week/year, ago, in 2010.
+* Future: Will va Be going to (Boshlang‘ich):
+  * will / won't + V1: kutilmagan qarorlar va kelajakdagi bashorat.
+  * am/is/are going to + V1: oldindan qilingan niyat va aniq ko‘rinib turgan dalilga asoslangan taxmin.
+* Imperative (Buyruq mayli):
+  * Tasdiq buyruq: Come here!, Open the door!
+  * Inkor buyruq: Don't do that!, Don't be late!
+  * Taklif: Let's + V1 (Let's go!).
+* Modal Fe’llar (A1 doirasi):
+  * Can / Can't: jismoniy va aqliy qobiliyat (I can swim), ruxsat so‘rash (Can I go?).
+  * Could: o‘tgan zamondagi qobiliyat (could swim) va xushmuomalalik iltimosi (Could you help me?).
+  * Must / Mustn't: qat’iy qoida va taqiq (You must stop / You mustn't touch).
+  * Should / Shouldn't: oddiy maslahat (You should see a doctor).
+  * Would like / I'd like: xohish va taklif (Would you like a drink? / I'd like a ticket).
+
+2.2. Otlar, Olmoshlar, Artikllar va Determinativlar
+
+* Otlar (Nouns):
+  * Birlik va ko‘plik otlar: muntazam ko‘plik (-s, -es, -ies) va nomuntazam ko‘plik (man -> men, woman -> women, child -> children, foot -> feet, tooth -> teeth, person -> people).
+  * Sanaladigan va sanalmaydigan otlar: countable (an apple, three cars) va uncountable (water, bread, money).
+* Artikllar (Articles):
+  * Noaniq artikl: a (undosh tovush oldidan) va an (unli tovush oldidan).
+  * Aniq artikl: the (aniq, takroriy yoki dunyoda yagona narsalar: the sun, the moon).
+  * Nol artikl (Zero article): ko‘plikdagi umumiy otlar va ko‘pchilik shahar/mamlakat nomlari.
+* Olmoshlar (Pronouns):
+  * Kishilik olmoshlari (Subject pronouns): I, you, he, she, it, we, they.
+  * To‘ldiruvchi olmoshlar (Object pronouns): me, you, him, her, it, us, them.
+  * Egalik sifatlari (Possessive determiners): my, your, his, her, its, our, their.
+  * Egalik olmoshlari (Possessive pronouns): mine, yours, his, hers, ours, theirs.
+  * Ko‘rsatish olmoshlari: this / these (yaqindagi) va that / those (uzoqdagi).
+  * Egalik qo‘shimchasi: 's va ' (John's car, the boys' room), Whose...? so‘roq olmoshi.
+* Miqdor ko‘rsatkichlari (Quantifiers - A1):
+  * some (tasdiq gaplarda va takliflarda) va any (inkor va so‘roqda).
+  * much (sanalmaydigan) va many (sanaladigan ko‘plik).
+  * a lot of / lots of (ikkala turdagi otlar bilan).
+  * a few (sanaladigan ozroq) va a little (sanalmaydigan ozroq).
+* Sonlar (Numerals):
+  * Sanoq sonlar (Cardinal numbers: 1–1000).
+  * Tartib sonlar (Ordinal numbers: first, second, third...).
+
+2.3. Sifatlar, Ravishlar, Predloglar va Bog‘lovchilar
+
+* Sifatlar (Adjectives):
+  * Gapdagi o‘rni: otdan oldin (a red car) yoki bog‘lovchi fe’ldan keyin (The car is red).
+  * Qiyosiy daraja (Comparative): qisqa sifatlarga -er than (older than), uzun sifatlarga more ... than (more expensive than).
+  * Orttirma daraja (Superlative): the -est (the oldest) va the most ... (the most expensive).
+  * Istisno darajalar: good -> better -> the best, bad -> worse -> the worst.
+  * Tenglik qiyosi: as ... as / not as ... as.
+* Predloglar (Prepositions):
+  * Vaqt predloglari: at (soat, bayram), on (kunlar, sanalar), in (oy, fasl, yil, kun qismlari).
+  * O‘rin-joy predloglari: in, at, on, under, behind, opposite, next to, between, near.
+  * Harakat-yo‘nalish predloglari: to, into, out of, from ... to.
+* Bog‘lovchilar va Sintaktik Aloqalar (A1):
+  * Bog‘lovchi so‘zlar: and, but, or, so, because.
+  * So‘roq gaplar: Wh-questions (Who, What, Where, When, Why, Which, How).
+  * Ajratuvchi so‘roqlar (Question tags - elementar daraja): isn't it?, aren't you?
+  * Nisbiy olmoshlar (Relative clauses - asosiy): who (odamlar), which (buyumlar), where (joylar).
+  * First Conditional (Boshlang‘ich shart gap): If + Present Simple, ... will + V1.
+
+3. A2 Darajasidagi Barcha Grammatik Mavzular va Konstruksiyalar
+
+A2 darajasida («Destination A2» va «Essential Grammar in Use»ning keyingi bo‘limlari) yangi grammatik kategoriyalar kiritiladi hamda A1 mavzulari chuqurlashtiriladi:
+
+3.1. Fe’l Zamonlari va Aspektlari
+
+* Past Continuous (O‘tgan davomli zamon):
+  * Formulalari: was/were + V-ing.
+  * Inkor va so‘roq tuzilishi.
+  * O‘tmishda ma’lum bir paytda davom etayotgan jarayon.
+  * When va While bog‘lovchilari vositasida Past Simple bilan to‘qnashuvchi harakatlarni bog‘lash (While I was reading, the phone rang).
+* Used to konstruksiyasi:
+  * O‘tmishdagi doimiy odatlar va holatlar (used to do).
+  * Inkor: didn't use to do; So‘roq: Did you use to do...?
+  * Hozirgi zamon bilan farqlanishi (hozirda bu odat yo‘qligi).
+* Present Perfect (Hozirgi tugallangan zamon - 1 va 2-bosqichlar):
+  * Formulalari: have/has + V3 (Past Participle).
+  * Hayotiy tajriba: ever va never bilan qo‘llanishi.
+  * Yaqinda sodir bo‘lgan harakat va natija: just, already, yet.
+  * Davomiylik ko‘rsatkichlari: for (vaqt oralig‘i) va since (boshlang‘ich nuqta).
+  * How long have you...? so‘roq konstruksiyasi.
+  * gone to (ketgan va hali qaytmagan) va been to (borib kelgan) farqi.
+* Present Perfect va Past Simple qiyosiy tahlili:
+  * Aniq tugallangan o‘tgan vaqt (yesterday, in 1999, when I was a child) vs Hozir bilan bog‘liq noaniq vaqt.
+* Kelasi Zamon Tizimi (Future Forms - A2 darajasi):
+  * Present Continuous for future: oldindan rejalashtirilgan va kelishilgan aniq tadbirlar (I'm meeting friends tonight).
+  * Present Simple for future: jadval, reys va dasturlar (The train leaves at 6.00).
+  * will va be going to o‘rtasidagi nozik ma’no farqlari.
+
+3.2. Passiv (Majhul Nisbat - A2):
+
+* The Passive (Present Simple & Past Simple Passive):
+  * Hozirgi zamon majhul nisbati: am/is/are + V3 (English is spoken all over the world).
+  * O‘tgan zamon majhul nisbati: was/were + V3 (This house was built in 1930).
+  * Harakat bajaruvchisi: by + agent (written by Shakespeare).
+  * Harakat vositasi: with + instrument.
+
+3.3. Modal Fe’llar (A2 darajasi):
+
+* Have to / Don't have to: tashqi majburiyat va majburiyatning yo‘qligi (don't need to).
+* Must vs Have to farqi (ichki ehtiyoj vs tashqi qoida).
+* Mustn't vs Don't have to semantik farqi (qat’iy taqiq vs ixtiyoriylik).
+* May / Might: ehtimollik va taxmin (It might rain tomorrow).
+* Shall I...? / Shall we...?: yordam taklif qilish yoki birgalikdagi harakatni maslahatlashish.
+
+3.4. Murakkab Sintaksis va Ergash Gaplar (A2):
+
+* Shart Ergash Gaplar (Conditionals - A2):
+  * Zero Conditional: umumiy qonuniyatlar (If you heat water, it boils — If + Present Simple, Present Simple).
+  * First Conditional: real kelajak ehtimoli (If it rains, we will stay at home).
+  * Second Conditional: noreal, xayoliy hozirgi/kelajak vaziyatlar (If I had a million dollars, I would buy a boat — If + Past Simple, would + V1).
+  * Unless bog‘lovchisi (unless = if not).
+* Bilvosita Nutq (Reported Speech - A2):
+  * Darak gaplarni ko‘chirish: say va tell fe’llari (He said that... / He told me that...).
+  * Zamonlarning orqaga surilishi (Backshift of tenses): Present Simple -> Past Simple, am/is/are -> was/were, will -> would, can -> could.
+  * Olmoshlar va vaqt iboralarining o‘zgarishi (here -> there, tomorrow -> the next day).
+* Nisbiy Ergash Gaplar (Relative Clauses - A2):
+  * Aniqlik kirituvchi nisbiy olmoshlar: who (shaxslar), which / that (narsa-hodisalar), whose (egalik), where (joylar).
+  * To‘ldiruvchi vazifasidagi olmoshning tushib qolishi (the book (which) I read yesterday).
+* Fe’l Konstruksiyalari (-ing form vs to-infinitive):
+  * Fe’ldan keyin to-infinitive talab etuvchi fe’llar: want, decide, hope, promise, plan, refuse, afford.
+  * Fe’ldan keyin gerund (-ing) talab etuvchi fe’llar: enjoy, mind, stop, finish, suggest, avoid.
+  * Maqsad infinitivi (Infinitive of purpose): I went to the shop to buy bread.
+  * Predloglardan keyin gerund qo‘llanishi (good at swimming, afraid of flying).
+* Qo‘shma Gap Bog‘lovchilari:
+  * Sabab, maqsad va zidlik: although, even though, so that, because of, while, until, as soon as.
+
+4. B1 Darajasidagi Barcha Grammatik Mavzular va Konstruksiyalar
+
+B1 darajasi («English Grammar in Use — Intermediate» darsligining to‘liq 145 ta uniti va «Oxford Guide to English Grammar»ning tegishli bo‘limlari) mustaqil til egasi darajasi bo‘lib, murakkab zamon shakllari, chuqurlashtirilgan modal tuzilmalar va sintaktik transformatsiyalarni o‘z ichiga oladi:
+
+4.1. Mukammal Zamon Tizimi (Advanced Aspect & Tenses)
+
+* Present Perfect Continuous (Hozirgi tugallangan davomli zamon):
+  * Formulalari: have/has been + V-ing.
+  * O‘tmishda boshlanib, ayni paytgacha to‘xtovsiz davom etayotgan jarayon (I have been working for two hours).
+  * Yaqindagina to‘xtagan, lekin hozirda yaqqol asorati ko‘rinib turgan harakat (You're out of breath. Have you been running?).
+  * Present Perfect Simple va Present Perfect Continuous qiyosi: natija va hajm (How much / How many) vs jarayon va vaqt davomiyligi (How long).
+* Past Perfect Simple (O‘tgan tugallangan zamon):
+  * Formulalari: had + V3.
+  * O‘tgan zamondagi boshqa bir harakat yoki vaqtdan oldinroq sodir bo‘lib o‘tgan voqea (The train had already left when we arrived).
+  * Past Simple va Past Perfect o‘rtasidagi mantiqiy ketma-ketlik.
+* Past Perfect Continuous (O‘tgan tugallangan davomli zamon):
+  * Formulalari: had been + V-ing.
+  * O‘tmishdagi ma’lum vaqtgacha qancha vaqt davom etganini ko‘rsatish (He was tired because he had been working all day).
+* Future Continuous va Future Perfect (Kelasi davomli va tugallangan zamonlar):
+  * Future Continuous (will be + V-ing): kelajakda aniq belgilangan paytda davom etayotgan jarayon (This time tomorrow I will be lying on the beach).
+  * Future Perfect (will have + V3): kelajakdagi ma’lum vaqtgacha bajarilib bo‘ladigan harakat (By 2028, I will have finished my studies).
+  * Kelasi zamon vaqt ergash gaplarida: when, as soon as, until, before, after dan keyin kelasi zamon o‘rniga Present Simple yoki Present Perfect qo‘yilishi qoidasi (Wait until I come / Call me when you have finished).
+
+4.2. Modal Fe’llarning O‘tgan Zamon va Deduktiv Shakllari
+
+* Mantiqiy Xulosa va Ishonch (Modals of Deduction & Probability):
+  * Hozirgi zamonda: must be (99% aniq shunday) vs can't be (mutlaqo imkonsiz).
+  * O‘tgan zamonda mantiqiy xulosa: must have + V3 (He must have dropped his wallet) va can't / couldn't have + V3 (She can't have understood what I said).
+  * Noaniq ehtimollik: may / might / could have + V3 (He might have arrived late).
+* O‘tgan Zamonda Foydalanilmagan Imkoniyat va Afsus:
+  * Should have + V3 / Shouldn't have + V3: qilinishi kerak edi, lekin qilinmadi (afsus, tanqid).
+  * Could have + V3: qila olardi, lekin qilmadi.
+  * Needn't have + V3 (qilish shart emas edi, lekin behuda qildi) vs Didn't need to (qilish shart emas edi va qilmadi).
+* Boshqa Modal Konstruksiyalar:
+  * Had better + V1 (qilsang yaxshi bo‘lardi — ogohlantirish).
+  * Would rather + V1 (afzal ko‘rmoq; I'd rather stay at home).
+  * Be able to ning turli zamonlardagi shakllari (have been able to, will be able to).
+
+4.3. Kengaytirilgan Passiv va Kausativ Konstruksiyalar
+
+* Barcha Zamonlarda Passiv Tuzilishi:
+  * Continuous passivlar: is/are being done, was/were being done.
+  * Perfect passivlar: has/have been done, had been done, will have been done.
+  * Modal passivlar: must be done, should be done, can be done, should have been done.
+* Shaxssiz Passiv Konstruksiyalar (Impersonal Passive):
+  * It is said that... / It is believed that... / It is reported that...
+  * He is said to be... / He is said to have been...
+  * He is supposed to... (kutiladi, aytishlaricha).
+* Kausativ Konstruksiya (Causative):
+  * Have / Get something done: biror ishni boshqa shaxs vositasida bajartirish (I had my hair cut / She got her car repaired).
+
+4.4. Murakkab Sintaksis, Bog‘lovchilar va Dastlabki Nutq Transformatsiyalari
+
+* Uchinchi va Aralash Shart Gaplar (Third Conditional & Wish):
+  * Third Conditional: o‘tmishdagi noreal shart va uning amalga oshmagan oqibati (If I had known, I would have helped you — If + Past Perfect, would have + V3).
+  * Wish / If only konstruksiyalari:
+    * Hozirgi zamondan norozilik: I wish I knew / I wish I had... (Wish + Past Simple).
+    * O‘tmishdagi afsus: I wish I hadn't done it (Wish + Past Perfect).
+    * Boshqalar harakatidan shikoyat: I wish you would stop talking (Wish + would).
+* Murakkab Bilvosita Nutq (Complex Reported Speech):
+  * Buyruq va iltimoslarni ko‘chirish: told somebody to do / asked somebody not to do.
+  * So‘roq gaplarni ko‘chirish: umumiy so‘roqlarda if / whether, maxsus so‘roqlarda to‘g‘ri so‘z tartibi (He asked me where I lived).
+  * Maxsus reporting fe’llar sintaksisi: admit doing, deny doing, promise to do, remind somebody to do, accuse somebody of doing, apologise for doing.
+* -ing Clauses (Ravishdoshli O‘ramlar - Participle Clauses):
+  * Bir vaqtda sodir bo‘layotgan harakatlar (Feeling tired, I went to bed early).
+  * Ketma-ketlik ifodasi (Having finished his work, he went home).
+* Nisbiy Ergash Gaplar (Defining vs Non-defining Relative Clauses):
+  * Belgilovchi (Defining): vergulsiz, that ishlatish mumkin.
+  * Qo‘shimcha ma’lumot beruvchi (Non-defining): vergul bilan ajratiladi, that ishlatib bo‘lmaydi (My brother, who lives in London, is a doctor).
+  * Predloglarning nisbiy ergash gapdagi o‘rni (the person to whom I spoke / the person I spoke to).
+* Kengaytirilgan Zidlik va Sabab Bog‘lovchilari:
+  * In spite of / Despite + noun / -ing vs Although / Even though + clause.
+  * As long as / Provided (that) / Providing (that) (agar, sharti bilan).
+  * In case (ehtiyot chorasi; Take an umbrella in case it rains).
+  * As if / As though (go‘yo, -dek).
+
+5. A1, A2 va B1 Grammatik Mavzularining Kompleks Qamrov Jadvali
+
+Quyidagi qiyosiy matritsa «pr.txt» talabiga to‘liq mos holda 7 ta ustun asosida tuzildi. Unda har bir grammatik mavzuning CEFR darajasi, standartlashtirilgan nomi, qamrab olingan kichik mavzulari, manbalardagi asl atalishi, qaysi manbalarda uchrashi va darslikdagi aniq joylashuvi aks ettirilgan.
+
+№	CEFR darajasi	Standart mavzu nomi	Kichik mavzular va konstruksiyalar	Manbadagi asl nomi	Qaysi manbalarda uchraydi	Manbadagi joylashuvi (Unit/Chapter/Page)
+1	A1	Verb «to be» (Present)	Affirmative, negative, questions, short answers, contractions (I'm, isn't)	to be; am/is/are	Destination A1; Essential Grammar in Use; Oxford Guide	Dest. A1: Unit 1 (p. 6); Murphy Elem: Units 1–2; Eastwood: Ch. 11 (p. 104)
+2	A1	There is / There are	Singular/plural forms, negative (there isn't/aren't, no), questions	there is / there are	Destination A1; Essential Grammar in Use	Dest. A1: Unit 1 (p. 6); Murphy Elem: Units 37–38
+3	A1	It’s (Introductory it)	Weather, time, distance, general opinion (It's cold, It's 5 o'clock)	it’s; It...	Destination A1; Essential Grammar in Use	Dest. A1: Unit 1 (p. 6); Murphy Elem: Unit 39
+4	A1	Demonstrative determiners	this, that, these, those (near vs far, singular vs plural)	this / these / that / those	Destination A1; Essential Grammar in Use; Oxford Guide	Dest. A1: Unit 1 (p. 6); Murphy Elem: Unit 74; Eastwood: Ch. 20 (p. 213)
+5	A1	Present Simple	Affirmative (V1, -s/-es), negative (don't/doesn't), questions, adverbs of frequency	Present simple; I do/work/like etc.	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 2 (p. 9); Murphy Elem: Units 5–7; Murphy Inter: Unit 2
+6	A1	Present Continuous	am/is/are + V-ing, spelling rules, temporary actions, now/at the moment	Present continuous; I am doing	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 4 (p. 15); Murphy Elem: Units 3–4; Murphy Inter: Unit 1
+7	A1	Present Simple vs Continuous	Habitual actions vs actions happening now, stative verbs (like, want, know)	Present simple vs present continuous	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 5 (p. 18); Murphy Elem: Unit 8; Murphy Inter: Units 3–4
+8	A1	Past Simple (to be)	was/were, wasn't/weren't, questions (Was he...?), there was/were	was/were; Past simple 1	Destination A1; Essential Grammar in Use	Dest. A1: Unit 7 (p. 24); Murphy Elem: Unit 10
+9	A1	Past Simple (Regular & Irregular)	Regular verbs (-ed endings), base 50 irregular verbs, did/didn't + V1, past time adverbs	Past simple 2; worked/got/went etc.	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 8 (p. 27); Murphy Elem: Units 11–12; Murphy Inter: Unit 5
+10	A1	Have / Have got	Ownership, relationships, illness, questions and negatives (don't have vs haven't got)	have and have got	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 25 (p. 88); Murphy Elem: Unit 9; Murphy Inter: Unit 17
+11	A1	Imperative & Let’s	Base verb for orders/instructions, Don't + V1, suggestions with Let's	Imperative, infinitive; Do this! Let's do this!	Destination A1; Essential Grammar in Use; Oxford Guide	Dest. A1: Unit 40 (p. 138); Murphy Elem: Unit 35; Eastwood: Ch. 3 (p. 15)
+12	A1	Basic Modals: Can / Could	Physical/mental ability, basic permission, polite requests (Could you...?)	can and could; Modal verbs 1	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 19 (p. 66); Murphy Elem: Unit 30; Murphy Inter: Unit 26
+13	A1	Basic Modals: Must / Should	Strong rule/obligation (must), prohibition (mustn't), basic advice (should)	must mustn't; should; Modal verbs 2	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 20 (p. 69); Murphy Elem: Units 31–32; Murphy Inter: Units 31, 33
+14	A1	Future: Will & Be going to	Instant decisions (will), intentions/plans (going to), predictions with evidence	will and be going to; I'm going to...	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 16 (p. 54); Murphy Elem: Units 26–27; Murphy Inter: Units 20–22
+15	A1	Nouns: Number & Countability	Regular/irregular plurals (men, children), countable vs uncountable basics	Countable and uncountable; singular and plural	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 22 (p. 78); Murphy Elem: Units 66–68; Murphy Inter: Units 69–70
+16	A1	Articles: A/An & The	Indefinite article (a/an), definite article (the), zero article with general plurals	a/an and the; Articles	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 28 (p. 98); Murphy Elem: Units 65, 69–70; Murphy Inter: Units 71–73
+17	A1	Pronouns & Determiners	Subject, object, possessive determiners (my), possessive pronouns (mine), 's genitive	Pronouns and possessive determiners	Destination A1; Essential Grammar in Use; Oxford Guide	Dest. A1: Units 31–32 (p. 108); Murphy Elem: Units 59–64; Eastwood: Ch. 20, 22
+18	A1	Quantifiers (Basic)	some, any, much, many, a lot of, a few, a little	some and any; much, many; a lot	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Units 23, 25; Murphy Elem: Units 76, 83–84; Murphy Inter: Units 85, 87
+19	A1	Adjectives: Degrees of Comparison	Comparative (-er than, more than), superlative (the -est, the most), irregulars (good/bad)	Comparatives, as ... as; Superlatives	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Units 37–38 (p. 128); Murphy Elem: Units 87–90; Murphy Inter: Units 105–108
+20	A1	Prepositions of Time & Place	at, on, in (time/place), under, behind, next to, between, to, from	Prepositions of place, movement and time	Destination A1; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 41 (p. 141); Murphy Elem: Units 103, 106–108; Murphy Inter: Units 119, 123
+21	A1	Basic Conjunctions & Questions	and, but, or, so, because, question word order, basic tags (isn't it?)	Conjunctions; Wh-questions and question tags	Destination A1; Essential Grammar in Use	Dest. A1: Unit 26 (p. 91); Murphy Elem: Units 44–47, 97
+22	A2	Past Continuous	was/were + V-ing, past actions in progress, interrupted actions with when/while	Past continuous; I was doing	Destination A1/A2; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 10; Dest. A2: Unit 7 (p. 30); Murphy Elem: Units 13–14; Murphy Inter: Unit 6
+23	A2	Used to	Past habits and states that no longer exist (used to do, didn't use to), questions	used to; I used to...	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 5 (p. 21); Murphy Elem: Unit 36; Murphy Inter: Unit 18
+24	A2	Present Perfect (Experience & Result)	have/has + V3, life experience (ever/never), recent results (just, already, yet)	Present perfect 1; I have done	Destination A1/A2; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 13; Dest. A2: Unit 10 (p. 42); Murphy Elem: Units 15–17; Murphy Inter: Units 7–8
+25	A2	Present Perfect (Duration)	for (duration) vs since (starting point), How long have you...?, been to vs gone to	Present perfect 2; for, since, ago	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 11 (p. 45); Murphy Elem: Units 18–19; Murphy Inter: Units 11–12
+26	A2	Present Perfect vs Past Simple	Definite past time markers vs unspecified time connected to now	Present perfect and past; Past simple 2	Destination A1/A2; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 14; Dest. A2: Unit 11; Murphy Elem: Unit 20; Murphy Inter: Units 13–14
+27	A2	Future Arrangements & Timetables	Present continuous for arrangements, Present simple for fixed schedules	Present tenses to talk about the future	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 16 (p. 66); Murphy Elem: Unit 25; Murphy Inter: Unit 19
+28	A2	The Passive (Simple Tenses)	Present simple passive (am/is/are + V3), Past simple passive (was/were + V3), by agent	The passive; is done / was done	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 19 (p. 78); Murphy Elem: Unit 21; Murphy Inter: Unit 42
+29	A2	Modals: Obligation & Necessity	have to / don't have to, must vs have to, mustn't vs don't have to / don't need to	Modal verbs; I have to...; must	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 17 (p. 69); Murphy Elem: Units 31, 33; Murphy Inter: Unit 31
+30	A2	Modals: Possibility & Permission	may, might (possibility), shall I / shall we (offers, suggestions)	might; will/shall; Modal verbs	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 17 (p. 69); Murphy Elem: Units 28, 29; Murphy Inter: Units 21, 29
+31	A2	Conditionals: Zero & First	Real present facts (Zero: If + Pr. Simple, Pr. Simple), Real future (First: If + Pr. Simple, will), unless	Conditionals; First conditional; If we go...	Destination A1/A2; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 35; Dest. A2: Unit 25; Murphy Elem: Unit 99; Murphy Inter: Unit 38
+32	A2	Second Conditional	Hypothetical/unreal present and future (If + Past Simple, would + V1), If I were you	Second conditional; If I had...	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 26; Murphy Elem: Unit 100; Murphy Inter: Units 38–39
+33	A2	Reported Speech (Basics)	Statements with say and tell, backshift of present/past/modal tenses, pronoun shifts	Reported speech; She said that...	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 31; Murphy Elem: Unit 50; Murphy Inter: Unit 47
+34	A2	Reported Questions & Commands	Wh- and Yes/No reported questions (ask if/whether), commands (told/asked to do)	Reported questions; He told me to...	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 32; Murphy Elem: Unit 50; Murphy Inter: Unit 48
+35	A2	Defining Relative Clauses	Subject/object relative pronouns (who, which, that, whose, where), dropping object pronouns	Relative clauses; a person who...	Destination A1/A2; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 34; Dest. A2: Unit 34; Murphy Elem: Units 101–102; Murphy Inter: Units 92–94
+36	A2	Verb Patterns: -ing vs Infinitive	Verbs + to-inf (decide, want, hope), Verbs + -ing (enjoy, mind, stop), Infinitive of purpose	-ing and to...; Verb + to / Verb + -ing	Destination A1/A2; Essential Grammar in Use; English Grammar in Use	Dest. A1: Unit 40; Dest. A2: Unit 8, 37; Murphy Elem: Units 51–54; Murphy Inter: Units 53–55
+37	A2	Adjectives and Adverbs (Advanced)	Formation of adverbs (-ly), irregular adverbs (fast, hard, well), comparison of adverbs	Adjectives and adverbs	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 28 (p. 120); Murphy Elem: Units 85–86; Murphy Inter: Units 98–101
+38	A2	Reflexive & Reciprocal Pronouns	myself, yourself, himself (reflexive) vs each other (reciprocal)	Reflexives; myself/yourself etc.	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 14; Murphy Elem: Unit 63; Murphy Inter: Units 82–83
+39	A2	Phrasal Verbs (Foundational)	Separable and inseparable two-word verbs (turn on/off, look for, pick up, wake up)	Phrasal verbs; go in, fall off etc.	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 38; Murphy Elem: Units 114–115; Murphy Inter: Units 137–138
+40	A2	Clauses of Reason, Purpose, Contrast	because, so, although, even though, so that, in order to	Conjunctions; so that...; although	Destination A2; Essential Grammar in Use; English Grammar in Use	Dest. A2: Unit 40; Murphy Elem: Unit 97; Murphy Inter: Units 64, 113
+41	B1	Present Perfect Continuous	have/has been + V-ing, ongoing actions from the past, recent activities with present evidence	Present perfect continuous	English Grammar in Use; Oxford Guide	Murphy Inter: Units 9–10; Eastwood: Ch. 9 (p. 88)
+42	B1	Present Perfect Simple vs Continuous	Completed action & result (how much/many) vs ongoing duration (how long), stative verbs	Present perfect simple and continuous	English Grammar in Use; Oxford Guide	Murphy Inter: Units 10–11; Eastwood: Ch. 9 (p. 89)
+43	B1	Past Perfect Simple	had + V3, action completed before a past moment/action, time conjunctions (by the time)	Past perfect	English Grammar in Use; Oxford Guide	Murphy Inter: Unit 15; Eastwood: Ch. 9 (p. 91)
+44	B1	Past Perfect Continuous	had been + V-ing, continuous activity up to a specific past moment (He had been running)	Past perfect continuous	English Grammar in Use; Oxford Guide	Murphy Inter: Unit 16; Eastwood: Ch. 9 (p. 92)
+45	B1	Future Continuous & Future Perfect	will be + V-ing (in progress at future time), will have + V3 (completed by future time)	Future continuous and future perfect	English Grammar in Use; Oxford Guide	Murphy Inter: Unit 24; Eastwood: Ch. 10 (p. 95)
+46	B1	Future in Time & Condition Clauses	Present Simple / Present Perfect after when, as soon as, until, before, once, if for future	when I do and when I've done	English Grammar in Use; Oxford Guide	Murphy Inter: Unit 25; Eastwood: Ch. 10 (p. 98)
+47	B1	Modals of Deduction (Present)	must be (certainty) vs can't be (impossibility), may/might/could be (possibility)	Modals: must, can't, may, might	English Grammar in Use; Oxford Guide	Murphy Inter: Units 28–29; Eastwood: Ch. 12 (p. 113)
+48	B1	Modals of Deduction (Past)	must have + V3, can't/couldn't have + V3, may/might/could have + V3	Modals: must have done, can't have done	English Grammar in Use; Oxford Guide	Murphy Inter: Units 27–29; Eastwood: Ch. 12 (p. 116)
+49	B1	Modals of Past Obligation & Criticism	should have + V3 / shouldn't have + V3 (criticism/regret), could have + V3 (unrealized ability)	should have done; could have done	English Grammar in Use; Oxford Guide	Murphy Inter: Units 27, 33; Eastwood: Ch. 12 (p. 118)
+50	B1	Absence of Obligation in the Past	needn't have + V3 (unnecessary but done) vs didn't need to / didn't have to (unnecessary)	needn't have done and didn't need to	English Grammar in Use; Oxford Guide	Murphy Inter: Unit 32; Eastwood: Ch. 12 (p. 122)
+51	B1	Had better & Would rather	had better + V1 (urgent advice/warning), would rather + V1 / would rather someone did	had better; would rather	English Grammar in Use; Oxford Guide	Murphy Inter: Units 35, 59; Eastwood: Ch. 12 (p. 126)
+52	B1	Passive in Continuous & Perfect Tenses	is being done, was being done, has been done, had been done, will be done	Passive 2 and 3; be done / been done	English Grammar in Use; Oxford Guide	Murphy Inter: Units 43–44; Eastwood: Ch. 13 (p. 130)
+53	B1	Impersonal Passive Structures	It is said that... / He is said to be..., He is supposed to... (rumours, reported beliefs)	It is said that... He is supposed to...	English Grammar in Use; Oxford Guide	Murphy Inter: Unit 45; Eastwood: Ch. 13 (p. 135)
+54	B1	Causative: Have/Get Something Done	Subject + have/get + object + V3 (I had my hair cut, We must get the roof repaired)	Have something done	English Grammar in Use; Oxford Guide	Murphy Inter: Unit 46; Eastwood: Ch. 13 (p. 138)
+55	B1	Third Conditional	Unreal past situations and past consequences (If + Past Perfect, would have + V3)	Third conditional; If I had known...	English Grammar in Use; Oxford Guide	Murphy Inter: Unit 40; Eastwood: Ch. 32 (p. 333)
+56	B1	Wish & Regret Structures	Wish + Past Simple (present desire), Wish + Past Perfect (past regret), Wish + would	Wish; I wish I knew / I wish I had known	English Grammar in Use; Oxford Guide	Murphy Inter: Units 39, 41; Eastwood: Ch. 32 (p. 338)
+57	B1	Non-defining Relative Clauses	Extra information, separated by commas, no that, preposition placement (of whom/which)	Relative clauses 3 and 4	English Grammar in Use; Oxford Guide	Murphy Inter: Units 95–96; Eastwood: Ch. 35 (p. 356)
+58	B1	Participle Clauses (-ing and -ed)	Present participle (Feeling tired...), Perfect participle (Having seen...), Passive participle	-ing clauses	English Grammar in Use; Oxford Guide	Murphy Inter: Unit 68; Eastwood: Ch. 16 (p. 167)
+59	B1	Gerund vs Infinitive with Meaning Change	Verbs changing meaning: remember, forget, regret, stop, try (+ to-inf vs + -ing)	Verb + -ing or to... (remember, try etc.)	English Grammar in Use; Oxford Guide	Murphy Inter: Units 56–57; Eastwood: Ch. 14–15
+60	B1	Be used to vs Get used to vs Used to	used to + V1 (past habit) vs be used to + -ing/noun (accustomed) vs get used to (process)	Be/get used to something	English Grammar in Use; Oxford Guide	Murphy Inter: Unit 61; Eastwood: Ch. 15 (p. 162)
+61	B1	Embedded & Indirect Questions	Word order in indirect questions (Do you know where he lives?, I wonder why...)	Questions 2; Do you know where...?	English Grammar in Use; Oxford Guide	Murphy Inter: Unit 50; Eastwood: Ch. 4 (p. 25)
+62	B1	Question Tags & Auxiliary Inversion	Complex tags (neither do I, so am I), auxiliary echo questions (Did you? I haven't)	Question tags; Auxiliary verbs	English Grammar in Use; Oxford Guide	Murphy Inter: Units 51–52; Eastwood: Ch. 4 (p. 34)
+63	B1	Advanced Conjunctions & Prepositions	in spite of / despite, unless, as long as, provided (that), in case, as if / as though	Conjunctions and prepositions	English Grammar in Use; Oxford Guide	Murphy Inter: Units 112–118; Eastwood: Ch. 30–31
+64	B1	Dependent Prepositions (Triads)	Verb + prep (apologise to sb for sth), Adj + prep (responsible for, proud of), Noun + prep	Noun/adjective/verb + preposition	English Grammar in Use; Oxford Guide	Murphy Inter: Units 129–136; Eastwood: Ch. 28 (p. 302)
+65	B1	Phrasal Verbs (Multi-word Lexis)	Idiomatic three-word verbs (look forward to, run out of, get away with, put up with)	Phrasal verbs 1–9	English Grammar in Use; Oxford Guide	Murphy Inter: Units 137–145; Eastwood: Ch. 28 (p. 306)
+
+6. Takrorlangan va Yagona Standartga Keltirilgan Mavzular
+
+Turli manbalarda bir xil grammatik hodisa turlicha atalgan. Quyida ularning standart nomi va manbalardagi muqobil nomlanishi keltirilgan:
+
+1. Present Simple:
+  * Manbalardagi nomlari: «Present Simple» (Destination A1, A2), «I do / work / like etc. (present simple)» (Essential Grammar in Use), «Simple Present» (Oxford Guide).
+  * Standartlashtirish: Mazkur atamalar bir xil grammatik zamonni ifodalagani uchun barchasi Present Simple nomi ostida birlashtirildi.
+2. Present Continuous:
+  * Manbalardagi nomlari: «Present Continuous» (Destination A1, A2), «I am doing (present continuous)» (Essential Grammar in Use), «Present Progressive» (Oxford Guide, Oxford English Grammar Course).
+  * Standartlashtirish: Britaniya va xalqaro CEFR an’anasiga ko‘ra Present Continuous atamasi standart deb olindi.
+3. Present Perfect:
+  * Manbalardagi nomlari: «Present Perfect 1 & 2» (Destination A2), «I have done (present perfect)» (Essential Grammar in Use), «Present Perfect Simple» (English Grammar in Use, Oxford Guide).
+  * Standartlashtirish: Continuous shaklidan farqlash lozim bo‘lganda Present Perfect Simple, umumiy holatda esa Present Perfect deb qayd etildi.
+4. Passive Voice (Majhul Nisbat):
+  * Manbalardagi nomlari: «The Passive» (Destination A2), «is done / was done (passive 1)» (Essential Grammar in Use), «The passive» (Oxford Guide).
+  * Standartlashtirish: Barcha manbalar passiv fe’l shakllarini o‘rgatadi; ular zamonlariga ko‘ra (Simple, Continuous, Perfect) bosqichma-bosqich tizimlashtirildi.
+5. Reported Speech (O‘zlashtirma Nutq):
+  * Manbalardagi nomlari: «Reported speech» (Destination A2), «She said that... / He told me that...» (Essential Grammar in Use), «Direct and indirect speech» (Oxford Guide).
+  * Standartlashtirish: Zamonaviy dasturlarda eng ko‘p qo‘llaniladigan Reported Speech (Indirect Speech) nomi qabul qilindi.
+6. Relative Clauses (Nisbiy Ergash Gaplar):
+  * Manbalardagi nomlari: «Relative pronouns and relative clauses» (Destination A1, A2), «a person who... a thing that/which... (relative clauses)» (Essential Grammar in Use), «Adjective clauses / Relative clauses» (Oxford Guide).
+  * Standartlashtirish: Relative Clauses (Defining va Non-defining turlariga ajratilgan holda).
+
+7. Manbalar O‘rtasidagi Farqlar va Bahsli Tasniflar Tahlili
+
+Tahlil qilingan manbalar qiyoslanganda grammatik mavzularning kiritilishi, ularning ketma-ketligi va CEFR darajalari bo‘yicha muayyan farqlar yuzaga chiqdi:
+
+7.1. Barcha Manbalarda Birdek Uchraydigan Asosiy Mavzular
+
+* Barcha manbalar (Destination A1/A2, Murphy Elementary/Intermediate, Eastwood) ingliz tili grammatikasining o‘zagini tashkil etuvchi quyidagi mavzularni so‘zsiz o‘z ichiga oladi:
+  * Present Simple, Present Continuous, Past Simple, Past Continuous.
+  * Present Perfect Simple.
+  * Future ifodalari (will va be going to).
+  * Asosiy modal fe’llar (can, could, must, should, have to).
+  * Artikllar (a/an, the), sanaladigan va sanalmaydigan otlar, ko‘plik shakllari.
+  * Sifat va ravishlarning qiyosiy/orttirma darajalari.
+
+7.2. Faqat Ayrim Manbalarda Uchraydigan Mavzular
+
+* Numeral (Sonlar tizimi): «Destination A1» darsligida Unit 29 («Numerals») alohida grammatika darsi sifatida berilgan bo‘lsa, Raymond Murphy darsliklarida sonlar uchun alohida unit ajratilmagan, faqat ilovalarda (Appendices) yoki mashqlar ichida uchraydi.
+* It’s va There is/are ning alohida ajratilishi: «Destination A1» Unit 1 da It’s va There is/are ni alohida kichik mavzu sifatida qat’iy chegaralaydi; Murphy esa There is ni 37-unitda, It... ni esa 39-unitda mustaqil mavzu qiladi.
+* Participle Clauses (-ing va -ed li ergash gaplar): Faqat Raymond Murphy Intermediate (Unit 68) va Oxford Guide darsligida berilgan; Destination A1 va A2 da bu mavzu umuman uchramaydi (chunki u B1/B2 chegarasidagi murakkab mavzu).
+* Impersonal Passive (It is said that...): Murphy Intermediate (Unit 45) va Oxford Guide da mavjud, ammo boshlang‘ich daraja darsliklarida yo‘q.
+
+7.3. Darajasi Manbalar O‘rtasida Farq Qiluvchi Mavzular (Bahsli Tasniflar)
+
+* First Conditional:
+  * «Destination A1» darsligida Unit 35 da First Conditional berilgan (A1 darajasiga kiritilgan).
+  * Biroq, Raymond Murphy tizimida shart gaplar (Essential Grammar in Use Unit 99–100 va English Grammar in Use Unit 38) ko‘proq A2 va B1 darajalariga to‘g‘ri keladi. Odatda xalqaro CEFR tavsiflarida First Conditional A2 oxiri yoki B1 boshiga xos deb hisoblanadi. «Destination A1» uni A1+ imtihonlari talabidan kelib chiqib erta kiritgan.
+* Passive Voice (Majhul Nisbat):
+  * «Destination A1» da passiv umuman yo‘q.
+  * «Destination A2» da Unit 19 da Present va Past Simple passiv kiritilgan (A2 darajasi).
+  * Murphy Elementary kitobida esa passiv Unit 21–22 da berilgan (A2).
+  * Murphy Intermediate kitobida passiv 42–46-unitlarda (Continuous, Perfect va Modal passivlar) B1 darajasida kengaytirilgan.
+* Second Conditional:
+  * «Destination A2» da Unit 26 da Second Conditional kiritilgan (A2 darajasi).
+  * Aksariyat boshqa darsliklarda (jumladan Murphy Intermediate Unit 38–39) Second Conditional qat’iy ravishda B1 (Intermediate) darajasi mavzusi sifatida qaraladi.
+
+7.4. Manbalardagi Chuqurlik va Tafsilot Farqi
+
+* Present Perfect:
+  * «Destination A1» darsligida mavzu faqat bitta unitda (Unit 13) umumiy qoida va ever/never/just/already/yet signallari bilan cheklangan.
+  * «Destination A2» da u ikkita unitga bo‘lingan (Unit 10: tajriba va natija; Unit 11: for/since va Past Simple bilan qiyos).
+  * «English Grammar in Use» (Murphy) darsligida esa Present Perfect ga to‘liq 6 ta mustaqil unit (Unit 7–12) ajratilgan bo‘lib, u yerda been to vs gone to, this morning kabi vaqt iboralari bilan qo‘llanishi, jarayon va natija farqlari eng mayda detallarigacha yoritilgan.
+* Modal Verbs:
+  * Destination seriyasida modallar 2-3 ta unitda umumiy ma’nolar (qobiliyat, ruxsat, majburiyat) bo‘yicha berilgan.
+  * Murphy kitobida har bir modal fe’l uchun alohida unit ajratilgan va ularning o‘tgan zamon deduktiv shakllari (must have done, could have done, needn't have done) B1 darajasida chuqur tahlil qilingan.
+
+8. Manbalardan Aniqlab Bo‘lmagan yoki Qo‘shimcha Tekshirish Talab Qiladigan Masalalar
+
+Loyiha manbalarini to‘liq qamrab olish jarayonida quyidagi metodologik chegaralar va ochiq qolgan masalalar aniqlandi:
+
+1. Essential Grammar in Use (aa.pdf) to‘liq matnining yo‘qligi:
+  * NotebookLM ga yuklangan aa.pdf fayli darslikning to‘liq matni emas, balki faqat uning kirish qismi, mundarijasi (Contents — sahifa iii–vi) va ilovalari tavsifidan iborat.
+  * Yechim: Garchi har bir unitning ichki matni bo‘lmasa-da, kitob mundarijasi 115 ta unitning barcha sarlavhalari, grammatik qoliplari va mashqlar yo‘nalishini to‘liq taqdim etadi. Shu sababli, mavzular ro‘yxati ushbu mundarijadagi birlamchi ma’lumotlarga tayangan holda aniq shakllantirildi.
+2. Raymond Murphy kitoblarida rasmiy CEFR belgilarining mavjud emasligi:
+  * Cambridge University Press tomonidan nashr etilgan Raymond Murphy darsliklarida mavzular qarshisida to‘g‘ridan-to‘g‘ri «A1», «A2» yoki «B1» tamg‘alari qo‘yilmagan. Kitobda faqat umumiy daraja («Elementary» va «Intermediate») ko‘rsatilgan.
+  * Yechim: Har bir unitning CEFR darajasini aniqlashda «Destination A1» (A1) va «Destination A2» (A2) darsliklaridagi rasmiy CEFR darajalari taqqoslash andozasi (etalon) sifatida olindi hamda Cambridge imtihonlari mezonlariga tayangan holda taxminiy daraja ko‘rsatildi.
+3. Leksik darsliklarning grammatik chegarasi:
+  * Kutubxonadagi 4000 Essential English Words (1–6) kitoblari so‘z boyligini oshirishga ixtisoslashgani sababli, ulardan grammatik mavzular bazasini tuzishda foydalanib bo‘lmadi. Ular faqat leksik mashqlar kontekstida qo‘llanishi mumkin.
+4. B1 va B2 chegarasining yaxlitligi:
+  * English Grammar in Use darsligi yaxlit Intermediate kursi bo‘lib, unda B1 va B2 darajalari alohida unitlarga ajratilmagan. Masalan, Wish, Third Conditional, Participle Clauses kabi mavzular ayrim dasturlarda B1 oxirida, boshqalarida esa B2 da o‘qitiladi. Mazkur hisobotda bu mavzular darslik doirasida B1 ning yuqori bosqichi sifatida qamrab olindi.

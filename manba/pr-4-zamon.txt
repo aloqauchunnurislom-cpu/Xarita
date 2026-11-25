@@ -1,0 +1,219 @@
+XARITA — 4 zamon boʻyicha kontent soʻrovi (NotebookLM uchun)
+=============================================================
+
+QANDAY ISHLATISH
+- Quyida 6 ta alohida soʻrov bor (UMUMIY QOIDALAR + SOʻROV 1…6).
+- Har safar NotebookLM'ga "UMUMIY QOIDALAR" + bitta SOʻROV ni birga yuboring
+  (bitta javob juda uzun boʻlib, kesilib qolmasligi uchun).
+- Javoblarni shu papkaga saqlang:
+    3-present-simple.txt
+    4-present-continuous.txt
+    5-past-simple.txt
+    6-present-perfect.txt
+    7-umumiy-royxatlar.txt
+    8-tuzilma-tekshiruv.txt
+- Javob kesilib qolsa: "Davom ettir, aynan toʻxtagan joydan" deb yozing va davomini shu faylga qoʻshing.
+
+
+=====================================================================
+UMUMIY QOIDALAR (har bir soʻrovning boshiga qoʻying)
+=====================================================================
+
+Sen ingliz tili grammatikasi boʻyicha metodist-tahlilchisan. Biz oʻzbek tilida soʻzlashuvchilar uchun
+bepul oʻquv sayti qilyapmiz. A1–A2 oraligʻida 4 ta zamonni tanladik: Present Simple, Present Continuous,
+Past Simple, Present Perfect. Har biriga 1 hafta (7 kun) ajratiladi.
+
+Qatʼiy talablar:
+1. Faqat shu daftardagi manbalarga tayan (Destination A1, Destination A2, Essential Grammar in Use,
+   English Grammar in Use, Oxford Guide to English Grammar va boshqalar). Manbada yoʻq narsani oʻylab
+   topma. Manbada topilmasa, aynan shu joyga "[MANBADA YOʻQ]" deb yoz.
+2. Har bir qoida, roʻyxat va misoldan keyin qavs ichida manbani yoz: (Kitob, Unit, sahifa).
+   Masalan: (Destination A1, Unit 2, p. 9) yoki (Murphy Elem, Unit 5).
+3. Darslik matnini uzun koʻchirma. Qoidalarni oʻz soʻzlaring bilan yoz. Misollar qisqa boʻlsin
+   (bitta gap). Har bir qism uchun koʻpi bilan 3 ta misol.
+4. Tushuntirishlar oʻzbek tilida (lotin yozuvi), inglizcha misollar va atamalar inglizcha qolsin.
+   Har bir inglizcha misoldan keyin oʻzbekcha tarjimasini yoz.
+5. Javobni quyidagi sarlavhalar bilan, aynan shu tartibda yoz (biz uni dastur bilan oʻqiymiz):
+   ## <kichik mavzu nomi>
+   ### Shakl
+   ### Qoʻllanish
+   ### Imlo va talaffuz
+   ### Vaqt signallari
+   ### Tipik xatolar
+   ### Bilishi kerak
+   ### Mashq turlari
+   ### Tekshiruv savollari
+   ### Manbalar
+   Biror sarlavhaga maʼlumot boʻlmasa, sarlavhani qoldirib, ostiga "[MANBADA YOʻQ]" deb yoz.
+
+Har bir sarlavha ostida nima boʻlishi kerak:
+- Shakl: darak / inkor / soʻroq / qisqa javob formulasi, qisqartmalar (isn't, doesn't, I've...).
+  Jadval koʻrinishida (I / you / we / they | he / she / it).
+- Qoʻllanish: har bir maʼno alohida band, har biriga 1–3 ta misol + tarjima.
+- Imlo va talaffuz: barcha imlo qoidalari va ISTISNOLARI; talaffuz (masalan, -s: /s/ /z/ /ɪz/,
+  -ed: /t/ /d/ /ɪd/), agar manbada boʻlsa.
+- Vaqt signallari: shu zamon bilan keladigan soʻz va iboralar, gapdagi oʻrni bilan.
+- Tipik xatolar: manbalar ogohlantirgan xatolar ("not ..." eslatmalari, notoʻgʻri ✗ va toʻgʻri ✓ juftligi).
+  Agar manbalarda oʻzbek (yoki rus/turkiy) tilida soʻzlashuvchilar haqida maʼlumot boʻlsa — alohida belgila.
+- Bilishi kerak: shu kichik mavzuni oʻrgangan oʻquvchi nimani QILA OLISHI kerak — 4–6 ta qisqa band
+  ("... ni ajrata oladi", "... gap tuza oladi").
+- Mashq turlari: darslikdagi shu unit mashqlari qanday turda (boʻsh joyni toʻldirish, gap tuzish,
+  xatoni topish, savolga javob...). Har bir turga 1 ta YANGI misol topshiriq va uning javobi
+  (darslikdagini koʻchirma — shu uslubda yangisini tuz).
+- Tekshiruv savollari: 5 ta savol (osondan qiyinga), har birining toʻgʻri javobi va
+  qaysi xatoni tekshirishi.
+- Manbalar: shu kichik mavzu qaysi kitobning qaysi unit / sahifasida (hamma kitoblar boʻyicha).
+
+
+=====================================================================
+SOʻROV 1 — PRESENT SIMPLE  (fayl: 3-present-simple.txt)
+=====================================================================
+
+Present Simple mavzusini quyidagi kichik mavzular boʻyicha yoz (har biri alohida "## ..." boʻlimi):
+1.1 Darak gap: V1 va 3-shaxs birlikda -s / -es / -ies (imlo + talaffuz, have → has, do → does, go → goes)
+1.2 Inkor gap: don't / doesn't + V1 (doesn't dan keyin feʼlga -s qoʻshilmasligi)
+1.3 Umumiy soʻroq va qisqa javoblar: Do / Does + ega + V1...? — Yes, I do. / No, she doesn't.
+1.4 Maxsus soʻroqlar: What, Where, When, Why, Who, How, How often (+ Who likes...? kabi ega soʻroqlari, agar manbada boʻlsa)
+1.5 Chastota ravishlari: always, usually, often, sometimes, rarely/hardly ever, never — gapdagi oʻrni
+    (asosiy feʼldan oldin, to be dan keyin); every day, once a week kabi iboralar
+1.6 Qoʻllanish: odat va takror, doimiy holat, umumiy haqiqat; jadval maʼnosidagi kelasi zamon
+    (The train leaves at 7.30) — manbada qaysi darajada berilgan
+1.7 "to be" va "do" chalkashligi (Is he work? / He is works / Do you are...?) — manbada boʻlsa
+
+Oxirida qoʻshimcha boʻlim:
+## Hafta rejasi
+Manbalardagi ketma-ketlik asosida 7 kunlik oʻrganish tartibini taklif qil: qaysi kuni qaysi kichik mavzu,
+qaysi kuni takrorlash va mini-test. Har bir kunga taxminan 15–30 daqiqa.
+
+
+=====================================================================
+SOʻROV 2 — PRESENT CONTINUOUS  (fayl: 4-present-continuous.txt)
+=====================================================================
+
+Present Continuous mavzusini quyidagi kichik mavzular boʻyicha yoz:
+2.1 Shakl: am / is / are + V-ing; inkor (isn't, aren't, I'm not); soʻroq va qisqa javoblar; Wh-soʻroqlar
+2.2 -ing imlosi: -e tushishi (make → making), undosh ikkilanishi (run → running, qaysi holatda ikkilanmaydi),
+    -ie → -y (lie → lying), istisnolar
+2.3 Qoʻllanish: hozir, ayni damda; shu kunlarda / vaqtinchalik holat (this week, these days);
+    oʻzgarib borayotgan holat (agar manbada boʻlsa)
+2.4 Present Simple va Present Continuous farqi: odat vs hozir; doimiy vs vaqtinchalik.
+    Juft misollar (bir xil feʼl, ikki zamonda) + tarjima
+2.5 Holat feʼllari (stative verbs): like, love, hate, want, need, know, understand, believe, remember,
+    mean, belong, prefer... — manbadagi toʻliq roʻyxat; think / have / see / taste kabi ikki maʼnoli feʼllar
+    (I think... vs I'm thinking...), agar manbada boʻlsa
+2.6 Kelasi zamon maʼnosi: oldindan kelishilgan reja (I'm meeting John tomorrow) — manbada qaysi darajada
+
+Oxirida: ## Hafta rejasi (Soʻrov 1 dagi kabi). 2.4 va 2.5 uchun Present Simple bilan aralash takrorlash kunini qoʻsh.
+
+
+=====================================================================
+SOʻROV 3 — PAST SIMPLE  (fayl: 5-past-simple.txt)
+=====================================================================
+
+Past Simple mavzusini quyidagi kichik mavzular boʻyicha yoz:
+3.1 was / were: darak, inkor (wasn't, weren't), soʻroq, qisqa javoblar; was born
+3.2 there was / there were (+ inkor va soʻroq)
+3.3 Toʻgʻri feʼllar: -ed / -d / -ied, undosh ikkilanishi (stop → stopped); talaffuz /t/ /d/ /ɪd/
+3.4 Notoʻgʻri feʼllar: manbalardagi asosiy roʻyxat (Destination A1 dagi "bazaviy" roʻyxat, Murphy ilovasi)
+    — V1 / V2 shaklida; ularni guruhlab yodlash usuli boʻlsa, uni ham
+3.5 Inkor va soʻroq: didn't + V1, Did + ega + V1...?; didn't dan keyin V2 ishlatmaslik (✗ I didn't went)
+3.6 Wh-soʻroqlar (What did you do...? Where did you go...?) va ega soʻrogʻi (Who called you?) — manbada boʻlsa
+3.7 Vaqt signallari: yesterday, last night / week / year, ... ago, in 2010, when I was a child
+
+Oxirida: ## Hafta rejasi. Notoʻgʻri feʼllarni hafta davomida kunlarga boʻlib yodlash tartibini ham taklif qil.
+
+
+=====================================================================
+SOʻROV 4 — PRESENT PERFECT  (fayl: 6-present-perfect.txt)
+=====================================================================
+
+Present Perfect mavzusini quyidagi kichik mavzular boʻyicha yoz:
+4.1 Shakl: have / has + V3 (past participle); qisqartmalar (I've, she's — "she's" ning is/has ikki maʼnosi);
+    inkor (haven't, hasn't), soʻroq, qisqa javoblar
+4.2 V3 shakllari: toʻgʻri feʼllarda V2 = V3; notoʻgʻri feʼllarning V3 (Soʻrov 3 dagi roʻyxatga V3 qoʻshib)
+4.3 Hayotiy tajriba: ever / never; Have you ever ...? ; first time ("It's the first time I've ...", manbada boʻlsa)
+4.4 Yaqindagi natija: just, already, yet — gapdagi oʻrni, qaysi gap turida keladi
+4.5 Davomiylik: for va since farqi; How long have you ...?; for/since/ago farqi
+4.6 been to va gone to farqi
+4.7 Present Perfect va Past Simple farqi: aniq oʻtgan vaqt (yesterday, in 2019) vs hozirga bogʻliq / vaqti
+    aytilmagan; today / this week / this morning kabi tugallanmagan vaqt; ✗ I have seen him yesterday
+
+Oxirida: ## Hafta rejasi. Bu eng qiyin mavzu — 4.7 ga alohida kun va oxirida 4 zamonning hammasini
+aralashtirgan yakuniy takrorlash kunini qoʻsh.
+
+
+=====================================================================
+SOʻROV 5 — UMUMIY ROʻYXATLAR VA TAQQOSLASH  (fayl: 7-umumiy-royxatlar.txt)
+=====================================================================
+
+Bu soʻrovda "## ..." sarlavhalari quyidagicha boʻlsin (yuqoridagi 9 ta kichik sarlavha shart emas):
+
+## Notoʻgʻri feʼllar jadvali
+Manbalardagi A1–A2 uchun asosiy notoʻgʻri feʼllar: V1 | V2 | V3 | oʻzbekcha maʼnosi.
+Qaysi manbadan olingani. Koʻp uchraydiganlari birinchi.
+
+## Holat feʼllari roʻyxati
+Manbalardagi toʻliq roʻyxat, guruhlab (his-tuygʻu, fikr, egalik, sezgi...).
+
+## 4 zamon taqqoslash jadvali
+Har bir zamon uchun: formula | asosiy maʼno | vaqt signallari | oʻzbek tilidagi taxminiy
+mosligi (masalan: -adi, -yapti, -di, -gan) — oxirgisi manbada boʻlmasa "[MANBADA YOʻQ]".
+
+## Chalkashtiriladigan juftliklar
+Present Simple vs Continuous, Past Simple vs Present Perfect, for vs since vs ago, been vs gone,
+yet vs already: har biriga 2 ta juft misol (✓ toʻgʻri / ✗ notoʻgʻri) + qisqa izoh.
+
+## Aralash yakuniy test
+4 zamonni aralashtirgan 20 ta savol (osondan qiyinga): savol | toʻgʻri javob | qaysi zamon | qaysi xatoni tekshiradi.
+Bu keyinroq saytdagi nazorat nuqtasi (test) uchun ishlatiladi.
+
+## Manbalardagi qoʻshimcha materiallar
+Daftarda shu 4 zamon uchun video, audio, sayt havolasi yoki boshqa resurs boʻlsa — sarlavhasi va havolasi
+bilan. Boʻlmasa "[MANBADA YOʻQ]".
+
+
+=====================================================================
+SOʻROV 6 — SAYTDAGI TUZILMANI TEKSHIRISH  (fayl: 8-tuzilma-tekshiruv.txt)
+=====================================================================
+(Bu soʻrovga "UMUMIY QOIDALAR" dagi 9 ta sarlavha shart emas — faqat jadval.)
+
+Biz saytda 4 zamonni quyidagicha joylashtirdik. Manbalar asosida har bir qatorni tekshir:
+daraja toʻgʻrimi, unit/sahifa toʻgʻrimi, kichik mavzu tartibi darsliklardagi ketma-ketlikka mosmi,
+muhim kichik mavzu tushib qolmadimi. Javob jadval boʻlsin:
+qator | holat (✓ toʻgʻri / ✗ xato / ? manbada aniqlab boʻlmadi) | toʻgʻrisi | manba (kitob, unit, sahifa).
+Oxirida tushib qolgan kichik mavzular roʻyxati (agar boʻlsa) — qaysi darajaga va qaysi zamonga tegishli.
+
+A1 — 1-hafta: Present Simple
+  1. Darak gap va -s qoʻshimchasi ........ Destination A1, Unit 2 · Murphy Elem 5
+  2. Inkor gap: don't / doesn't .......... Destination A1, Unit 2 · Murphy Elem 6
+  3. Soʻroq gap va qisqa javoblar ........ Murphy Elem 7
+  4. Maxsus soʻroqlar (Wh-, How often) ... Destination A1, Unit 2 · Eastwood Ch. 4
+  5. Chastota ravishlari ................. Destination A1, Unit 2
+  6. Jadval boʻyicha kelajak [A2] ........ Destination A2, Unit 16 · Murphy Elem 25
+
+A1 — 2-hafta: Present Continuous
+  1. Shakl: am / is / are + V-ing ........ Destination A1, Unit 4 · Murphy Elem 3–4
+  2. -ing imlosi ......................... Destination A1, Unit 4
+  3. Qoʻllanish: hozir va vaqtinchalik ... Destination A1, Unit 4 · Murphy Inter 1
+  4. Present Simple bilan farqi .......... Destination A1, Unit 5 · Murphy Elem 8 · Murphy Inter 3–4
+  5. Holat feʼllari ...................... Destination A1, Unit 5 · Murphy Elem 8
+  6. Kelishilgan reja [A2] ............... Destination A2, Unit 16 · Murphy Elem 25
+
+A1 — 3-hafta: Past Simple
+  1. was / were .......................... Destination A1, Unit 7 · Murphy Elem 10
+  2. there was / there were .............. Destination A1, Unit 7
+  3. Toʻgʻri feʼllar: -ed ................ Destination A1, Unit 8 · Murphy Elem 11
+  4. Notoʻgʻri feʼllar ................... Destination A1, Unit 8 · Murphy Elem 11
+  5. Inkor va soʻroq: didn't / Did ....... Destination A1, Unit 8 · Murphy Elem 12
+  6. Vaqt signallari ..................... Destination A1, Unit 8 · Murphy Inter 5
+
+A2 — 4-hafta: Present Perfect
+  1. Shakl: have / has + V3 .............. Destination A2, Unit 10 · Murphy Elem 15
+  2. Tajriba: ever / never ............... Destination A2, Unit 10 · Murphy Elem 15 · Murphy Inter 7
+  3. Natija: just, already, yet .......... Destination A2, Unit 10 · Murphy Elem 16
+  4. been to va gone to .................. Destination A2, Unit 11 · Murphy Elem 17
+  5. Davomiylik: for va since ............ Destination A2, Unit 11 · Murphy Elem 18–19
+  6. Past Simple bilan farqi ............. Destination A2, Unit 11 · Murphy Elem 20 · Murphy Inter 13–14
+
+Qoʻshimcha savol: Destination A1 da Present Perfect (Unit 13) ham bor. Uni A1 ga qoʻyish kerakmi yoki
+A2 da qoldirish toʻgʻrimi? Manbalardagi dalillar bilan javob ber.

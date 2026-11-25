@@ -1,7 +1,65 @@
 import type { NextConfig } from "next";
 
+const dev = process.env.NODE_ENV !== "production";
+
+/** Origin of the separate Telegram bot server (docs/telegram-bot.md) — the only other host the browser may call. */
+function botOrigin(): string {
+  try {
+    const raw = process.env.NEXT_PUBLIC_BOT_API_URL?.trim();
+    return raw ? new URL(raw).origin : "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Content-Security-Policy. The site is static and uses no third-party scripts, styles, fonts or frames.
+ * - scripts: only our own + the inline bootstrap Next.js and the theme script need ('unsafe-inline';
+ *   nonces would force every page to be rendered per request). 'unsafe-eval' only in `next dev` (HMR).
+ * - connect-src: our origin + the bot server. Even if some script were injected, it could not send
+ *   data (link code, admin token) anywhere else.
+ * - frame-ancestors 'none': no clickjacking; object/base/form locked down.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  ["connect-src 'self'", botOrigin(), ...(dev ? ["ws:", "http://localhost:*", "http://127.0.0.1:*"] : [])].filter(Boolean).join(" "),
+  "media-src 'self'",
+  "object-src 'none'",
+  "frame-src 'none'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "manifest-src 'self'",
+  "worker-src 'self' blob:",
+  ...(dev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+  ...(dev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]),
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  poweredByHeader: false,
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // never indexed, never cached by shared caches
+      { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },
+      { source: "/admin", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },
+      { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    ];
+  },
 };
 
 export default nextConfig;

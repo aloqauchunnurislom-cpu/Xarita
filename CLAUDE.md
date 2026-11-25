@@ -1,0 +1,189 @@
+# XARITA
+
+Free educational website: a **visual learning map** for a subject, where every
+step of the map is connected to AI (copy-ready prompts now, built-in AI later).
+First map: **English for Uzbek speakers** (A1 → C1). The structure is generic —
+new subjects are added by adding data only.
+
+## Stack
+- Next.js 15 (App Router) + TypeScript + Tailwind CSS v4 (`@theme` tokens in `src/app/globals.css`)
+- No backend, no database, no AI calls (yet). No real auth: the profile and progress live in the browser (`localStorage`). All pages are static.
+- Visuals: CSS/SVG only, no animation/graphics libraries. System font stack (no Google Fonts, works offline).
+  Design: a transit / route map ("marshrut sxemasi") on light paper; dark follows the OS unless the learner picks a
+  theme (ThemeToggle: device → light → dark, saved in localStorage `xarita:theme`, applied before paint by
+  `themeScript` from `lib/theme.ts` in the root layout → `html[data-theme]`).
+
+## Commands
+- `npm run dev` — dev server at http://localhost:3000, bound to 127.0.0.1 only (the admin's local editors write files)
+- `npm run dev:lan` — reachable from the network (phone testing); admin file writing is OFF there
+- `npm run build` / `npm start` — production build / serve
+- `npm run lint`
+
+## Folder structure
+```
+src/
+  app/
+    layout.tsx              bare document (html/body, skip link); two route groups give it a frame:
+    (site)/                 public pages with SiteHeader (main menu) + SiteFooter
+      page.tsx              home: hero + RouteDiagram, ResumeCard, how it works, the lines, CTA
+      level-check/          placeholder page
+    (admin)/admin/          ADMIN PANEL (user request 2026-11-24), own frame (AdminShell), noindex, not linked:
+                            dashboard, content/ (subject JSON editor), site/ (home texts), users/ (stats, survey,
+                            learners), bot/ (broadcast, send log). Local editors → /api/admin/* (dev only);
+                            users/bot → bot server admin API with a Telegram-approved session (lib/admin-api.ts)
+    api/admin/              content/[subject], site-texts: LOCAL file API — 404 unless NODE_ENV=development and not
+                            dev:lan; Host must be localhost, writes need same Origin + JSON (lib/server/local-admin.ts)
+    (account)/              the learner's own space, SEPARATE from the main menu (user decision 2026-11-23):
+      layout.tsx            AccountHeader only (logo · "Kabinet", Xarita, Resurslar, ← Saytga qaytish); no footer
+      maps/[subject]/       full map (MEMBERS ONLY via MemberGate; static params from content registry)
+        [topic]/            a topic's own page (MEMBERS ONLY; static params for every topic of the route)
+      resources/            every resource, filterable by kind, linked to topics (MEMBERS ONLY via MemberGate)
+      profile/              account panel: greeting, next step, stats, progress per level, settings (backup, reset)
+      login/                create a local profile (no password, no server)
+    not-found.tsx ("Bunday bekat yoʻq"), globals.css (design tokens), icon.svg, manifest.ts, sitemap.ts, robots.ts,
+    opengraph-image.tsx (drawn with next/og) — absolute URLs come from `site.url` (env NEXT_PUBLIC_SITE_URL).
+                            Don't set `openGraph` in a page's metadata: it replaces the root one and drops the image
+  components/
+    layout/                 SiteHeader (sticky; links fold into a menu below md; account = one button → /profile),
+                            AccountHeader, SiteFooter, Logo (+ LogoMark), PlaceholderPage
+    ui/                     LineBullet (a level's round line badge), Avatar (initial on the chosen line colour)
+    home/                   one "train journey" (docs/dizayn-reja-3.md): RouteDiagram (hero: octilinear lines from
+                            real levels, names off the lines, hover dims other lines, train), Ticker (platform
+                            announcements: everyday English + Uzbek, LED-style marquee), ResumeCard (ticket),
+                            Ride + Stop (main line snakes down the page in SVG: sections alternate left/right — the
+                            page pads that side via `pl/pr-[var(--pad)]` — and the line crosses the centre between
+                            them (45°–straight–45°) at an English vocabulary station; fills by scroll, the train
+                            rides at the scroll position and turns with the line; stop signs are bilingual), Tangle (stop 1, scroll-driven),
+                            Demo (stop 2, 10 s CSS loop, plays only on screen), LineStrip (stop 3, metro-car diagram, tabs), AiCards (stop 4), Board (terminal,
+                            split-flap departures board)
+    motion/hooks.ts         useInView (data-inview / data-playing), useScrollProgress (writes --p 0–1)
+    map/                    SubjectMap (RouteScheme overview + vertical lines with Station rows linking to topic
+                            pages, checkpoints as interchanges, "Keyingi bekat"), CopyButton
+    topic/                  TopicPage (client): one topic on its own page — mark learned, what to know, subtopics
+                            as a mini line, 3 prompts (copy / open in ChatGPT·Claude), resources, prev/next, ← → keys
+    resources/              ResourceLibrary (client: kind filter)
+    admin/                  AdminShell, AdminLogin + RemoteGate, Dashboard, ContentEditor, SiteTextsEditor, UsersView,
+                            BotView, ui.tsx (Field/Area/Select/StringList/SaveBar/… — admin is plain, no motion)
+    user/                   ProfileForm, LoginView, ProfileView, MemberGate + GateLink + loginFor(),
+                            ReminderCard (Telegram reminders in the account panel), BotSync (root layout: pushes
+                            reminder settings + progress summary to the bot server once linked),
+                            Onboarding (welcome survey in an envelope; mounted in the root layout) — all client
+  content/
+    types.ts                Subject -> Level -> Topic {description, shouldKnow, subtopics?, prompts, resources} + Checkpoint
+    index.ts                subject registry, getSubject(), buildMapPath(), subjectStats(), routeTopics(),
+                            routeLevels() (slim copy for client components), subjectResources()
+    links.ts                topicHref() (→ /maps/<subject>/<topic>), topicIdFromHash() (old #t= links) — data-free
+    validate.ts             structural content checks; run when the registry loads (unique ids, ≤4 major topics,
+                            3 prompt kinds, https, enums) + parseSubject() strict shape check for untrusted JSON
+    templates.ts            prompt templates (draftPrompts, tensePrompts) for new topics
+    subjects/english.json   English map DATA (edited in /admin/content or by hand); english.ts only imports it.
+                            The pre-JSON TypeScript original: manba/english-ts-zaxira-2026-11-24.txt.
+                            English map data: A1–A2 = 4 tenses (one week each) + irregular verbs + 4-tense review,
+                            from `manba/javob.txt` (draft, test questions not used yet); B1–C1 = placeholder samples
+  i18n/
+    uz.ts                   ALL UI strings (Uzbek, Latin script) — never hard-code UI text in components
+    editable.json           home texts the admin edits (spread into t.home); checked by lib/site-texts.ts
+    index.ts                exports active language as `t`
+  lib/lines.ts              lineColor(i) → { base: "var(--lI)", fg: "var(--lI-fg)" } (A1 red, A2 gold, B1 green, B2 blue,
+                            C1 purple, teal; values per theme in globals.css); also avatar colours; softLine()
+  lib/theme.ts              ThemeChoice, THEME_KEY, themeScript (plain module — the server layout imports it)
+  lib/survey.ts             welcome survey: questions → answer ids (stable, for sending later), SurveyRecord
+  lib/site.ts               author name, Telegram, email
+  lib/user-store.ts         profile + learned topics in localStorage (useUserData, userActions, currentStreak);
+                            everything read is sanitized; exportBackup/importBackup (JSON file, merge)
+  lib/next-step.ts          nextStep() / routeProgress() — shared by the map, the account panel and ResumeCard
+  lib/reminders.ts          Telegram reminder settings (time, ISO weekdays, tz, secret link code) — plain module
+  lib/safe-path.ts          safeLocalPath(): the only way to turn a ?next= value into a same-site path
+  lib/site-texts.ts         parseSiteTexts() for editable.json; lib/admin-api.ts — admin session + bot admin API + localApi
+  lib/server/local-admin.ts guard + atomic JSON writes for /api/admin (dev only)
+  lib/bot-api.ts            client for the SEPARATE bot server (docs/telegram-bot.md): status/sync/test/unlink;
+                            env NEXT_PUBLIC_TELEGRAM_BOT + NEXT_PUBLIC_BOT_API_URL (unset → "coming soon" card)
+  lib/ai-links.ts           AI assistants a prompt opens in (prefilled URL, no API call)
+manba/                      source notes from the user's NotebookLM + pr-*.txt request files; answers come back
+                            here as .txt files (javob.txt = the 4-tense answer)
+public/space/               photos of the former space design — no longer used by any page (see dizayn-reja-2 Y7)
+```
+
+## Conventions
+- UI text → `src/i18n/uz.ts`. Learning content → `src/content/subjects/*.ts`.
+- Uzbek uses the typographic letters `oʻ`, `gʻ` (U+02BB) and `ʼ` (U+02BC) for the tutuq belgisi.
+- Topics may set `importance: "minor"`; on the map major topics are big stations, minor ones small stops with a
+  "Qoʻshimcha" tag (validator still allows max 4 major topics per level).
+- Content items carry `status: "draft" | "published"`. Draft content shows a "Namuna" badge and a notice on the map.
+- To add a subject: create `src/content/subjects/<id>.ts` exporting a `Subject`, add it to `subjects` in `src/content/index.ts`. The route `/maps/<id>` is generated automatically.
+- Checkpoints are placed on the path via `afterLevelId`.
+- Topics open on their own page (user decision 2026-11-23: no side panel — the lessons are still being built):
+  `/maps/<subject>/<topic id>`, always built with `topicHref()`. Old `/maps/<subject>#t=<id>` links are forwarded by
+  `SubjectMap`. Level anchors stay `#level-<id>`.
+- Client components must not import `@/content` (it bundles all subject data); pass slim props
+  (`routeLevels()`) from the server page and import helpers from `@/content/links`.
+- Accessibility: respect `prefers-reduced-motion` (all animations live inside a `no-preference` media query in globals.css), keep text contrast high (ink-3 is the lightest text colour), everything must work at ~360–400px width and by keyboard.
+- Guests vs members (user decision, 2026-11-23, replaces the earlier "short public map"): the main menu has only
+  Bosh sahifa + Darajani aniqlash (+ Kirish / Kabinet). The map and the resources are members-only: their pages are
+  wrapped in `<MemberGate>` (guests see a "Profil yaratish" card). Every link into them from public pages uses
+  `<GateLink>` (guests → `/login?next=<that link>`; `LoginView` returns there, same-site paths only), so clicking a
+  topic on the home page either opens it in the member's map or asks to sign up. This is a UX gate, not access
+  control: with no server the full content still ships in the page data.
+- Welcome survey (user request 2026-11-23, docs/sorovnoma.md): asked once a profile exists and `survey` is null
+  (any page except /login): envelope flies in → opens → card with 3 questions (AI use, how long, self level).
+  Answers are ids from `lib/survey.ts`, saved via `userActions.saveSurvey` (also sets profile.levelId), shown and
+  editable in the account panel (`OPEN_SURVEY_EVENT`). "Keyinroq"/Esc snoozes for the session only. The sign-up form
+  no longer asks the level (`ProfileForm askLevel={false}`). Sending answers to the author is NOT built yet.
+- Telegram bot (user decision 2026-11-24): a separate bot server (Python/Node on a VPS), NOT inside Next.js. The site
+  talks to its HTTP API from the browser; the only credential is the per-browser link code (bearer). The bot TOKEN
+  never goes into the site or any NEXT_PUBLIC_* var. The API contract lives in docs/telegram-bot.md — change both
+  together. The link code is never put in backup files. Env template: `.env.example`.
+- Admin panel security model: the page is public code with no secrets. Local editors are protected by the local API
+  (dev + localhost + Origin), remote data by the bot server (Telegram ADMIN_IDS → short session token in
+  sessionStorage). Any new admin write must re-validate on the server side (parseSubject / parseSiteTexts style).
+- Security (audit 2026-11-24, docs/xavfsizlik-audit.md): security headers + CSP live in next.config.ts (connect-src = self +
+  bot origin — add any new host there). Redirect targets from the URL go through `safeLocalPath()` (lib/safe-path.ts),
+  never string checks. The bot only receives IDS (BotSnapshot v2) — titles/links come from `/bot-catalog.json`.
+  Linking flows show `confirmCode()` and the bot must ask for confirmation. Stored keys are slugs only.
+- Accounts: there is NO server. The "login" creates a profile stored in this browser only (`lib/user-store.ts`);
+  never add a password field or anything that looks like real authentication until a backend exists. Components
+  must go through `useUserData()` / `userActions` so the storage can be swapped for a real backend later.
+  Data is empty on the server and during hydration — use `useHydrated()` before showing "logged out" UI.
+- Design tokens: colours are CSS variables in globals.css (`--paper`, `--card`, `--card-2`, `--ink`, `--ink-2`, `--ink-3`,
+  `--rule`, `--rule-2`, `--ok`, `--warn-*`, `--danger`), redefined for dark mode and exposed to Tailwind as
+  `bg-paper`, `text-ink`, `border-rule`, … Use them, never raw slate/amber/white classes. Level colours come only from
+  `lineColor(index)` / `var(--lN)` (never hex), text on a line colour uses its `fg`. Light and dark values are defined
+  twice (media query for "device" + `:root[data-theme="dark"]`) — change both. Contrast is measured in
+  docs/dizayn-reja-4.md (text ≥ 4.5, lines vs paper ≥ 3); re-measure when changing a colour.
+- Visual language: levels = coloured lines, topics = stations (filled when learned), checkpoints = black-ringed
+  interchanges, the next topic = "Keyingi bekat" (ink chip + `here-pulse`). Primary buttons are ink on paper.
+- Motion: classes in globals.css, all inside the `no-preference` query (`rise`, `draw-line` with `pathLength={1}`,
+  `grow-x`, `station-in`, `route-train`, `here-pulse`, `pop`), tuned with `--d` delay. Motion must explain something;
+  no scroll-jacking or pinned scenes. Elements must look right in their resting state. Keyframes use `transform`, so
+  don't put Tailwind `translate-*`/`scale-*` on the same element.
+- Entrances: put `data-inview` (from `useInView`) on a wrapper and give children `.enter` (+ `.enter-left` / `.enter-right`, `--d`);
+  hidden "before" states need `html.js` (inline script in the root layout) and live in the motion query.
+  Scroll-linked visuals read `--p` from `useScrollProgress`; their `--p` rules also live only in the motion query, so the
+  resting state is the finished picture.
+- English-learning vibe = a bilingual metro (user request 2026-11-24): signs are Uzbek first, English second
+  (italic, `lang="en"`), English words/phrases live in `uz.ts` (`titleEn`, `stopLabelEn`, `rideWords`, `announcements`).
+- The account area (`(account)` group) stays plain: no decorative motion, no main menu.
+- A horizontal scroller with `sr-only` content inside needs `position: relative` on the scroller (otherwise the
+  page overflows sideways in Chromium with reduced motion).
+
+## Design plan
+Design and animation work follows `docs/dizayn-reja-2.md` (whole site), `docs/dizayn-reja-3.md` (home + menu) and
+`docs/dizayn-reja-4.md` (colours, theme, polish) (Uzbek, checkboxes + log). Read it before design work,
+continue from the first unchecked stage, tick items / add a log line when done. Direction B (route map) was chosen by
+the user on 2026-11-23; the former space design is described in `docs/dizayn-reja.md` and backed up outside the
+project in `~/Desktop/xarita-koinot-zaxira-2026-11-23/`.
+- Don't run `npm run build` while `npm run dev` is running (shared `.next`).
+
+
+## Staged plan
+1. ✅ **Stage 1 — skeleton**: pages, generic data model, simple space visuals, sample (draft) English data.
+2. ✅ **Stage 2 — visual polish and animations**: textured rotating planets, layered starfield, flowing path,
+   orbit/topic-panel transitions, scroll reveal, home hero. Then: real planet textures, galaxy hero with
+   "Assalomu alaykum" greeting + "Created by Nurislom", Socrates quote section, contact footer, scroll progress bar.
+3. Stage 3 — real content for English (replace draft data, set `status: "published"`).
+4. Stage 4 — tests at checkpoints.
+5. 🟡 Stage 5 — login and saved progress: local profile, "learned" marks and the profile page are done
+   (browser storage). Still to do: a real backend with sign-in (e.g. Google/Telegram) and cross-device sync.
+6. Stage 6 — AI-based level check.
+
+Build only the stage the user asks for.

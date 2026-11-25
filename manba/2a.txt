@@ -1,0 +1,205 @@
+A1, A2 va B1 Grammatik Mavzular Bazasi: Qayta Audit va Tizimli Verifikatsiya Hisoboti
+
+Ushbu tahliliy hisobot «pr1.txt» dasturiy ko‘rsatmasi talablariga muvofiq, avval shakllantirilgan «Ingliz Tili A1, A2 va B1 Grammatik Mavzularining Tizimlashtirilgan Manbalar Bazasi» hisoboti ustida o‘tkazilgan chuqur qiyosiy audit natijalarini jamlaydi. Auditning asosiy maqsadi — mavjud bazadagi ichki nomuvofiqliklarni fosh etish, darsliklar bo‘yicha havola va unitlarning aniqligini ta’minlash, CEFR darajalarining manbalardagi maqomini uch toifaga ajratish, sun’iy ravishda bitta qatorga birlashtirilgan turli funksional konstruksiyalarni mustaqil o‘quv birliklariga ajratish hamda Intermediate darsligidagi B1 va B2 chegarasidagi murakkab mavzularni alohida tizimlashtirishdir.
+
+Tahlil davomida faqat daftarga yuklangan birlamchi akademik manbalar — Destination A1, Destination A2 (Malcolm Mann, Steve Taylore-Knowles), Essential Grammar in Use (Raymond Murphy, 4-nashr — aa.pdf), English Grammar in Use (Raymond Murphy, 4 va 5-nashrlar) hamda Oxford Guide to English Grammar (John Eastwood) ma’lumotlariga tayanildi.
+
+1. Aniqlangan Xatolar, Nomuvofiqliklar va Tizimli Kamchiliklar Diagnostikasi
+
+Oldingi hisobotning batafsil matnli qismlari (2, 3 va 4-bo‘limlar) bilan 65 qatorli umumlashtiruvchi qamrov jadvali (5-bo‘lim) o‘zaro solishtirilganda hamda birlamchi darsliklar bilan verifikatsiya qilinganda bir qator jiddiy strukturaviy, metodik va joylashuv xatoliklari aniqlandi.
+
+1.1. Matnli Ro‘yxat va 65 Qatorli Jadval O‘rtasidagi Nomuvofiqliklar
+
+Audit natijasida ro‘yxatda mavjud bo‘lib, jadvalga kirmay qolgan, yoki aksincha, jadvalda alohida qator qilinib, matnda tushirib qoldirilgan quyidagi mavzular fosh etildi:
+
+1. Sonlar tizimi (Numerals) jadvaldan butunlay tushib qolgan:
+  * Holat: Matnli ro‘yxatning 2.2-bandida «Sonlar (Numerals: Sanoq va Tartib sonlar)» A1 mavzusi sifatida qayd etilgan. Mazkur mavzu Destination A1 darsligida Unit 29 («Numerals: Cardinal and ordinal numbers») sifatida to‘laqonli mustaqil grammatik dars hisoblanadi.
+  * Xatolik: Yakuniy 65 qatorli jadvalda bu mavzuga alohida qator ajratilmagan va u e’tibordan chetda qolgan.
+2. Ravishlar va ularning yasalishi (Adverbs) ning A2 matnidan tushib qolishi:
+  * Holat: 65 qatorli jadvalning 37-qatorida «Adjectives and Adverbs (Advanced: -ly yasalishi, tartibsiz ravishlar, taqqoslash)» kiritilgan (Destination A2, Unit 28; Murphy Elem, Units 85–86).
+  * Xatolik: Matnli ro‘yxatning 3-bo‘limida (A2 bo‘limi) sifatlar darajasi va ravishlarning yasalishi matn ichida alohida band sifatida batafsil ochib berilmagan.
+3. O‘zlik va birgalik olmoshlari (Reflexive and Reciprocal Pronouns):
+  * Holat: Jadvalning 38-qatorida myself, yourself va each other mavzusi A2 sifatida qayd etilgan (Destination A2, Unit 14; Murphy Inter, Units 82–83).
+  * Xatolik: A2 matnli bayonida (3-bo‘lim) olmoshlarning bu muhim turi e’tibordan chetda qoldirilgan.
+4. Boshlang‘ich iborali fe’llar (Phrasal Verbs - A2):
+  * Holat: Jadvalning 39-qatorida elementar phrasal fe’llar (Destination A2, Unit 38; Murphy Elem, Units 114–115) mavjud.
+  * Xatolik: A2 matnli tahlilida mazkur hodisaning sintaktik xususiyatlari (ajraladigan va ajralmaydigan turlari) matnli ro‘yxatdan tushirib qoldirilgan.
+5. Murakkab bilvosita nutq (Reporting Verbs):
+  * Holat: 4-bo‘lim matnida (4.4-band) maxsus reporting fe’llar sintaksisi (admit doing, deny doing, remind to do, apologise for doing) B1 darajasi sifatida tahlil qilingan.
+  * Xatolik: 65 qatorli jadvalda bu mavzuga alohida qator berilmagan; u A2 darajasidagi umumiy 33 va 34-qatorlar ichida yo‘qolib ketgan.
+6. O‘rni va darajasi chalkashgan mavzular (Darajaviy ziddiyat):
+  * First Conditional: Matnli ro‘yxatning 2.3-bandida A1 darajasiga kiritilgan (Destination A1, Unit 35 ga tayanib). Biroq jadvalda u 31-qatorga joylashtirilib, A2 darajasiga o‘tkazilgan.
+  * Defining Relative Clauses: Matnli ro‘yxatda A1 ning 2.3-bandida berilgan bo‘lsa-da, jadvalda 35-qatorga (A2) qo‘yilgan.
+
+1.2. Funksional Jihatdan Bir-biridan Farq Qiluvchi Konstruksiyalarning Sun’iy Birlashtirilishi
+
+Oldingi hisobotda jadval qatorlari sonini 65 taga sig‘dirish maqsadida o‘quv maqsadlari, sintaktik formulalari va nutqiy funksiyalari mutlaqo boshqa bo‘lgan konstruksiyalar bitta katakka majburan jamlangan. Bu holat metodik jihatdan noto‘g‘ri bo‘lib, quyidagi alohida ajratilishi shart bo‘lgan tugunlarni hosil qilgan:
+
+* Modal fe’llar qorishuvi (12, 13, 29, 30-qatorlar):
+  * Can (jismoniy qobiliyat: I can swim) bilan Could (o‘tgan zamon qobiliyati va xushmuomala iltimos: Could you open the door?) bir qatorga tiqilgan. Vaholanki, boshlang‘ich o‘rganuvchi uchun jismoniy imkoniyat boshqa, ijtimoiy xushmuomalalik nutqiy vazifasi boshqa hodisadir.
+  * Must (ichki qat’iy zarurat va qoida: I must stop smoking) bilan Should (do‘stona maslahat va tavsiya: You should sleep more) bitta qatorda berilgan. Bularning majburiyat darajasi va ma’nosi tamoman farq qiladi.
+  * Mustn't (qat’iy taqiq: You mustn't touch) bilan Don't have to / Don't need to (zaruratning yo‘qligi / ixtiyoriylik: You don't have to come) bitta mavzu ichiga kiritilgan. Bu o‘quvchilar eng ko‘p xato qiladigan semantik qarama-qarshilikdir.
+* Shart ergash gaplarning aralashtirilishi (31-qator):
+  * Zero Conditional (doimiy tabiiy-ilmiy qonuniyatlar: If water reaches 100 degrees, it boils — If + Present Simple, Present Simple) bilan First Conditional (kelajakdagi real ehtimol: If it rains, I will take an umbrella — If + Present Simple, will + V1) bir qatorda berilgan. Bularning na zamon formulasi va na hayotiy maqsadi bir-biriga to‘g‘ri keladi.
+* Fe’l konstruksiyalari (Verb Patterns - 36-qator):
+  * Verb + to-infinitive (decide to go), Verb + -ing (enjoy swimming), Infinitive of purpose (went to buy) va Preposition + -ing (good at running) bitta 36-qatorda jamlangan. Bular alohida o‘rganiladigan to‘rtta mustaqil grammatik mavzudir.
+* Reported Speech turkumlarining yaxlitlanishi (33 va 34-qatorlar):
+  * Darak gaplar ko‘chirilishi (He said that...), so‘roq gaplar ko‘chirilishi (He asked if / where... — so‘z tartibi o‘zgarishi bilan) hamda buyruq va iltimoslar (He told me to go / asked not to shout) alohida grammatik mexanizmlardir.
+* B1 zamonlarining juftlab yuborilishi (45-qator):
+  * Future Continuous (will be doing — kelajakdagi jarayon) bilan Future Perfect (will have done — kelajakdagi natija) bitta qatorda berilgan. Bularning vaqt signallari (at 5 tomorrow vs by 5 tomorrow) va ma’no arxitekturasi butunlay boshqadir.
+
+1.3. Intermediate Darsligidagi Mavzularning Avtomatik Ravishda B1 ga Kiritilishi Xatosi
+
+Oldingi hisobotda English Grammar in Use (Raymond Murphy) kitobidagi deyarli barcha murakkab mavzular to‘g‘ridan-to‘g‘ri B1 darajasi deb e’lon qilingan. Vaholanki, Murphy Intermediate darsligi yaxlit B1 va B2 (Intermediate to Upper-Intermediate) kursidir. Undagi quyidagi mavzular sof B1 doirasidan chiqib, B1/B2 chegarasiga yoki sof B2 darajasiga mansubdir:
+
+* Past modals of deduction (must have done, can't have done).
+* Impersonal Passive (It is said that..., He is said to..., He is supposed to...).
+* Participle Clauses (Feeling tired..., Having seen the film...).
+* Non-defining relative clauses with prepositions (of whom, to which).
+* Subjunctive / Unreal past (It's time you went, I'd rather you did).
+
+2. Qayta Ishlangan va Verifikatsiya Qilingan A1 Grammatik Mavzular Bazasi
+
+A1 darajasidagi barcha mavzular darsliklar bilan qayta tekshirildi. Har bir mavzuning CEFR maqomi quyidagi 3 toifadan biri bilan belgilandi:
+
+* [Rasmiy]: Darslik muqovasi yoki mundarijasida qat’iy A1/A1+ deb ko‘rsatilgan.
+* [Taxminiy]: Manbada umumiy «Elementary» deyilgan, joylashuviga ko‘ra A1 poydevoriga tegishli.
+* [Bahsli/Chegaradosh]: Turli manbalarda A1 va A2 oralig‘ida turlicha baholangan.
+
+Quyidagi jadvalda A1 darajasining tuzatilgan, to‘liq va bo‘lingan tizimi ifodalangan:
+
+№	Standart Mavzu Nomi	Kichik Konstruksiyalar va Qoidalar	CEFR Maqomi	Aniq Manba va Joylashuvi (Unit/Page)
+A1.1	Verb «to be» (Present Simple)	Tasdiq (am, is, are), inkor (am not, isn't, aren't), so‘roq (inversiya), qisqa javoblar (Yes, I am), qisqartmalar (I'm, he's). Ism, yosh, kasb, millat.	[Rasmiy]	Destination A1: Unit 1 (p. 6); Murphy Elem: Units 1–2; Eastwood: Ch. 11 (p. 104)
+A1.2	There is / There are	Mavjudlikni ifodalash (birlik va ko‘plik), inkor shakllari (there isn't/aren't, there is no...), umumiy so‘roq va qisqa javob.	[Rasmiy]	Destination A1: Unit 1 (p. 6); Murphy Elem: Units 37–38
+A1.3	Introductory «It» (It’s)	Ob-havo (It's cold), vaqt (It's 10:30), kun va sana (It's Monday), masofa (It's far), baholash (It's nice).	[Rasmiy]	Destination A1: Unit 1 (p. 6); Murphy Elem: Unit 39
+A1.4	Demonstrative Determiners & Pronouns	this / that (birlik, yaqin/uzoq), these / those (ko‘plik, yaqin/uzoq). Otdan oldin yoki mustaqil olmosh sifatida.	[Rasmiy]	Destination A1: Unit 1 (p. 6); Murphy Elem: Unit 74; Eastwood: Ch. 20 (p. 213)
+A1.5	Present Simple: Darak va Inkor	V1 asosiy shakl, 3-shaxs birlikda -s, -es, -ies qo‘shilishi va imlosi, don't / doesn't + V1. Doimiy holatlar, qonuniyatlar.	[Rasmiy]	Destination A1: Unit 2 (p. 9); Murphy Elem: Units 5–6; Murphy Inter: Unit 2
+A1.6	Present Simple: So‘roq Shakllari	Umumiy so‘roq (Do / Does + ega + V1...?), qisqa javoblar, maxsus so‘roqlar (Where, When, What, Why, How often).	[Rasmiy]	Destination A1: Unit 2 (p. 9); Murphy Elem: Unit 7; Eastwood: Ch. 4 (p. 23)
+A1.7	Adverbs of Frequency	Odat tusiga kirgan chastota ravishlari: always, usually, often, sometimes, never. Gapdagi o‘rni (asosiy fe’ldan oldin, to be dan keyin).	[Rasmiy]	Destination A1: Unit 2 (p. 9); Murphy Elem: Unit 5; Murphy Inter: Unit 110
+A1.8	Present Continuous: Shakllanishi va Qo‘llanishi	am/is/are + V-ing, imlo qoidalari (run -> running, write -> writing), ayni damda davom etayotgan jarayon (now, at the moment).	[Rasmiy]	Destination A1: Unit 4 (p. 15); Murphy Elem: Units 3–4; Murphy Inter: Unit 1
+A1.9	Present Simple vs Present Continuous Zidligi	Doimiy takrorlanuvchi odat vs ayni paytdagi vaqtinchalik holat; Holat fe’llari (Stative verbs: like, want, know, understand, love) cheklovi.	[Rasmiy]	Destination A1: Unit 5 (p. 18); Murphy Elem: Unit 8; Murphy Inter: Units 3–4
+A1.10	Past Simple: Verb «to be»	was / were, inkor (wasn't / weren't), so‘roq (Was he...? Were you...?), there was / there were. O‘tgan zamon vaqt signallari (yesterday, ago).	[Rasmiy]	Destination A1: Unit 7 (p. 24); Murphy Elem: Unit 10
+A1.11	Past Simple: To‘g‘ri va Noto‘g‘ri Fe’llar	Regular verbs (-ed imlosi), asosiy 50 ta irregular verbs (V2 shakllari: went, bought, saw), did not (didn't) + V1, Did + ega + V1...?	[Rasmiy]	Destination A1: Unit 8 (p. 27); Murphy Elem: Units 11–12; Murphy Inter: Unit 5
+A1.12	Have va Have got Konstruksiyalari	Egalik, oilaviy munosabatlar va kasalliklar. have / has vs have / has got; inkor va so‘roqda do/does vs inversiya farqi.	[Taxminiy]	Destination A1: Unit 25 (p. 88); Murphy Elem: Unit 9; Murphy Inter: Unit 17
+A1.13	Imperative (Buyruq mayli) va Let’s	To‘g‘ridan-to‘g‘ri buyruq va ko‘rsatma (Open the door!), inkor buyruq (Don't touch!), taklif konstruksiyasi (Let's go!).	[Rasmiy]	Destination A1: Unit 40 (p. 138); Murphy Elem: Unit 35; Eastwood: Ch. 3 (p. 15)
+A1.14	Modal: Can / Can't (Qobiliyat va Ruxsat)	Hozirgi zamondagi jismoniy/aqliy qobiliyat (I can swim), norasmiy ruxsat so‘rash (Can I sit here?). Yalang‘och infinitiv qoidasi.	[Rasmiy]	Destination A1: Unit 19 (p. 66); Murphy Elem: Unit 30; Murphy Inter: Unit 26
+A1.15	Modal: Could (O‘tgan Zamon Qobiliyati va Iltimos)	O‘tgan zamondagi umumiy qobiliyat (could swim when I was six), xushmuomala iltimos shakli (Could you tell me the time?).	[Rasmiy]	Destination A1: Unit 19 (p. 66); Murphy Elem: Unit 30; Murphy Inter: Unit 26
+A1.16	Modal: Must / Mustn't (Qat’iy Qoida va Taqiq)	Qat’iy shaxsiy yoki yozma majburiyat (You must wear a seatbelt), qat’iy taqiq (You mustn't smoke here).	[Rasmiy]	Destination A1: Unit 20 (p. 69); Murphy Elem: Unit 31; Murphy Inter: Unit 31
+A1.17	Modal: Should / Shouldn't (Maslahat)	Boshlang‘ich darajadagi tavsiya va maslahat (You should see a dentist / You shouldn't eat too much sugar).	[Rasmiy]	Destination A1: Unit 20 (p. 69); Murphy Elem: Unit 32; Murphy Inter: Unit 33
+A1.18	Would like / I’d like	Xohish va taklif bildirish: Would you like some tea? / I'd like a glass of water. Like (yoqtirmoq) bilan farqi.	[Taxminiy]	Destination A1: Unit 20; Murphy Elem: Unit 34
+A1.19	Kelasi Zamon: Will / Won't	Kutilmagan lahzalik qarorlar (I'll help you), kelajak haqidagi shaxsiy fikr va bashorat (I think it will be sunny).	[Rasmiy]	Destination A1: Unit 16 (p. 54); Murphy Elem: Units 27–28; Murphy Inter: Units 21–22
+A1.20	Kelasi Zamon: Be going to	Oldindan qilingan niyat va rejalar (I'm going to buy a car), ko‘rinib turgan dalilga asoslangan yaqin kelajak bashorati (Look at the clouds!).	[Rasmiy]	Destination A1: Unit 16 (p. 54); Murphy Elem: Unit 26; Murphy Inter: Unit 20
+A1.21	Otlar: Birlik, Ko‘plik va Sanalish	Muntazam ko‘plik (-s, -es, -ies), nomuntazam ko‘plik (men, women, children, feet, teeth, people), sanaladigan va sanalmaydigan (water, money).	[Rasmiy]	Destination A1: Unit 22 (p. 78); Murphy Elem: Units 66–68; Murphy Inter: Units 69–70
+A1.22	Numerals: Sanoq va Tartib Sonlar	Cardinal numbers (1–1000), Ordinal numbers (first, second, third, twentieth), sanalar va tartib ifodalari.	[Rasmiy]	Destination A1: Unit 29 (p. 102); Murphy Elem: Appendix 6
+A1.23	Artikllar: A / An, The va Nol Artikl	Noaniq artikl (a/an — birlik sanaladigan otlar), aniq artikl (the — ma’lum yoki yagona narsalar), umumiy ko‘plikdagi nol artikl.	[Rasmiy]	Destination A1: Unit 28 (p. 98); Murphy Elem: Units 65, 69–71; Murphy Inter: Units 71–73
+A1.24	Kishilik va To‘ldiruvchi Olmoshlar	Subject pronouns (I, you, he, she, it, we, they) vs Object pronouns (me, you, him, her, it, us, them). Gapdagi sintaktik o‘rni.	[Rasmiy]	Destination A1: Unit 31 (p. 108); Murphy Elem: Units 59–60
+A1.25	Egalik Sifatlari, Olmoshlari va 's Genitivi	Possessive determiners (my, your, his, her, its, our, their), Possessive pronouns (mine, yours, his, hers, ours, theirs), 's egalik qo‘shimchasi, Whose...?	[Rasmiy]	Destination A1: Unit 32 (p. 112); Murphy Elem: Units 61–64; Eastwood: Ch. 22
+A1.26	Miqdor Ko‘rsatkichlari: Some va Any	some (tasdiq gaplarda va iltimos/taklifda), any (inkor va umumiy so‘roqda). Sanaladigan va sanalmaydigan otlar bilan.	[Rasmiy]	Destination A1: Unit 23 (p. 82); Murphy Elem: Unit 76; Murphy Inter: Unit 85
+A1.27	Miqdor Ko‘rsatkichlari: Much, Many, A lot of	much (sanalmaydigan, asosan inkor/so‘roqda), many (sanaladigan ko‘plik), a lot of / lots of (tasdiq gaplarda).	[Rasmiy]	Destination A1: Unit 25 (p. 88); Murphy Elem: Unit 83; Murphy Inter: Unit 87
+A1.28	Miqdor Ko‘rsatkichlari: A few va A little	a few (sanaladigan otlar bilan ozgina/yetarli), a little (sanalmaydigan otlar bilan ozgina).	[Rasmiy]	Destination A1: Unit 25 (p. 88); Murphy Elem: Unit 84; Murphy Inter: Unit 87
+A1.29	Sifatlar: Qiyosiy Daraja (Comparative)	Qisqa sifatlar (-er than: older than), uzun sifatlar (more ... than: more expensive), nomuntazam sifatlar (better, worse, further).	[Rasmiy]	Destination A1: Unit 37 (p. 128); Murphy Elem: Units 87–89; Murphy Inter: Units 105–106
+A1.30	Sifatlar: Orttirma Daraja (Superlative) va As...as	the -est (the oldest), the most ... (the most beautiful), tenglik qiyosi: as ... as / not as ... as.	[Rasmiy]	Destination A1: Unit 38 (p. 132); Murphy Elem: Unit 90; Murphy Inter: Units 107–108
+A1.31	Vaqt va O‘rin-joy Predloglari (In, On, At)	Vaqt: at (soat, tunda), on (hafta kunlari, sanalar), in (oylar, yillar, fasllar). O‘rin-joy: in, at, on, under, behind, opposite, next to, between.	[Rasmiy]	Destination A1: Unit 41 (p. 141); Murphy Elem: Units 103, 106–107; Murphy Inter: Units 119, 121
+A1.32	Yo‘nalish Predloglari va Bog‘lovchilar	Yo‘nalish: to, into, out of, from ... to. Bog‘lovchilar: and, but, or, so, because orqali sodda qo‘shma gaplar hosil qilish.	[Rasmiy]	Destination A1: Unit 26 (p. 91), Unit 41; Murphy Elem: Units 97, 108
+
+3. Qayta Ishlangan va Verifikatsiya Qilingan A2 Grammatik Mavzular Bazasi
+
+A2 darajasida o‘quvchi sodda gaplar doirasidan chiqib, murakkab zamon munosabatlari, dastlabki passiv va ergash gap sintaksisini o‘zlashtiradi. Audit davomida sun’iy birlashtirilgan konstruksiyalar mustaqil mavzularga ajratildi:
+
+№	Standart Mavzu Nomi	Kichik Konstruksiyalar va Qoidalar	CEFR Maqomi	Aniq Manba va Joylashuvi (Unit/Page)
+A2.1	Past Continuous: Shakli va Alohida Jarayon	was / were + V-ing, o‘tmishda ma’lum bir vaqt nuqtasida davom etayotgan jarayon (At 8 o'clock yesterday, I was having dinner).	[Rasmiy]	Destination A2: Unit 7 (p. 30); Murphy Elem: Unit 13; Murphy Inter: Unit 6
+A2.2	Past Continuous va Past Simple Zidligi (When / While)	Davom etayotgan uzoq fon harakati davomida qisqa to‘qnashuvchi harakatning yuz berishi (While I was walking home, it began to rain).	[Rasmiy]	Destination A2: Unit 7 (p. 30); Murphy Elem: Unit 14; Murphy Inter: Unit 6
+A2.3	Used to (O‘tgan Zamon Odat va Holatlari)	O‘tmishda doimiy bo‘lgan, lekin hozirda butunlay to‘xtagan harakatlar: used to do, inkor: didn't use to, so‘roq: Did you use to...?	[Rasmiy]	Destination A2: Unit 5 (p. 21); Murphy Elem: Unit 36; Murphy Inter: Unit 18
+A2.4	Present Perfect: Hayotiy Tajriba (Ever / Never)	have / has + V3, hayot davomidagi tajriba: Have you ever been to...? / I have never seen.	[Rasmiy]	Destination A1: Unit 13; Destination A2: Unit 10 (p. 42); Murphy Elem: Unit 15; Murphy Inter: Unit 7
+A2.5	Present Perfect: Yaqinda Bajarilgan Natija (Just, Already, Yet)	just (hozirgina), already (allaqachon — kutilgandan erta), yet (inkor va so‘roq gaplar oxirida: hali ham, allaqachon).	[Rasmiy]	Destination A2: Unit 10 (p. 42); Murphy Elem: Unit 16; Murphy Inter: Unit 7
+A2.6	Present Perfect: Davomiylik (For va Since)	O‘tmishdan hozirgacha davom etayotgan holat: for (vaqt davomiyligi: for five years), since (boshlang‘ich nuqta: since 2018), How long have you...?	[Rasmiy]	Destination A2: Unit 11 (p. 45); Murphy Elem: Units 18–19; Murphy Inter: Units 11–12
+A2.7	Present Perfect: Been to vs Gone to Farqi	been to (borib qaytgan — tajriba), gone to (ketgan va hali u yerda — natija).	[Rasmiy]	Destination A2: Unit 11; Murphy Elem: Unit 17; Murphy Inter: Unit 7
+A2.8	Present Perfect vs Past Simple Taqqoslanishi	Aniq o‘tgan vaqt (yesterday, last year, when) vs hozirga bog‘liq noaniq vaqt (so far, today, recently).	[Rasmiy]	Destination A2: Unit 11; Murphy Elem: Unit 20; Murphy Inter: Units 13–14
+A2.9	Kelasi Zamon: Present Continuous for Future	Oldindan aniq kelishilgan, rejalashtirilgan tadbirlar va uchrashuvlar (I am meeting John tomorrow at 3).	[Rasmiy]	Destination A2: Unit 16 (p. 66); Murphy Elem: Unit 25; Murphy Inter: Unit 19
+A2.10	Kelasi Zamon: Present Simple for Timetables	Jamoat transporti jadvallari, kinoseanslar, dars jadvallari (The train leaves at 7:30 tomorrow morning).	[Rasmiy]	Destination A2: Unit 16 (p. 66); Murphy Elem: Unit 25; Murphy Inter: Unit 19
+A2.11	The Passive: Present Simple Passive	am / is / are + V3. Harakat ijrochisi noma’lum yoki muhim bo‘lmaganda (Millions of emails are sent every day), by orqali agent ko‘rsatish.	[Rasmiy]	Destination A2: Unit 19 (p. 78); Murphy Elem: Unit 21; Murphy Inter: Unit 42
+A2.12	The Passive: Past Simple Passive	was / were + V3. O‘tmishda bajarilgan obyektiv harakatlar (This bridge was built in 1905).	[Rasmiy]	Destination A2: Unit 19 (p. 78); Murphy Elem: Unit 21; Murphy Inter: Unit 42
+A2.13	Modal: Have to / Has to (Tashqi Majburiyat)	Tashqi qonun-qoidalar talab qilgan majburiyat (I have to wear a uniform), o‘tgan zamoni: had to, kelasi: will have to.	[Rasmiy]	Destination A2: Unit 17 (p. 69); Murphy Elem: Unit 33; Murphy Inter: Unit 31
+A2.14	Modal: Don't have to vs Mustn't Semantik Farqi	Don't have to / Don't need to (qilish shart emas, xohishga bog‘liq) vs Mustn't (mutlaqo mumkin emas — qat’iy taqiq).	[Taxminiy]	Destination A2: Unit 17; Murphy Elem: Units 31, 33; Murphy Inter: Unit 31
+A2.15	Modal: May / Might (Ehtimollik va Taxmin)	Kelajakdagi yoki hozirgi noaniq ehtimol (It might rain later / We may go to Spain). Could bilan taxmin ifodalash.	[Rasmiy]	Destination A2: Unit 17 (p. 69); Murphy Elem: Unit 29; Murphy Inter: Unit 29
+A2.16	Modal: Shall I...? / Shall we...?	Xizmat va yordam taklif qilish (Shall I carry your bag?), birgalikdagi harakatni taklif etish (Shall we go for a walk?).	[Taxminiy]	Destination A2: Unit 16; Murphy Elem: Unit 28; Murphy Inter: Unit 21
+A2.17	Zero Conditional (Umumiy Haqiqatlar)	Doimiy tabiiy va mantiqiy haqiqatlar: If / When + Present Simple, Present Simple (If you heat ice, it turns to water).	[Rasmiy]	Destination A2: Unit 25 (p. 106); Murphy Inter: Unit 38
+A2.18	First Conditional va Unless (Real Kelajak)	Kelajakdagi real shart va uning ehtimoliy natijasi: If + Present Simple, will + V1 (If I study hard, I will pass); Unless = If not.	[Bahsli]	Destination A1: Unit 35; Destination A2: Unit 25; Murphy Elem: Unit 99; Murphy Inter: Unit 38
+A2.19	Second Conditional (Xayoliy Hozirgi / Kelasi Zamon)	Noreal, tasavvuriy vaziyatlar: If + Past Simple, would + V1 (If I had wings, I would fly); Maslahat berish: If I were you, I would...	[Bahsli]	Destination A2: Unit 26 (p. 110); Murphy Elem: Unit 100; Murphy Inter: Units 38–39
+A2.20	Reported Speech: Darak Gaplar va Zamon Siljishi	say va tell fe’llari, Backshift qoidasi (Present -> Past, will -> would, can -> could), olmoshlar va vaqt belgilarining o‘zgarishi.	[Rasmiy]	Destination A2: Unit 31 (p. 132); Murphy Elem: Unit 50; Murphy Inter: Unit 47
+A2.21	Reported Speech: So‘roqlar va Buyruqlar	ask if / whether (umumiy so‘roq), to‘g‘ri so‘z tartibi; Buyruq va iltimoslar: told / asked somebody to do sth.	[Rasmiy]	Destination A2: Unit 32 (p. 136); Murphy Elem: Unit 50; Murphy Inter: Unit 48
+A2.22	Defining Relative Clauses (Belgilovchi Nisbiy Gaplar)	who (odamlar), which / that (narsalar), where (joylar), whose (egalik). To‘ldiruvchi vazifasidagi nisbiy olmoshni tushirib qoldirish.	[Bahsli]	Destination A1: Unit 34; Destination A2: Unit 34; Murphy Elem: Units 101–102; Murphy Inter: Units 92–94
+A2.23	Verb Patterns: Verb + to-infinitive	Infinitiv talab qiluvchi fe’llar: want, decide, hope, promise, plan, refuse, need, forget, choose.	[Rasmiy]	Destination A1: Unit 40; Destination A2: Unit 8; Murphy Elem: Units 51–52; Murphy Inter: Unit 54
+A2.24	Verb Patterns: Verb + -ing (Gerund)	Gerundiy talab qiluvchi fe’llar: enjoy, mind, stop, finish, suggest, avoid, spend time.	[Rasmiy]	Destination A2: Unit 8 (p. 34); Murphy Elem: Unit 53; Murphy Inter: Unit 53
+A2.25	Infinitive of Purpose va Preposition + -ing	Maqsad infinitivi: I came to learn. Predloglardan so‘ng faqat gerund qo‘llanishi: interested in learning, good at playing.	[Rasmiy]	Destination A2: Unit 8, 37; Murphy Elem: Units 54, 112; Murphy Inter: Units 60, 64
+A2.26	Ravishlar: Yasalishi va Taqqoslanishi	Sifatdan ravish yasash (-ly), o‘zgarmas ravishlar (fast, hard, late), nomuntazam ravish (well), ravishlar qiyosi (more carefully).	[Rasmiy]	Destination A2: Unit 28 (p. 120); Murphy Elem: Units 85–86; Murphy Inter: Units 98–101
+A2.27	O‘zlik va Birgalik Olmoshlari (Reflexives)	myself, yourself, himself, herself, itself, ourselves, themselves vs bir-birini ifodalovchi each other.	[Rasmiy]	Destination A2: Unit 14 (p. 58); Murphy Elem: Unit 63; Murphy Inter: Units 82–83
+A2.28	Boshlang‘ich Iborali Fe’llar (Phrasal Verbs)	Kundalik ikki so‘zli fe’llar: wake up, turn on/off, look for, pick up, give up, put on. Ajraladigan va ajralmaydigan turlari.	[Rasmiy]	Destination A2: Unit 38 (p. 162); Murphy Elem: Units 114–115; Murphy Inter: Units 137–138
+A2.29	Sabab, Maqsad va Zidlik Bog‘lovchilari	although, even though (to‘siqsiz zidlik), because, so (sabab-oqibat), so that, in order to (maqsad), while, until, as soon as (vaqt).	[Rasmiy]	Destination A2: Unit 40 (p. 170); Murphy Elem: Unit 97; Murphy Inter: Units 113, 115
+
+4. Qayta Ishlangan va Verifikatsiya Qilingan Sof B1 Grammatik Mavzular Bazasi
+
+B1 (Threshold / Intermediate) darajasi mustaqil til sohibi bo‘lib, bu bosqichda murakkab aspektlar, o‘tgan zamon mantiqiy zanjiri hamda nozik funksional konstruksiyalar o‘rganiladi. Quyidagi jadvalda faqat sof B1 doirasiga kiruvchi, B2 darajasiga o‘tib ketmaydigan mustaqil mavzular jamlandi:
+
+№	Standart Mavzu Nomi	Kichik Konstruksiyalar va Qoidalar	CEFR Maqomi	Aniq Manba va Joylashuvi (Unit/Page)
+B1.1	Present Perfect Continuous: Jarayon va Dalil	have / has been + V-ing. O‘tmishda boshlanib, hozirgacha to‘xtovsiz davom etayotgan harakat (I've been working all day); yaqinda to‘xtagan va asorati ko‘rinib turgan harakat (The ground is wet. It has been raining).	[Taxminiy]	English Grammar in Use: Units 9–10; Eastwood: Ch. 9 (p. 88)
+B1.2	Present Perfect Simple vs Continuous Zidligi	Natija va hajm (How much / How many have you done?) vs Jarayon va davomiylik (How long have you been doing?); Holat fe’llari bilan continuous shaklning qo‘llanmasligi.	[Taxminiy]	English Grammar in Use: Units 10–11; Eastwood: Ch. 9 (p. 89)
+B1.3	Past Perfect Simple (O‘tgan Tugallangan Zamon)	had + V3. O‘tmishdagi boshqa bir o‘tgan harakat yoki vaqtdan oldinroq sodir bo‘lib o‘tgan voqea (When we arrived at the cinema, the film had already started); by the time bog‘lovchisi bilan.	[Taxminiy]	English Grammar in Use: Unit 15; Eastwood: Ch. 9 (p. 91)
+B1.4	Past Perfect Continuous (O‘tgan Tugallangan Davomli)	had been + V-ing. O‘tmishdagi ma’lum vaqtgacha qancha vaqt davom etganini ko‘rsatish yoki o‘tmishdagi natijaning sababini tushuntirish (He was exhausted because he had been driving for eight hours).	[Taxminiy]	English Grammar in Use: Unit 16; Eastwood: Ch. 9 (p. 92)
+B1.5	Vaqt va Shart Ergash Gaplarida Kelasi Zamon Qoidasi	Kelasi zamon ma’nosi bo‘lsa ham, when, as soon as, until, before, after, once, if bog‘lovchilaridan keyin faqat Present Simple yoki Present Perfect ishlatilishi qoidasi (I'll call you when I arrive / when I have finished).	[Taxminiy]	English Grammar in Use: Unit 25; Eastwood: Ch. 10 (p. 98)
+B1.6	Modal: Must be vs Can't be (Hozirgi Mantiqiy Xulosa)	Qat’iy ishonch va deduksiya: must be (99% shubhasiz shunday: He's lived in London for 20 years; he must speak English well) vs can't be (mutlaqo imkonsiz: She can't be at home; I saw her five minutes ago).	[Taxminiy]	English Grammar in Use: Unit 28; Eastwood: Ch. 12 (p. 113)
+B1.7	Modal: Had better vs Would rather	had better + V1 (qilsang yaxshi bo‘lardi — aniq salbiy oqibatdan ogohlantirish); would rather + V1 (hozirgi xohish-afzallik: I'd rather stay at home than go out).	[Taxminiy]	English Grammar in Use: Units 35, 59; Eastwood: Ch. 12 (p. 126)
+B1.8	The Passive: Continuous Zamonlar Passivi	is / are being done (hozirda bajarilayotgan majhul jarayon: The car is being repaired); was / were being done (o‘tmishdagi majhul jarayon: The road was being resurfaced).	[Taxminiy]	English Grammar in Use: Unit 43; Eastwood: Ch. 13 (p. 130)
+B1.9	The Passive: Perfect Zamonlar Passivi	has / have been done (hozirgi natijali majhul harakat: All tickets have been sold); had been done (o‘tmishdagi natijali majhul harakat: The room had been cleaned before guests arrived).	[Taxminiy]	English Grammar in Use: Unit 44; Eastwood: Ch. 13 (p. 132)
+B1.10	Causative: Have / Get Something Done	Biror xizmat yoki ishni o‘zi emas, boshqa mutaxassis vositasida bajartirish: Subject + have/get + object + V3 (I had my hair cut / We need to get our roof repaired).	[Taxminiy]	English Grammar in Use: Unit 46; Eastwood: Ch. 13 (p. 138)
+B1.11	Third Conditional (O‘tgan Zamon Noreal Sharti)	O‘tmishda bajarilmagan shart va uning amalga oshmagan oqibati: If + Past Perfect, would have + V3 (If I had studied harder, I would have passed the exam). Afsus va gipotetik xulosa.	[Taxminiy]	English Grammar in Use: Unit 40; Eastwood: Ch. 32 (p. 333)
+B1.12	Wish / If only: Hozirgi Zamon Noreal Orzusi	Hozirgi reallikdan norozilik va boshqacha bo‘lishini orzu qilish: Wish / If only + Past Simple (I wish I had a car / If only I knew his phone number).	[Taxminiy]	English Grammar in Use: Unit 39; Eastwood: Ch. 32 (p. 338)
+B1.13	Bilvosita So‘roq Gaplar (Indirect / Embedded Questions)	Xushmuomala so‘roq boshlanmasi bilan to‘g‘ri so‘z tartibiga qaytish: Do you know where he lives? / Could you tell me what time the train arrives? / I wonder why she left.	[Taxminiy]	English Grammar in Use: Unit 50; Eastwood: Ch. 4 (p. 25)
+B1.14	Question Tags va Qisqa Qaytaruvchi Birikmalar	Dumaloq so‘roqlar (isn't it, haven't you, did she); Fikrga qo‘shilish konstruksiyalari: So do I / Neither do I / Nor have I.	[Taxminiy]	English Grammar in Use: Units 51–52; Eastwood: Ch. 4 (p. 34)
+B1.15	Used to vs Be used to vs Get used to Farqlanishi	used to + V1 (o‘tgan zamon odati) vs be used to + -ing/noun (ko‘nikkan bo‘lmoq) vs get used to + -ing/noun (ko‘nikish jarayonida bo‘lmoq).	[Taxminiy]	English Grammar in Use: Unit 61; Eastwood: Ch. 15 (p. 162)
+B1.16	Bog‘langan Predloglar (Dependent Prepositions)	Fe’l + predlog (depend on, belong to, apologise to sb for sth); Sifat + predlog (interested in, good at, famous for, proud of); Ot + predlog (reason for, increase in).	[Taxminiy]	English Grammar in Use: Units 129–136; Eastwood: Ch. 28 (p. 302)
+B1.17	Ko‘p So‘zli Iborali Fe’llar (Three-word Phrasal Verbs)	Uch komponentli turg‘un fe’llar: look forward to, run out of, get on well with, put up with, cut down on. Sintaktik ajralmaslik qoidasi.	[Taxminiy]	English Grammar in Use: Units 137–145; Eastwood: Ch. 28 (p. 306)
+
+5. B1 va B2 Chegarasidagi (Borderline) Murakkab Mavzular Tahlili
+
+Ushbu bo‘lim «pr1.txt»ning 5-talabiga binoan, English Grammar in Use (Raymond Murphy Intermediate) va Oxford Guide to English Grammar (Eastwood) manbalarida uchraydigan, lekin o‘zining sintaktik murakkabligi, semantik nozikligi va stilistik qo‘llanish doirasiga ko‘ra sof B1 ga kiritib bo‘lmaydigan, B1/B2 chegarasida turuvchi 12 ta asosiy grammatik hodisani ajratib ko‘rsatadi.
+
+Quyidagi tahliliy matritsada nima sababdan ushbu mavzular chegara hisoblanishi lingvistik va pedagogik asoslar bilan ochib berilgan:
+
+№	Chegaradosh Mavzu Nomi	Qamrab Olingan Nozik Konstruksiyalar	Nega B1/B2 Chegarasi? (Lingvistik va Pedagogik Asos)	Aniq Manba va Joylashuvi (Unit/Chapter)
+B1/B2.1	Past Modals of Deduction & Speculation	must have + V3 (o‘tmishdagi qat’iy deduksiya: He must have forgotten); can't / couldn't have + V3 (o‘tmishda mutlaqo imkonsiz); may / might / could have + V3 (noaniq o‘tgan taxmin).	Hozirgi zamon deduksiyasi B1 hisoblansa-da, modal fe’lni tugallangan infinitiv (have done) bilan bog‘lash o‘quvchidan bir vaqtning o‘zida ikki zamon qatlamini his qilishni talab etadi. Aksariyat xalqaro imtihonlarda (FCE, IELTS 6.0+) bu konstruksiya B2 deskriptoriga kiradi.	English Grammar in Use: Units 27, 29; Eastwood: Ch. 12 (p. 116)
+B1/B2.2	Past Modals of Regret, Criticism & Unused Ability	should have + V3 / shouldn't have + V3 (afsus va tanqid: qilinishi kerak edi, ammo qilinmadi); could have + V3 (amalga oshirilmagan o‘tgan imkoniyat).	O‘tgan zamon bo‘yicha etik baholash, xatolarni tahlil qilish va kontrafaktik fikrlash vositasi. O‘quvchilar ko‘pincha buni should do yoki must have done bilan chalkashtiradilar.	English Grammar in Use: Units 27, 33; Eastwood: Ch. 12 (p. 118)
+B1/B2.3	Absence of Obligation in the Past	needn't have + V3 (qilish shart emas edi, lekin bilmasdan qildi — behuda harakat) vs didn't need to / didn't have to (qilish shart emas edi va qilmadi).	Semantik jihatdan eng nozik farqlardan biri. O‘zbek tilida bu ikki ma’no ko‘pincha bitta «qilishim shart emas edi» birikmasi bilan ifodalangani sababli, jiddiy lingvistik interferensiya tug‘diradi va faqat B2 ostonasida to‘liq anglanadi.	English Grammar in Use: Unit 32; Eastwood: Ch. 12 (p. 122)
+B1/B2.4	Future Continuous va Future Perfect	will be + V-ing (kelajakdagi aniq paytdagi jarayon: This time next week I'll be lying on the beach); will have + V3 (kelajakdagi nuqtagacha bajarilib bo‘ladigan natija: By 2030, I will have graduated).	will va going to (A1/A2) dan farqli o‘laroq, kelajakni jarayon va natija aspektida rejalashtirish B1 da kam uchraydi. Destination B1 kursida bu mavzu deyarli yo‘q, u Destination B2 ning poydevor mavzusidir.	English Grammar in Use: Unit 24; Eastwood: Ch. 10 (p. 95)
+B1/B2.5	Impersonal / Rumour Passive	It is said that... / It is believed that... / It is reported that...; Shaxsiy ko‘chirish: He is said to be... / She is said to have won...; He is supposed to...	Obyektiv, neytral va akademik yozma nutq (akademik insho, gazeta tili) formati. Dastlabki passivdan (A2) farqli o‘laroq, ikki bosqichli sintaktik transformatsiyani (Complex Subject) talab qiladi.	English Grammar in Use: Unit 45; Eastwood: Ch. 13 (p. 135)
+B1/B2.6	Wish / If only: O‘tgan Zamon Afsusi va Shikoyat	Wish + Past Perfect (o‘tmishdagi tuzatib bo‘lmas xatodan afsuslanish: I wish I hadn't eaten so much); Wish + would (boshqa odamning yoqimsiz odatidan shikoyat: I wish it would stop raining).	Hozirgi orzu (Wish + Past Simple) B1 bo‘lsa-da, o‘tmish afsusi Third Conditional bilan parallel ravishda B2 darajasidagi emotsional intonatsiyani talab qiladi. Wish + would da esa subyektlarning turlicha bo‘lishi qat’iy qoidadir.	English Grammar in Use: Units 40–41; Eastwood: Ch. 32 (p. 338)
+B1/B2.7	Non-defining Relative Clauses with Prepositions	Qo‘shimcha ma’lumot beruvchi vergulli nisbiy gaplar; rasmiy uslubda predloglarning o‘rni: the person to whom I wrote, neither of whom, most of which.	Kundalik so‘zlashuvda (B1) qo‘llanmaydi; rasmiy yozma ingliz tili vositasi. Vergul bilan ajratish qoidasi va that olmoshining taqiqlanishi o‘quvchilarda doimiy xatolik tug‘diradi.	English Grammar in Use: Units 95–96; Eastwood: Ch. 35 (p. 356)
+B1/B2.8	Participle Clauses (-ing and -ed Clauses)	Bir paytda sodir bo‘layotgan harakatlar (Feeling tired, he went to bed); Oldin sodir bo‘lgan harakat (Having completed the test, she left); Majhul sifatdosh (Seen from above...).	Murakkab bog‘langan qo‘shma gaplarni qisqartirish san’ati. Badiiy asarlar va akademik maqolalarga xos sintaktik konstruksiya bo‘lib, elementar grammatika qoliplaridan mutlaqo ajralib turadi.	English Grammar in Use: Unit 68; Eastwood: Ch. 16 (p. 167)
+B1/B2.9	Gerund vs Infinitive: Ma’nosi O‘zgaruvchi Fe’llar	remember to do (eslab bajarmoq) vs remember doing (o‘tmishda qilganini eslamoq); stop to do (to‘xtab boshqa ish qilmoq) vs stop doing (harakatni tashlamoq); try, regret, go on.	Oddiy guruhlash (A2) dan farqli ravishda, bir fe’lning ikkala shaklni qabul qilib, tamoman teskari yoki boshqa ma’no berishi B2 darajasidagi leksik-semantik hushyorlikni talab etadi.	English Grammar in Use: Units 56–57; Eastwood: Ch. 14–15
+B1/B2.10	Murakkab Bilvosita Nutq (Reporting Verbs Syntax)	Harakatni maxsus fe’llar bilan ifodalash: deny doing, admit having done, accuse sb of doing, threaten to do, persuade sb to do, apologise for doing.	say / tell (A2) doirasidan chiqib, nutqiy aktni bitta ixcham fe’l orqali qayta tuzish (paraphrasing). Bu B2 darajasidagi xalqaro imtihonlarning («Sentence Transformation») asosiy tayanchidir.	English Grammar in Use: Units 47–49; Eastwood: Ch. 33 (p. 346)
+B1/B2.11	Unreal Past va Subjunctive Konstruksiyalari	It's time you did something (qilish vaqti allaqachon yetdi); I'd rather you didn't do that (boshqa shaxsga nisbatan afzallik istagi).	Hozirgi yoki kelasi vaqt haqida gap ketganda o‘tgan zamon shakllarini ramziy qo‘llash (Unreal Past) hodisasi bo‘lib, ingliz tili his qilish sezgisini talab qiluvchi nozik sintaktik qatlamdir.	English Grammar in Use: Units 35, 39; Eastwood: Ch. 32 (p. 340)
+B1/B2.12	Kengaytirilgan Zidlik va Shart Bog‘lovchilari	In spite of / Despite + noun / -ing vs Although / Even though + clause; As long as / Provided (that) / Providing (that); In case vs If; As if / As though.	Bog‘lovchidan keyin to‘liq gap kelishi yoki otlashgan birikma kelishini qat’iy chegaralash, shuningdek ehtiyot chorasi (in case) bilan shart (if) o‘rtasidagi vaziyatli farqlarni ifodalash.	English Grammar in Use: Units 113–118; Eastwood: Ch. 30–31
+
+6. Manbalarda Ochiq Qolgan va Qo‘shimcha Tekshirish Talab Qiladigan Masalalar
+
+Auditorlik tahlili jarayonida daftardagi manbalarning fizik hajmi, tuzilishi va ularning xalqaro standartlarga muvofiqligi bo‘yicha quyidagi chegaralar va ochiq masalalar qayd etildi:
+
+6.1. Essential Grammar in Use (aa.pdf) Manbasining Fragmentar Holati
+
+* Haqiqiy holat: Daftardagi aa.pdf manbasi to‘liq darslik matnini o‘z ichiga olmaydi. U faqat kitobning titul varag‘i, kirish so‘zi, mundarijasi (Contents — sahifa iii–vi) va ilovalar tavsifidan iborat.
+* Audit xulosasi: Garchi darslikning ichki mashqlari va tushuntirish matnlari yuklanmagan bo‘lsa-da, mundarija 115 ta unitning aniq sarlavhalari, kichik mavzulari va grammatik qoliplarini (masalan, Unit 1: am/is/are, Unit 36: used to) to‘liq aks ettiradi. Shu sababli, A1 va A2 mavzularining Murphy tizimidagi o‘rni mundarijadagi qat’iy raqamlar orqali ishonchli verifikatsiya qilindi.
+
+6.2. Cambridge (Murphy) Darsliklarida Rasmiy CEFR Shtamplarining Yo‘qligi
+
+* Haqiqiy holat: Raymond Murphy tomonidan yozilgan Essential Grammar in Use va English Grammar in Use darsliklarida har bir unit tepasida «CEFR A1», «CEFR A2» yoki «CEFR B1» degan rasmiy tamg‘alar mavjud emas. Kitobda faqat umumiy auditoriya darajasi — «Elementary» va «Intermediate» deb belgilangan.
+* Audit xulosasi: Murphy darsliklaridagi unitlarni CEFR darajalariga ajratishda Destination A1 (A1) va Destination A2 (A2) darsliklaridagi rasmiy darajali mavzular etalon taqqoslash andozasi sifatida qo‘llanildi. Masalan, Destination A1 dagi mavzular Murphy Elementary ning 1–32-unitlariga to‘liq mos tushadi. Qolgan unitlar esa Cambridge English imtihonlari deskriptorlariga qiyoslanib, taxminiy toifaga ajratildi.
+
+6.3. Leksik va Badiiy Manbalarning Grammatik Chegarasi
+
+* Haqiqiy holat: Daftarda mavjud bo‘lgan 4000 Essential English Words (1–6-kitoblar), Mark Manson, Erich Maria Remarque hamda O‘tkir Hoshimovning badiiy asarlari grammatik nazariya darsliklari hisoblanmaydi.
+* Audit xulosasi: Ushbu manbalar grammatik mavzular bazasini tuzishda nazariy asos bo‘la olmaydi; ular faqat so‘z boyligini kengaytirish yoki o‘rganilgan qoidalarni badiiy matnda tahlil qilish uchun kontekstual manba bo‘lib xizmat qiladi.
+
+6.4. B1 va B2 Oralig‘idagi Metodik Konventsiya
+
+* Haqiqiy holat: Darsliklar mualliflari (Raymond Murphy, John Eastwood, Malcolm Mann) orasida ayrim mavzularning (xususan, Second Conditional, Defining Relative Clauses, First Conditional) kiritilish vaqti bo‘yicha 100% yagona kelishuv mavjud emas. Masalan, Destination A1 kitobi o‘zining A1+ imtihon dasturiga asoslanib First Conditional (Unit 35) va Relative Clauses (Unit 34) ni A1 ga kiritgan.
+* Audit xulosasi: Mazkur hisobotda bunday mavzular «Bahsli/Chegaradosh» toifasi bilan belgilandi. Bu esa kelgusida o‘quv dasturi yoki darslar rejasi tuzilayotganda metodistga mazkur mavzuni o‘quvchilarning real tayyorgarlik darajasiga qarab A1 oxiriga yoki A2 bosqichiga moslashuvchan tarzda joylashtirish imkonini beradi.

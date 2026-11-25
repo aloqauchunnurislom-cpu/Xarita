@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "project": "XARITA",
+    "scope": "A1-B1 English topic hierarchy (topics only)",
+    "not_included_yet": ["placement/checkpoint tests", "AI prompts", "thematic pairing", "day-by-day lesson plans", "exercises"],
+    "decisions_taken": [
+      "Second Conditional (#32) placed at B1 (Murphy), First/Zero (#31) at A2",
+      "No fixed day counts promised; durations to be set later; final level wording: A2 foundation, not 'A2 reached'",
+      "B1/B2 border topics are parked, not built now",
+      "Non-tense topics ride along as satellites of a module; each module keeps ONE anchor structure",
+      "#50 (needn't have / didn't need to) is B1 per source audit, so it is built in L3-M18, not parked"
+    ],
+    "source_note": "Unit/page refs come from the NotebookLM report and are UNVERIFIED. Use them as pointers only; do not copy book exercises or texts.",
+    "node_types": {
+      "module": "one anchor structure, several days, all skills later",
+      "review": "mixed practice of earlier modules (interleaved)",
+      "strand": "runs alongside modules, not tied to one tense"
+    }
+  },
+  "strands": [
+    {"id": "S-PHON", "title": "Pronunciation & phonics (alphabet, minimal pairs, -s/-ed endings, shadowing)", "starts_at": "L0-M1", "runs_through": "L3"},
+    {"id": "S-CHUNK", "title": "Survival phrases & chunks (ready-made phrases used before the rule)", "starts_at": "L0-M1", "runs_through": "L3"},
+    {"id": "S-VOCAB", "title": "High-frequency vocabulary", "starts_at": "L0-M1", "runs_through": "L3"},
+    {"id": "S-NUM", "title": "Numbers, dates, time", "starts_at": "L0-M1", "runs_through": "L1"}
+  ],
+  "topics": {
+    "1":  {"name": "Verb 'to be' (Present)", "cefr": "A1", "status": "official"},
+    "2":  {"name": "There is / There are", "cefr": "A1", "status": "official"},
+    "3":  {"name": "It's (introductory it)", "cefr": "A1", "status": "estimated"},
+    "4":  {"name": "Demonstratives this/that/these/those", "cefr": "A1", "status": "estimated"},
+    "5":  {"name": "Present Simple", "cefr": "A1", "status": "official"},
+    "6":  {"name": "Present Continuous", "cefr": "A1", "status": "official"},
+    "7":  {"name": "Present Simple vs Continuous (+ stative verbs)", "cefr": "A1", "status": "estimated"},
+    "8":  {"name": "Past Simple of 'to be' (was/were)", "cefr": "A1", "status": "official"},
+    "9":  {"name": "Past Simple regular & irregular", "cefr": "A1", "status": "official"},
+    "10": {"name": "Have / Have got", "cefr": "A1", "status": "estimated"},
+    "11": {"name": "Imperative & Let's", "cefr": "A1", "status": "estimated"},
+    "12": {"name": "Can / Could", "cefr": "A1", "status": "official"},
+    "13": {"name": "Must / Mustn't / Should", "cefr": "A1", "status": "official"},
+    "14": {"name": "Will & be going to", "cefr": "A1", "status": "official"},
+    "15": {"name": "Nouns: plural & countability", "cefr": "A1", "status": "estimated"},
+    "16": {"name": "Articles a/an/the", "cefr": "A1", "status": "estimated"},
+    "17": {"name": "Pronouns & possessives", "cefr": "A1", "status": "estimated"},
+    "18": {"name": "Quantifiers (some/any/much/many/a lot of)", "cefr": "A1", "status": "estimated"},
+    "19": {"name": "Comparatives & superlatives", "cefr": "A1", "status": "estimated", "note": "source puts it A1; built at A2 as it is a core A2 topic"},
+    "20": {"name": "Prepositions of time & place", "cefr": "A1", "status": "estimated"},
+    "21": {"name": "Basic conjunctions & question word order", "cefr": "A1", "status": "estimated"},
+    "22": {"name": "Past Continuous", "cefr": "A2", "status": "official"},
+    "23": {"name": "Used to", "cefr": "A2", "status": "official"},
+    "24": {"name": "Present Perfect: experience & result", "cefr": "A2", "status": "official"},
+    "25": {"name": "Present Perfect: duration (for/since)", "cefr": "A2", "status": "official"},
+    "26": {"name": "Present Perfect vs Past Simple", "cefr": "A2", "status": "official"},
+    "27": {"name": "Future arrangements & timetables", "cefr": "A2", "status": "official"},
+    "28": {"name": "Passive (simple tenses)", "cefr": "A2", "status": "official"},
+    "29": {"name": "Modals: have to / don't have to / must vs have to", "cefr": "A2", "status": "official"},
+    "30": {"name": "Modals: may/might, shall", "cefr": "A2", "status": "official"},
+    "31": {"name": "Zero & First Conditional", "cefr": "A2", "status": "disputed"},
+    "32": {"name": "Second Conditional", "cefr": "A2", "status": "disputed", "placed_at": "B1"},
+    "33": {"name": "Reported speech (statements)", "cefr": "A2", "status": "official"},
+    "34": {"name": "Reported questions & commands", "cefr": "A2", "status": "official"},
+    "35": {"name": "Defining relative clauses", "cefr": "A2", "status": "official"},
+    "36": {"name": "Verb patterns: -ing vs infinitive", "cefr": "A2", "status": "estimated"},
+    "37": {"name": "Adjectives & adverbs", "cefr": "A2", "status": "estimated"},
+    "38": {"name": "Reflexive & reciprocal pronouns", "cefr": "A2", "status": "estimated"},
+    "39": {"name": "Phrasal verbs (foundational)", "cefr": "A2", "status": "estimated"},
+    "40": {"name": "Clauses of reason, purpose, contrast", "cefr": "A2", "status": "estimated"},
+    "41": {"name": "Present Perfect Continuous", "cefr": "B1", "status": "estimated"},
+    "42": {"name": "Present Perfect Simple vs Continuous", "cefr": "B1", "status": "estimated"},
+    "43": {"name": "Past Perfect Simple", "cefr": "B1", "status": "estimated"},
+    "44": {"name": "Past Perfect Continuous", "cefr": "B1", "status": "estimated"},
+    "45": {"name": "Future Continuous & Future Perfect", "cefr": "B1", "status": "estimated"},
+    "46": {"name": "Future in time & condition clauses", "cefr": "B1", "status": "estimated"},
+    "47": {"name": "Modals of deduction (present)", "cefr": "B1", "status": "estimated"},
+    "48": {"name": "Modals of deduction (past)", "cefr": "B1/B2 border", "status": "parked"},
+    "49": {"name": "Modals of past obligation & criticism", "cefr": "B1/B2 border", "status": "parked"},
+    "50": {"name": "needn't have vs didn't need to", "cefr": "B1", "status": "estimated"},
+    "51": {"name": "Had better & would rather", "cefr": "B1", "status": "estimated"},
+    "52": {"name": "Passive in continuous & perfect tenses", "cefr": "B1/B2 border", "status": "parked"},
+    "53": {"name": "Impersonal passive", "cefr": "B1/B2 border", "status": "parked"},
+    "54": {"name": "Causative have/get something done", "cefr": "B1/B2 border", "status": "parked"},
+    "55": {"name": "Third Conditional", "cefr": "B1/B2 border", "status": "parked"},
+    "56": {"name": "Wish & regret structures", "cefr": "B1/B2 border", "status": "parked"},
+    "57": {"name": "Non-defining relative clauses", "cefr": "B1/B2 border", "status": "parked"},
+    "58": {"name": "Participle clauses", "cefr": "B1/B2 border", "status": "parked"},
+    "59": {"name": "Gerund vs infinitive with change of meaning", "cefr": "B1", "status": "estimated"},
+    "60": {"name": "Be used to / get used to / used to", "cefr": "B1", "status": "estimated"},
+    "61": {"name": "Embedded & indirect questions", "cefr": "B1", "status": "estimated"},
+    "62": {"name": "Question tags & auxiliary echo", "cefr": "B1", "status": "estimated"},
+    "63": {"name": "Advanced conjunctions & prepositions", "cefr": "B1", "status": "estimated"},
+    "64": {"name": "Dependent prepositions", "cefr": "B1", "status": "estimated"},
+    "65": {"name": "Phrasal verbs (multi-word)", "cefr": "B1", "status": "estimated"}
+  },
+  "levels": [
+    {
+      "id": "L0", "title": "A1 Poydevor (Foundation)",
+      "nodes": [
+        {"id": "L0-M1", "type": "module", "title": "To be + pronouns & possessives", "anchor": [1, 17], "satellites": [], "prerequisites": [], "strands": ["S-PHON", "S-CHUNK", "S-VOCAB", "S-NUM"]},
+        {"id": "L0-M2", "type": "module", "title": "Noun phrase basics: articles, plurals, this/that, there is/are, it's", "anchor": [16, 15], "satellites": [4, 2, 3], "prerequisites": ["L0-M1"]},
+        {"id": "L0-M3", "type": "module", "title": "Have got, can, imperative", "anchor": [10, 12], "satellites": [11], "prerequisites": ["L0-M1"]}
+      ]
+    },
+    {
+      "id": "L1", "title": "A1",
+      "nodes": [
+        {"id": "L1-M1", "type": "module", "title": "Present Simple", "anchor": [5], "satellites": [21, 20, 18], "prerequisites": ["L0-M1", "L0-M2", "L0-M3"]},
+        {"id": "L1-M2", "type": "module", "title": "Present Continuous", "anchor": [6], "satellites": [], "prerequisites": ["L1-M1"]},
+        {"id": "L1-R1", "type": "review", "title": "Present Simple vs Continuous (+ stative verbs)", "covers": [5, 6, 7], "prerequisites": ["L1-M2"]},
+        {"id": "L1-M3", "type": "module", "title": "Past Simple (was/were, regular, irregular)", "anchor": [9], "satellites": [8], "prerequisites": ["L1-R1"]},
+        {"id": "L1-M4", "type": "module", "title": "Basic modals: must / mustn't / should", "anchor": [13], "satellites": [], "prerequisites": ["L0-M3", "L1-M1"]},
+        {"id": "L1-M5", "type": "module", "title": "Future: be going to & will", "anchor": [14], "satellites": [], "prerequisites": ["L1-M3"]},
+        {"id": "L1-R2", "type": "review", "title": "Present / Past / Future mix", "covers": [5, 6, 9, 14], "prerequisites": ["L1-M5"]}
+      ]
+    },
+    {
+      "id": "L2", "title": "A2",
+      "nodes": [
+        {"id": "L2-M1", "type": "module", "title": "Past Continuous + used to", "anchor": [22], "satellites": [23], "prerequisites": ["L1-R2"]},
+        {"id": "L2-M2", "type": "module", "title": "Present Perfect: experience & result", "anchor": [24], "satellites": [], "prerequisites": ["L1-R2"]},
+        {"id": "L2-M3", "type": "module", "title": "Present Perfect: duration + vs Past Simple", "anchor": [25], "satellites": [26], "prerequisites": ["L2-M2"]},
+        {"id": "L2-R1", "type": "review", "title": "Past Simple / Past Continuous / Present Perfect", "covers": [9, 22, 24, 25, 26], "prerequisites": ["L2-M1", "L2-M3"]},
+        {"id": "L2-M4", "type": "module", "title": "Modals: have to, may/might, shall + future arrangements", "anchor": [29], "satellites": [30, 27], "prerequisites": ["L1-M4", "L1-R2"]},
+        {"id": "L2-M5", "type": "module", "title": "Comparatives, superlatives, adjectives & adverbs", "anchor": [19], "satellites": [37], "prerequisites": ["L1-R2"]},
+        {"id": "L2-M6", "type": "module", "title": "Zero & First Conditional", "anchor": [31], "satellites": [], "prerequisites": ["L1-M5"]},
+        {"id": "L2-M7", "type": "module", "title": "Passive (simple tenses)", "anchor": [28], "satellites": [], "prerequisites": ["L1-M3", "L2-M2"]},
+        {"id": "L2-M8", "type": "module", "title": "Reported speech", "anchor": [33], "satellites": [34], "prerequisites": ["L1-M3", "L2-R1"]},
+        {"id": "L2-M9", "type": "module", "title": "Defining relative clauses", "anchor": [35], "satellites": [], "prerequisites": ["L1-R2"]},
+        {"id": "L2-M10", "type": "module", "title": "Verb patterns, phrasal verbs, reflexives, linking clauses", "anchor": [36], "satellites": [39, 38, 40], "prerequisites": ["L1-R2"]},
+        {"id": "L2-R2", "type": "review", "title": "A2 final mixed review", "covers": [22, 24, 28, 29, 31, 33, 35], "prerequisites": ["L2-M4", "L2-M5", "L2-M6", "L2-M7", "L2-M8", "L2-M9", "L2-M10"]}
+      ]
+    },
+    {
+      "id": "L3", "title": "B1",
+      "nodes": [
+        {"id": "L3-M1", "type": "module", "title": "Present Perfect Continuous + Simple vs Continuous", "anchor": [41], "satellites": [42], "prerequisites": ["L2-R2"]},
+        {"id": "L3-M2", "type": "module", "title": "Past Perfect", "anchor": [43], "satellites": [44], "prerequisites": ["L2-R2"]},
+        {"id": "L3-M3", "type": "module", "title": "Future in time clauses, Future Continuous/Perfect", "anchor": [46], "satellites": [45], "prerequisites": ["L2-R2"]},
+        {"id": "L3-R1", "type": "review", "title": "Perfect & future tenses mix", "covers": [24, 41, 43, 45, 46], "prerequisites": ["L3-M1", "L3-M2", "L3-M3"]},
+        {"id": "L3-M18", "type": "module", "title": "Modals of deduction, past obligation, had better/would rather", "anchor": [47], "satellites": [50, 51], "prerequisites": ["L2-M4"]},
+        {"id": "L3-M19", "type": "module", "title": "Second Conditional + gerund/infinitive meaning + be used to", "anchor": [32], "satellites": [59, 60], "prerequisites": ["L2-M6", "L2-M10"]},
+        {"id": "L3-M20", "type": "module", "title": "Indirect questions, tags, conjunctions, dependent prepositions, multi-word verbs", "anchor": [61], "satellites": [62, 63, 64, 65], "prerequisites": ["L2-R2"]},
+        {"id": "L3-R2", "type": "review", "title": "B1 final mixed review", "covers": [32, 41, 43, 47, 59, 61], "prerequisites": ["L3-R1", "L3-M18", "L3-M19", "L3-M20"]}
+      ]
+    }
+  ],
+  "parked": [48, 49, 52, 53, 54, 55, 56, 57, 58]
+}
