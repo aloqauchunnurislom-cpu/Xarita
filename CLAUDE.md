@@ -30,7 +30,7 @@ src/
       page.tsx              home: hero + RouteDiagram, ResumeCard, how it works, the lines, CTA
       level-check/          placeholder page
       xarita/[subject]/     GRAPH MAP (2026-11-25): open to everyone, driven by data/<subject>_topics.json; [node]/ = one
-                            station's page. Lives beside the old map; not linked from menus until the user decides to switch
+                            station's page. In the main menu ("Xarita"); the old map stays until lessons exist
     (admin)/admin/          ADMIN PANEL (user request 2026-11-24), own frame (AdminShell), noindex, not linked:
                             dashboard, content/ (subject JSON editor), site/ (home texts), users/ (stats, survey,
                             learners), bot/ (broadcast, send log). Local editors → /api/admin/* (dev only);
@@ -131,7 +131,7 @@ public/space/               photos of the former space design — no longer used
   (`routeLevels()`) from the server page and import helpers from `@/content/links`.
 - Accessibility: respect `prefers-reduced-motion` (all animations live inside a `no-preference` media query in globals.css), keep text contrast high (ink-3 is the lightest text colour), everything must work at ~360–400px width and by keyboard.
 - Guests vs members (user decision, 2026-11-23, replaces the earlier "short public map"): the main menu has only
-  Bosh sahifa + Darajani aniqlash (+ Kirish / Kabinet). The map and the resources are members-only: their pages are
+  Bosh sahifa + Xarita (the open graph map, user decision 2026-11-25) + Darajani aniqlash (+ Kirish / Kabinet). The OLD map and the resources are members-only: their pages are
   wrapped in `<MemberGate>` (guests see a "Profil yaratish" card). Every link into them from public pages uses
   `<GateLink>` (guests → `/login?next=<that link>`; `LoginView` returns there, same-site paths only), so clicking a
   topic on the home page either opens it in the member's map or asks to sign up. This is a UX gate, not access

@@ -7,7 +7,10 @@
 
 // ── The JSON file ────────────────────────────────────────────────────────────
 
-/** "official" / "estimated" / "disputed" describe how sure the CEFR label is; "parked" topics never reach the map. */
+/**
+ * How sure the CEFR label is (confirmed by the user, 2026-11-25): "official" = the level is stated in the textbook,
+ * "estimated" = inferred from sources, "disputed" = sources disagree. "parked" topics never reach the map.
+ */
 export type TopicStatus = "official" | "estimated" | "disputed" | "parked";
 
 export interface RawTopic {

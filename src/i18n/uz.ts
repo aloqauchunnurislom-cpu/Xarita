@@ -595,7 +595,7 @@ export const uz = {
     cefr: (level: string) => `CEFR: ${level}`,
     placedAt: (level: string) => `Xaritada: ${level}`,
     status: { official: "Rasmiy", estimated: "Taxminiy", disputed: "Bahsli" },
-    statusNote: "Rasmiy, Taxminiy, Bahsli — mavzuning CEFR darajasi qanchalik aniq ekani.",
+    statusNote: "CEFR darajasi: Rasmiy — darslikda koʻrsatilgan; Taxminiy — manbalardan xulosa qilingan; Bahsli — manbalar turlicha koʻrsatadi.",
     taughtIn: (number: string) => `${number}-bekatda oʻrganiladi`,
     prerequisites: "Avval nimani bilish kerak",
     impliedNote: "boshqa bekat orqali ham talab qilinadi",

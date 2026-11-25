@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { t } from "@/i18n";
+import { mapHref } from "@/map/links";
 import { useHydrated, useUserData } from "@/lib/user-store";
 import { Avatar } from "@/components/ui/Avatar";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -11,6 +12,8 @@ import { Logo } from "./Logo";
 
 const NAV = [
   { href: "/", label: t.nav.home },
+  // the open graph map; the members' old map is reached from the account panel
+  { href: mapHref("english"), label: t.nav.map },
   { href: "/level-check", label: t.nav.levelCheck },
 ];
 
