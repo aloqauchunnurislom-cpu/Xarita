@@ -317,14 +317,40 @@ body {
   opacity: 0;
   pointer-events: none;
 }
+.graph-station,
+.graph-header {
+  scroll-margin-top: 6rem;
+}
 .graph-line path {
-  stroke: var(--ink-3);
-  stroke-width: 4;
+  stroke: var(--c);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+[data-mode="compact"] .graph-line path {
+  stroke-width: 5;
 }
 .graph-implied path {
   stroke: var(--rule-2);
   stroke-width: 1.5;
   stroke-dasharray: 5 5;
+}
+/* A station under the pointer or with focus: its own lines stay, the others step back. */
+.graph-frame .react-flow__edge {
+  transition: opacity 0.2s;
+}
+.graph-frame .is-dim {
+  opacity: 0.18;
+}
+.graph-implied.is-related path {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.graph-frame .react-flow__attribution {
+  background: none;
+  padding: 0 0.5rem 0.25rem 1rem;
+}
+.graph-frame .react-flow__attribution a {
+  color: var(--ink-3);
 }
 
 /* ---------- Welcome survey: the envelope and the letter ---------- */
@@ -672,6 +698,13 @@ svg .station-in {
   .map-train {
     animation: map-train-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     animation-delay: var(--d, 0ms);
+  }
+
+  .graph-station .graph-marker {
+    transition: transform 0.2s var(--ease-out);
+  }
+  .graph-station:is(:hover, :focus-visible) .graph-marker {
+    transform: scale(1.2);
   }
 
   /* "you are here" */

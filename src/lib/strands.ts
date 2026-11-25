@@ -2,7 +2,7 @@
  * How strands look: thin lines beside the map, told apart by letter, colour and dash.
  * Colours come from the palette's unused lines plus grey; text on them is `paper`.
  */
-const COLORS = ["var(--l4)", "var(--l5)", "var(--ink-3)", "var(--l3)"];
+const COLORS = ["var(--l4)", "var(--l5)", "var(--ink-3)", "var(--ink)"];
 
 export function strandStyle(index: number) {
   const color = COLORS[index % COLORS.length];

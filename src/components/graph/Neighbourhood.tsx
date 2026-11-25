@@ -14,6 +14,8 @@ export interface Neighbour {
 
 interface Props {
   subjectId: string;
+  /** Language of module titles. */
+  lang: string;
   current: Neighbour;
   /** `implied`: another station on the list already requires it. */
   before: (Neighbour & { implied: boolean })[];
@@ -27,7 +29,9 @@ const TRUNK_X = 10;
 const MARKER_Y = 20;
 
 /** What must come first → this station → what it opens, drawn as a piece of the map. */
-export function Neighbourhood({ subjectId, current, before, ready, later }: Props) {
+export function Neighbourhood({ subjectId, lang, current, before, ready, later }: Props) {
+  // reviews have Uzbek titles
+  const langOf = (n: Neighbour) => (n.type === "module" ? lang : undefined);
   /** `edge`: where the trunk starts or ends in this row. */
   const rail = (n: Neighbour | null, color: Neighbour, edge: "start" | "through" | "end", dashed = false) => {
     const c = lineColor(color.levelIndex);
@@ -50,7 +54,7 @@ export function Neighbourhood({ subjectId, current, before, ready, later }: Prop
   const link = (n: Neighbour) => (
     <Link href={nodeHref(subjectId, n.id)} className="group block rounded-lg pb-1.5 pt-2.5 text-ink">
       <span className="tabular mr-1.5 text-xs font-semibold text-ink-3">{n.number}</span>
-      <span className="font-semibold underline-offset-4 group-hover:underline">{n.title}</span>
+      <span lang={langOf(n)} className="font-semibold underline-offset-4 group-hover:underline">{n.title}</span>
     </Link>
   );
   const row = (n: Neighbour, edge: "start" | "through" | "end", dashed: boolean, note?: React.ReactNode) => (
@@ -99,7 +103,7 @@ export function Neighbourhood({ subjectId, current, before, ready, later }: Prop
         </span>
         <span className="min-w-0 text-sm font-bold text-ink">
           <span className="tabular mr-1.5 text-xs">{current.number}</span>
-          {current.title}
+          <span lang={langOf(current)}>{current.title}</span>
         </span>
       </p>
 

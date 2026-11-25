@@ -33,6 +33,7 @@ export function getMap(subjectId: string): MapGraph | undefined {
   const graph: MapGraph = {
     subjectId,
     subjectTitle: subject.title,
+    contentLang: subject.contentLang,
     levels: file.levels.map((l) => ({ id: l.id, title: titleOf(subject.titles, l), nodeIds: l.nodes.map((n) => n.id) })),
     nodes,
     edges: [...nodes.values()].flatMap((n) => n.prerequisites.map((from) => ({ from, to: n.id }))),

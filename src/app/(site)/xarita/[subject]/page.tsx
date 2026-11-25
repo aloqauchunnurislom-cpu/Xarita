@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MapCanvas } from "@/components/graph/MapCanvas";
+import { MapLegend } from "@/components/graph/MapLegend";
 import { StationList } from "@/components/graph/StationList";
+import { LineBullet } from "@/components/ui/LineBullet";
 import { t } from "@/i18n";
 import { getMap } from "@/map/load";
 import { mapSubjects } from "@/map/registry";
@@ -30,13 +32,36 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.graph.title(graph.subjectTitle)}</h1>
-      <p className="mt-3 max-w-2xl text-ink-2">{t.graph.intro}</p>
-      <p className="mt-2 text-sm text-ink-3">{t.graph.stats(view.levels.length, view.nodes.length - reviews, reviews)}</p>
-      <div className="mt-8">
-        <MapCanvas view={view}>
-          <StationList view={view} />
-        </MapCanvas>
+      <header className="rise">
+        <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">{t.graph.title(graph.subjectTitle)}</h1>
+        <p className="mt-4 max-w-2xl text-ink-2">{t.graph.intro}</p>
+        <p className="tabular mt-3 text-sm font-medium text-ink-3">{t.graph.stats(view.levels.length, view.nodes.length - reviews, reviews)}</p>
+        <nav aria-label={t.graph.linesNav} className="mt-5">
+          <ul className="flex flex-wrap gap-2">
+            {view.levels.map((level, i) => (
+              <li key={level.id}>
+                <a
+                  href={`#level-${level.id}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-rule-2 bg-card py-1 pl-1 pr-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+                >
+                  <LineBullet index={i} code={String(i + 1)} size="sm" />
+                  {level.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+      <div className="mt-8 flex flex-col gap-6">
+        {/* on phones the legend comes after the map */}
+        <div className="order-2 md:order-1">
+          <MapLegend view={view} />
+        </div>
+        <div className="order-1 md:order-2">
+          <MapCanvas view={view}>
+            <StationList view={view} />
+          </MapCanvas>
+        </div>
       </div>
     </div>
   );

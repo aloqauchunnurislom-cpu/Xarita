@@ -8,7 +8,7 @@ export function StationList({ view }: { view: MapView }) {
   return (
     <ol className="space-y-8">
       {view.levels.map((level, i) => (
-        <li key={level.id}>
+        <li key={level.id} id={`level-${level.id}`} className="scroll-mt-24">
           <h2 className="text-xl font-extrabold text-ink">
             {t.graph.lineLabel(i + 1)} — {level.title}
           </h2>
@@ -16,7 +16,7 @@ export function StationList({ view }: { view: MapView }) {
             {view.nodes
               .filter((n) => n.levelIndex === i)
               .map((n) => (
-                <li key={n.id}>
+                <li key={n.id} id={`station-${n.id}`} className="scroll-mt-24">
                   <Link href={nodeHref(view.subjectId, n.id)} className="font-semibold text-ink underline underline-offset-4">
                     {n.number} {n.title}
                   </Link>

@@ -88,6 +88,8 @@ export interface Edge {
 export interface MapGraph {
   subjectId: string;
   subjectTitle: string;
+  /** Language of module and topic titles. */
+  contentLang: string;
   levels: { id: string; title: string; nodeIds: string[] }[];
   /** Every node, in file order. */
   nodes: Map<string, GraphNode>;

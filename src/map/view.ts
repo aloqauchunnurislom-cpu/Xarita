@@ -4,6 +4,7 @@ import type { MapGraph } from "./types.ts";
 /** The slim, serializable copy of a map that the server page hands to the client canvas. */
 export interface MapView {
   subjectId: string;
+  contentLang: string;
   levels: { id: string; title: string }[];
   /** In file order. */
   nodes: ViewNode[];
@@ -40,6 +41,7 @@ export function toView(graph: MapGraph): MapView {
   const nodes = [...graph.nodes.values()];
   return {
     subjectId: graph.subjectId,
+    contentLang: graph.contentLang,
     levels: graph.levels.map(({ id, title }) => ({ id, title })),
     nodes: nodes.map((n) => ({
       id: n.id,

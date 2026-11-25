@@ -564,6 +564,7 @@ export const uz = {
     intro:
       "Har bir liniya — bitta daraja, har bir bekat — bitta modul. Bekatga olib boradigan chiziqlar undan oldin nimani bilish kerakligini koʻrsatadi. Bekatni bosing: u oʻz sahifasida ochiladi.",
     stats: (levels: number, modules: number, reviews: number) => `${levels} ta liniya · ${modules} ta modul · ${reviews} ta takrorlash`,
+    linesNav: "Liniyaga oʻtish",
     mapLabel: "Bekatlar va ular orasidagi bogʻliqliklar",
     lineLabel: (n: number) => `${n}-liniya`,
     stations: (n: number) => `${n} ta bekat`,

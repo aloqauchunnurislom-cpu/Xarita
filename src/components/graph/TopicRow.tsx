@@ -3,14 +3,14 @@ import { t } from "@/i18n";
 import type { Topic } from "@/map/types";
 
 /** One grammar topic with its CEFR and status labels. `home`: the module that teaches it (in reviews). */
-export function TopicRow({ topic, home }: { topic: Topic; home?: { number: string; title: string; href: string } }) {
+export function TopicRow({ topic, lang, home }: { topic: Topic; lang: string; home?: { number: string; title: string; href: string } }) {
   // parked topics are dropped by load.ts, so every status left has a label
   const status = t.graph.status[topic.status as keyof typeof t.graph.status];
   const tag = "rounded-full border border-rule-2 px-2.5 py-0.5 text-xs font-semibold text-ink-2";
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
       <span className="min-w-0">
-        <span lang="en" className="font-semibold text-ink">
+        <span lang={lang} className="font-semibold text-ink">
           {topic.name}
         </span>
         {home && (

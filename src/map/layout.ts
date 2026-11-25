@@ -13,19 +13,22 @@ export interface MapLayout {
   mode: "wide" | "compact";
   width: number;
   height: number;
+  /** Where the strands' gutter begins. */
+  usable: number;
   stations: { id: string; x: number; y: number; labelX: number; labelWidth: number; height: number }[];
-  levels: { index: number; top: number; height: number; x: number; bulletY: number; /** y of the trunk's first station */ firstY: number }[];
+  /** Faint guides from a station to its name, when the name is far away (compact). */
+  levels: { leaders: { x: number; y: number; width: number }[]; index: number; top: number; height: number; x: number; bulletY: number; /** y of the trunk's first station */ firstY: number }[];
   edges: { id: string; from: string; to: string; implied: boolean; levelIndex: number; path: string }[];
   strands: { id: string; x: number; top: number; bottom: number }[];
 }
 
 export const STATION_R = 14;
 /** From this width on, parallel nodes fit side by side. */
-export const WIDE_MIN = 1040;
+export const WIDE_MIN = 1180;
 
 const SIZES = {
-  wide: { font: 13, line: 17, rowGap: 48, bus: 18, header: 104, corner: 12, strandPitch: 9, gutter: 52, pad: 20 },
-  compact: { font: 14, line: 18, rowGap: 34, bus: 14, header: 100, corner: 7, strandPitch: 6, gutter: 32, pad: 20 },
+  wide: { font: 12.5, line: 17, rowGap: 48, bus: 18, header: 112, corner: 12, strandPitch: 10, gutter: 58, pad: 30 },
+  compact: { font: 14, line: 18, rowGap: 34, bus: 14, header: 108, corner: 7, strandPitch: 6, gutter: 34, pad: 26 },
 };
 const LANE_COMPACT = 17;
 const LEVEL_GAP = 20;
@@ -34,7 +37,7 @@ type Lane = { offset: number; spans: [number, number][] };
 
 /** Height of the text when wrapped at `width` (a rough average letter width; errs on the tall side). */
 export function textLines(text: string, width: number, font: number): number {
-  const perLine = Math.max(6, Math.floor(width / (font * 0.56)));
+  const perLine = Math.max(6, Math.floor(width / (font * 0.6)));
   let lines = 1;
   let used = 0;
   for (const word of text.split(/\s+/)) {
@@ -122,12 +125,12 @@ export function layoutMap(view: MapView, available: number): MapLayout {
     const right = Math.max(...lanes.map((l) => l.offset));
     const left = -Math.min(...lanes.map((l) => l.offset));
     const usable = width - s.gutter;
-    const trunkX = mode === "wide" ? Math.round(usable / 2) - 24 : s.pad;
+    const trunkX = mode === "wide" ? Math.round((s.pad + usable) / 2) : s.pad;
     const pitch =
-      mode === "wide" ? Math.min(176, (trunkX - s.pad) / Math.max(left, 1), (usable - trunkX) / (right + 1)) : LANE_COMPACT;
+      mode === "wide" ? Math.min(176, (trunkX - s.pad) / Math.max(left, 1), (usable - trunkX) / (right + 0.9)) : LANE_COMPACT;
     const x = (id: string) => Math.round(trunkX + laneOf.get(id)!.offset * pitch);
 
-    const labelXOf = (id: string) => (mode === "wide" ? x(id) + STATION_R + 8 : s.pad + right * pitch + STATION_R + 10);
+    const labelXOf = (id: string) => (mode === "wide" ? x(id) + STATION_R + 6 : s.pad + right * pitch + STATION_R + 10);
     /** Wide: up to the nearest lane on the right that is in use beside this row. */
     const labelEnd = (id: string) => {
       if (mode === "compact") return usable;
@@ -135,7 +138,7 @@ export function layoutMap(view: MapView, available: number): MapLayout {
       const r = row.get(id)!;
       const busy = lanes.filter((l) => l.offset > own.offset && l.spans.some(([a, b]) => a <= r && b >= r));
       const next = Math.min(...busy.map((l) => trunkX + l.offset * pitch));
-      return Math.min(next - STATION_R - 8, usable, x(id) + 250);
+      return Math.min(next - STATION_R - 4, usable, x(id) + 250);
     };
     const labelWidthOf = (id: string) => Math.floor(labelEnd(id) - labelXOf(id));
     const labelHeight = (n: ViewNode) => {
@@ -160,7 +163,10 @@ export function layoutMap(view: MapView, available: number): MapLayout {
       stations.push({ id: n.id, x: x(n.id), y: cy, labelX: labelXOf(n.id), labelWidth: labelWidthOf(n.id), height: labelHeight(n) });
     }
     const height = y - s.rowGap + 24 - top;
-    levels.push({ index: levelIndex, top, height, x: trunkX, bulletY: top + 40, firstY: at.get(trunk[0])!.y });
+    const leaders = stations
+      .filter((st) => ids.has(st.id) && st.labelX - st.x > STATION_R + 24)
+      .map((st) => ({ x: st.x + STATION_R + 4, y: st.y - top, width: st.labelX - st.x - STATION_R - 10 }));
+    levels.push({ leaders, index: levelIndex, top, height, x: trunkX, bulletY: top + 40, firstY: at.get(trunk[0])!.y });
     top += height + LEVEL_GAP;
   });
 
@@ -193,12 +199,12 @@ export function layoutMap(view: MapView, available: number): MapLayout {
 
   const strands = view.strands.map((st, i) => ({
     id: st.id,
-    x: width - s.gutter + 14 + i * s.strandPitch,
+    x: width - s.gutter + 8 + i * s.strandPitch,
     top: at.get(st.startsAt)!.y,
     bottom: levels[st.lastLevel].top + levels[st.lastLevel].height - 16,
   }));
 
-  return { mode, width, height, stations, levels, edges, strands };
+  return { mode, width, height, usable: width - s.gutter, stations, levels, edges, strands };
 }
 
 /** Down, across at `bus`, down again, with 45° corners. */

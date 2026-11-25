@@ -68,7 +68,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
       {ids.map((id) => {
         const home = withHome ? homeOf(graph, id) : undefined;
         return (
-          <TopicRow key={id} topic={graph.topics.get(id)!} home={home && { number: stationNumber(graph, home.id), title: home.title, href: nodeHref(subjectId, home.id) }} />
+          <TopicRow key={id} lang={graph.contentLang} topic={graph.topics.get(id)!} home={home && { number: stationNumber(graph, home.id), title: home.title, href: nodeHref(subjectId, home.id) }} />
         );
       })}
     </ul>
@@ -91,7 +91,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-3">
             {node.type === "review" ? t.graph.review : t.graph.module} · <span className="tabular">{stationNumber(graph, node.id)}</span>
           </p>
-          <h1 className="mt-1 text-balance text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">{node.title}</h1>
+          <h1 lang={node.type === "module" ? graph.contentLang : undefined} className="mt-1 text-balance text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">{node.title}</h1>
         </div>
       </header>
 
@@ -134,6 +134,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <Neighbourhood
             subjectId={subjectId}
+            lang={graph.contentLang}
             current={neighbour(node)}
             before={node.prerequisites.map((id) => ({ ...neighbour(graph.nodes.get(id)!), implied: implied.has(id) }))}
             ready={next.ready.map(neighbour)}

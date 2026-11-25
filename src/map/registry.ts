@@ -7,6 +7,8 @@ export interface SubjectEntry {
   id: string;
   /** Shown to learners (Uzbek). */
   title: string;
+  /** Language of module and topic titles (for screen readers), e.g. "en"; titles.uz.json ones are Uzbek. */
+  contentLang: string;
   /** Raw file content; only `load.ts` reads it, after validation. */
   file: unknown;
   /** Uzbek titles for levels, reviews and strands. */
@@ -14,4 +16,4 @@ export interface SubjectEntry {
 }
 
 /** Every subject with a graph map. To add one: put its JSON files in `data/` and add a line here. */
-export const mapSubjects: SubjectEntry[] = [{ id: "english", title: "Ingliz tili", file: english, titles: englishTitles }];
+export const mapSubjects: SubjectEntry[] = [{ id: "english", title: "Ingliz tili", contentLang: "en", file: english, titles: englishTitles }];

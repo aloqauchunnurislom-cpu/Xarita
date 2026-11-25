@@ -8,7 +8,8 @@ new subjects are added by adding data only.
 ## Stack
 - Next.js 15 (App Router) + TypeScript + Tailwind CSS v4 (`@theme` tokens in `src/app/globals.css`)
 - No backend, no database, no AI calls (yet). No real auth: the profile and progress live in the browser (`localStorage`). All pages are static.
-- Visuals: CSS/SVG only, no animation/graphics libraries. System font stack (no Google Fonts, works offline).
+- Visuals: CSS/SVG only, no animation/graphics libraries — one exception: React Flow (`@xyflow/react` 12) draws the graph
+  map at /xarita/<subject> (user decision 2026-11-25). System font stack (no Google Fonts, works offline).
   Design: a transit / route map ("marshrut sxemasi") on light paper; dark follows the OS unless the learner picks a
   theme (ThemeToggle: device → light → dark, saved in localStorage `xarita:theme`, applied before paint by
   `themeScript` from `lib/theme.ts` in the root layout → `html[data-theme]`).
@@ -18,6 +19,7 @@ new subjects are added by adding data only.
 - `npm run dev:lan` — reachable from the network (phone testing); admin file writing is OFF there
 - `npm run build` / `npm start` — production build / serve
 - `npm run lint`
+- `npm run validate:map` — checks `data/*_topics.json` (errors / warnings / info) and their Uzbek titles
 
 ## Folder structure
 ```
@@ -27,6 +29,8 @@ src/
     (site)/                 public pages with SiteHeader (main menu) + SiteFooter
       page.tsx              home: hero + RouteDiagram, ResumeCard, how it works, the lines, CTA
       level-check/          placeholder page
+      xarita/[subject]/     GRAPH MAP (2026-11-25): open to everyone, driven by data/<subject>_topics.json; [node]/ = one
+                            station's page. Lives beside the old map; not linked from menus until the user decides to switch
     (admin)/admin/          ADMIN PANEL (user request 2026-11-24), own frame (AdminShell), noindex, not linked:
                             dashboard, content/ (subject JSON editor), site/ (home texts), users/ (stats, survey,
                             learners), bot/ (broadcast, send log). Local editors → /api/admin/* (dev only);
@@ -59,6 +63,8 @@ src/
     motion/hooks.ts         useInView (data-inview / data-playing), useScrollProgress (writes --p 0–1)
     map/                    SubjectMap (RouteScheme overview + vertical lines with Station rows linking to topic
                             pages, checkpoints as interchanges, "Keyingi bekat"), CopyButton
+    graph/                  the graph map: MapCanvas (client, React Flow, drawing only), Marker, MapLegend, StationList (no-JS
+                            fallback), Neighbourhood (before → here → next), TopicRow, LessonSlot (empty place for lessons)
     topic/                  TopicPage (client): one topic on its own page — mark learned, what to know, subtopics
                             as a mini line, 3 prompts (copy / open in ChatGPT·Claude), resources, prev/next, ← → keys
     resources/              ResourceLibrary (client: kind filter)
@@ -80,6 +86,9 @@ src/
                             The pre-JSON TypeScript original: manba/english-ts-zaxira-2026-11-24.txt.
                             English map data: A1–A2 = 4 tenses (one week each) + irregular verbs + 4-tense review,
                             from `manba/javob.txt` (draft, test questions not used yet); B1–C1 = placeholder samples
+  map/                      graph map logic (relative .ts imports: also compiled for the validator script):
+                            types, validate, titles, load (getMap), graph (next / implied / strands), view (slim props),
+                            layout (wide ≥1180 / compact), links, registry (subjects)
   i18n/
     uz.ts                   ALL UI strings (Uzbek, Latin script) — never hard-code UI text in components
     editable.json           home texts the admin edits (spread into t.home); checked by lib/site-texts.ts
@@ -99,6 +108,9 @@ src/
   lib/bot-api.ts            client for the SEPARATE bot server (docs/telegram-bot.md): status/sync/test/unlink;
                             env NEXT_PUBLIC_TELEGRAM_BOT + NEXT_PUBLIC_BOT_API_URL (unset → "coming soon" card)
   lib/ai-links.ts           AI assistants a prompt opens in (prefilled URL, no API call)
+data/                       xarita_topics.json = single source of truth of the graph map: NEVER edit its content without asking,
+                            report problems instead; xarita_titles.uz.json = approved Uzbek titles (levels, reviews, strands)
+scripts/                    validate-map.ts (compiled by tsc, run with plain node)
 manba/                      source notes from the user's NotebookLM + pr-*.txt request files; answers come back
                             here as .txt files (javob.txt = the 4-tense answer)
 public/space/               photos of the former space design — no longer used by any page (see dizayn-reja-2 Y7)
@@ -165,6 +177,16 @@ public/space/               photos of the former space design — no longer used
 - The account area (`(account)` group) stays plain: no decorative motion, no main menu.
 - A horizontal scroller with `sr-only` content inside needs `position: relative` on the scroller (otherwise the
   page overflows sideways in Chromium with reduced motion).
+
+## Graph map (/xarita/<subject>)
+- Metro style, NOT space (user, 2026-11-25). Levels = lines, modules = stations, reviews = interchanges, satellites only on
+  their module's page, strands = thin lines beside the map. Parked topics are dropped in `load.ts`. `meta` is never shown.
+- Edges are real prerequisites. "Implied" ones (another prerequisite already requires them) are thin and dashed.
+- No progress yet: `nextNodes(graph, id, done?)` is the extension point; `LessonSlot` is the place for lessons/tests/AI.
+- React Flow must not pan, zoom or trap scrolling; `layoutMap(view, width)` fits the map to the page. After changing label
+  fonts or sizes keep `SIZES` in layout.ts in step and re-check overlaps at 360–1920px.
+- No English hard-coding: subject facts (title, contentLang, files) live in `src/map/registry.ts`.
+- Not here yet: tests, AI prompts, lesson content, login, bot. Never show book/unit references.
 
 ## Design plan
 Design and animation work follows `docs/dizayn-reja-2.md` (whole site), `docs/dizayn-reja-3.md` (home + menu) and
