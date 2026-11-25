@@ -16,6 +16,20 @@ export function ancestors(nodes: Prereqs, id: string): Set<string> {
   return seen;
 }
 
+/**
+ * Direct prerequisites that another direct prerequisite already requires ("implied"): they hold, but add
+ * nothing new. Returns prerequisite id → the prerequisites it is implied by.
+ */
+export function impliedPrerequisites(nodes: Prereqs, id: string): Map<string, string[]> {
+  const direct = nodes.get(id)?.prerequisites ?? [];
+  const implied = new Map<string, string[]>();
+  for (const p of direct) {
+    const via = direct.filter((q) => q !== p && ancestors(nodes, q).has(p));
+    if (via.length > 0) implied.set(p, via);
+  }
+  return implied;
+}
+
 /** Nodes that list `id` as a direct prerequisite, in file order. */
 export function followers(graph: MapGraph, id: string): GraphNode[] {
   return [...graph.nodes.values()].filter((n) => n.prerequisites.includes(id));

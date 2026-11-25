@@ -299,6 +299,34 @@ body {
   background: #33373f;
 }
 
+/* ---------- Graph map (/xarita/<subject>), drawn by React Flow ---------- */
+.js .graph-frame {
+  min-height: 100dvh;
+}
+/* With JavaScript the list is only there until the map is drawn (same frame): don't flash it. */
+.js .graph-fallback {
+  visibility: hidden;
+}
+/* The page scrolls, never the map. */
+.graph-frame :is(.react-flow, .react-flow__pane, .react-flow__renderer) {
+  overflow: visible;
+  touch-action: auto;
+  cursor: default;
+}
+.graph-handle {
+  opacity: 0;
+  pointer-events: none;
+}
+.graph-line path {
+  stroke: var(--ink-3);
+  stroke-width: 4;
+}
+.graph-implied path {
+  stroke: var(--rule-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
 /* ---------- Welcome survey: the envelope and the letter ---------- */
 dialog.survey-dialog {
   position: fixed;

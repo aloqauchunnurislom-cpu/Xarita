@@ -1,4 +1,4 @@
-import { ancestors } from "./graph.ts";
+import { ancestors, impliedPrerequisites } from "./graph.ts";
 import type { Issue, MapFile, MapNode, Severity } from "./types.ts";
 
 /**
@@ -214,9 +214,8 @@ function checkOrder(file: MapFile, report: Report) {
     const prior = before.get(n.id)!;
     for (const p of n.prerequisites) {
       if (position.get(p)! > position.get(n.id)!) report("warning", "file-order", n.id, `is listed before its prerequisite ${p}`);
-      const via = n.prerequisites.filter((q) => q !== p && before.get(q)!.has(p));
-      if (via.length > 0) report("info", "implied-edge", n.id, `prerequisite ${p} is already implied by ${via.join(", ")}`);
     }
+    for (const [p, via] of impliedPrerequisites(nodes, n.id)) report("info", "implied-edge", n.id, `prerequisite ${p} is already implied by ${via.join(", ")}`);
     if (n.type === "module") {
       if (n.anchor.length > 1) report("info", "several-anchors", n.id, `has ${n.anchor.length} anchor topics: ${n.anchor.map(name).join(", ")}`);
       const missed = n.anchor.filter((t) => !reviewed.has(t));
