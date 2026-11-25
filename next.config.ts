@@ -51,6 +51,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The earlier map stays in the repo, but /maps/english leads to the main map. `?eski=1` (earlierMapHref in
+  // src/map/links.ts) still opens it. Temporary (307), so browsers don't remember it. Topic pages are not redirected.
+  async redirects() {
+    return [{ source: "/maps/english", missing: [{ type: "query", key: "eski" }], destination: "/xarita/english", permanent: false }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

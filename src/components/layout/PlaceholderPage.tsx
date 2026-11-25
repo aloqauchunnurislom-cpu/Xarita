@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { t } from "@/i18n";
-import { GateLink } from "@/components/user/MemberGate";
+import { mainMapHref } from "@/map/links";
 
 interface Props {
   title: string;
@@ -35,13 +36,13 @@ export function PlaceholderPage({ title, text, note }: Props) {
           {note}
         </p>
       )}
-      <GateLink
-        href="/maps/english"
+      <Link
+        href={mainMapHref}
         className="rise mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-semibold text-paper transition-opacity hover:opacity-85"
         style={{ "--d": "220ms" } as React.CSSProperties}
       >
         {t.placeholder.backToMap} <span aria-hidden="true">→</span>
-      </GateLink>
+      </Link>
     </div>
   );
 }

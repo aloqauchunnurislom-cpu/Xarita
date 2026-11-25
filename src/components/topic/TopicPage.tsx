@@ -8,6 +8,7 @@ import { topicHref } from "@/content/links";
 import { t } from "@/i18n";
 import { aiAssistants } from "@/lib/ai-links";
 import { lineColor, softLine } from "@/lib/lines";
+import { mainMapHref } from "@/map/links";
 import { useUserData, userActions } from "@/lib/user-store";
 import { CopyButton } from "@/components/map/CopyButton";
 import { LineBullet } from "@/components/ui/LineBullet";
@@ -52,7 +53,6 @@ export function TopicPage({ subjectId, level, levelIndex, topic, position, total
   const done = progress[subjectId] ?? {};
   const isDone = Boolean(done[topic.id]);
   const c = lineColor(levelIndex);
-  const mapHref = `/maps/${subjectId}#level-${level.id}`;
 
   // ← / → walk the route (not while typing, not with modifiers).
   useEffect(() => {
@@ -70,7 +70,7 @@ export function TopicPage({ subjectId, level, levelIndex, topic, position, total
     <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       {/* where we are */}
       <nav aria-label={t.topic.breadcrumb} className="rise flex flex-wrap items-center gap-2 text-sm">
-        <Link href={mapHref} className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline">
+        <Link href={mainMapHref} className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline">
           <span aria-hidden="true">←</span> {t.topic.backToMap}
         </Link>
         <span aria-hidden="true" className="text-ink-3">/</span>
@@ -327,7 +327,7 @@ export function TopicPage({ subjectId, level, levelIndex, topic, position, total
             type="button"
             onClick={() => {
               userActions.setTopicDone(subjectId, topic.id, true);
-              router.push(mapHref);
+              router.push(mainMapHref);
             }}
             className="rounded-xl bg-ink p-4 text-left font-bold text-paper transition-opacity hover:opacity-90 sm:text-right"
           >

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { t } from "@/i18n";
+import { earlierMapHref, mainMapHref } from "@/map/links";
 import { lineColor, softLine } from "@/lib/lines";
 import { currentStreak, useHydrated, useUserData, userActions } from "@/lib/user-store";
 import { topicHref } from "@/content/links";
@@ -274,7 +275,7 @@ export function ProfileView({ subjectId, subjectTitle, levels }: Props) {
             const n = level.topics.filter((tp) => done[tp.id]).length;
             return (
               <li key={level.id}>
-                <Link href={`/maps/${subjectId}#level-${level.id}`} className="group flex items-center gap-4 py-3">
+                <Link href={mainMapHref} className="group flex items-center gap-4 py-3">
                   <LineBullet index={i} code={level.code} size="sm" />
                   <span className="w-28 shrink-0 truncate text-sm font-medium text-ink group-hover:underline sm:w-40">{level.title}</span>
                   {/* the level as a small line: one dot per topic, filled when learned */}
@@ -341,6 +342,12 @@ export function ProfileView({ subjectId, subjectTitle, levels }: Props) {
           <ResetCard disabled={learned === 0} />
         </div>
       </section>
+
+      <p className="text-right">
+        <Link href={earlierMapHref} className="text-xs text-ink-3 underline underline-offset-4 hover:text-ink">
+          {t.account.earlierMap}
+        </Link>
+      </p>
     </div>
   );
 }

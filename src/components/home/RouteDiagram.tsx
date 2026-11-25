@@ -1,4 +1,5 @@
 import { t } from "@/i18n";
+import { mainMapHref } from "@/map/links";
 import { lineColor } from "@/lib/lines";
 
 export interface DiagramLevel {
@@ -41,10 +42,10 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 /**
  * The home page's route, drawn from the real subject: one coloured line per level with a station
  * per topic, black-ringed interchanges at checkpoints, terminal bars at both ends. Every line is a
- * link to that level on the map; hovering or focusing a line fades the others.
+ * link to the main map; hovering or focusing a line fades the others.
  * On load the lines draw themselves one after another, then a train runs along the route.
  */
-export function RouteDiagram({ subjectId, levels }: { subjectId: string; levels: DiagramLevel[] }) {
+export function RouteDiagram({ levels }: { levels: DiagramLevel[] }) {
   const shown = levels.slice(0, WAYPOINTS.length - 1);
   const segs = shown.map((level, i) => ({ level, i, a: WAYPOINTS[i], b: WAYPOINTS[i + 1] }));
   const last = WAYPOINTS[shown.length];
@@ -71,7 +72,7 @@ export function RouteDiagram({ subjectId, levels }: { subjectId: string; levels:
               ? { x: bx - 28, y: by, anchor: "end" as const }
               : { x: bx, y: by + 40, anchor: "middle" as const };
         return (
-          <a key={level.id} href={`/maps/${subjectId}#level-${level.id}`} className="route-line" aria-label={`${level.code} — ${level.title}`}>
+          <a key={level.id} href={mainMapHref} className="route-line" aria-label={`${level.code} — ${level.title}`}>
             {/* wide invisible hit area */}
             <path d={`M${a.join(" ")} L${b.join(" ")}`} stroke="transparent" strokeWidth={40} fill="none" />
             <path

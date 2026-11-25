@@ -11,7 +11,7 @@ import { Ride, Stop } from "@/components/home/Ride";
 import { RouteDiagram } from "@/components/home/RouteDiagram";
 import { Tangle } from "@/components/home/Tangle";
 import { Ticker } from "@/components/home/Ticker";
-import { GateLink } from "@/components/user/MemberGate";
+import { mainMapHref } from "@/map/links";
 
 const STAT_KEYS: (keyof SubjectStats)[] = ["levels", "topics", "prompts", "checkpoints"];
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -67,15 +67,15 @@ export default function HomePage() {
               {t.home.text}
             </p>
             <div className="rise mt-8 flex flex-wrap gap-3" style={delay(550)}>
-              <GateLink
-                href={`/maps/${english.id}`}
+              <Link
+                href={mainMapHref}
                 className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-paper transition-opacity hover:opacity-90"
               >
                 {t.home.ctaMap}
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
                   →
                 </span>
-              </GateLink>
+              </Link>
               <Link href="/level-check" className="rounded-full border border-rule-2 bg-card px-6 py-3 font-semibold text-ink transition-colors hover:border-ink">
                 {t.home.ctaLevel}
               </Link>
@@ -92,7 +92,6 @@ export default function HomePage() {
 
           <div className="-mx-2 sm:mx-0">
             <RouteDiagram
-              subjectId={english.id}
               levels={english.levels.map((l) => ({ id: l.id, code: l.code, title: l.title, topics: l.topics.length, checkpoint: cps.has(l.id) }))}
             />
           </div>
@@ -188,12 +187,12 @@ export default function HomePage() {
                     <p className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t.home.finalTitle}</p>
                     <p className="mt-2 max-w-xl text-white/70">{t.home.finalText}</p>
                   </div>
-                  <GateLink
-                    href={`/maps/${english.id}`}
+                  <Link
+                    href={mainMapHref}
                     className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#f2b600] px-6 py-3 font-bold text-[#16181d] transition-opacity hover:opacity-90"
                   >
                     {t.home.ctaMap} <span aria-hidden="true">→</span>
-                  </GateLink>
+                  </Link>
                 </div>
               }
             />

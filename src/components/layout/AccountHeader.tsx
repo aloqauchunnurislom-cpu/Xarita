@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { t } from "@/i18n";
+import { mainMapHref } from "@/map/links";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Logo } from "./Logo";
 
@@ -11,7 +12,7 @@ export function AccountHeader() {
         <Logo suffix={t.account.title} href="/profile" compact />
         <nav aria-label={t.account.title} className="flex items-center gap-0.5 text-sm font-medium sm:gap-1">
           <ThemeToggle />
-          <Link href="/maps/english" className="whitespace-nowrap rounded-full px-2.5 py-2 text-ink-2 transition-colors hover:bg-card-2 hover:text-ink sm:px-3">
+          <Link href={mainMapHref} className="whitespace-nowrap rounded-full px-2.5 py-2 text-ink-2 transition-colors hover:bg-card-2 hover:text-ink sm:px-3">
             {t.account.openMap}
           </Link>
           <Link href="/resources" className="rounded-full px-2.5 py-2 text-ink-2 transition-colors hover:bg-card-2 hover:text-ink sm:px-3">

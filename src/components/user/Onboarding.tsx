@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { t } from "@/i18n";
+import { mainMapHref } from "@/map/links";
 import { lineColor } from "@/lib/lines";
 import { SURVEY_ORDER, SURVEY_QUESTIONS, type SurveyAnswers } from "@/lib/survey";
 import { useHydrated, useUserData, userActions } from "@/lib/user-store";
@@ -280,7 +281,7 @@ export function Onboarding() {
                 </p>
                 <div className="mt-7 flex flex-wrap justify-center gap-3">
                   <Link
-                    href={`/maps/english#level-${startLevel}`}
+                    href={mainMapHref}
                     onClick={() => setOpen(false)}
                     className="rounded-full bg-ink px-6 py-3 font-semibold text-paper transition-opacity hover:opacity-85"
                   >

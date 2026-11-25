@@ -30,7 +30,7 @@ src/
       page.tsx              home: hero + RouteDiagram, ResumeCard, how it works, the lines, CTA
       level-check/          placeholder page
       xarita/[subject]/     GRAPH MAP (2026-11-25): open to everyone, driven by data/<subject>_topics.json; [node]/ = one
-                            station's page. In the main menu ("Xarita"); the old map stays until lessons exist
+                            station's page. THE MAIN MAP: every "Xarita" link uses mainMapHref (map/links.ts)
     (admin)/admin/          ADMIN PANEL (user request 2026-11-24), own frame (AdminShell), noindex, not linked:
                             dashboard, content/ (subject JSON editor), site/ (home texts), users/ (stats, survey,
                             learners), bot/ (broadcast, send log). Local editors → /api/admin/* (dev only);
@@ -39,7 +39,8 @@ src/
                             dev:lan; Host must be localhost, writes need same Origin + JSON (lib/server/local-admin.ts)
     (account)/              the learner's own space, SEPARATE from the main menu (user decision 2026-11-23):
       layout.tsx            AccountHeader only (logo · "Kabinet", Xarita, Resurslar, ← Saytga qaytish); no footer
-      maps/[subject]/       full map (MEMBERS ONLY via MemberGate; static params from content registry)
+      maps/[subject]/       earlier map, kept in the repo (don't delete): /maps/english redirects to /xarita/english (next.config)
+                            unless ?eski=1 — only linked as "Eski xarita" in ProfileView (MEMBERS ONLY via MemberGate; static params from content registry)
         [topic]/            a topic's own page (MEMBERS ONLY; static params for every topic of the route)
       resources/            every resource, filterable by kind, linked to topics (MEMBERS ONLY via MemberGate)
       profile/              account panel: greeting, next step, stats, progress per level, settings (backup, reset)
@@ -179,6 +180,8 @@ public/space/               photos of the former space design — no longer used
   page overflows sideways in Chromium with reduced motion).
 
 ## Graph map (/xarita/<subject>)
+- It is the site's main map (user decision 2026-11-25), open to everyone: link to it with a plain `Link` + `mainMapHref`,
+  never `GateLink`. Topic pages `/maps/<subject>/<topic>` are still members-only and not redirected.
 - Metro style, NOT space (user, 2026-11-25). Levels = lines, modules = stations, reviews = interchanges, satellites only on
   their module's page, strands = thin lines beside the map. Parked topics are dropped in `load.ts`. `meta` is never shown.
 - Edges are real prerequisites. "Implied" ones (another prerequisite already requires them) are thin and dashed.
