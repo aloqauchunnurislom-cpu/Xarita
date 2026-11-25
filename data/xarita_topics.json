@@ -7,7 +7,8 @@
       "Second Conditional (#32) placed at B1 (Murphy), First/Zero (#31) at A2",
       "No fixed day counts promised; durations to be set later; final level wording: A2 foundation, not 'A2 reached'",
       "B1/B2 border topics are parked, not built now",
-      "Non-tense topics ride along as satellites of a module; each module keeps ONE anchor structure",
+      "Non-tense topics ride along as satellites of a module; each module keeps ONE anchor structure (exception: L0 Foundation modules hold two small anchors)",
+      "Rule: the final review of a level gates the next level; inside a level only real dependencies are used",
       "#50 (needn't have / didn't need to) is B1 per source audit, so it is built in L3-M18, not parked"
     ],
     "source_note": "Unit/page refs come from the NotebookLM report and are UNVERIFIED. Use them as pointers only; do not copy book exercises or texts.",
@@ -42,7 +43,7 @@
     "16": {"name": "Articles a/an/the", "cefr": "A1", "status": "estimated"},
     "17": {"name": "Pronouns & possessives", "cefr": "A1", "status": "estimated"},
     "18": {"name": "Quantifiers (some/any/much/many/a lot of)", "cefr": "A1", "status": "estimated"},
-    "19": {"name": "Comparatives & superlatives", "cefr": "A1", "status": "estimated", "note": "source puts it A1; built at A2 as it is a core A2 topic"},
+    "19": {"name": "Comparatives & superlatives", "cefr": "A1", "status": "estimated", "placed_at": "A2", "note": "source puts it A1; built at A2 as it is a core A2 topic"},
     "20": {"name": "Prepositions of time & place", "cefr": "A1", "status": "estimated"},
     "21": {"name": "Basic conjunctions & question word order", "cefr": "A1", "status": "estimated"},
     "22": {"name": "Past Continuous", "cefr": "A2", "status": "official"},
@@ -96,23 +97,24 @@
       "nodes": [
         {"id": "L0-M1", "type": "module", "title": "To be + pronouns & possessives", "anchor": [1, 17], "satellites": [], "prerequisites": [], "strands": ["S-PHON", "S-CHUNK", "S-VOCAB", "S-NUM"]},
         {"id": "L0-M2", "type": "module", "title": "Noun phrase basics: articles, plurals, this/that, there is/are, it's", "anchor": [16, 15], "satellites": [4, 2, 3], "prerequisites": ["L0-M1"]},
-        {"id": "L0-M3", "type": "module", "title": "Have got, can, imperative", "anchor": [10, 12], "satellites": [11], "prerequisites": ["L0-M1"]}
+        {"id": "L0-M3", "type": "module", "title": "Have got, can, imperative", "anchor": [10, 12], "satellites": [11], "prerequisites": ["L0-M1"]},
+        {"id": "L0-R1", "type": "review", "title": "Foundation review", "covers": [1, 17, 16, 15, 10, 12], "prerequisites": ["L0-M1", "L0-M2", "L0-M3"]}
       ]
     },
     {
       "id": "L1", "title": "A1",
       "nodes": [
-        {"id": "L1-M1", "type": "module", "title": "Present Simple", "anchor": [5], "satellites": [21, 20, 18], "prerequisites": ["L0-M1", "L0-M2", "L0-M3"]},
-        {"id": "L1-M2", "type": "module", "title": "Present Continuous", "anchor": [6], "satellites": [], "prerequisites": ["L1-M1"]},
+        {"id": "L1-M1", "type": "module", "title": "Present Simple", "anchor": [5], "satellites": [21, 20, 18], "prerequisites": ["L0-R1"]},
+        {"id": "L1-M2", "type": "module", "title": "Present Continuous (+ contrast with Present Simple, stative verbs)", "anchor": [6], "satellites": [7], "prerequisites": ["L1-M1"]},
         {"id": "L1-R1", "type": "review", "title": "Present Simple vs Continuous (+ stative verbs)", "covers": [5, 6, 7], "prerequisites": ["L1-M2"]},
         {"id": "L1-M3", "type": "module", "title": "Past Simple (was/were, regular, irregular)", "anchor": [9], "satellites": [8], "prerequisites": ["L1-R1"]},
         {"id": "L1-M4", "type": "module", "title": "Basic modals: must / mustn't / should", "anchor": [13], "satellites": [], "prerequisites": ["L0-M3", "L1-M1"]},
         {"id": "L1-M5", "type": "module", "title": "Future: be going to & will", "anchor": [14], "satellites": [], "prerequisites": ["L1-M3"]},
-        {"id": "L1-R2", "type": "review", "title": "Present / Past / Future mix", "covers": [5, 6, 9, 14], "prerequisites": ["L1-M5"]}
+        {"id": "L1-R2", "type": "review", "title": "Present / Past / Future mix", "covers": [5, 6, 9, 13, 14], "prerequisites": ["L1-M4", "L1-M5"]}
       ]
     },
     {
-      "id": "L2", "title": "A2",
+      "id": "L2", "title": "A2 poydevori (A2 foundation)",
       "nodes": [
         {"id": "L2-M1", "type": "module", "title": "Past Continuous + used to", "anchor": [22], "satellites": [23], "prerequisites": ["L1-R2"]},
         {"id": "L2-M2", "type": "module", "title": "Present Perfect: experience & result", "anchor": [24], "satellites": [], "prerequisites": ["L1-R2"]},
@@ -120,12 +122,12 @@
         {"id": "L2-R1", "type": "review", "title": "Past Simple / Past Continuous / Present Perfect", "covers": [9, 22, 24, 25, 26], "prerequisites": ["L2-M1", "L2-M3"]},
         {"id": "L2-M4", "type": "module", "title": "Modals: have to, may/might, shall + future arrangements", "anchor": [29], "satellites": [30, 27], "prerequisites": ["L1-M4", "L1-R2"]},
         {"id": "L2-M5", "type": "module", "title": "Comparatives, superlatives, adjectives & adverbs", "anchor": [19], "satellites": [37], "prerequisites": ["L1-R2"]},
-        {"id": "L2-M6", "type": "module", "title": "Zero & First Conditional", "anchor": [31], "satellites": [], "prerequisites": ["L1-M5"]},
+        {"id": "L2-M6", "type": "module", "title": "Zero & First Conditional", "anchor": [31], "satellites": [], "prerequisites": ["L1-M5", "L1-R2"]},
         {"id": "L2-M7", "type": "module", "title": "Passive (simple tenses)", "anchor": [28], "satellites": [], "prerequisites": ["L1-M3", "L2-M2"]},
         {"id": "L2-M8", "type": "module", "title": "Reported speech", "anchor": [33], "satellites": [34], "prerequisites": ["L1-M3", "L2-R1"]},
         {"id": "L2-M9", "type": "module", "title": "Defining relative clauses", "anchor": [35], "satellites": [], "prerequisites": ["L1-R2"]},
         {"id": "L2-M10", "type": "module", "title": "Verb patterns, phrasal verbs, reflexives, linking clauses", "anchor": [36], "satellites": [39, 38, 40], "prerequisites": ["L1-R2"]},
-        {"id": "L2-R2", "type": "review", "title": "A2 final mixed review", "covers": [22, 24, 28, 29, 31, 33, 35], "prerequisites": ["L2-M4", "L2-M5", "L2-M6", "L2-M7", "L2-M8", "L2-M9", "L2-M10"]}
+        {"id": "L2-R2", "type": "review", "title": "A2 final mixed review", "covers": [19, 22, 24, 28, 29, 31, 33, 35, 36], "prerequisites": ["L2-M4", "L2-M5", "L2-M6", "L2-M7", "L2-M8", "L2-M9", "L2-M10"]}
       ]
     },
     {
@@ -135,10 +137,10 @@
         {"id": "L3-M2", "type": "module", "title": "Past Perfect", "anchor": [43], "satellites": [44], "prerequisites": ["L2-R2"]},
         {"id": "L3-M3", "type": "module", "title": "Future in time clauses, Future Continuous/Perfect", "anchor": [46], "satellites": [45], "prerequisites": ["L2-R2"]},
         {"id": "L3-R1", "type": "review", "title": "Perfect & future tenses mix", "covers": [24, 41, 43, 45, 46], "prerequisites": ["L3-M1", "L3-M2", "L3-M3"]},
-        {"id": "L3-M18", "type": "module", "title": "Modals of deduction, past obligation, had better/would rather", "anchor": [47], "satellites": [50, 51], "prerequisites": ["L2-M4"]},
-        {"id": "L3-M19", "type": "module", "title": "Second Conditional + gerund/infinitive meaning + be used to", "anchor": [32], "satellites": [59, 60], "prerequisites": ["L2-M6", "L2-M10"]},
-        {"id": "L3-M20", "type": "module", "title": "Indirect questions, tags, conjunctions, dependent prepositions, multi-word verbs", "anchor": [61], "satellites": [62, 63, 64, 65], "prerequisites": ["L2-R2"]},
-        {"id": "L3-R2", "type": "review", "title": "B1 final mixed review", "covers": [32, 41, 43, 47, 59, 61], "prerequisites": ["L3-R1", "L3-M18", "L3-M19", "L3-M20"]}
+        {"id": "L3-M4", "type": "module", "title": "Modals of deduction, needn't have, had better/would rather", "anchor": [47], "satellites": [50, 51], "prerequisites": ["L2-R2", "L2-M4"]},
+        {"id": "L3-M5", "type": "module", "title": "Second Conditional + gerund/infinitive meaning + be used to", "anchor": [32], "satellites": [59, 60], "prerequisites": ["L2-R2", "L2-M6", "L2-M10"]},
+        {"id": "L3-M6", "type": "module", "title": "Indirect questions, tags, conjunctions, dependent prepositions, multi-word verbs", "anchor": [61], "satellites": [62, 63, 64, 65], "prerequisites": ["L2-R2"]},
+        {"id": "L3-R2", "type": "review", "title": "B1 final mixed review", "covers": [32, 41, 43, 47, 59, 61], "prerequisites": ["L3-R1", "L3-M4", "L3-M5", "L3-M6"]}
       ]
     }
   ],

@@ -1,0 +1,16 @@
+{
+  // Compiles the command-line scripts for plain Node (no TypeScript support needed in Node itself).
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "..",
+    "outDir": "../node_modules/.cache/xarita-scripts"
+  },
+  "files": ["validate-map.ts"]
+}
