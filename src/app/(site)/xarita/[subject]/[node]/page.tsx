@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LessonSlot } from "@/components/graph/LessonSlot";
+import { Neighbourhood, type Neighbour } from "@/components/graph/Neighbourhood";
+import { StrandMark } from "@/components/graph/StrandMark";
+import { TopicRow } from "@/components/graph/TopicRow";
+import { LineBullet } from "@/components/ui/LineBullet";
 import { t } from "@/i18n";
-import { mapHref } from "@/map/links";
+import { impliedPrerequisites, nextNodes, strandsOf } from "@/map/graph";
+import { mapHref, nodeHref } from "@/map/links";
 import { getMap } from "@/map/load";
 import { mapSubjects } from "@/map/registry";
+import type { GraphNode, MapGraph } from "@/map/types";
+import { stationNumber } from "@/map/view";
 
 type Params = { subject: string; node: string };
 
@@ -23,18 +31,118 @@ async function find(params: Promise<Params>) {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const found = await find(params);
-  return found ? { title: found.node.title } : {};
+  if (!found) return {};
+  const { graph, node } = found;
+  const level = graph.levels[node.levelIndex];
+  return { title: `${node.title} · ${level.title}`, description: t.graph.nodeDescription(node.title, level.title) };
 }
 
-/** One station on its own page (details come in stage 3). */
+/** The module that teaches a topic (reviews only mix topics from modules). */
+function homeOf(graph: MapGraph, topicId: number): GraphNode | undefined {
+  return [...graph.nodes.values()].find((n) => n.type === "module" && [...n.anchor, ...n.satellites].includes(topicId));
+}
+
+const h2 = "text-xs font-bold uppercase tracking-[0.14em] text-ink-3";
+
+/** One station on its own page: its topics, what it needs, what it opens. The lesson itself comes later. */
 export default async function GraphNodePage({ params }: { params: Promise<Params> }) {
   const found = await find(params);
   if (!found) notFound();
+  const { graph, node } = found;
+  const { subjectId } = graph;
+  const level = graph.levels[node.levelIndex];
+
+  const neighbour = (n: GraphNode): Neighbour => ({
+    id: n.id,
+    title: n.title,
+    number: stationNumber(graph, n.id),
+    type: n.type,
+    levelIndex: n.levelIndex,
+  });
+  const implied = impliedPrerequisites(graph.nodes, node.id);
+  const next = nextNodes(graph, node.id);
+  const strands = strandsOf(graph, node.id);
+
+  const topicRows = (ids: number[], withHome = false) => (
+    <ul className="mt-2 divide-y divide-rule">
+      {ids.map((id) => {
+        const home = withHome ? homeOf(graph, id) : undefined;
+        return (
+          <TopicRow key={id} topic={graph.topics.get(id)!} home={home && { number: stationNumber(graph, home.id), title: home.title, href: nodeHref(subjectId, home.id) }} />
+        );
+      })}
+    </ul>
+  );
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <Link href={mapHref(found.graph.subjectId)}>← {t.graph.back}</Link>
-      <h1 className="mt-4 text-3xl font-extrabold text-ink">{found.node.title}</h1>
-      <p className="mt-4 text-ink-3">{t.graph.lessonText}</p>
+    <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <nav aria-label={t.graph.breadcrumb} className="rise flex flex-wrap items-center gap-2 text-sm">
+        <Link href={`${mapHref(subjectId)}#station-${node.id}`} className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline">
+          <span aria-hidden="true">←</span> {t.graph.back}
+        </Link>
+        <span aria-hidden="true" className="text-ink-3">/</span>
+        <Link href={`${mapHref(subjectId)}#level-${level.id}`} className="text-ink-2 hover:underline">
+          {t.graph.lineLabel(node.levelIndex + 1)} — {level.title}
+        </Link>
+      </nav>
+
+      <header className="rise mt-6 flex gap-4" style={{ "--d": "40ms" } as React.CSSProperties}>
+        <LineBullet index={node.levelIndex} code={String(node.levelIndex + 1)} size="lg" />
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-3">
+            {node.type === "review" ? t.graph.review : t.graph.module} · <span className="tabular">{stationNumber(graph, node.id)}</span>
+          </p>
+          <h1 className="mt-1 text-balance text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">{node.title}</h1>
+        </div>
+      </header>
+
+      <div className="rise mt-8 grid items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem]" style={{ "--d": "80ms" } as React.CSSProperties}>
+        <div>
+          {node.type === "module" ? (
+            <>
+              <section aria-labelledby="anchor-title">
+                <h2 id="anchor-title" className={h2}>{node.anchor.length > 1 ? t.graph.anchors : t.graph.anchor}</h2>
+                {topicRows(node.anchor)}
+              </section>
+              <section aria-labelledby="satellites-title" className="mt-8">
+                <h2 id="satellites-title" className={h2}>{t.graph.satellites}</h2>
+                {node.satellites.length > 0 ? topicRows(node.satellites) : <p className="mt-2 text-sm text-ink-3">{t.graph.noSatellites}</p>}
+              </section>
+            </>
+          ) : (
+            <section aria-labelledby="covers-title">
+              <h2 id="covers-title" className={h2}>{t.graph.covers}</h2>
+              {topicRows(node.covers, true)}
+            </section>
+          )}
+          <p className="mt-3 text-xs text-ink-3">{t.graph.statusNote}</p>
+          {strands.length > 0 && (
+            <section aria-labelledby="strands-title" className="mt-8">
+              <h2 id="strands-title" className={h2}>{t.graph.strandsTitle}</h2>
+              <p className="mt-2 text-sm text-ink-3">{t.graph.strandsText}</p>
+              <ul className="mt-3 space-y-2 text-sm text-ink-2">
+                {strands.map((s) => (
+                  <li key={s.id} className="flex gap-3">
+                    <StrandMark index={graph.strands.indexOf(s)} />
+                    <span className="min-w-0">{s.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <Neighbourhood
+            subjectId={subjectId}
+            current={neighbour(node)}
+            before={node.prerequisites.map((id) => ({ ...neighbour(graph.nodes.get(id)!), implied: implied.has(id) }))}
+            ready={next.ready.map(neighbour)}
+            later={next.later.map((l) => ({ ...neighbour(l.node), missing: l.missing.map(neighbour) }))}
+          />
+        </div>
+
+        <LessonSlot />
+      </div>
     </article>
   );
 }
