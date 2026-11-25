@@ -1,209 +1,117 @@
-# XARITA — dizayn rejasi (koinot sayohati)
+# XARITA — dizayn rejasi (yagona, amaldagi)
 
-> ⚠️ 2026-11-23: yangi yoʻnalish `docs/dizayn-reja-2.md` da (koinot mos keladimi — qayta koʻrib chiqilmoqda).
-> Bu fayl tarix va texnik eslatmalar uchun qoldirildi.
+> 2026-11-25. Foydalanuvchi: "dizayn ustida erkinroq ishla", keyin "rejangni yozib qoʻy, kelasi gal davom etasan".
+> Bu loyihadagi **yagona** dizayn rejasi. Eski rejalar oʻchirildi (kerak boʻlsa git’da: `git show 216c853:docs/dizayn-reja-2.md`).
+> Birinchi belgilanmagan `[ ]` banddan davom et; bajarilganini `[x]` qil va "Jurnal"ga yoz.
 
-> Bu fayl dizayn ishining yagona rejasi. Har bosqich tugaganda `[x]` qoʻyiladi va
-> "Jurnal" boʻlimiga qisqa yozuv qoʻshiladi. Keyingi sessiya shu fayldan davom etadi.
+## 0. Qayerda toʻxtadik
 
-## 1. Tadqiqot xulosasi
+- **Kod hali oʻzgarmagan.** Faqat shriftlar tayyor: `src/app/fonts/` (saytga ulanmagan).
+- Asos: `xarita-graph-map` tarmogʻi, kod oxirgi marta `0ece858` da oʻzgargan. Asosiy xarita — `/xarita/english` (ishlaydi).
+- Keyingi qadam: **D1**.
 
-Koʻrib chiqilgan manbalar: Designmodo "Space websites" toʻplami, Awwwards
-("A Cosmic Scroll Journey", "The Race to Save Space", Virgin Galactic, Astra Nova),
-Little Workshop "Equinox" (WebGL), Converge "Cinematic Solar System Explorer"
-shabloni, Codrops / CodePen CSS-scroll demolari.
+## 1. Oʻzgarmas qoidalar
 
-Kuchli koinot saytlarida takrorlanadigan usullar:
+- Uslub — **metro / marshrut sxemasi**. Koinot (sayyora, yulduz, galaktika) YOʻQ.
+- Liniya = daraja, bekat = modul, oʻtish bekati = takrorlash; satellitlar faqat modul sahifasida; yondosh yoʻnalishlar —
+  yupqa chiziqlar. Qirralar — haqiqiy shartlar (JSON), hammasi xaritada boʻlishi shart.
+- `data/xarita_topics.json` mazmuni soʻramasdan oʻzgartirilmaydi. Kitob unit/sahifalari koʻrsatilmaydi.
+- UI — oʻzbekcha (lotin), grammatika atamalari — inglizcha. UI matni faqat `src/i18n/uz.ts` da. Ingliz tili kodga qattiq yozilmaydi.
+- Faqat mavzular skeleti: dars, test, AI prompt, login, bot mazmuni qoʻshilmaydi (boʻsh joy qoladi).
+- Xarita sahifani ushlab qolmaydi (pan / zoom yoʻq), telefonda oddiy suriladi; JS’siz roʻyxat koʻrinadi; klaviatura ishlaydi.
+- Harakat maʼno beradi, faqat `prefers-reduced-motion: no-preference` ichida; CSS yetadi, Framer Motion kerak emas.
+- `/maps/english` (eski xarita) kodi oʻchirilmaydi; push / deploy yoʻq; `design-audit/` va `x-.png` commit’ga kirmaydi.
 
-1. **Sahna (pinned scene)** — boʻlim ekranga "yopishib" turadi (`position: sticky`,
-   balandligi 200–300vh), scroll esa sahna ichidagi harakatni boshqaradi.
-2. **Yaqinlashish (zoom-through)** — obyekt (quyosh, sayyora) scroll bilan kattalashib,
-   ekrandan oʻtib ketadi va keyingi sahnaga olib kiradi.
-3. **Qatlamli parallaks** — yulduzlar, tumanlik, sayyora va matn har xil tezlikda siljiydi.
-4. **Assimetriya** — matn bir chetda, katta sayyora ikkinchi chetda, qisman ekrandan chiqib turadi.
-5. **Katta tipografiya grafik element sifatida** — sayyora ortida yoki ustida kontur (stroke) harflar.
-6. **Gorizontal trek** — vertikal scroll ichida sayyoralar gorizontal "uchib oʻtadi".
-7. **Yorugʻlik realizmi** — terminator (kunduz/tun chegarasi), atmosfera hoshiyasi
-   (rim light), quyosh tomondan tushgan nur.
-8. **Bitta urgʻu** — har sahnada bitta "esda qoladigan" harakat, qolgani tinch.
+## 2. Hozirgi xaritaning kamchiliklari
 
-Bizning cheklovlar (`CLAUDE.md`): faqat CSS/SVG, animatsiya kutubxonasiz, faqat haqiqiy
-NASA/ESA/ESO/EHT suratlari, `prefers-reduced-motion` hurmat qilinadi, 360px kenglikda ishlaydi.
+1. Birinchi ekranda xarita deyarli koʻrinmaydi: tepani katta "Belgilar" kartasi egallagan.
+2. Kartalar ichidagi yupqa markaziy chiziq: 1- va 2-darajada keng boʻsh joy, plakatdek emas.
+3. Bekat nomlari mayda (12.5px).
+4. Hover faqat bevosita qoʻshnilarni yoritadi; saytning asosiy gʻoyasi — "bungacha nima kerak" — toʻliq koʻrinmaydi.
+5. Bekat sahifasi oddiy: yon karta + har qatorda 2–3 ta "pill".
+6. Shrift — tizim shrifti (har qurilmada har xil, DejaVu juda keng).
 
-## 2. Asosiy gʻoya (hozirgi holat, 2026-11-17)
+## 3. Dizayn gʻoyasi
 
-Bosh sahifa — **Quyoshdan chiqib, qora tuynukdan oʻtib, bilim sayyoralariga uchadigan sayohat**:
+**Shrift.** Sofia Sans (Sofiya shahri uchun yaratilgan, OFL) — butun sayt; Sofia Sans Semi Condensed — bekat nomlari.
+Oʻzimizda turadi (`next/font/local`), Google Fonts yoʻq. Ularda `ʻ` (U+02BB) yoʻq edi — `quoteleft` glifi ulandi
+(fontTools, faqat latin toʻplami). Fayllar: `sofia-sans.woff2`, `sofia-sans-italic.woff2`, `sofia-sans-semi-condensed.woff2`, `OFL.txt`.
+
+**Xarita — plakat (yagona dadil element).** Keng ekranda darajalar chapdan oʻngga oʻqiladi, oxirgi takrorlashdan qalin
+liniya pastga tushib, chapga qaytib keyingi darajani boshlaydi (katta "S" lenta). Darajalar — kartalar emas,
+ekran enini toʻldirgan **zonalar** (Londondagi tarif zonalari kabi, fon navbat bilan `paper` / `card`).
 
 ```
-[1] HERO / QUYOSH      matn chapda | haqiqiy Quyosh (SDO) oʻngda; scroll → yaqinlashadi, nur bilan oʻtish
-[2] DAVOM ETTIRISH     faqat qaytgan oʻquvchiga, chap chetdan kiradi
-[3] QORA TUYNUK        NASA vizualizatsiyasi (oq-issiq qilib qayta ranglangan), ortida linzalangan
-                       Somon yoʻli; soʻzlar har tomondan tortiladi → soyaga shoʻngʻish → Hubble Deep Field
-[4] XARITA NIMA        toʻliq kenglikdagi qatorlar, chetlardan kiradi; kosmonavt suzib oʻtadi
-[5] QADAMLAR           diagonal zinapoya, 67P kometasi; Bennu asteroidi aylanib oʻtadi
-[6] ORION TUMANLIGI    sayyoralar yadrodan tugʻilib, A1 → C1 qatorga tiziladi
-[7] YER GORIZONTI      raqamlar + yakuniy chaqiriq
+ ●1  Boshlangʻich poydevor
+ │        ┌──○ 1.3 ──┐
+ └──○ 1.1 ┴──○ 1.2 ──┴──◎ 1.4 Poydevorni takrorlash      ┊ yondosh
+ ┌──────────────────────┘                                ┊ yoʻnalishlar
+ ●2  A1                                                  ┊ (vertikal,
+ └──○ 2.1 ──○ 2.2 ──◎ 2.3 ──○ 2.4 ──○ 2.6 ──◎ 2.7        ┊ nomi chiziqda)
 ```
-(Suqrot boʻlimi foydalanuvchi talabi bilan olib tashlandi.)
 
-## 3. Bosqichlar
+## 4. Bosqichlar
 
-### D0 — Tadqiqot va reja
-- [x] Koinot saytlari va shablonlarini tahlil qilish
-- [x] Ushbu rejani yozish
+### D1 — Shrift
+- [ ] `next/font/local` (root layout): Sofia Sans → `--font-sans`; Semi Condensed → `--font-station`; kursiv alohida, `preload: false`
+- [ ] Barcha sahifalarni koʻrib chiqish (bosh, kirish, kabinet, resurslar, admin, mavzu): toshish, kesilish yoʻq; `oʻ gʻ ʼ` toʻgʻri
+- [ ] `CLAUDE.md` dagi "System font stack" qatorini yangilash
 
-### D1 — Poydevor
-- [x] `useScrollProgress` hook: boʻlim boʻyicha `--p` (0–1) oʻzgaruvchisi (barcha brauzerlarda ishlaydi)
-- [x] Yangi haqiqiy suratlar: Quyosh (NASA SDO) + `credits.ts` (M87* keyinroq NASA vizualizatsiyasiga almashtirildi va oʻchirildi)
-- [x] Sayyora realizmi: terminator soyasi + atmosfera hoshiyasi (`Planet` komponentining `light` propi)
+### D2 — Keng joylashuv (`src/map/layout.ts`, `wide`)
+- [ ] Oʻqlarni almashtirish: qadam → x ustun, yoʻlak (lane) → y; magistral oʻrtada, qisqa shoxlar yaqin (hozirgi algoritm)
+- [ ] Burchakli yoʻl yordamchisi: ortogonal nuqtalar → 45° kesilgan burchaklar (c ≈ 16)
+- [ ] Shox vertikali: keyingi ustundan 40px oldin; birinchi ustundan 64px oldin (daraja boshida)
+- [ ] Qaytish liniyasi: yakuniy bekatdan pastga → zona tepasi + 46 → chapga x0 = 44 → pastga magistralga. Rangi — yangi daraja
+- [ ] Nom bekat ostida, chapga tekis, eni `min(240, ustun − 16)`; oʻsha oraliqda pastga shox tushsa `ustun − 56`;
+      yakuniy bekat nomi oʻngda (eni 150, vertikal markazda)
+- [ ] Yoʻlak balandligi nom qatorlariga qarab: `max(72, 30 + nom + 22)`; sarlavha uchun tepada ~150px
+- [ ] Bitta bekatli uzun yoʻlaklar pogʻonali (ustunlar boʻyicha surilgan, "chevron") — boʻsh joyni toʻldiradi
+- [ ] `WIDE_MIN` ≈ 1180; kichigi — hozirgi `compact` (vertikal), toʻliq enli zonalar bilan
+- [ ] Oʻng yoʻlak (gutter ≈ 104px): yondosh yoʻnalishlar 2px, nomi (qavsgacha) har zonada chiziq ustida vertikal; compact’da harflar qoladi
 
-### D2 — Hero: yaqinlashayotgan Quyosh
-- [x] Assimetrik joylashuv: matn chapda, Quyosh oʻngda (mobilda yuqorida)
-- [x] Pinned sahna: scroll bilan Quyosh kattalashadi, toj (korona) yorishadi, matn chapga chiqib ketadi
-- [x] Quyosh nuri bilan keyingi sahnaga oʻtish (oq-oltin "flash")
-- [x] Reduced-motion: harakatsiz, lekin chiroyli dam holati
+### D3 — Xarita koʻrinishi (`MapCanvas`, `Marker`, `MapLegend`, sahifa)
+- [ ] Zonalar toʻliq enda; React Flow konteyneri toʻliq en, ichki chekka `m = max(24, (en − 1440) / 2)`
+- [ ] Liniya 10px; modul — oq doira + liniya rangi; takrorlash — kattaroq qora halqa; oxirgi bekat — terminal tayoqcha
+- [ ] Nomlar 15px Semi Condensed, fon `var(--zone)`; tepadagi yozuvlar bosh harflarsiz (kichik "eyebrow"lar yoʻq)
+- [ ] Sarlavha qisqa: nom + bitta gap; xarita birinchi ekrandan boshlanadi. "Belgilar" — xaritadan keyin (bosma xarita kabi)
+- [ ] Hover / fokus: **bekatgacha boʻlgan butun yoʻl** (hamma ajdodlar) rangda, qolgani xira; bekat ustida "N ta bekatdan keyin"
+- [ ] "Implied" qirralar — juda yengil punktir, hover’da aniq
 
-### D3 — Qora tuynuk sahnasi (birinchi versiya — R1 bilan almashtirilgan)
-- [x] Haqiqiy M87* surati, aylanayotgan akkretsiya yorugʻligi, gravitatsion "egilish" halqasi
-- [x] Muammo matni: tartibsiz manbalar soʻzlari scroll bilan tuynukka spiral boʻylab tortiladi
-- [x] Yechim: XARITA — tuynukdan chiqish yoʻli (matn oʻngga/chapga ochiladi)
+### D4 — Bekat sahifasi: "stansiya lavhasi"
+- [ ] Tepada liniya rangidagi toʻliq enli lavha (fon `var(--lN)`, yozuv `--lN-fg`): yoʻl, raqam, katta nom
+- [ ] Lavha ichida chizma: chapda avval keraklilar (shoxlar birlashadi) → halqa → oʻngda keyingilar (shoxlar ajraladi);
+      "yana kerak" — punktir + raqamli havolalar. Telefonda vertikal. `Neighbourhood` kartasi oʻrnini oladi
+- [ ] Mavzular — haqiqiy `<table>`: Mavzu | CEFR (xaritada boshqa boʻlsa "A1, xaritada A2") | holat; "pill"lar yoʻq
+- [ ] Dars joyi — qurilayotgan liniya (punktir, 3 ta kelajak bekat: Dars, Mashq va test, AI promptlar)
 
-### D4 — Sayyoralar treki (gorizontal uchish)
-- [x] Pinned gorizontal trek: har daraja — katta sayyora + haqiqiy yoʻldoshlar + kontur kod + matn + mavzu havolalari
-- [x] Sayyoralar orqadagi Quyoshdan yoritilgan (`light`), yoʻldoshni bosish → mavzu xaritada ochiladi
-- [x] Pastda marshrut relsi: zond Yerdan Neptungacha, nazorat nuqtalari oltin halqa
-- [x] Mobil: trek mobilda ham ishlaydi (sayyora tepada, matn pastda); reduced-motion → oddiy gorizontal scroller (snap)
-- [x] Klaviatura: chetdagi sayyoradagi havolaga fokus → sahifa oʻsha sayyoraga aylanadi
+### D5 — Sifat
+- [ ] Nomlar toʻqnashuvi / kesilishi: 360, 390, 640, 768, 1024, 1180, 1280, 1440, 1920
+- [ ] Yorugʻ / qorongʻi, reduced-motion, klaviatura, teginish, JS’siz, `#station-` / `#level-` havolalar, 4× sekin protsessorda aylantirish
+- [ ] Kontrast (§5), `tsc`, `eslint`, `validate:map`; `CLAUDE.md`, jurnal; commit (push yoʻq)
 
-### D5 — Boʻlimlar ritmi
-- [x] "XARITA nima" — kartalar oʻrniga chap/oʻng almashadigan katta qatorlar (kontur raqam, yon tomondan kirish)
-- [x] Raqamlar + yakuniy CTA sahnasi: ulkan Yer gorizonti (Apollo 17, 2400px), ustida raqamlar va chaqiriq
-- [x] Statistika kartalari va eski xarita oldindan koʻrinishi olib tashlandi; boʻlimlar orasidagi boʻshliqlar qisqartirildi
-- [x] Suqrot → qora tuynuk orasidagi boʻshliq (keng ekran), "1000 ta PDF" matnga tegishi tuzatildi
+### Keyin, faqat foydalanuvchi soʻrasa
+- Marshrut rejalashtirgich ("qaysi mavzuga yetmoqchisiz?"); bosh sahifa sxemasi va statistikasi hali eski 5 daraja / 11 mavzudan
+- `public/space/` (11 MB, ishlatilmaydi) ni oʻchirish — rozilik kutilmoqda
+- OG rasm uchun qalin shrift (endi Sofia Sans bor)
 
-## 0. ASOSIY QOIDA (foydalanuvchi, 2026-11-17): realizm va sifat birinchi oʻrinda
-Har bir obyekt multfilmdek emas, haqiqiy darajada koʻrinishi kerak: faqat haqiqiy suratlar yoki NASA/ESA
-ilmiy vizualizatsiyalari (fizika asosida hisoblangan), CSS bilan "chizilgan" obyektlar emas. Maʼlumotlar
-markazdagi bitta ustunda pastga tushmaydi — chapdan, oʻngdan, yuqoridan, burchaklardan kirib keladi.
+## 5. Ranglar (oʻlchangan kontrast; rang oʻzgarsa qayta oʻlchash)
 
-### R1 — Qora tuynuk (Interstellar darajasi)
-- [x] Manba: NASA Goddard / J. Schnittman 2019 vizualizatsiyasi (Gargantua bilan bir xil fizika: diskning
-      orqa qismi tuynuk ustidan egilib koʻrinadi). Chetdan koʻrinish qismi 7.5 s choksiz siklga kesildi,
-      `public/space/blackhole/disk-loop.{webm,mp4}` + `disk-poster.webp`
-- [x] Sahna: tuynuk chapda (mobilda tepada). (Vaqtinchalik "qora fazo" `.bh-void` v3/v5 da olib tashlandi)
-- [x] Yaqinlashish → ichiga kirish: scroll bilan kattalashadi, soya butun ekranni yutadi
-- [x] Ichkaridan "boshqa koinot"ga chiqish: Hubble Ultra Deep Field ochiladi, yechim pastki-chapdan chiqadi
-- [x] Soʻzlar ekran tashqarisidan (har tomondan) uchib kirib, diskka tortiladi
-- [x] Muammo matni oʻng chetdan kiradi; reduced-motion: poster + oddiy roʻyxat
-- [x] v3: atrofdagi "qora dogʻ" oʻrniga gravitatsion linza — haqiqiy Hubble SWEEPS yulduz maydoni
-      Shvartsshild nuqta linzasi orqali oflayn hisoblangan (β = θ − θE²/θ, θE = 1.3 × fotonlar halqasi):
-      Eynshteyn halqasi, ikkilamchi tasvirlar. Video ustida `mix-blend-mode: lighten` (ikkalasi `.bh-hole`
-      ichida) — disk ortidagi yulduzlarni toʻsadi. Soya markazi aniqlandi: kadrning 50% / 53.1%, R = 8.3% kenglik
-- [x] Tuynuk qotgandan keyin qorongʻilikdan paydo boʻladi (Quyosh nuri soʻnishi bilan bogʻlangan)
-- [x] v4: olovrang (NASA false colour) → oq-issiq disk, muzdek havorang fotonlar halqasi, bloom. Har kadr
-      oflayn qayta ranglangan (`scratchpad/tools/grade.py`), geometriya va harakat oʻzgarmagan
-- [x] v5 (fon): SWEEPS "tuz" yulduzlari oʻrniga ESO Somon yoʻli panoramasi linza orqali (5200 birlik maydon,
-      butun ekranni qoplaydi). Galaktika va tuynuk birga `--in` bilan Quyosh nuri ichidan paydo boʻladi
-- [x] Shoʻngʻish nuqtasi soyaning disk ustidagi qismiga (46%) — disk ekrandan pastga ketadi, kulrang tasma yoʻq
-- [x] Harakatsiz rejim: qora "kino polosasi" (`.bh-pin` qora fon + clip)
-- [~] Rad etildi (sababi bilan): dinamik linza WebGL talab qiladi — `CLAUDE.md` "CSS/SVG only" qoidasiga zid;
-      2560 px video — shoʻngʻish endi qorongʻi soyaga qaratilgan, aniqlik farqi koʻrinmaydi, fayl esa ~3× ogʻir
+Talab: matn ≥ 4.5, liniya va fon ≥ 3. ink-2 / paper 8.0 | 10.5; ink-3 / card-2 (eng och matn) 4.8 | 5.8; ok / ok-soft 4.7 | 6.5.
 
-### R2 — Markaziy ustunni buzish (barcha boʻlimlar)
-- [x] `Drift` komponenti: element berilgan tomondan (8 yoʻnalish) scroll bilan bogʻlangan holda kiradi, orqaga aylantirsa chiqib ketadi
-- [x] ~~Suqrot: katta byust chap chetdan~~ — boʻlim olib tashlandi
-- [x] "XARITA nima": illyustratsiya oʻz ekran chetiga yopishgan va oʻsha tomondan kiradi, matn qarama-qarshi tomondan
-- [x] Qadamlar: toʻliq kenglikdagi diagonal zinapoya, har qadam boshqa tomondan
-- [x] Davom ettirish kartasi: chap chetdan; sarlavhalar oʻz tomonidan (chap/oʻng), "01 — EYEBROW" klishesi olib tashlandi
+| Liniya | Yorugʻ (fon / yozuv) | Qorongʻi (fon / yozuv) |
+|---|---|---|
+| l0 qizil | #D52B1E / oq (5.0) | #EF5A4C / qora (5.5) |
+| l1 oltin | #C77700 / qora (5.1) | #F2B600 / qora (10.2) |
+| l2 yashil | #0B7A3A / oq (5.4) | #2FB26A / qora (6.8) |
+| l3 koʻk | #1565C0 / oq (5.8) | #4C9BF0 / qora (6.4) |
+| l4 binafsha | #7B3FA0 / oq (6.9) | #B57BE0 / qora (6.1) |
+| l5 feruza | #007B86 / oq (5.0) | #1FB3BF / qora (7.3) |
 
-### R3 — Haqiqiy koinot jismlari animatsiyada
-- [x] `Floater` komponenti: haqiqiy surat boʻlim boʻylab scroll bilan uchadi va aylanadi
-- [x] Kosmonavt (McCandless, 1984) — "XARITA nima" boʻylab oʻngdan chapga suzadi
-- [x] Bennu asteroidi — qadamlar orqasida aylanib oʻtadi
-- [x] 67P kometasi — zinapoya boʻylab koma va ikki dum (ion + chang) bilan uchadi, oʻtgan qadamni yoqadi
-- [x] Kometa yadrosi kattalashtirildi (w-20/28, koma 11rem, dumlar 22/16rem); `max-w-none` — aks holda img 0 px edi
-- [x] "Bepul va ochiq" qulf chizmasi oʻrniga haqiqiy XKS surati (NASA, STS-132). Qolgan 2 illyustratsiya
-      (xarita marshruti, AI chat) — interfeys sxemasi, koinot obyekti emas, shuning uchun qoldirildi
+## 6. Metro sxemasi tamoyillari (Beck, Vignelli, Birman)
 
-### R4 — Tumanlikdan paydo boʻladigan xarita (sayyoralar trekining oʻrniga) — oldingi D10
-- [x] `NebulaMap`: haqiqiy Orion tumanligi (Hubble 2006), yadro (Trapezium) — sayyoralar "tugʻiladigan" joy
-- [x] Har sayyora yadrodan kichik, xira, oʻta yorqin holda chiqib, yoy boʻylab bizga uchadi va qatorga tiziladi
-      (foydalanuvchi talabi: chiziq boʻylab emas). Nazorat nuqtalari ikki sayyora qoʻngandan keyin yonadi
-- [x] Mobil: ustun; reduced-motion: tayyor qator. Eski `PlanetTrack` va trek CSS oʻchirildi
+Faqat 0° / 45° / 90°; nom liniyaga tegmaydi; rang — faqat liniyalarga; almashish bekati qora halqa; terminal tayoqcha;
+abstraksiya yaxshi, lekin oʻqiluvchanlik birinchi. Bosh sahifadagi "bitta poyezd sayohati" (ilon liniya, ikki tilli
+bekatlar) saqlanadi.
 
-### D8 — Qora tuynuk v2 (R1 ichida bajarildi)
-- [x] Qora tuynuk chap tomonda, matn oʻngda
-- [x] Quyosh kabi yaqinlashish va ichiga kirish
-- [x] Soʻzlar ekranning turli burchaklaridan uchib kelib, tuynukka tushadi
-- [x] Sahnalar bogʻlanishi: Quyosh nuri soʻnishi bilan tuynuk va galaktika paydo boʻladi
-      (avvalgi "egilgan nur chizigʻi" gʻoyasi linzalangan galaktika bilan almashtirildi)
-
-### D9 — Sahnalarni bogʻlovchi yoʻl + koinot jismlari
-- [x] Oltin trayektoriya (`ScrollTrail`): qora tuynukdan keyin chap chet boʻylab, boʻlimlar orasida bir marta
-      kesib oʻtib, oʻng chet boʻylab — matn ustidan oʻtmaydi; zond uchida
-- [x] "XARITA nima" — keng joylashuv, kosmonavt (R2/R3)
-- [x] XKS surati "Bepul va ochiq" qatorida
-- [x] "Qadamlar" — diagonal zinapoya, kometa (R2/R3)
-
-### D10 — = R4 (bajarildi; marshrut chizigʻi foydalanuvchi talabi bilan qator bilan almashtirildi)
-
-### D6 — Xarita sahifasi
-- [x] Xaritadagi barcha sayyoralar va yoʻldoshlar bitta Quyoshdan (yuqori-chap) yoritilgan
-- [x] Joriy daraja sayyorasining rangidagi yorugʻlik butun sahnani toʻldiradi, darajadan darajaga oʻtadi
-
-### D7 — Sifat
-- [x] Avtomatik audit (`scratchpad/tools/audit.mjs`): 7 sahifa × 1920 / 390 / reduced-motion — konsol xatosi,
-      buzilgan rasm, alt, boʻsh havola, yashirin fokus, gorizontal toshish: hammasi OK (2026-11-17)
-- [x] Topilgan va tuzatilgan: reduced-motion'da 16px toshish, fon rasmi `sizes`, 404 sarlavhasi
-- [x] Kontrast oʻlchandi (WCAG): `slate-500` qorongʻi fonda 2.8–4.3:1 — barcha matnlarda `slate-400` (5.2–8:1) ga
-      almashtirildi; `slate-300`/`amber-200` ≥ 8.9:1
-- [x] Yuklanish: bosh sahifa birinchi yuklanishi 8.4 MB → 4.1 MB (390px: 3.4 MB). Fon sahnalari navbat bilan,
-      qora tuynuk videosi sahnaga yaqinlashganda, Deep Field shoʻngʻishda yuklanadi; fon `sizes` 105vw
-- [x] Topilgan jiddiy xato: shoʻngʻish (16×) sahifani 37 900 px gacha choʻzardi — `.bh-pin` endi `overflow: clip`
-      (ikkala oʻq; `overflow-clip-margin` gorizontalni ham boʻshatib 437 px toshish berardi). Kirishdagi qattiq
-      qirra `--in` ga bogʻlangan niqob bilan yumshatildi (sahnaning oʻzida; `.bh-anchor` 0×0 boʻlgani uchun)
-- [~] Lighthouse: bu muhitda yoʻq; dev rejimida oʻlchangan JS (1.7 MB `main-app.js`) production'da 103 kB'ga tushadi
-
-## 4. Jurnal
-- **2026-11-17** — D0 bajarildi (tadqiqot + reja).
-- **2026-11-17** — D1, D2, D3 bajarildi. Brauzerda tekshirildi: 1440 va 390/360px, reduced-motion,
-  bosiladigan kontent (sahna ustida qolmaydi). Keyingi: **D4 — sayyoralar treki**.
-- **2026-11-17** — R1 (Interstellar darajasidagi qora tuynuk) bajarildi.
-- **2026-11-17** — Barcha ochiq bosqichlar yopildi: R4 (Orion tumanligida tugʻiladigan sayyoralar), D6, D9,
-  R3 oxiri, D7 (kontrast, yuklanish, sahifa choʻzilish xatosi). Ikki band sababi bilan rad etildi ([~]).
-- **2026-11-17** — Qora tuynuk v4 (oq-issiq rang), v5 (linzalangan Somon yoʻli fon), shoʻngʻish nuqtasi,
-  hero → tuynuk boʻshligʻi yopildi (`.hero-pin` −88vh). Butun sayt auditi (D7). Keyingi: **R4**, keyin D6.
-- **2026-11-17** — Suqrot boʻlimi olib tashlandi (foydalanuvchi talabi). Qora tuynuk v3: gravitatsion linza.
-- **2026-11-17** — R2, R3 bajarildi (1920, 390, reduced-motion tekshirildi). Keyingi: **R4 — tumanlikdan
-  paydo boʻladigan xarita** (sayyoralar trekining oʻrniga), keyin R3 oxirgi bandi.
-- **2026-11-17** — D4, D5 bajarildi. 1920×940, 1440, 390px, reduced-motion va klaviatura fokusi tekshirildi.
-  Bosh sahifa tartibi: Quyosh → Suqrot → qora tuynuk → XARITA nima → qadamlar → sayyoralar treki → Yer gorizonti.
-  Keyingi: **D6 — xarita sahifasi**.
-
-## 5. Keyingi sessiya uchun texnik eslatmalar
-- Sahna andozasi: `useScrollProgress("pin")` → boʻlimga `--p` (0–1). Boʻlim balandligi va harakat
-  faqat `@media (prefers-reduced-motion: no-preference)` ichida (`.hero-pin`, `.bh-pin`); tashqarida
-  birinchi kadr = dam holati. JS boʻlmasa yashiriladigan narsalar `.js` bilan cheklanadi.
-- Sahna `sticky top-[var(--header-h)] h-[calc(100dvh-var(--header-h))]` (`--header-h: 57px`,
-  `SiteHeader` qatori `h-14`). Sarlavha balandligi oʻzgarsa, oʻzgaruvchini ham yangilang.
-- Bosh sahifada hero tugagach keyingi konteyner `relative z-10` va `.hero-pin` ning manfiy
-  `margin-bottom` i bilan boʻsh sahna ustiga chiqadi — aks holda bir ekranlik "oʻlik zona" qoladi.
-- Suratlar: `public/space/stars/sun.webp` (SDO). Qora tuynuk: `public/space/blackhole/` (disk-loop, disk-poster,
-  lensed-milky-way.webp). Linzani qayta hisoblash: soya markazi kliping 50%/53.1%, R=133 birlik (1600×800 klip).
-- `NebulaMap`: har sayyora `--a` (boshlanish) va `--d` (davomiylik) oynasida `--e` 0→1; yadro `--cx/--cy`.
-- SVG chiziqlar (`pathLength` + dash) uchun haqiqiy piksel viewBox ishlating — choʻzilgan 0–100 viewBox +
-  `vector-effect: non-scaling-stroke` Chromium'da chiziqni boʻlaklab qoʻyadi.
-- `PlanetSystem` endi generic (`id`/`title` yetarli) va `light` qabul qiladi.
-- D6 gʻoyalari: xarita sahifasidagi sayyoralarga ham `light` berish; yoʻldoshlar (moon) hozir tekis
-  yoritilgan — ularga ham terminator qoʻshish mumkin.
-- Unlayered CSS (globals.css) Tailwind utilitalaridan (layer) kuchli: `.bh-stage { position }` kabi
-  qoidalar `sticky`/`absolute` klasslarini bosib ketadi — pozitsiyani CSS'da toʻliq yozing.
-- `mix-blend-mode` sticky/transform ichida sahifa foniga yetmaydi (stacking context) — shuning uchun
-  video bilan linza bitta `.bh-hole` ichida (`lighten`).
-- `useScrollProgress("pin")` `--in` ham yozadi (boʻlim qotishdan oldin qanchalik koʻringan).
-- Testda profil kerak boʻlsa, uni skrinshot olinadigan oʻsha brauzer seansida yozing (har ishga tushirishda yangi profil).
-- Ishlatilmayotgan `MapPreview.tsx`, `StatsBand.tsx`, `m101.jpg` 2026-11-20 da oʻchirildi (qarang: `docs/tekshiruv-reja.md`).
-- `Drift`: tashqi element oʻlchanadi (harakatsiz), ichki `.drift-inner` harakatlanadi — aks holda
-  getBoundingClientRect transformni oʻz ichiga olib, scroll progress bilan feedback loop boʻladi.
-- Dev server ishlayotganda `npm run build` qilmang — `.next` umumiy, dev server 500 qaytaradi.
-  Rasmni almashtirganda `.next/cache/images` ni tozalang (eski optimizatsiya keshi qoladi).
+## 7. Jurnal
+- **2026-11-25** — Tahlil, shriftlar tayyorlandi, reja yozildi; eski rejalar oʻchirildi. Keyingi: **D1**.

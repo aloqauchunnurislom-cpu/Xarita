@@ -52,7 +52,7 @@ src/
     layout/                 SiteHeader (sticky; links fold into a menu below md; account = one button → /profile),
                             AccountHeader, SiteFooter, Logo (+ LogoMark), PlaceholderPage
     ui/                     LineBullet (a level's round line badge), Avatar (initial on the chosen line colour)
-    home/                   one "train journey" (docs/dizayn-reja-3.md): RouteDiagram (hero: octilinear lines from
+    home/                   one "train journey": RouteDiagram (hero: octilinear lines from
                             real levels, names off the lines, hover dims other lines, train), Ticker (platform
                             announcements: everyday English + Uzbek, LED-style marquee), ResumeCard (ticket),
                             Ride + Stop (main line snakes down the page in SVG: sections alternate left/right — the
@@ -114,7 +114,7 @@ data/                       xarita_topics.json = single source of truth of the g
 scripts/                    validate-map.ts (compiled by tsc, run with plain node)
 manba/                      source notes from the user's NotebookLM + pr-*.txt request files; answers come back
                             here as .txt files (javob.txt = the 4-tense answer)
-public/space/               photos of the former space design — no longer used by any page (see dizayn-reja-2 Y7)
+public/space/               photos of the former space design — no longer used by any page
 ```
 
 ## Conventions
@@ -162,7 +162,7 @@ public/space/               photos of the former space design — no longer used
   `bg-paper`, `text-ink`, `border-rule`, … Use them, never raw slate/amber/white classes. Level colours come only from
   `lineColor(index)` / `var(--lN)` (never hex), text on a line colour uses its `fg`. Light and dark values are defined
   twice (media query for "device" + `:root[data-theme="dark"]`) — change both. Contrast is measured in
-  docs/dizayn-reja-4.md (text ≥ 4.5, lines vs paper ≥ 3); re-measure when changing a colour.
+  docs/dizayn-reja.md §5 (text ≥ 4.5, lines vs paper ≥ 3); re-measure when changing a colour.
 - Visual language: levels = coloured lines, topics = stations (filled when learned), checkpoints = black-ringed
   interchanges, the next topic = "Keyingi bekat" (ink chip + `here-pulse`). Primary buttons are ink on paper.
 - Motion: classes in globals.css, all inside the `no-preference` query (`rise`, `draw-line` with `pathLength={1}`,
@@ -192,19 +192,15 @@ public/space/               photos of the former space design — no longer used
 - Not here yet: tests, AI prompts, lesson content, login, bot. Never show book/unit references.
 
 ## Design plan
-Design and animation work follows `docs/dizayn-reja-2.md` (whole site), `docs/dizayn-reja-3.md` (home + menu) and
-`docs/dizayn-reja-4.md` (colours, theme, polish) (Uzbek, checkboxes + log). Read it before design work,
-continue from the first unchecked stage, tick items / add a log line when done. Direction B (route map) was chosen by
-the user on 2026-11-23; the former space design is described in `docs/dizayn-reja.md` and backed up outside the
-project in `~/Desktop/xarita-koinot-zaxira-2026-11-23/`.
+There is ONE design plan: `docs/dizayn-reja.md` (Uzbek, checkboxes + log). Read it before design work, continue from the
+first unchecked item, tick items / add a log line when done. Older plans were deleted on 2026-11-25 (git: 216c853); don't
+revive the space design (backup outside the project: `~/Desktop/xarita-koinot-zaxira-2026-11-23/`).
 - Don't run `npm run build` while `npm run dev` is running (shared `.next`).
 
 
 ## Staged plan
-1. ✅ **Stage 1 — skeleton**: pages, generic data model, simple space visuals, sample (draft) English data.
-2. ✅ **Stage 2 — visual polish and animations**: textured rotating planets, layered starfield, flowing path,
-   orbit/topic-panel transitions, scroll reveal, home hero. Then: real planet textures, galaxy hero with
-   "Assalomu alaykum" greeting + "Created by Nurislom", Socrates quote section, contact footer, scroll progress bar.
+1. ✅ **Stage 1 — skeleton**: pages, generic data model, sample English data.
+2. ✅ **Stage 2 — visual design**: metro / route map (the first space design was dropped); polish continues in the design plan.
 3. Stage 3 — real content for English (replace draft data, set `status: "published"`).
 4. Stage 4 — tests at checkpoints.
 5. 🟡 Stage 5 — login and saved progress: local profile, "learned" marks and the profile page are done

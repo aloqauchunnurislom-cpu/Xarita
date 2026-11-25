@@ -6,7 +6,7 @@
    (html[data-theme="light|dark"], set before paint by the inline script in the root layout).
    Colours are CSS variables, exposed to Tailwind as bg-paper, text-ink, border-rule, …
    Line colours (--l0…--l5, text on them --lN-fg) are per theme and reach components through
-   lineColor() in src/lib/lines.ts. Contrast was measured: see docs/dizayn-reja-4.md.
+   lineColor() in src/lib/lines.ts. Contrast was measured: see docs/dizayn-reja.md.
    ===================================================================== */
 :root {
   --paper: #f6f5f1;

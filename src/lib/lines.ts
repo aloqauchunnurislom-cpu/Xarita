@@ -4,7 +4,7 @@
  *
  * The colours themselves are CSS variables (`--l0…--l5`, text on them `--lN-fg`) defined per theme in
  * globals.css — darker on light paper, brighter on dark — so every value here is a `var(...)` string,
- * usable in inline styles, SVG fill/stroke and color-mix(). Contrast is measured in docs/dizayn-reja-4.md.
+ * usable in inline styles, SVG fill/stroke and color-mix(). Contrast is measured in docs/dizayn-reja.md.
  */
 export interface LineColor {
   base: string;
