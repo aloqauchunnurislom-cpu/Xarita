@@ -11,7 +11,7 @@ export function AccountHeader() {
         <Logo suffix={t.account.title} href="/profile" compact />
         <nav aria-label={t.account.title} className="flex items-center gap-0.5 text-sm font-medium sm:gap-1">
           <ThemeToggle />
-          <Link href="/maps/english" className="rounded-full px-2.5 py-2 text-ink-2 transition-colors hover:bg-card-2 hover:text-ink sm:px-3">
+          <Link href="/maps/english" className="whitespace-nowrap rounded-full px-2.5 py-2 text-ink-2 transition-colors hover:bg-card-2 hover:text-ink sm:px-3">
             {t.account.openMap}
           </Link>
           <Link href="/resources" className="rounded-full px-2.5 py-2 text-ink-2 transition-colors hover:bg-card-2 hover:text-ink sm:px-3">
@@ -19,11 +19,11 @@ export function AccountHeader() {
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-full border border-rule-2 px-3.5 py-2 text-ink transition-colors hover:border-ink"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-rule-2 px-3.5 py-2 text-ink transition-colors hover:border-ink"
           >
             <span aria-hidden="true">←</span>
-            <span className="hidden min-[400px]:inline">{t.account.backToSite}</span>
-            <span className="sr-only min-[400px]:hidden">{t.account.backToSite}</span>
+            <span className="hidden min-[700px]:inline">{t.account.backToSite}</span>
+            <span className="sr-only min-[700px]:hidden">{t.account.backToSite}</span>
           </Link>
         </nav>
       </div>

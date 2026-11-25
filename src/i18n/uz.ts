@@ -377,7 +377,7 @@ export const uz = {
     title: "Kabinet",
     resources: "Resurslar",
     backToSite: "Saytga qaytish",
-    openMap: "Xarita",
+    openMap: "Eski xarita",
     hello: (name: string) => `Salom, ${name}`,
     settingsTitle: "Sozlamalar",
   },

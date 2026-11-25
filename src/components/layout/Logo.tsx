@@ -12,13 +12,13 @@ export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
   );
 }
 
-/** `compact`: below 440px only the mark is shown (the account bar has four items on the right). */
+/** `compact`: below 480px only the mark is shown (the account bar has four items on the right). */
 export function Logo({ suffix, href = "/", compact = false }: { suffix?: string; href?: string; compact?: boolean }) {
   return (
     <Link href={href} className="flex items-center gap-2.5 text-ink">
       <LogoMark />
-      <span className={`text-lg font-extrabold tracking-[0.14em] ${compact ? "hidden min-[440px]:inline" : ""}`}>{t.site.name}</span>
-      {compact && <span className="sr-only min-[440px]:hidden">{t.site.name}</span>}
+      <span className={`text-lg font-extrabold tracking-[0.14em] ${compact ? "hidden min-[480px]:inline" : ""}`}>{t.site.name}</span>
+      {compact && <span className="sr-only min-[480px]:hidden">{t.site.name}</span>}
       {suffix && (
         <span className="hidden border-l border-rule-2 pl-2.5 text-sm font-medium text-ink-2 sm:inline">{suffix}</span>
       )}
