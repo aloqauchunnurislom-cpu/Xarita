@@ -193,8 +193,6 @@ export interface AdminLearner {
   lastLearnedAt: string | null;
   firstSeen: string;
   lastSeen: string;
-  /** Login of the account, when the learner has one (else a browser-only profile). */
-  login?: string | null;
 }
 
 export interface LogEntry {
@@ -206,16 +204,6 @@ export interface LogEntry {
 }
 
 export type Audience = "all" | "enabled" | "inactive7d";
-
-/** Admin → a new password for a learner's account. */
-export async function resetPassword(login: string, password: string): Promise<"ok" | "missing" | "invalid" | "error"> {
-  try {
-    const res = await fetch("/api/admin-account", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ login, password }) });
-    return res.ok ? "ok" : res.status === 404 ? "missing" : res.status === 422 ? "invalid" : "error";
-  } catch {
-    return "error";
-  }
-}
 
 /** /api/admin-data/* — 401 → back to the sign-in page; 503 → Supabase not configured on the server. */
 async function siteData<T>(path: string): Promise<T> {

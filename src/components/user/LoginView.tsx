@@ -2,9 +2,6 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { accountsAvailable } from "@/lib/account";
-import { AccountLoginForm } from "./AccountLoginForm";
 import { t } from "@/i18n";
 import { useHydrated, useUserData } from "@/lib/user-store";
 import { Avatar } from "@/components/ui/Avatar";
@@ -29,12 +26,6 @@ export function LoginView({ levels }: { levels: LevelOption[] }) {
   const router = useRouter();
   const hydrated = useHydrated();
   const { profile } = useUserData();
-  const [mode, setMode] = useState<"new" | "login">("new");
-  // ?kirish (or ?mode=login) opens the sign-in tab
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
-    if (q.has("kirish") || q.get("mode") === "login") setMode("login");
-  }, []);
 
   return (
     <div className="mx-auto grid max-w-4xl gap-6 px-4 py-8 sm:px-6 sm:py-10 md:grid-cols-[minmax(0,6fr)_minmax(0,4fr)]">
@@ -55,35 +46,9 @@ export function LoginView({ levels }: { levels: LevelOption[] }) {
           </div>
         ) : (
           <>
-            {accountsAvailable && (
-              <div role="tablist" aria-label={t.account2.tabNew} className="mb-7 inline-flex rounded-full border border-rule-2 bg-paper p-1">
-                {(["new", "login"] as const).map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === m}
-                    onClick={() => setMode(m)}
-                    className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${mode === m ? "bg-ink text-paper" : "text-ink-2 hover:text-ink"}`}
-                  >
-                    {m === "new" ? t.account2.tabNew : t.account2.tabLogin}
-                  </button>
-                ))}
-              </div>
-            )}
-            {mode === "login" && accountsAvailable ? (
-              <>
-                <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{t.account2.loginTitle}</h1>
-                <p className="mb-7 mt-2 text-ink-2">{t.account2.loginText}</p>
-                <AccountLoginForm onDone={() => router.push(returnPath())} />
-              </>
-            ) : (
-              <>
-                <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{t.auth.createTitle}</h1>
-                <p className="mb-7 mt-2 text-ink-2">{t.auth.createText}</p>
-                <ProfileForm levels={levels} askLevel={false} withAccount={accountsAvailable} submitLabel={t.auth.submitCreate} onSaved={() => router.push(returnPath())} />
-              </>
-            )}
+            <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{t.auth.createTitle}</h1>
+            <p className="mb-7 mt-2 text-ink-2">{t.auth.createText}</p>
+            <ProfileForm levels={levels} askLevel={false} submitLabel={t.auth.submitCreate} onSaved={() => router.push(returnPath())} />
           </>
         )}
       </section>

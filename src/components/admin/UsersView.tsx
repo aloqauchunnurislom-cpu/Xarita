@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { t } from "@/i18n";
 import { AdminApiError, adminApi, type AdminLearner, type AdminStats } from "@/lib/admin-api";
 import { SURVEY_ORDER, type SurveyQuestion } from "@/lib/survey";
-import { ResetPassword } from "./ResetPassword";
 import { Bar, PageTitle, Section, btn, fmtDate, panel } from "./ui";
 
 const A = t.admin;
@@ -70,7 +69,7 @@ export function UsersView({ catalog }: { catalog: AdminCatalog }) {
 
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return needle ? learners.filter((u) => u.name.toLowerCase().includes(needle) || (u.login ?? "").includes(needle)) : learners;
+    return needle ? learners.filter((u) => u.name.toLowerCase().includes(needle)) : learners;
   }, [learners, q]);
 
   const subjectOf = (id: string) => catalog.subjects.find((s) => s.id === id);
@@ -185,7 +184,6 @@ export function UsersView({ catalog }: { catalog: AdminCatalog }) {
                       <tr key={u.id}>
                         <td className="px-5 py-2.5">
                           <span className="font-semibold text-ink">{u.name}</span>
-                          <span className="block text-xs text-ink-2">{u.login ? `@${u.login}` : A.noAccount}</span>
                           <span className="block text-xs text-ink-3">{A.joined(fmtDate(u.firstSeen))}</span>
                         </td>
                         <td className="px-5 py-2.5 text-ink-2">{u.levelId ? u.levelId.toUpperCase() : "—"}</td>
@@ -230,8 +228,6 @@ export function UsersView({ catalog }: { catalog: AdminCatalog }) {
             </button>
           )}
         </Section>
-
-        <ResetPassword />
       </div>
     </>
   );

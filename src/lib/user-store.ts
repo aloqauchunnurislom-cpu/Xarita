@@ -203,37 +203,6 @@ export const userActions = {
   resetProgress() {
     write({ ...read(), progress: {} });
   },
-  /**
-   * Merges data from the learner's account (lib/account.ts) into this device: the account's profile and survey win
-   * when it has them, learned marks are united (the earlier date wins). Reminders stay device-only.
-   * Returns true when something here changed.
-   */
-  adopt(remote: unknown): boolean {
-    const incoming = sanitize(remote);
-    if (!incoming) return false;
-    const cur = read();
-    const progress: UserData["progress"] = { ...cur.progress };
-    for (const [subject, topics] of Object.entries(incoming.progress)) {
-      const merged = { ...(progress[subject] ?? {}) };
-      for (const [topic, at] of Object.entries(topics)) {
-        if (!merged[topic] || Date.parse(at) < Date.parse(merged[topic])) merged[topic] = at;
-      }
-      progress[subject] = merged;
-    }
-    const next: UserData = { profile: incoming.profile ?? cur.profile, survey: incoming.survey ?? cur.survey, progress, reminders: cur.reminders };
-    if (JSON.stringify(next) === JSON.stringify(cur)) return false;
-    write(next);
-    return true;
-  },
-  /** Signing out of an account: nothing of the learner stays on this device. */
-  clearAll() {
-    write(EMPTY);
-  },
-  /** What an account stores: profile, survey, progress (not the device's reminders). */
-  accountData(): Pick<UserData, "profile" | "survey" | "progress"> {
-    const { profile, survey, progress } = read();
-    return { profile, survey, progress };
-  },
   /** Everything stored on this device as a JSON backup file's text. */
   exportBackup(): string {
     // the reminder link code is a credential for this device: it stays out of backup files

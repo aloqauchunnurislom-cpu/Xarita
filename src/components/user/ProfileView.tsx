@@ -7,8 +7,6 @@ import { earlierMapHref, mainMapHref } from "@/map/links";
 import { lineColor, softLine } from "@/lib/lines";
 import { currentStreak, useHydrated, useUserData, userActions } from "@/lib/user-store";
 import type { MapRoute } from "@/map/route";
-import { account, useSession } from "@/lib/account";
-import { SaveAccountCard } from "./SaveAccountCard";
 import { nextStep, routeProgress, type RouteLevel } from "@/lib/next-step";
 import { Avatar } from "@/components/ui/Avatar";
 import { LineBullet } from "@/components/ui/LineBullet";
@@ -142,7 +140,6 @@ export function ProfileView({ levels, route }: Props) {
   const hydrated = useHydrated();
   const { profile, progress, survey, reminders } = useUserData();
   const [editing, setEditing] = useState(false);
-  const session = useSession();
 
   // Nothing is known until the browser's storage has been read.
   if (!hydrated) return <div className="min-h-[60vh]" aria-busy="true" />;
@@ -206,7 +203,6 @@ export function ProfileView({ levels, route }: Props) {
                   {myLevel ? `${myLevel.code} · ${myLevel.title}` : t.profile.levelUnknown}
                 </span>
                 {t.profile.joined(formatDate(profile.createdAt))}
-                {session && <span className="rounded-full bg-card-2 px-2.5 py-0.5 font-medium text-ink-2">{t.account2.signedInAs(session.login)}</span>}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -215,16 +211,12 @@ export function ProfileView({ levels, route }: Props) {
               </button>
               <button
                 type="button"
-                onClick={async () => {
+                onClick={() => {
                   // the bot forgets this chat too (best effort; the link code is removed here anyway)
                   if (botConfigured && reminders?.linked) botApi.unlink(reminders.linkCode).catch(() => {});
-                  if (session) {
-                    // an account: leave this device clean; everything stays in the account
-                    await account.signOut();
-                    userActions.clearAll();
-                  } else userActions.signOut();
+                  userActions.signOut();
                 }}
-                title={session ? t.account2.signOutHint : t.profile.signOutHint}
+                title={t.profile.signOutHint}
                 className="rounded-full border border-rule-2 px-4 py-2 text-sm text-ink-2 transition-colors hover:border-danger hover:text-danger"
               >
                 {t.profile.signOut}
@@ -233,9 +225,6 @@ export function ProfileView({ levels, route }: Props) {
           </div>
         )}
       </section>
-
-      {/* a browser-only profile: offer to turn it into an account */}
-      <SaveAccountCard />
 
       {/* Next step */}
       <section className={`${panel} flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6`}>

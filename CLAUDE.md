@@ -168,11 +168,9 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   bot origin — add any new host there). Redirect targets from the URL go through `safeLocalPath()` (lib/safe-path.ts),
   never string checks. The bot only receives IDS (BotSnapshot v2) — titles/links come from `/bot-catalog.json`.
   Linking flows show `confirmCode()` and the bot must ask for confirmation. Stored keys are slugs only.
-- Accounts (user decision 2026-11-29): LOGIN + password on Supabase Auth (`lib/account.ts`; login → "<login>@u.xarita-two.vercel.app",
-  the DB trigger refuses other e-mails; Confirm email OFF). Data lives in `lib/user-store.ts` as before; `AccountSync` pulls the
-  account's `user_data` row (RLS: own row only), merges (`userActions.adopt`: account profile/survey win, progress united) and
-  pushes changes; signing out clears the device. Browser-only profiles still work and get `SaveAccountCard` in the account panel.
-  Forgotten password: admin → Foydalanuvchilar → "Parolni tiklash" (`/api/admin-account`, service key). Components
+- Accounts: there is NO server login. The "login" creates a profile stored in this browser (`lib/user-store.ts`; a summary goes
+  to Supabase for the author's statistics, see Stack);
+  never add a password field or anything that looks like real authentication until a backend exists. Components
   must go through `useUserData()` / `userActions` so the storage can be swapped for a real backend later.
   Data is empty on the server and during hydration — use `useHydrated()` before showing "logged out" UI.
 - Design tokens: colours are CSS variables in globals.css (`--paper`, `--card`, `--card-2`, `--ink`, `--ink-2`, `--ink-3`,

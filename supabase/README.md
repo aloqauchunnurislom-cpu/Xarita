@@ -25,9 +25,7 @@ boʻlmasa panel ochiq (faqat shu kompyuterdan kiriladi). Parolni almashtirsangiz
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = anon / publishable kalit (ochiq boʻlishi mumkin)
    - `SUPABASE_SERVICE_ROLE_KEY` = service_role / secret kalit — ⚠️ **NEXT_PUBLIC_ bilan BOSHLANMASIN**, hech kimga koʻrsatmang
    → **Deployments → ⋯ → Redeploy**. Lokal sinov uchun xuddi shu qatorlarni `.env.local` ga yozing (git'ga tushmaydi).
-5. **Authentication → Sign In / Providers → Email**: *Allow new users to sign up* — yoqiq, *Confirm email* — **oʻchiq**
-   (foydalanuvchilar login + parol bilan kiradi, email ishlatilmaydi).
-6. Saytda roʻyxatdan oʻting → `/admin` → login va parol → **Foydalanuvchilar** (parolni unutganlarga yangi parol ham shu yerda).
+5. Saytda profil yarating → `/admin` → login va parol → **Foydalanuvchilar**.
 
 ## Yangilash
 `schema.sql` oʻzgarganda uni SQL Editor’da **yana bir marta toʻliq** ishga tushiring — fayl takroriy ishga tushirishga
@@ -42,7 +40,4 @@ moslangan (`if not exists`, `create or replace`), maʼlumotlar oʻchmaydi. 2026-
 - Admin login: notoʻgʻri parolga ~1–1.5 s kechikish, faqat shu saytdan yuborilgan soʻrov; cookie HttpOnly, Secure, SameSite=Strict, 12 soat.
 - IP boʻyicha cheklov (bazada, IP faqat hash koʻrinishida): bitta IP’dan soatiga 20 ta yangi profil va 300 ta yangilash;
   admin login — 10 urinish / IP va 50 / jami har 15 daqiqada.
-- Hisoblar (login + parol): Authentication → Sign In / Providers → **Email**: *Allow new users to sign up* — **YOQIQ**,
-  *Confirm email* — **OʻCHIQ**. Roʻyxatdan faqat `<login>@u.xarita-two.vercel.app` koʻrinishida oʻtiladi — baza
-  triggeri boshqa (haqiqiy) emaillarni rad etadi, shuning uchun loyiha nomidan hech kimga xat ketmaydi.
-- Har bir hisobning maʼlumoti (`user_data`) — RLS: faqat oʻz qatorini oʻqiydi va yozadi.
+- Authentication → *Allow new users to sign up* ni oʻchiring: sayt Supabase Auth’dan foydalanmaydi.
