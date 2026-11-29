@@ -5,7 +5,10 @@ import { MapLegend } from "@/components/graph/MapLegend";
 import { StationList } from "@/components/graph/StationList";
 import { LineBullet } from "@/components/ui/LineBullet";
 import { t } from "@/i18n";
+import Link from "next/link";
+import { themesHref } from "@/map/links";
 import { getMap } from "@/map/load";
+import { getThemes } from "@/map/themes";
 import { mapSubjects } from "@/map/registry";
 import { toView } from "@/map/view";
 
@@ -51,6 +54,18 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
             ))}
           </ul>
         </nav>
+        {getThemes(graph.subjectId) && (
+          <Link
+            href={themesHref(graph.subjectId)}
+            className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-rule-2 bg-card px-4 py-2.5 text-sm transition-colors hover:border-ink"
+          >
+            <span className="min-w-0">
+              <span className="block font-bold text-ink">{t.graph.themesLink}</span>
+              <span className="block text-ink-3">{t.graph.themesLinkHint}</span>
+            </span>
+            <span aria-hidden="true" className="text-ink">→</span>
+          </Link>
+        )}
       </header>
       <div className="mt-8 flex flex-col gap-6">
         {/* on phones the legend comes after the map */}

@@ -1,0 +1,84 @@
+{
+  "note": "Thematic topics (vocabulary → speaking → Q&A). DRAFT: words and questions are placeholders; sources come later.",
+  "status": "draft",
+  "period": "1-oy",
+  "companion": "Eʼzozashirin",
+  "themes": [
+    {
+      "id": "about-myself",
+      "week": 1,
+      "title": "About Myself & Personality",
+      "uz": "Oʻzini tanishtirish, xarakter va shaxsiy fazilatlar",
+      "vocabulary": ["name", "age", "hometown", "family", "friendly", "shy", "hard-working", "honest", "patient", "curious"],
+      "speaking": [
+        "Oʻzingizni 1 daqiqa davomida tanishtiring: ism, yosh, qayerdan ekaningiz, oilangiz.",
+        "Oʻz xarakteringizni 3 ta sifat bilan tasvirlang va har biriga bittadan misol keltiring.",
+        "Eng yaqin doʻstingizni tasvirlang: u qanday odam?"
+      ],
+      "questions": [
+        "Can you tell me about yourself?",
+        "What are three words that describe you?",
+        "What do your friends like about you?",
+        "Is there anything you want to change about yourself?"
+      ],
+      "resources": []
+    },
+    {
+      "id": "daily-routine",
+      "week": 2,
+      "title": "Daily Routine & Lifestyle",
+      "uz": "Kundalik hayot, odatlar va boʻsh vaqt",
+      "vocabulary": ["wake up", "get dressed", "have breakfast", "commute", "do homework", "cook dinner", "go to bed", "usually", "sometimes", "never"],
+      "speaking": [
+        "Oddiy ish kuningizni ertalabdan kechgacha aytib bering.",
+        "Ish kuni va dam olish kunini solishtiring: nima farq qiladi?",
+        "Bitta foydali va bitta zararli odatingiz haqida gapiring."
+      ],
+      "questions": [
+        "What time do you usually get up?",
+        "What do you do in the evenings?",
+        "How do you spend your weekends?",
+        "Do you have a healthy lifestyle? Why or why not?"
+      ],
+      "resources": []
+    },
+    {
+      "id": "education-future",
+      "week": 3,
+      "title": "Education & Future Plans",
+      "uz": "Taʼlim, maqsadlar va kelajak rejalari",
+      "vocabulary": ["school", "university", "subject", "exam", "degree", "teacher", "goal", "career", "plan", "dream"],
+      "speaking": [
+        "Maktabingiz yoki universitetingiz haqida gapiring: eng yoqqan fan qaysi?",
+        "Besh yildan keyin oʻzingizni qayerda koʻrasiz?",
+        "Ingliz tilini nima uchun oʻrganyapsiz — maqsadingizni tushuntiring."
+      ],
+      "questions": [
+        "What is your favourite subject and why?",
+        "What do you want to be in the future?",
+        "What are your plans for next year?",
+        "Why is education important for you?"
+      ],
+      "resources": []
+    },
+    {
+      "id": "hobbies",
+      "week": 4,
+      "title": "Hobbies, Interests & Entertainment",
+      "uz": "Qiziqishlar, sevimli mashgʻulotlar va hordiq",
+      "vocabulary": ["hobby", "reading", "drawing", "playing football", "watching films", "music", "travel", "free time", "enjoy", "be interested in"],
+      "speaking": [
+        "Sevimli mashgʻulotingiz haqida gapiring: qachon va qanday boshlagansiz?",
+        "Oxirgi koʻrgan filmingiz yoki oʻqigan kitobingizni qisqacha aytib bering.",
+        "Ideal dam olish kuningizni tasvirlang."
+      ],
+      "questions": [
+        "What do you like doing in your free time?",
+        "Do you prefer films or books? Why?",
+        "What new hobby would you like to try?",
+        "Where do you like to go with your friends?"
+      ],
+      "resources": []
+    }
+  ]
+}

@@ -609,6 +609,34 @@ export const uz = {
     lessonText: "Bu bekatning darsi hali tayyor emas. Hozircha xaritada faqat mavzular va ularning tartibi bor.",
     slots: ["Dars", "Mashq va test", "AI promptlar"],
     slotSoon: "Keyin qoʻshiladi",
+    themesLink: "Tematik mavzular",
+    themesLinkHint: "Kundalik mavzular: soʻzlar, speaking, savol-javob",
+  },
+
+  // thematic topics (/xarita/<subject>/mavzular)
+  themes: {
+    title: "Tematik mavzular",
+    titleEn: "Topics to talk about",
+    metaDescription: "Har hafta bitta kundalik mavzu: avval soʻzlar, keyin shu soʻzlar bilan speaking va savol-javob.",
+    companion: (name: string) => `${name} hamrohligida`,
+    intro:
+      "Har hafta — bitta mavzu. Avval mavzuning soʻzlarini oʻrganasiz, keyin shu soʻzlar bilan gapirasiz va savollarga javob berasiz.",
+    draftNotice: "Bu reja hali tayyorlanmoqda: soʻzlar va savollar — namuna, manbalar keyinroq qoʻshiladi.",
+    draftBadge: "Namuna",
+    week: (n: number) => `${n}-hafta`,
+    count: (n: number) => `${n} ta mavzu`,
+    steps: [
+      { title: "Vocabulary", text: "Mavzu soʻzlari", en: true },
+      { title: "Speaking", text: "Shu soʻzlar bilan gapirish", en: true },
+      { title: "Savol-javob", text: "Savollarga ogʻzaki javob" },
+    ],
+    stepsLabel: "Har bir mavzu shu tartibda oʻrganiladi",
+    vocabulary: "1 · Vocabulary — soʻzlar",
+    speaking: "2 · Speaking — gapirish",
+    questions: "3 · Savol-javob",
+    resources: "Manbalar",
+    resourcesSoon: "Manbalar keyinroq qoʻshiladi.",
+    list: "Mavzular roʻyxati",
   },
 
   notFound: {

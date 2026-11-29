@@ -10,4 +10,7 @@ export const mainMapHref = mapHref("english");
  */
 export const earlierMapHref = "/maps/english?eski=1";
 
+/** Thematic topics of a subject (vocabulary → speaking → Q&A). */
+export const themesHref = (subjectId: string) => `/xarita/${subjectId}/mavzular`;
+
 export const nodeHref = (subjectId: string, nodeId: string) => `/xarita/${subjectId}/${encodeURIComponent(nodeId)}`;
