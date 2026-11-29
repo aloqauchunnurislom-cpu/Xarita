@@ -6,8 +6,7 @@ import { t } from "@/i18n";
 import { LogoMark } from "@/components/layout/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useHydrated } from "@/lib/user-store";
-import { adminLogin, localEditing, useAdminSession } from "@/lib/admin-api";
-import { AdminLogin } from "./AdminLogin";
+import { adminGate, localEditing } from "@/lib/admin-api";
 
 const NAV = [
   { href: "/admin", key: "dashboard" },
@@ -19,16 +18,13 @@ const NAV = [
 
 /**
  * Frame of the admin panel: its own header and section menu (separate from the site and the account).
- * Who may see what is decided by the servers, not here:
- *   - local editors work only in `npm run dev` on this computer (the local API checks it);
- *   - users / bot data come from the bot server only with a Telegram-approved admin session.
- * On the deployed site (no local editing) the whole panel asks for the Telegram sign-in first.
+ * Who may see it is decided on the server (src/middleware.ts): without the panel's login nothing here is sent.
+ * `gate` = the lock's mode ("on" shows "Chiqish"); /admin/login gets the bare frame.
  */
-export function AdminShell({ children }: { children: React.ReactNode }) {
+export function AdminShell({ children, gate }: { children: React.ReactNode; gate: "on" | "open" | "closed" }) {
   const path = usePathname();
   const hydrated = useHydrated();
-  const session = useAdminSession();
-  const locked = hydrated && !localEditing && !session;
+  const loginPage = path === "/admin/login";
 
   return (
     <>
@@ -45,13 +41,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 {t.admin.localBadge}
               </span>
             )}
-            {session && (
-              <>
-                <span className="hidden px-2 text-ink-2 md:inline">{t.admin.signedInAs(session.name)}</span>
-                <button type="button" onClick={() => void adminLogin.logout()} className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-ink-2 hover:bg-card-2 hover:text-ink">
-                  {t.admin.signOut}
-                </button>
-              </>
+            {gate === "on" && !loginPage && (
+              <button type="button" onClick={() => void adminGate.signOut()} className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-ink-2 hover:bg-card-2 hover:text-ink">
+                {t.admin.signOut}
+              </button>
             )}
             <ThemeToggle />
             <Link href="/" className="whitespace-nowrap rounded-full border border-rule-2 px-3 py-1.5 text-ink transition-colors hover:border-ink">
@@ -64,7 +57,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </header>
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row">
-        {!locked && (
+        {!loginPage && (
           <nav aria-label={t.admin.navLabel} className="relative shrink-0 overflow-x-auto border-b border-rule md:w-52 md:border-b-0 md:border-r md:py-6">
             <ul className="flex gap-1 px-4 py-2 md:flex-col md:px-3 md:py-0">
               {NAV.map((item) => {
@@ -85,7 +78,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </nav>
         )}
         <main id="main" className="min-w-0 flex-1 px-4 py-6 sm:px-6 md:py-8">
-          {!hydrated ? <div className="min-h-[50vh]" aria-busy="true" /> : locked ? <AdminLogin /> : children}
+          {!hydrated ? <div className="min-h-[50vh]" aria-busy="true" /> : children}
         </main>
       </div>
     </>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { t } from "@/i18n";
-import { adminApi, type AdminLearner, type AdminStats } from "@/lib/admin-api";
+import { AdminApiError, adminApi, type AdminLearner, type AdminStats } from "@/lib/admin-api";
 import { SURVEY_ORDER, type SurveyQuestion } from "@/lib/survey";
 import { Bar, PageTitle, Section, btn, fmtDate, panel } from "./ui";
 
@@ -35,7 +35,8 @@ export function UsersView({ catalog }: { catalog: AdminCatalog }) {
   const [learners, setLearners] = useState<AdminLearner[]>([]);
   const [total, setTotal] = useState(0);
   const [next, setNext] = useState<number | null>(null);
-  const [error, setError] = useState(false);
+  /** "config" = Supabase is not set up on the server yet */
+  const [error, setError] = useState<false | "load" | "config">(false);
   const [q, setQ] = useState("");
 
   const load = useCallback(async () => {
@@ -46,8 +47,8 @@ export function UsersView({ catalog }: { catalog: AdminCatalog }) {
       setLearners(l.learners);
       setTotal(l.total);
       setNext(l.next);
-    } catch {
-      setError(true);
+    } catch (e) {
+      setError(e instanceof AdminApiError && e.status === 503 ? "config" : "load");
     }
   }, []);
   useEffect(() => {
@@ -62,7 +63,7 @@ export function UsersView({ catalog }: { catalog: AdminCatalog }) {
       setTotal(l.total);
       setNext(l.next);
     } catch {
-      setError(true);
+      setError("load");
     }
   }
 
@@ -80,12 +81,19 @@ export function UsersView({ catalog }: { catalog: AdminCatalog }) {
     return (
       <>
         <PageTitle>{A.usersTitle}</PageTitle>
-        <p className="text-sm text-danger">
-          {A.loadError}{" "}
-          <button type="button" onClick={() => void load()} className={`${btn} ml-2`}>
-            {A.retry}
-          </button>
-        </p>
+        {error === "config" ? (
+          <div className={`${panel} max-w-2xl p-5 text-sm leading-relaxed text-ink-2`}>
+            <p>{A.noRemote}</p>
+            <p className="mt-2 font-mono text-xs text-ink-3">{A.noRemoteDoc}</p>
+          </div>
+        ) : (
+          <p className="text-sm text-danger">
+            {A.loadError}{" "}
+            <button type="button" onClick={() => void load()} className={`${btn} ml-2`}>
+              {A.retry}
+            </button>
+          </p>
+        )}
       </>
     );
   if (!stats) return <p className="text-sm text-ink-3">{A.loading}</p>;

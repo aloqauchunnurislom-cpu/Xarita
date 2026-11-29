@@ -1,7 +1,7 @@
 /**
  * Learner statistics in Supabase (user decision 2026-11-29; SQL: supabase/schema.sql).
  * Plain fetch, no SDK. The browser holds only the public key: tables are closed, it may only call
- * the functions in schema.sql — sync_learner / forget_learner for learners, admin_* for a signed-in admin.
+ * sync_learner / forget_learner. Admin reads go through the site's server (/api/admin-data, service key).
  *
  * Configure with (see .env.example):
  *   NEXT_PUBLIC_SUPABASE_URL       https://<project>.supabase.co
@@ -59,7 +59,7 @@ async function call<T>(path: string, body: unknown, token?: string): Promise<T> 
   }
 }
 
-/** Calls a database function (schema.sql). `token` = a signed-in admin's access token. */
+/** Calls a database function (schema.sql) with the public key. */
 export const cloudRpc = <T>(fn: string, args: Record<string, unknown> = {}, token?: string) => call<T>(`/rest/v1/rpc/${fn}`, args, token);
 
 /* ---------------- learner id (this browser) ---------------- */
@@ -103,39 +103,3 @@ export interface LearnerPayload {
   lastLearnedAt: string | null;
   profileCreatedAt: string;
 }
-
-/* ---------------- admin sign-in (Supabase Auth, e-mail + password) ---------------- */
-
-export interface CloudTokens {
-  accessToken: string;
-  refreshToken: string;
-  /** ms since epoch */
-  expiresAt: number;
-  email: string;
-}
-
-interface AuthResponse {
-  access_token: string;
-  refresh_token: string;
-  expires_in: number;
-  user?: { email?: string };
-}
-
-const tokens = (r: AuthResponse): CloudTokens => ({
-  accessToken: r.access_token,
-  refreshToken: r.refresh_token,
-  expiresAt: Date.now() + Math.max(60, Number(r.expires_in) || 3600) * 1000,
-  email: String(r.user?.email ?? ""),
-});
-
-export const cloudAuth = {
-  async signIn(email: string, password: string): Promise<CloudTokens> {
-    return tokens(await call<AuthResponse>("/auth/v1/token?grant_type=password", { email, password }));
-  },
-  async refresh(refreshToken: string): Promise<CloudTokens> {
-    return tokens(await call<AuthResponse>("/auth/v1/token?grant_type=refresh_token", { refresh_token: refreshToken }));
-  },
-  async signOut(accessToken: string): Promise<void> {
-    await call("/auth/v1/logout", {}, accessToken).catch(() => {});
-  },
-};

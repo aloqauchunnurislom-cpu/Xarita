@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { t } from "@/i18n";
-import { adminApi, localEditing, useAdminSession, type AdminStats } from "@/lib/admin-api";
+import { adminApi, localEditing, type AdminStats } from "@/lib/admin-api";
 import { botConfigured, botUsername } from "@/lib/bot-api";
 import { cloudConfigured } from "@/lib/cloud";
 import { PageTitle, panel } from "./ui";
@@ -37,17 +37,19 @@ function Check({ ok, label }: { ok: boolean; label: string }) {
 }
 
 export function Dashboard({ content }: { content: ContentSummary[] }) {
-  const session = useAdminSession();
   const [stats, setStats] = useState<AdminStats | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (session?.source !== "cloud") return;
     let live = true;
-    adminApi.stats().then((s) => live && setStats(s), () => {});
+    adminApi.stats().then(
+      (s) => live && setStats(s),
+      () => live && setFailed(true),
+    );
     return () => {
       live = false;
     };
-  }, [session]);
+  }, []);
 
   return (
     <>
@@ -88,7 +90,7 @@ export function Dashboard({ content }: { content: ContentSummary[] }) {
               <Stat value={stats.survey.total} label={t.admin.learnerStats.survey} />
             </div>
           ) : (
-            <p className="text-sm text-ink-3">{cloudConfigured ? t.admin.remoteNeedsLogin : t.admin.noRemote}</p>
+            <p className="text-sm text-ink-3">{failed ? (cloudConfigured ? t.admin.loadError : t.admin.noRemote) : t.admin.loading}</p>
           )}
         </section>
 
@@ -98,7 +100,6 @@ export function Dashboard({ content }: { content: ContentSummary[] }) {
             <Check ok={cloudConfigured} label={t.admin.sys.cloud} />
             <Check ok={Boolean(botUsername)} label={t.admin.sys.botUser} />
             <Check ok={botConfigured} label={t.admin.sys.botApi} />
-            <Check ok={Boolean(session)} label={t.admin.sys.session} />
             <Check ok={localEditing} label={t.admin.sys.local} />
           </ul>
         </section>

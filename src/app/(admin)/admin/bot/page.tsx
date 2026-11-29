@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: t.admin.botTitle };
 
 export default function AdminBotPage() {
   return (
-    <RemoteGate bot>
+    <RemoteGate>
       <BotView />
     </RemoteGate>
   );

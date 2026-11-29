@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { subjects } from "@/content";
 import { t } from "@/i18n";
-import { RemoteGate } from "@/components/admin/AdminLogin";
 import { UsersView, type AdminCatalog } from "@/components/admin/UsersView";
 
 export const metadata: Metadata = { title: t.admin.usersTitle };
@@ -16,9 +15,5 @@ export default function AdminUsersPage() {
       topics: Object.fromEntries(s.levels.flatMap((l) => l.topics.map((tp) => [tp.id, tp.title]))),
     })),
   };
-  return (
-    <RemoteGate>
-      <UsersView catalog={catalog} />
-    </RemoteGate>
-  );
+  return <UsersView catalog={catalog} />;
 }

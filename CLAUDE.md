@@ -9,9 +9,12 @@ new subjects are added by adding data only.
 - Next.js 15 (App Router) + TypeScript + Tailwind CSS v4 (`@theme` tokens in `src/app/globals.css`)
 - No own backend, no AI calls (yet). No real auth: the profile and progress live in the browser (`localStorage`). All pages are static.
   Supabase (user decision 2026-11-29, `supabase/schema.sql` + README): CloudSync sends each profile's name, level, survey
-  answers and progress COUNTS/IDS via `sync_learner`; signing out calls `forget_learner`; /admin/users reads `admin_*`
-  functions after an e-mail+password sign-in (Supabase Auth user listed in `public.admins`). Tables are closed (RLS, no
-  policies) — any new data path = a new validated security-definer function. Env: NEXT_PUBLIC_SUPABASE_URL / _ANON_KEY.
+  answers and progress COUNTS/IDS via `sync_learner`; signing out calls `forget_learner`. Admin reads (`admin_*`) are
+  granted to service_role only and called from `/api/admin-data/[kind]` with SUPABASE_SERVICE_ROLE_KEY (server env).
+  Tables are closed (RLS, no policies) — any new data path = a new validated security-definer function.
+- Admin lock (user request 2026-11-29): `src/middleware.ts` + `lib/server/admin-gate.ts` guard /admin and admin APIs on the
+  server: ADMIN_LOGIN / ADMIN_PASSWORD (≥12) env → /admin/login sets an HMAC HttpOnly cookie (12 h); production without
+  them = 404; dev without them = open. The Telegram bot sign-in is only for the Bot section.
 - Visuals: CSS/SVG only, no animation/graphics libraries — one exception: React Flow (`@xyflow/react` 12) draws the graph
   map at /xarita/<subject> (user decision 2026-11-25). System font stack (no Google Fonts, works offline).
   Design: a transit / route map ("marshrut sxemasi") on light paper; dark follows the OS unless the learner picks a
@@ -37,7 +40,7 @@ src/
                             station's page. THE MAIN MAP: every "Xarita" link uses mainMapHref (map/links.ts)
                             mavzular/ = "Tematik mavzular" (2026-11-29): weekly themes, vocabulary → speaking → Q&A,
                             data/xarita_themes.json (draft, sources later) via src/map/themes.ts; linked from the map header
-    (admin)/admin/          ADMIN PANEL (user request 2026-11-24), own frame (AdminShell), noindex, not linked:
+    (admin)/admin/          ADMIN PANEL (user request 2026-11-24), own frame (AdminShell), noindex, not linked, LOCKED (middleware):
                             dashboard, content/ (subject JSON editor), site/ (home texts), users/ (stats, survey,
                             learners), bot/ (broadcast, send log). Local editors → /api/admin/* (dev only);
                             users/bot → bot server admin API with a Telegram-approved session (lib/admin-api.ts)

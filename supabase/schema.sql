@@ -7,8 +7,8 @@
 --   * Browsers write only through sync_learner / forget_learner (security definer, strict validation).
 --     A learner is identified by a random 32-hex id kept in that browser — it works like a secret,
 --     the admin panel shows only its first 8 characters.
---   * Reading is only through admin_* functions, which require a signed-in Supabase user whose
---     e-mail is listed in public.admins.
+--   * Reading is only through admin_* functions, callable ONLY with the service key — which lives only in the
+--     site's server env (Vercel: SUPABASE_SERVICE_ROLE_KEY) behind the admin panel's login (src/middleware.ts).
 
 create table if not exists public.learners (
   id                 text primary key check (id ~ '^[a-f0-9]{32}$'),
@@ -26,12 +26,6 @@ create table if not exists public.learners (
 );
 alter table public.learners enable row level security;
 revoke all on table public.learners from anon, authenticated;
-
-create table if not exists public.admins (
-  email text primary key check (email = lower(email))
-);
-alter table public.admins enable row level security;
-revoke all on table public.admins from anon, authenticated;
 
 -- ---------------------------------------------------------------- writes (browsers)
 
@@ -113,16 +107,10 @@ $$;
 
 -- ---------------------------------------------------------------- reads (admin only)
 
-create or replace function public.is_admin() returns boolean
-language sql stable security definer set search_path = public as $$
-  select auth.role() = 'authenticated'
-     and exists (select 1 from public.admins a where a.email = lower(coalesce(auth.jwt()->>'email', '')));
-$$;
-
 create or replace function public.admin_stats() returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 begin
-  if not public.is_admin() then raise exception 'forbidden' using errcode = '42501'; end if;
+  if auth.role() is distinct from 'service_role' then raise exception 'forbidden' using errcode = '42501'; end if;
   return jsonb_build_object(
     'learners', jsonb_build_object(
       'total',      (select count(*) from learners),
@@ -156,7 +144,7 @@ declare
   v_lim   integer := least(greatest(coalesce(p_limit, 50), 1), 200);
   v_total integer;
 begin
-  if not public.is_admin() then raise exception 'forbidden' using errcode = '42501'; end if;
+  if auth.role() is distinct from 'service_role' then raise exception 'forbidden' using errcode = '42501'; end if;
   select count(*) into v_total from learners;
   return jsonb_build_object(
     'learners', (select coalesce(jsonb_agg(jsonb_build_object(
@@ -173,15 +161,14 @@ end $$;
 
 revoke execute on function public.sync_learner(jsonb)               from public, anon, authenticated;
 revoke execute on function public.forget_learner(text)              from public, anon, authenticated;
-revoke execute on function public.is_admin()                        from public, anon, authenticated;
 revoke execute on function public.admin_stats()                     from public, anon, authenticated;
 revoke execute on function public.admin_learners(integer, integer)  from public, anon, authenticated;
 
 grant execute on function public.sync_learner(jsonb)                to anon, authenticated;
 grant execute on function public.forget_learner(text)               to anon, authenticated;
-grant execute on function public.is_admin()                         to authenticated;
-grant execute on function public.admin_stats()                      to authenticated;
-grant execute on function public.admin_learners(integer, integer)   to authenticated;
+grant execute on function public.admin_stats()                      to service_role;
+grant execute on function public.admin_learners(integer, integer)   to service_role;
 
--- Then add yourself as admin (your Supabase Auth user's e-mail, lower case):
---   insert into public.admins (email) values ('you@example.com') on conflict do nothing;
+-- Removed in the 2026-11-29 revision (admin sign-in moved to the site): drop them if an older version ran.
+drop function if exists public.is_admin();
+drop table if exists public.admins;
