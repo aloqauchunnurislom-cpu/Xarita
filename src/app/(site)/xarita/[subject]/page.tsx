@@ -6,8 +6,9 @@ import { MapProgress } from "@/components/graph/MapProgress";
 import { StationList } from "@/components/graph/StationList";
 import { LineBullet } from "@/components/ui/LineBullet";
 import { t } from "@/i18n";
-import Link from "next/link";
-import { themesHref } from "@/map/links";
+import { MapGate } from "@/components/graph/MapGate";
+import { ThemesRibbon } from "@/components/themes/ThemesRibbon";
+import { mapHref } from "@/map/links";
 import { getMap } from "@/map/load";
 import { getThemes } from "@/map/themes";
 import { mapSubjects } from "@/map/registry";
@@ -33,6 +34,7 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
   if (!graph) notFound();
   const view = toView(graph);
   const reviews = view.nodes.filter((n) => n.type === "review").length;
+  const themes = getThemes(graph.subjectId);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
@@ -56,21 +58,11 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
             ))}
           </ul>
         </nav>
-        {getThemes(graph.subjectId) && (
-          <Link
-            href={themesHref(graph.subjectId)}
-            className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-rule-2 bg-card px-4 py-2.5 text-sm transition-colors hover:border-ink"
-          >
-            <span className="min-w-0">
-              <span className="block font-bold text-ink">{t.graph.themesLink}</span>
-              <span className="block text-ink-3">{t.graph.themesLinkHint}</span>
-            </span>
-            <span aria-hidden="true" className="text-ink">→</span>
-          </Link>
-        )}
       </header>
       {/* the map first, its key after it — like a printed map (design plan D3) */}
       <div className="mt-8 flex flex-col gap-6">
+        {themes && <ThemesRibbon subjectId={graph.subjectId} plan={themes} lang={graph.contentLang} />}
+        <MapGate href={mapHref(graph.subjectId)} />
         <MapCanvas view={view}>
           <StationList view={view} />
         </MapCanvas>

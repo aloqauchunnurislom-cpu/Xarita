@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonSlot } from "@/components/graph/LessonSlot";
 import { MarkStation } from "@/components/graph/MarkStation";
+import { MemberGate } from "@/components/user/MemberGate";
 import { getSubject } from "@/content";
 import { topicHref } from "@/content/links";
 import { lessonsOf } from "@/map/lessons";
@@ -84,7 +85,9 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
     />
   );
 
+  // members only (user decision 2026-11-29): guests see the map's outline, stations open with a profile
   return (
+    <MemberGate>
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <nav aria-label={t.graph.breadcrumb} className="rise flex flex-wrap items-center gap-2 text-sm">
         <Link href={`${mapHref(subjectId)}#station-${node.id}`} className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline">
@@ -172,5 +175,6 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
         <LessonSlot levelIndex={node.levelIndex} lessons={lessons} />
       </div>
     </article>
+    </MemberGate>
   );
 }

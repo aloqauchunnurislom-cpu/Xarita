@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { LineBullet } from "@/components/ui/LineBullet";
+import { GateLink } from "@/components/user/MemberGate";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
 import { userActions, useHydrated, useUserData } from "@/lib/user-store";
@@ -100,9 +101,9 @@ export function LevelCheck({ lines, finalHref }: { lines: CheckLine[]; finalHref
             <p className="mt-3 text-sm text-ink-2">{L.startWhy(startIndex)}</p>
             <div className="mt-5 flex flex-col gap-2">
               {start.firstHref && (
-                <Link href={start.firstHref} className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper hover:opacity-85">
+                <GateLink href={start.firstHref} className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper hover:opacity-85">
                   {L.openFirst} <span aria-hidden="true">→</span>
-                </Link>
+                </GateLink>
               )}
               <Link href={start.mapHref} className="inline-flex items-center justify-center rounded-full border border-rule-2 px-5 py-2.5 text-sm font-semibold text-ink hover:border-ink">
                 {L.openLine}
@@ -119,9 +120,9 @@ export function LevelCheck({ lines, finalHref }: { lines: CheckLine[]; finalHref
           <>
             <p className="mt-3 text-lg font-bold text-ink">{L.allDone}</p>
             {finalHref && (
-              <Link href={finalHref} className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper hover:opacity-85">
+              <GateLink href={finalHref} className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper hover:opacity-85">
                 {L.openFirst} <span aria-hidden="true">→</span>
-              </Link>
+              </GateLink>
             )}
           </>
         )}

@@ -195,8 +195,11 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   page overflows sideways in Chromium with reduced motion).
 
 ## Graph map (/xarita/<subject>)
-- It is the site's main map (user decision 2026-11-25), open to everyone: link to it with a plain `Link` + `mainMapHref`,
-  never `GateLink`. Topic pages `/maps/<subject>/<topic>` are still members-only and not redirected.
+- It is the site's main map (user decision 2026-11-25). Guests (user decision 2026-11-29) see the OUTLINE only: lines and
+  station signs without names or links (MapCanvas `gated`), plus `MapGate` ("create a profile"); station pages
+  `/xarita/<subject>/<node>` are wrapped in `MemberGate`, links to them from public pages use `GateLink`. The map page itself
+  is public: link to it with a plain `Link` + `mainMapHref`. Station pages are not in the sitemap.
+- Thematic topics are shown on the map page as `ThemesRibbon` (4 week cards, above the map; user request 2026-11-29).
 - Metro style, NOT space (user, 2026-11-25). Levels = lines, modules = stations, reviews = interchanges, satellites only on
   their module's page, strands = thin lines beside the map. Parked topics are dropped in `load.ts`. `meta` is never shown.
 - Edges are real prerequisites. "Implied" ones (another prerequisite already requires them) are thin and dashed.

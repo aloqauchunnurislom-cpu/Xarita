@@ -96,3 +96,5 @@
 - D4 qoldiq: lavha ichida chizma (oldingi → bekat → keyingi) `Neighbourhood` kartasi oʻrniga
 - D5 — 360…1920px’da nomlar toʻqnashuvi, klaviatura, JS’siz, kontrast qayta oʻlchash
 - Profil formasidagi daraja tanlovi (a1…c1) asosiy xarita liniyalariga oʻtkazilmagan
+- **2026-11-29** — Foydalanuvchi qarori: mehmonlarga xaritaning faqat sxemasi (nomsiz bekatlar, havolasiz), bekat sahifalari
+  profil bilan; xarita sahifasida tematik mavzular lentasi (4 karta, xaritadan oldin).

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { GateLink } from "@/components/user/MemberGate";
 import { useRef, useState } from "react";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
@@ -96,7 +96,7 @@ export function LineStrip({ levels }: { levels: StripLevel[] }) {
               const above = i % 2 === 0;
               return (
                 <li key={tp.id} className="relative z-10 flex flex-1 justify-center">
-                  <Link href={tp.href} className="group station-in relative flex flex-col items-center" style={d(200 + i * 90)}>
+                  <GateLink href={tp.href} className="group station-in relative flex flex-col items-center" style={d(200 + i * 90)}>
                     {tp.minor ? (
                       <span aria-hidden="true" className="block h-5 w-2 -translate-y-2 rounded-sm" style={{ background: c.base }} />
                     ) : (
@@ -109,7 +109,7 @@ export function LineStrip({ levels }: { levels: StripLevel[] }) {
                       {tp.title}
                       {tp.tag && <span className="mt-0.5 block text-[0.7rem] font-medium uppercase tracking-wider text-ink-3">{tp.tag}</span>}
                     </span>
-                  </Link>
+                  </GateLink>
                 </li>
               );
             })}
@@ -121,7 +121,7 @@ export function LineStrip({ levels }: { levels: StripLevel[] }) {
             <span aria-hidden="true" className="absolute bottom-3 left-3 top-3 w-2 -translate-x-1/2 rounded-full" style={{ background: c.base }} />
             {level.topics.map((tp, i) => (
               <li key={tp.id} className="relative">
-                <Link href={tp.href} className="station-in flex items-center gap-4 py-3" style={d(100 + i * 80)}>
+                <GateLink href={tp.href} className="station-in flex items-center gap-4 py-3" style={d(100 + i * 80)}>
                   <span aria-hidden="true" className="relative z-10 flex w-6 shrink-0 justify-center">
                     {tp.minor ? (
                       <span className="block h-2 w-5 translate-x-2 rounded-sm" style={{ background: c.base }} />
@@ -133,7 +133,7 @@ export function LineStrip({ levels }: { levels: StripLevel[] }) {
                     {tp.title}
                     {tp.tag && <span className="ml-2 text-[0.7rem] font-medium uppercase tracking-wider text-ink-3">{tp.tag}</span>}
                   </span>
-                </Link>
+                </GateLink>
               </li>
             ))}
           </ol>

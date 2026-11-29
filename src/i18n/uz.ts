@@ -687,6 +687,10 @@ export const uz = {
     slotSoon: "Keyin qoʻshiladi",
     slotReady: "Tayyor",
     themesLink: "Tematik mavzular",
+    themesAll: "Barcha mavzular",
+    gateTitle: "Xaritani ochish uchun profil yarating",
+    gateText: "Sxema hammaga ochiq. Bekat nomlari, bekat sahifalari, tayyor darslar va natijalaringiz — bepul profil bilan. Parol kerak emas, bir daqiqa oladi.",
+    gateCta: "Profil yaratish",
     themesLinkHint: "Kundalik mavzular: soʻzlar, speaking, savol-javob",
   },
 
