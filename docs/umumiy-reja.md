@@ -52,9 +52,9 @@
 
 ### R4b — Bosh sahifa: qolgan eski namuna kontent
 - [ ] 3-bekat "Liniyalar" (`LineStrip`) — asosiy xaritadan (4 liniya, bekat sahifalariga oddiy `Link`). **Boshlangan, commit qilinmagan:**
-      `LineStrip.tsx` (`href`/`tag`/`lang` maydonlari, `GateLink` → `Link`) va `page.tsx` (graph’dan levels). Qolgani:
-      `summary` uchun `t.home.lineSummary(modules, reviews)` qatorini `uz.ts` ga qoʻshib, `page.tsx` dagi `.replace(...)` ni almashtirish;
-      `tsc`/`eslint`; 1366 va 375px’da uzun ingliz nomlari sigʻishini tekshirish; commit + push
+      `LineStrip.tsx` (`href`/`tag`/`lang`, `GateLink` → `Link`), `page.tsx` (graph’dan levels, `t.home.lineSummary`), `uz.ts`
+      (`lineSummary`, `linesText`). `tsc` oʻtadi. Qolgani: `eslint`; 1366 va 375px’da uzun ingliz nomlari sigʻishini
+      skrinshotda tekshirish; commit + push
 - [ ] 2-bekat (`Demo`) va 4-bekat (`AiCards`) hali eski kontentdan (Present Simple promptlari) — bular haqiqiy A1 darsi, qoldirsa boʻladi;
       matnlari "tayyor darslarda" deb tekshirish
 - [ ] `ResumeCard` / kabinet progressi eski xarita mavzularidan — asosiy xaritada progress yoʻq (`nextNodes(graph, id, done?)` kengaytmasi)
@@ -81,3 +81,5 @@
 - `docs/dizayn-reja.md`: D2 (keng joylashuv), D3 (hover — butun yoʻl), D4 (stansiya lavhasi, mavzular jadvali), D5 (sifat)
 - Asosiy xaritada progress ("oʻrgandim" belgisi bekatlarda) — 5-bosqich davomi
 - Foydalanuvchidan: Supabase kalitlari, tematik mavzular manbalari, B1–C1 kontent, repo’ni Private qilish, Vercel 2FA
+- **2026-11-29** — Tuzatish: R2 commit’ida README va PostCSS `overrides` tushib qolgan edi (`git add` `public` yoʻqligi uchun
+  xato berdi) — alohida commit qilindi.
