@@ -1,17 +1,17 @@
 {
   "home": {
-    "eyebrow": "Bepul · Oʻzbek tilida · A1 → C1",
+    "eyebrow": "Bepul · Oʻzbek tilida · A1 → B1",
     "title": "Ingliz tili — bitta aniq marshrutda",
     "titleEn": "English — one clear route",
-    "text": "Xarita har bir mavzuni oʻz bekatiga qoʻyadi: qayerda turganingizni va keyingi qadamni doim koʻrasiz. Har bir bekatda tayyor AI promptlari bor.",
+    "text": "Xarita har bir grammatika mavzusini oʻz bekatiga qoʻyadi: nimadan boshlash, nimadan keyin nima kelishi va keyingi qadam doim koʻrinadi. Tayyor darslarda AI promptlari ham bor.",
     "features": [
       {
         "title": "Hamma narsa bir xaritada",
-        "text": "Darajalar, mavzular va nazorat nuqtalari aniq tartibda — tarqoq video va PDFlar oʻrniga."
+        "text": "Darajalar, mavzular va ular orasidagi shartlar aniq tartibda — tarqoq video va PDFlar oʻrniga."
       },
       {
-        "title": "Har bekatda AI",
-        "text": "Tushuntir, mashq qildir, meni tekshir — har mavzu uchun tayyor promptlar."
+        "title": "AI bilan oʻrganish",
+        "text": "Tayyor darslarda tushuntir, mashq qildir, meni tekshir promptlari bor; qolgan bekatlarga ham qoʻshib boriladi."
       },
       {
         "title": "Bepul",

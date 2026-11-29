@@ -7,7 +7,7 @@ export const contentType = "image/png";
 
 // Light-theme line colours (globals.css --l0…--l4); this image is rendered once, outside any theme.
 const LINES = ["#d52b1e", "#c77700", "#0b7a3a", "#1565c0", "#7b3fa0"];
-const CODES = ["A1", "A2", "B1", "B2", "C1"];
+const CODES = ["A1", "A2", "B1"];
 // The route's corners, as on the home page diagram (octilinear), scaled into the right half.
 const PTS: [number, number][] = [
   [650, 470],
@@ -56,7 +56,7 @@ export default function OpengraphImage() {
             <span>Ingliz tili —</span>
             <span>bitta aniq marshrut</span>
           </div>
-          <div style={{ display: "flex", marginTop: 26, fontSize: 28, color: "#464b55" }}>A1 dan C1 gacha · har bekatda AI · bepul</div>
+          <div style={{ display: "flex", marginTop: 26, fontSize: 28, color: "#464b55" }}>A1 dan B1 gacha · shartlari bilan chizilgan xarita · bepul</div>
           <div style={{ display: "flex", gap: 12, marginTop: 44 }}>
             {CODES.map((c, i) => (
               <div

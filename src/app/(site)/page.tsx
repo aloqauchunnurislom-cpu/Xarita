@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getSubject, routeLevels, routeTopics, subjectStats, type SubjectStats } from "@/content";
+import { getSubject, routeLevels, routeTopics } from "@/content";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
 import { AiCards } from "@/components/home/AiCards";
@@ -12,8 +12,8 @@ import { RouteDiagram } from "@/components/home/RouteDiagram";
 import { Tangle } from "@/components/home/Tangle";
 import { Ticker } from "@/components/home/Ticker";
 import { mainMapHref } from "@/map/links";
+import { getMap } from "@/map/load";
 
-const STAT_KEYS: (keyof SubjectStats)[] = ["levels", "topics", "prompts", "checkpoints"];
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 const h2 = "mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl";
 const lead = "mt-3 max-w-2xl text-lg leading-relaxed text-ink-2";
@@ -37,8 +37,17 @@ function excerpt(text: string, max = 150) {
 export default function HomePage() {
   const english = getSubject("english");
   if (!english) return null;
-  const stats = subjectStats(english);
-  const cps = new Set(english.checkpoints.map((cp) => cp.afterLevelId));
+  // the hero tells the truth about the MAIN map (data/xarita_topics.json), not the earlier sample content
+  const graph = getMap("english");
+  if (!graph) return null;
+  const nodes = [...graph.nodes.values()];
+  const reviews = nodes.filter((n) => n.type === "review").length;
+  const heroStats: [number, string][] = [
+    [graph.levels.length, t.stats.lines],
+    [nodes.length - reviews, t.stats.modules],
+    [reviews, t.stats.reviews],
+    [graph.topics.size, t.stats.topics],
+  ];
   const route = routeTopics(english);
   const first = route[0]?.topic;
   const words = t.home.title.split(" ");
@@ -81,10 +90,10 @@ export default function HomePage() {
               </Link>
             </div>
             <dl className="rise mt-10 grid max-w-md grid-cols-4 gap-4" style={delay(650)}>
-              {STAT_KEYS.map((key) => (
-                <div key={key} className="flex flex-col-reverse border-l-[3px] border-ink pl-3">
-                  <dt className="text-xs leading-tight text-ink-3 sm:text-sm">{t.stats[key]}</dt>
-                  <dd className="tabular text-2xl font-extrabold text-ink sm:text-3xl">{stats[key]}</dd>
+              {heroStats.map(([value, label]) => (
+                <div key={label} className="flex flex-col-reverse border-l-[3px] border-ink pl-3">
+                  <dt className="text-xs leading-tight text-ink-3 sm:text-sm">{label}</dt>
+                  <dd className="tabular text-2xl font-extrabold text-ink sm:text-3xl">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -92,7 +101,13 @@ export default function HomePage() {
 
           <div className="-mx-2 sm:mx-0">
             <RouteDiagram
-              levels={english.levels.map((l) => ({ id: l.id, code: l.code, title: l.title, topics: l.topics.length, checkpoint: cps.has(l.id) }))}
+              levels={graph.levels.map((l, i) => ({
+                id: l.id,
+                code: String(i + 1),
+                title: l.title,
+                topics: l.nodeIds.filter((id) => graph.nodes.get(id)!.type === "module").length,
+                checkpoint: i < graph.levels.length - 1,
+              }))}
             />
           </div>
         </div>

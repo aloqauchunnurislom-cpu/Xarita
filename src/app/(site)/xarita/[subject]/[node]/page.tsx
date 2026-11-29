@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonSlot } from "@/components/graph/LessonSlot";
+import { getSubject } from "@/content";
+import { topicHref } from "@/content/links";
+import { lessonsOf } from "@/map/lessons";
 import { Neighbourhood, type Neighbour } from "@/components/graph/Neighbourhood";
 import { StrandMark } from "@/components/graph/StrandMark";
 import { TopicRow } from "@/components/graph/TopicRow";
@@ -62,6 +65,11 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
   const implied = impliedPrerequisites(graph.nodes, node.id);
   const next = nextNodes(graph, node.id);
   const strands = strandsOf(graph, node.id);
+  const content = getSubject(subjectId);
+  const lessons = lessonsOf(subjectId, node.id).flatMap((topicId) => {
+    const topic = content?.levels.flatMap((l) => l.topics).find((tp) => tp.id === topicId);
+    return topic ? [{ title: topic.title, href: topicHref(subjectId, topicId) }] : [];
+  });
 
   const topicRows = (ids: number[], withHome = false) => (
     <ul className="mt-2 divide-y divide-rule">
@@ -142,7 +150,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
           />
         </div>
 
-        <LessonSlot />
+        <LessonSlot levelIndex={node.levelIndex} lessons={lessons} />
       </div>
     </article>
   );
