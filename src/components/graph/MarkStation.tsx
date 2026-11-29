@@ -31,10 +31,11 @@ export function MarkStation({ subjectId, nodeId, levelIndex, href }: { subjectId
       type="button"
       aria-pressed={done}
       onClick={() => userActions.setTopicDone(key, stationKey(nodeId), !done)}
-      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${done ? "border-2" : "border border-rule-2 bg-card text-ink hover:border-ink"}`}
-      style={done ? { borderColor: c.base, background: c.base, color: c.fg } : undefined}
+      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${done ? "border-2 border-ink bg-card text-ink" : "border border-rule-2 bg-card text-ink hover:border-ink"}`}
     >
-      <span aria-hidden="true">{done ? "✓" : "○"}</span>
+      <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full text-xs" style={{ background: done ? c.base : "transparent", color: c.fg, border: done ? "none" : `2px solid ${c.base}` }}>
+        {done ? "✓" : ""}
+      </span>
       {done ? t.graph.marked : t.graph.mark}
     </button>
   );

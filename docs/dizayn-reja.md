@@ -78,7 +78,7 @@ ekran enini toʻldirgan **zonalar** (Londondagi tarif zonalari kabi, fon navbat 
 - [ ] "Implied" qirralar — juda yengil punktir, hover’da aniq
 
 ### D4 — Bekat sahifasi: "stansiya lavhasi"
-- [ ] Tepada liniya rangidagi toʻliq enli lavha (fon `var(--lN)`, yozuv `--lN-fg`): yoʻl, raqam, katta nom
+- [x] Tepada liniya rangidagi toʻliq enli lavha (fon `var(--lN)`, yozuv `--lN-fg`): yoʻl, raqam, katta nom (2026-11-29)
 - [ ] Lavha ichida chizma: chapda avval keraklilar (shoxlar birlashadi) → halqa → oʻngda keyingilar (shoxlar ajraladi);
       "yana kerak" — punktir + raqamli havolalar. Telefonda vertikal. `Neighbourhood` kartasi oʻrnini oladi
 - [x] Mavzular — haqiqiy `<table>`: Mavzu | CEFR (xaritada boshqa boʻlsa "A1, xaritada A2") | holat; "pill"lar yoʻq (2026-11-29)

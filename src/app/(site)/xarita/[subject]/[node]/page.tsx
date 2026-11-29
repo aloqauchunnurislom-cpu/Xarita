@@ -9,7 +9,7 @@ import { lessonsOf } from "@/map/lessons";
 import { Neighbourhood, type Neighbour } from "@/components/graph/Neighbourhood";
 import { StrandMark } from "@/components/graph/StrandMark";
 import { TopicTable } from "@/components/graph/TopicTable";
-import { LineBullet } from "@/components/ui/LineBullet";
+import { lineColor } from "@/lib/lines";
 import { t } from "@/i18n";
 import { impliedPrerequisites, nextNodes, strandsOf } from "@/map/graph";
 import { mapHref, nodeHref } from "@/map/links";
@@ -55,6 +55,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
   const { graph, node } = found;
   const { subjectId } = graph;
   const level = graph.levels[node.levelIndex];
+  const line = lineColor(node.levelIndex);
 
   const neighbour = (n: GraphNode): Neighbour => ({
     id: n.id,
@@ -95,14 +96,27 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
         </Link>
       </nav>
 
-      <header className="rise mt-6 flex gap-4" style={{ "--d": "40ms" } as React.CSSProperties}>
-        <LineBullet index={node.levelIndex} code={String(node.levelIndex + 1)} size="lg" />
+      {/* the station sign: a full-width band in the line's colour (design plan D4) */}
+      <header
+        className="rise mt-6 flex gap-4 rounded-2xl px-5 py-6 sm:gap-5 sm:px-8 sm:py-8"
+        style={{ "--d": "40ms", background: line.base, color: line.fg } as React.CSSProperties}
+      >
+        <span
+          aria-hidden="true"
+          className="tabular flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4 text-base font-extrabold sm:h-14 sm:w-14"
+          style={{ borderColor: line.fg, background: line.base, color: line.fg }}
+        >
+          {node.levelIndex + 1}
+        </span>
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-3">
-            {node.type === "review" ? t.graph.review : t.graph.module} · <span className="tabular">{stationNumber(graph, node.id)}</span>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] opacity-85">
+            {t.graph.lineLabel(node.levelIndex + 1)} · {node.type === "review" ? t.graph.review : t.graph.module} ·{" "}
+            <span className="tabular">{stationNumber(graph, node.id)}</span>
           </p>
-          <h1 lang={node.type === "module" ? graph.contentLang : undefined} className="mt-1 text-balance text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">{node.title}</h1>
-          <div className="mt-4">
+          <h1 lang={node.type === "module" ? graph.contentLang : undefined} className="mt-1 text-balance text-2xl font-extrabold tracking-tight sm:text-4xl">
+            {node.title}
+          </h1>
+          <div className="mt-5">
             <MarkStation subjectId={subjectId} nodeId={node.id} levelIndex={node.levelIndex} href={nodeHref(subjectId, node.id)} />
           </div>
         </div>

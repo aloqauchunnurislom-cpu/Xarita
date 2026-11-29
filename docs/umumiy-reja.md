@@ -88,3 +88,11 @@
   boshlanish liniyasi); profil formasidagi daraja tanlovi eski darajalar (a1…) boʻlib qoldi.
 - **2026-11-29** — D3: hover/fokusda bekatgacha butun yoʻl (barcha ajdodlar) + keyingi bekatlar yoritiladi.
 - **2026-11-29** — D4: bekat sahifasida mavzular haqiqiy jadval (Mavzu · CEFR · Holati), `TopicRow` oʻrniga `TopicTable`.
+- **2026-11-29** — D4: bekat sahifasi tepasida liniya rangidagi "stansiya lavhasi" (liniya · modul · raqam, katta nom, "Oʻrgandim").
+
+## Qolgan ishlar (keyingi safar shu yerdan)
+- D2 — keng ekranda xaritaning yangi joylashuvi (`src/map/layout.ts`: darajalar chapdan oʻngga, "S" lenta, zonalar) — katta ish
+- D3 qoldiq: zonalar toʻliq enda, liniya 10px, nomlar 15px, "implied" qirralar yengilroq, "N ta bekatdan keyin" yozuvi
+- D4 qoldiq: lavha ichida chizma (oldingi → bekat → keyingi) `Neighbourhood` kartasi oʻrniga
+- D5 — 360…1920px’da nomlar toʻqnashuvi, klaviatura, JS’siz, kontrast qayta oʻlchash
+- Profil formasidagi daraja tanlovi (a1…c1) asosiy xarita liniyalariga oʻtkazilmagan
