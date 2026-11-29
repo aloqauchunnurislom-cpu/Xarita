@@ -119,14 +119,14 @@ function authed<T>(path: string, init: RequestInit = {}): Promise<T> {
 
 /** The panel's own sign-in (server cookie; see src/middleware.ts). */
 export const adminGate = {
-  async signIn(login: string, password: string): Promise<"ok" | "wrong" | "error"> {
+  async signIn(login: string, password: string): Promise<"ok" | "wrong" | "blocked" | "error"> {
     try {
       const res = await fetch("/api/admin-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ login, password }),
       });
-      return res.ok ? "ok" : res.status === 401 ? "wrong" : "error";
+      return res.ok ? "ok" : res.status === 401 ? "wrong" : res.status === 429 ? "blocked" : "error";
     } catch {
       return "error";
     }

@@ -57,5 +57,40 @@ qatʼiy sxema, hash’langan kodlar, tasdiqlash tugmalari va infratuzilma talabl
 
 ## 6. Keyin qilinadiganlar
 - [ ] Bot serveri yozilganda §9 roʻyxatini band-band tekshirish (yoki menga topshiring)
-- [ ] Next 16 ga oʻtish (PostCSS zaifliklari) — alohida ish
-- [ ] Deploy’dan oldin production build’da CSP va sarlavhalarni tekshirish; `NEXT_PUBLIC_SITE_URL` — https
+- [x] PostCSS zaifliklari — `overrides` bilan yopildi (2026-11-29), Next 16 shart emas
+- [x] Production’da CSP va sarlavhalar tekshirildi (2026-11-29, jonli sayt)
+
+## 7. Ikkinchi tekshiruv (2026-11-29) — Vercel + Supabase + admin qulfi
+
+**Jonli sayt (xarita-two.vercel.app)**
+- Sarlavhalar: CSP (`connect-src` = self + Supabase), HSTS 2 yil, `X-Frame-Options: DENY`, `nosniff`, COOP/CORP,
+  `Referrer-Policy`, `Permissions-Policy` — hammasi bor. `x-powered-by` yoʻq.
+- Admin qulfi (`src/middleware.ts`): `/admin`, `/ADMIN`, `/%61dmin`, `/admin%2Fusers`, `?_rsc=1`, `RSC: 1`, `../`,
+  `x-middleware-subrequest` (CVE-2025-29927) — hammasi login’ga yoʻnaltiriladi yoki 401. Soxta cookie → 401.
+  Boshqa saytdan yoki Origin’siz login → 403. Lokal fayl API (`/api/admin/*`) production’da yopiq.
+- Supabase: ochiq kalit bilan jadvalni oʻqish va `admin_*` funksiyalari → `permission denied` (jonli bazada sinaldi);
+  sinov yozuvi yozildi va oʻchirildi.
+- Repo tarixida kalit, parol, token yoʻq; `.env*` git’da yoʻq (faqat `.env.example`). `npm audit`: 0.
+- Kodda `dangerouslySetInnerHTML` faqat doimiy mavzu skripti; `target="_blank"` hammasi `rel="noopener noreferrer"`.
+
+**Topildi va tuzatildi**
+1. Admin parolini taxmin qilish cheksiz edi (faqat 1–1.5 s kechikish, parallel soʻrovlar bilan chetlab oʻtiladi) →
+   `admin_login_attempt`: har urinish parol tekshirilishidan OLDIN atomar sanaladi — 10 / IP va 50 / jami har 15 daqiqada,
+   keyin 429. Sinov: 12 ta parallel urinishdan aniq 10 tasi oʻtdi. Baza ishlamasa login yopiladi (503); funksiya hali
+   yaratilmagan boʻlsa (404) faqat kechikish qoladi.
+2. Soxta profillar bilan statistikani toʻldirish mumkin edi → `sync_learner`: bitta IP’dan soatiga 20 ta yangi profil va
+   300 ta yangilash. IP bazada saqlanmaydi — faqat SHA-256 (`client_ip_hash`, sayt serverida esa tuzli hash).
+
+**Qolgan tavsiyalar (foydalanuvchi)**
+- `ADMIN_PASSWORD` — kamida 16 belgili tasodifiy parol (ism + raqamlar emas); boshqa joyda ishlatilmagan.
+- Supabase → Authentication → Sign In / Providers: **Allow new users to sign up — oʻchirish** (sayt Supabase Auth’dan
+  foydalanmaydi; yoqiq qolsa begonalar akkaunt ochib, loyiha nomidan email yuborishi mumkin).
+- Vercel, GitHub, Supabase — uchalasida 2FA; GitHub repo’ni Private qilish (`manba/`, ushbu hujjat).
+- Yangi `schema.sql` ni Supabase SQL Editor’da qayta ishga tushirish (xavfsiz, takroriy ishga tushirishga moslangan).
+
+**Cheklovlar**
+- CSP’da `'unsafe-inline'` skriptlar (Next statik sahifalari) — oʻzgarmadi.
+- Mehmon/aʼzo farqi (xarita nomlari, bekat sahifalari) — UX, kirish nazorati emas.
+- Admin sessiyasi holatsiz (HMAC cookie, 12 soat): "Chiqish" cookie’ni oʻchiradi, lekin oʻgʻirlangan cookie muddati
+  tugaguncha ishlaydi; parolni almashtirish hamma sessiyalarni bekor qiladi.
+

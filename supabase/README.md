@@ -27,6 +27,10 @@ boʻlmasa panel ochiq (faqat shu kompyuterdan kiriladi). Parolni almashtirsangiz
    → **Deployments → ⋯ → Redeploy**. Lokal sinov uchun xuddi shu qatorlarni `.env.local` ga yozing (git'ga tushmaydi).
 5. Saytda profil yarating → `/admin` → login va parol → **Foydalanuvchilar**.
 
+## Yangilash
+`schema.sql` oʻzgarganda uni SQL Editor’da **yana bir marta toʻliq** ishga tushiring — fayl takroriy ishga tushirishga
+moslangan (`if not exists`, `create or replace`), maʼlumotlar oʻchmaydi. 2026-11-29: urinishlar cheklovi qoʻshildi.
+
 ## Xavfsizlik
 - Brauzerdagi kalit ochiq (shunday moʻljallangan). Jadvallar yopiq: RLS yoqilgan, siyosat yoʻq, anon/authenticated huquqi olingan.
 - Brauzer faqat `sync_learner` / `forget_learner` ni chaqira oladi — maʼlumot qatʼiy tekshiriladi, notanish maydonlar tashlanadi.
@@ -34,5 +38,6 @@ boʻlmasa panel ochiq (faqat shu kompyuterdan kiriladi). Parolni almashtirsangiz
   uni `/api/admin-data` ishlatadi, u ham admin login cookie'sini tekshiradi.
 - Har bir brauzerning id'si (32 belgi) maxfiy kalit vazifasini bajaradi; panelda faqat birinchi 8 belgisi koʻrinadi.
 - Admin login: notoʻgʻri parolga ~1–1.5 s kechikish, faqat shu saytdan yuborilgan soʻrov; cookie HttpOnly, Secure, SameSite=Strict, 12 soat.
-- Cheklov: Supabase bepul tarifida IP boʻyicha limit yoʻq — kimdir koʻp soxta profil yuborishi mumkin (faqat statistikani buzadi,
-  boshqa maʼlumotni oʻqiy olmaydi). Kerak boʻlsa: Supabase → *Edge Functions* yoki Vercel orqali limit qoʻshiladi.
+- IP boʻyicha cheklov (bazada, IP faqat hash koʻrinishida): bitta IP’dan soatiga 20 ta yangi profil va 300 ta yangilash;
+  admin login — 10 urinish / IP va 50 / jami har 15 daqiqada.
+- Authentication → *Allow new users to sign up* ni oʻchiring: sayt Supabase Auth’dan foydalanmaydi.

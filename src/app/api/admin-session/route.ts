@@ -1,4 +1,5 @@
 import { ADMIN_COOKIE, SESSION_SECONDS, checkCredentials, cookieOptions, gateMode, newSessionToken } from "@/lib/server/admin-gate";
+import { ServiceError, ipHash, serviceConfigured, serviceRpc } from "@/lib/server/supabase-admin";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +34,19 @@ export async function POST(req: Request) {
   }
   const login = typeof body.login === "string" ? body.login.slice(0, 200) : "";
   const password = typeof body.password === "string" ? body.password.slice(0, 500) : "";
+
+  // Guessing limit (Supabase, schema.sql): every attempt is counted BEFORE the password is checked — 10 per IP and
+  // 50 overall per 15 minutes. Serverless instances share nothing, so the count lives in the database.
+  if (serviceConfigured()) {
+    try {
+      const allowed = await serviceRpc<boolean>("admin_login_attempt", { p_ip_hash: await ipHash(req) });
+      if (allowed !== true) return json(429, { error: "too-many" }, { headers: { "Retry-After": "900" } });
+    } catch (e) {
+      // 404 = schema.sql not re-run yet (no limit function): sign-in still works, only the delay protects.
+      // Anything else (database down): fail closed rather than allow unlimited guessing.
+      if (!(e instanceof ServiceError && e.status === 404)) return json(503, { error: "limit-unavailable" });
+    }
+  }
   if (!(await checkCredentials(login, password))) {
     await pause(1000 + Math.random() * 500); // slows down guessing
     return json(401, { error: "wrong" });

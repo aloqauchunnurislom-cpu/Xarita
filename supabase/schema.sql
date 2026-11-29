@@ -27,6 +27,58 @@ create table if not exists public.learners (
 alter table public.learners enable row level security;
 revoke all on table public.learners from anon, authenticated;
 
+-- ---------------------------------------------------------------- rate limits (2026-11-29 security review)
+-- Counters per key and fixed time window. Keys carry a SHA-256 of the client IP, never the IP itself.
+
+create table if not exists public.rate_limits (
+  key          text not null,
+  window_start timestamptz not null,
+  hits         integer not null default 0,
+  primary key (key, window_start)
+);
+alter table public.rate_limits enable row level security;
+revoke all on table public.rate_limits from anon, authenticated;
+
+-- Counts one hit; true while the window holds at most p_max hits. Old windows are cleaned up on the way.
+create or replace function public.hit_limit(p_key text, p_window interval, p_max integer) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare
+  v_start timestamptz := date_bin(p_window, now(), timestamptz '2000-01-01');
+  v_hits  integer;
+begin
+  insert into public.rate_limits as r (key, window_start, hits) values (p_key, v_start, 1)
+  on conflict (key, window_start) do update set hits = r.hits + 1
+  returning hits into v_hits;
+  delete from public.rate_limits where window_start < now() - interval '1 day';
+  return v_hits <= p_max;
+end $$;
+
+-- Hits so far in the current window, without counting a new one.
+create or replace function public.limit_hits(p_key text, p_window interval) returns integer
+language sql stable security definer set search_path = public as $$
+  select coalesce((select hits from public.rate_limits
+                    where key = p_key and window_start = date_bin(p_window, now(), timestamptz '2000-01-01')), 0);
+$$;
+
+-- SHA-256 of the caller's IP as PostgREST sees it (first X-Forwarded-For entry).
+create or replace function public.client_ip_hash() returns text
+language sql stable security definer set search_path = public as $$
+  select encode(sha256(convert_to(coalesce(nullif(btrim(split_part(
+    coalesce(current_setting('request.headers', true), '{}')::json->>'x-forwarded-for', ',', 1)), ''), 'unknown'), 'UTF8')), 'hex');
+$$;
+
+-- Admin sign-in guard, called by the site's server (service key) with a hash of the visitor's IP BEFORE the password is
+-- checked: every attempt counts (atomically, so parallel requests can't slip through). At most 10 attempts per IP and
+-- 50 overall per 15 minutes; true = this attempt may go ahead.
+create or replace function public.admin_login_attempt(p_ip_hash text) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare
+  v_ip  boolean := public.hit_limit('login:' || p_ip_hash, interval '15 minutes', 10);
+  v_all boolean := public.hit_limit('login:all', interval '15 minutes', 50);
+begin
+  return v_ip and v_all;
+end $$;
+
 -- ---------------------------------------------------------------- writes (browsers)
 
 create or replace function public.sync_learner(p jsonb) returns void
@@ -79,6 +131,15 @@ begin
            'id', e->>'id', 'learned', (e->>'learned')::int, 'total', (e->>'total')::int,
            'next', e->'next', 'nextLevel', e->'nextLevel')), '[]'::jsonb)
     into v_clean from jsonb_array_elements(v_subjects) e;
+
+  -- per IP: at most 20 new learners an hour and 300 updates an hour (a script can't flood the statistics)
+  if not exists (select 1 from public.learners where id = v_id)
+     and not public.hit_limit('new:' || public.client_ip_hash(), interval '1 hour', 20) then
+    raise exception 'too many new learners' using errcode = '54000';
+  end if;
+  if not public.hit_limit('sync:' || public.client_ip_hash(), interval '1 hour', 300) then
+    raise exception 'too many updates' using errcode = '54000';
+  end if;
 
   insert into public.learners as l
     (id, name, avatar, level_id, survey, survey_at, subjects, streak, last_learned_at, profile_created_at)
@@ -163,12 +224,20 @@ revoke execute on function public.sync_learner(jsonb)               from public,
 revoke execute on function public.forget_learner(text)              from public, anon, authenticated;
 revoke execute on function public.admin_stats()                     from public, anon, authenticated;
 revoke execute on function public.admin_learners(integer, integer)  from public, anon, authenticated;
+revoke execute on function public.hit_limit(text, interval, integer) from public, anon, authenticated;
+revoke execute on function public.limit_hits(text, interval)        from public, anon, authenticated;
+revoke execute on function public.client_ip_hash()                  from public, anon, authenticated;
+revoke execute on function public.admin_login_attempt(text)         from public, anon, authenticated;
 
 grant execute on function public.sync_learner(jsonb)                to anon, authenticated;
 grant execute on function public.forget_learner(text)               to anon, authenticated;
 grant execute on function public.admin_stats()                      to service_role;
 grant execute on function public.admin_learners(integer, integer)   to service_role;
+grant execute on function public.admin_login_attempt(text)          to service_role;
 
 -- Removed in the 2026-11-29 revision (admin sign-in moved to the site): drop them if an older version ran.
 drop function if exists public.is_admin();
 drop table if exists public.admins;
+-- first draft of the login limit (check, then count) — replaced by admin_login_attempt
+drop function if exists public.admin_login_blocked(text);
+drop function if exists public.admin_login_failed(text);

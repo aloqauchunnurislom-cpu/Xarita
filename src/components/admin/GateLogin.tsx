@@ -29,7 +29,7 @@ export function GateLogin() {
     }
     setBusy(false);
     setPassword("");
-    setError(r === "wrong" ? t.admin.loginWrong : t.admin.loginError);
+    setError(r === "wrong" ? t.admin.loginWrong : r === "blocked" ? t.admin.loginBlocked : t.admin.loginError);
   }
 
   return (

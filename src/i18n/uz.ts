@@ -457,6 +457,7 @@ export const uz = {
     loginSubmit: "Kirish",
     loginBusy: "Tekshirilmoqda…",
     loginWrong: "Login yoki parol notoʻgʻri.",
+    loginBlocked: "Juda koʻp notoʻgʻri urinish. 15 daqiqadan keyin qayta urinib koʻring.",
     loginError: "Server bilan bogʻlanib boʻlmadi. Keyinroq urinib koʻring.",
     noRemote: "Maʼlumotlar bazasi hali ulanmagan (Vercel: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY). Foydalanuvchilar va soʻrovnoma boʻlimi shundan keyin ishlaydi.",
     noRemoteDoc: "Qoʻllanma: supabase/README.md",

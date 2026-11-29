@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { ADMIN_COOKIE, adminAllowed } from "@/lib/server/admin-gate";
+import { ServiceError, serviceConfigured, serviceRpc } from "@/lib/server/supabase-admin";
 
 export const dynamic = "force-dynamic";
 
@@ -17,23 +18,12 @@ export async function GET(req: Request, { params }: { params: Promise<{ kind: st
   const { kind } = await params;
   const fn = FNS[kind as keyof typeof FNS];
   if (!fn) return json(404, { error: "not-found" });
-
-  const base = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").trim().replace(/\/+$/, "");
-  const key = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim();
-  if (!/^https?:\/\//.test(base) || !key) return json(503, { error: "not-configured" });
+  if (!serviceConfigured()) return json(503, { error: "not-configured" });
 
   const offset = Math.max(0, Math.min(1_000_000, Number(new URL(req.url).searchParams.get("offset")) || 0));
   try {
-    const res = await fetch(`${base}/rest/v1/rpc/${fn}`, {
-      method: "POST",
-      cache: "no-store",
-      signal: AbortSignal.timeout(10000),
-      headers: { apikey: key, "Content-Type": "application/json", ...(key.startsWith("eyJ") ? { Authorization: `Bearer ${key}` } : {}) },
-      body: JSON.stringify(fn === "admin_learners" ? { p_offset: offset, p_limit: 50 } : {}),
-    });
-    if (!res.ok) return json(502, { error: "database", status: res.status });
-    return json(200, await res.json());
-  } catch {
-    return json(502, { error: "database" });
+    return json(200, await serviceRpc(fn, fn === "admin_learners" ? { p_offset: offset, p_limit: 50 } : {}));
+  } catch (e) {
+    return json(502, { error: "database", status: e instanceof ServiceError ? e.status : 0 });
   }
 }
