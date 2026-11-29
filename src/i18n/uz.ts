@@ -299,7 +299,7 @@ export const uz = {
     ],
     alreadyTitle: (name: string) => `${name}, siz allaqachon kirgansiz`,
     goToProfile: "Kabinetga oʻtish",
-    freeNote: "Xaritadan foydalanish uchun profil shart emas — u hammaga toʻliq ochiq.",
+    freeNote: "Xarita sxemasini profilsiz ham koʻrasiz; bekat nomlari, darslar va natijalar — bepul profil bilan.",
   },
 
   profile: {
