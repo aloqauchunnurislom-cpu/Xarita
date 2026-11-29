@@ -8,7 +8,7 @@ import { topicHref } from "@/content/links";
 import { lessonsOf } from "@/map/lessons";
 import { Neighbourhood, type Neighbour } from "@/components/graph/Neighbourhood";
 import { StrandMark } from "@/components/graph/StrandMark";
-import { TopicRow } from "@/components/graph/TopicRow";
+import { TopicTable } from "@/components/graph/TopicTable";
 import { LineBullet } from "@/components/ui/LineBullet";
 import { t } from "@/i18n";
 import { impliedPrerequisites, nextNodes, strandsOf } from "@/map/graph";
@@ -72,16 +72,17 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
     return topic ? [{ title: topic.title, href: topicHref(subjectId, topicId) }] : [];
   });
 
-  const topicRows = (ids: number[], withHome = false) => (
-    <ul className="mt-2 divide-y divide-rule">
-      {ids.map((id) => {
+  const topicRows = (ids: number[], caption: string, withHome = false) => (
+    <TopicTable
+      lang={graph.contentLang}
+      caption={caption}
+      rows={ids.map((id) => {
         const home = withHome ? homeOf(graph, id) : undefined;
-        return (
-          <TopicRow key={id} lang={graph.contentLang} topic={graph.topics.get(id)!} home={home && { number: stationNumber(graph, home.id), title: home.title, href: nodeHref(subjectId, home.id) }} />
-        );
+        return { topic: graph.topics.get(id)!, home: home && { number: stationNumber(graph, home.id), title: home.title, href: nodeHref(subjectId, home.id) } };
       })}
-    </ul>
+    />
   );
+
   return (
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <nav aria-label={t.graph.breadcrumb} className="rise flex flex-wrap items-center gap-2 text-sm">
@@ -113,17 +114,17 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
             <>
               <section aria-labelledby="anchor-title">
                 <h2 id="anchor-title" className={h2}>{node.anchor.length > 1 ? t.graph.anchors : t.graph.anchor}</h2>
-                {topicRows(node.anchor)}
+                {topicRows(node.anchor, node.anchor.length > 1 ? t.graph.anchors : t.graph.anchor)}
               </section>
               <section aria-labelledby="satellites-title" className="mt-8">
                 <h2 id="satellites-title" className={h2}>{t.graph.satellites}</h2>
-                {node.satellites.length > 0 ? topicRows(node.satellites) : <p className="mt-2 text-sm text-ink-3">{t.graph.noSatellites}</p>}
+                {node.satellites.length > 0 ? topicRows(node.satellites, t.graph.satellites) : <p className="mt-2 text-sm text-ink-3">{t.graph.noSatellites}</p>}
               </section>
             </>
           ) : (
             <section aria-labelledby="covers-title">
               <h2 id="covers-title" className={h2}>{t.graph.covers}</h2>
-              {topicRows(node.covers, true)}
+              {topicRows(node.covers, t.graph.covers, true)}
             </section>
           )}
           <p className="mt-3 text-xs text-ink-3">{t.graph.statusNote}</p>

@@ -81,7 +81,7 @@ ekran enini toʻldirgan **zonalar** (Londondagi tarif zonalari kabi, fon navbat 
 - [ ] Tepada liniya rangidagi toʻliq enli lavha (fon `var(--lN)`, yozuv `--lN-fg`): yoʻl, raqam, katta nom
 - [ ] Lavha ichida chizma: chapda avval keraklilar (shoxlar birlashadi) → halqa → oʻngda keyingilar (shoxlar ajraladi);
       "yana kerak" — punktir + raqamli havolalar. Telefonda vertikal. `Neighbourhood` kartasi oʻrnini oladi
-- [ ] Mavzular — haqiqiy `<table>`: Mavzu | CEFR (xaritada boshqa boʻlsa "A1, xaritada A2") | holat; "pill"lar yoʻq
+- [x] Mavzular — haqiqiy `<table>`: Mavzu | CEFR (xaritada boshqa boʻlsa "A1, xaritada A2") | holat; "pill"lar yoʻq (2026-11-29)
 - [x] Dars joyi — qurilayotgan liniya (punktir, 3 ta kelajak bekat: Dars, Mashq va test, AI promptlar)
 
 ### D5 — Sifat

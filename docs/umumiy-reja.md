@@ -87,3 +87,4 @@
 - **2026-11-29** — Bosh sahifadagi chipta va kabinet asosiy xarita boʻyicha (`src/map/route.ts`: 31 bekat, profil darajasi →
   boshlanish liniyasi); profil formasidagi daraja tanlovi eski darajalar (a1…) boʻlib qoldi.
 - **2026-11-29** — D3: hover/fokusda bekatgacha butun yoʻl (barcha ajdodlar) + keyingi bekatlar yoritiladi.
+- **2026-11-29** — D4: bekat sahifasida mavzular haqiqiy jadval (Mavzu · CEFR · Holati), `TopicRow` oʻrniga `TopicTable`.

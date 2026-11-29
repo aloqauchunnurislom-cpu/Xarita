@@ -75,7 +75,7 @@ src/
     map/                    SubjectMap (RouteScheme overview + vertical lines with Station rows linking to topic
                             pages, checkpoints as interchanges, "Keyingi bekat"), CopyButton
     graph/                  the graph map: MapCanvas (client, React Flow, drawing only), Marker, MapLegend, StationList (no-JS
-                            fallback), Neighbourhood (before → here → next), TopicRow, LessonSlot (empty place for lessons)
+                            fallback), Neighbourhood (before → here → next), TopicTable, LessonSlot, MarkStation, MapProgress (empty place for lessons)
     topic/                  TopicPage (client): one topic on its own page — mark learned, what to know, subtopics
                             as a mini line, 3 prompts (copy / open in ChatGPT·Claude), resources, prev/next, ← → keys
     resources/              ResourceLibrary (client: kind filter), KindIcon
