@@ -16,17 +16,27 @@ function botOrigin(): string {
  * Content-Security-Policy. The site is static and uses no third-party scripts, styles, fonts or frames.
  * - scripts: only our own + the inline bootstrap Next.js and the theme script need ('unsafe-inline';
  *   nonces would force every page to be rendered per request). 'unsafe-eval' only in `next dev` (HMR).
- * - connect-src: our origin + the bot server. Even if some script were injected, it could not send
+ * - connect-src: our origin + the bot server + Supabase. Even if some script were injected, it could not send
  *   data (link code, admin token) anywhere else.
  * - frame-ancestors 'none': no clickjacking; object/base/form locked down.
  */
+/** Origin of the Supabase project (learner statistics, admin sign-in; lib/cloud.ts). */
+function supabaseOrigin(): string {
+  try {
+    const raw = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+    return raw ? new URL(raw).origin : "";
+  } catch {
+    return "";
+  }
+}
+
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  ["connect-src 'self'", botOrigin(), ...(dev ? ["ws:", "http://localhost:*", "http://127.0.0.1:*"] : [])].filter(Boolean).join(" "),
+  ["connect-src 'self'", botOrigin(), supabaseOrigin(), ...(dev ? ["ws:", "http://localhost:*", "http://127.0.0.1:*"] : [])].filter(Boolean).join(" "),
   "media-src 'self'",
   "object-src 'none'",
   "frame-src 'none'",

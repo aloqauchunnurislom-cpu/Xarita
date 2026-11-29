@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ThemeResources } from "@/components/themes/ThemeResources";
 import { t } from "@/i18n";
 import { lineColor, softLine } from "@/lib/lines";
 import { mapHref } from "@/map/links";
@@ -145,22 +146,7 @@ export default async function ThemesPage({ params }: { params: Promise<Params> }
                   </section>
                 </div>
 
-                <div className="mt-6 rounded-xl border border-dashed border-rule-2 px-4 py-3 text-sm">
-                  <h3 className={h3}>{t.themes.resources}</h3>
-                  {theme.resources.length > 0 ? (
-                    <ul className="mt-2 space-y-1">
-                      {theme.resources.map((r) => (
-                        <li key={r.url}>
-                          <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-2">
-                            {r.title}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="mt-1 text-ink-3">{t.themes.resourcesSoon}</p>
-                  )}
-                </div>
+                <ThemeResources id={theme.id} resources={theme.resources} planned={theme.planned} line={LINE} />
               </div>
             </li>
           ))}

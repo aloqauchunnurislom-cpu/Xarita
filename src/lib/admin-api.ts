@@ -3,7 +3,10 @@
 /**
  * Admin panel data sources.
  *
- * 1. Bot server admin API (statistics, users, survey, broadcast, log) — contract in docs/telegram-bot.md §8.
+ * 0. Supabase (statistics, learners, survey) — supabase/schema.sql, lib/cloud.ts. Sign-in with the e-mail and
+ *    password of a Supabase Auth user whose e-mail is in public.admins; the database checks it on every call.
+ *    Used when NEXT_PUBLIC_SUPABASE_* are set (then it is THE admin sign-in).
+ * 1. Bot server admin API (broadcast, log; statistics while there is no Supabase) — docs/telegram-bot.md §8.
  *    Sign-in through Telegram: the panel makes a one-time code, opens t.me/<bot>?start=admin_<code>;
  *    the bot approves it only for the Telegram IDs in its ADMIN_IDS and hands out a short-lived session
  *    token. All protection is on the bot server — this page is public code and holds no secret.
@@ -12,6 +15,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { botApiBase as API, botConfigured, botUsername } from "./bot-api";
+import { CloudError, cloudAuth, cloudConfigured, cloudRpc, type CloudTokens } from "./cloud";
 import { newLinkCode } from "./reminders";
 
 const KEY = "xarita:admin";
@@ -22,8 +26,11 @@ export const localEditing = process.env.NODE_ENV === "development";
 export interface AdminSession {
   token: string;
   name: string;
-  /** ISO time the bot server will stop accepting the token. */
+  /** ISO time the server will stop accepting the token. */
   expiresAt: string;
+  /** "cloud" = Supabase (token refreshed with `refresh`), "bot" = the Telegram bot server. */
+  source: "cloud" | "bot";
+  refresh?: string;
 }
 
 /* ---------------- session store ---------------- */
@@ -44,8 +51,9 @@ function readSession(): AdminSession | null {
     cache = null;
     try {
       const v = raw ? JSON.parse(raw) : null;
-      if (v && typeof v.token === "string" && typeof v.name === "string" && Date.parse(v.expiresAt) > Date.now()) {
-        cache = { token: v.token, name: v.name.slice(0, 64), expiresAt: v.expiresAt };
+      const cloud = v?.source === "cloud" && typeof v.refresh === "string";
+      if (v && typeof v.token === "string" && typeof v.name === "string" && (cloud || Date.parse(v.expiresAt) > Date.now())) {
+        cache = { token: v.token, name: v.name.slice(0, 64), expiresAt: v.expiresAt, source: cloud ? "cloud" : "bot", ...(cloud ? { refresh: v.refresh } : {}) };
       }
     } catch {
       cache = null;
@@ -114,7 +122,63 @@ function authed<T>(path: string, init: RequestInit = {}): Promise<T> {
   return request<T>(path, { ...init, token: s.token });
 }
 
+const fromTokens = (tk: CloudTokens): AdminSession => ({
+  token: tk.accessToken,
+  name: tk.email || "Admin",
+  expiresAt: new Date(tk.expiresAt).toISOString(),
+  source: "cloud",
+  refresh: tk.refreshToken,
+});
+
+/** A valid Supabase access token for the signed-in admin (refreshed a minute before it expires). */
+async function cloudToken(): Promise<string> {
+  const s = readSession();
+  if (!s || s.source !== "cloud" || !s.refresh) throw new AdminApiError(401);
+  if (Date.parse(s.expiresAt) - Date.now() > 60_000) return s.token;
+  try {
+    const next = fromTokens(await cloudAuth.refresh(s.refresh));
+    setSession(next);
+    return next.token;
+  } catch {
+    setSession(null);
+    throw new AdminApiError(401);
+  }
+}
+
+async function cloudCall<T>(fn: string, args: Record<string, unknown> = {}): Promise<T> {
+  try {
+    return await cloudRpc<T>(fn, args, await cloudToken());
+  } catch (e) {
+    const status = e instanceof CloudError ? e.status : e instanceof AdminApiError ? e.status : 0;
+    if (status === 401 || status === 403) setSession(null);
+    throw new AdminApiError(status);
+  }
+}
+
+/** Which sign-in the panel offers: Supabase when configured, else the Telegram bot, else none. */
+export const adminSignIn: "cloud" | "bot" | "none" = cloudConfigured ? "cloud" : botConfigured ? "bot" : "none";
+
 export const adminLogin = {
+  /** Supabase e-mail + password; "denied" = a real account that is not in public.admins. */
+  async password(email: string, password: string): Promise<"ok" | "wrong" | "denied" | "error"> {
+    let tk: CloudTokens;
+    try {
+      tk = await cloudAuth.signIn(email.trim().toLowerCase(), password);
+    } catch (e) {
+      return e instanceof CloudError && (e.status === 400 || e.status === 401) ? "wrong" : "error";
+    }
+    try {
+      const ok = await cloudRpc<boolean>("is_admin", {}, tk.accessToken);
+      if (ok !== true) {
+        await cloudAuth.signOut(tk.accessToken);
+        return "denied";
+      }
+    } catch {
+      return "error";
+    }
+    setSession(fromTokens(tk));
+    return "ok";
+  },
   /** A fresh one-time code and the Telegram link that sends it to the bot. */
   start() {
     const code = newLinkCode();
@@ -125,7 +189,7 @@ export const adminLogin = {
     try {
       const s = await request<AdminSession>("/v1/admin/session", { method: "POST", body: JSON.stringify({ code }) });
       if (!s || typeof s.token !== "string") return "pending";
-      setSession({ token: s.token, name: String(s.name ?? "Admin"), expiresAt: String(s.expiresAt) });
+      setSession({ token: s.token, name: String(s.name ?? "Admin"), expiresAt: String(s.expiresAt), source: "bot" });
       return "ok";
     } catch (e) {
       if (e instanceof AdminApiError && e.status === 403) return "denied";
@@ -133,8 +197,10 @@ export const adminLogin = {
     }
   },
   async logout() {
+    const s = readSession();
     try {
-      await authed("/v1/admin/logout", { method: "POST" });
+      if (s?.source === "cloud") await cloudAuth.signOut(s.token);
+      else await authed("/v1/admin/logout", { method: "POST" });
     } catch {
       // the token expires on its own anyway
     }
@@ -146,30 +212,28 @@ export const adminLogin = {
 
 export type Counts = Record<string, number>;
 
+/** admin_stats() in supabase/schema.sql */
 export interface AdminStats {
-  users: { linked: number; enabled: number; active7d: number; finished: number };
-  sent: { today: number; week: number; failedWeek: number };
+  learners: { total: number; new7d: number; active7d: number; learning7d: number };
   /** question id → answer id → count */
   survey: { total: number; answers: Record<string, Counts> };
-  /** subject id → level code of the next topic → learners ("done" = route finished) */
+  /** subject id → level id of the next topic ("done" finished, "none" not started) → learners */
   progress: Record<string, Counts>;
-  /** reminder hour "HH" → learners, to see when people study */
-  hours: Counts;
 }
 
-export interface AdminUser {
-  /** Short opaque id from the bot (not the chat id, not the link code). */
+/** One row of admin_learners() */
+export interface AdminLearner {
+  /** First 8 characters of the browser's id (the full id stays secret). */
   id: string;
-  chatName: string;
-  linkedAt: string;
-  enabled: boolean;
-  time: string;
-  days: number[];
-  tz: string;
-  subjects: { id: string; title: string; learned: number; total: number; next: { title: string; level: string } | null }[];
-  lastLearnedAt: string | null;
+  name: string;
+  avatar: number;
+  levelId: string | null;
+  survey: Record<string, string> | null;
+  subjects: { id: string; learned: number; total: number; next: string | null; nextLevel: string | null }[];
   streak: number;
-  lastSentDate: string | null;
+  lastLearnedAt: string | null;
+  firstSeen: string;
+  lastSeen: string;
 }
 
 export interface LogEntry {
@@ -183,9 +247,8 @@ export interface LogEntry {
 export type Audience = "all" | "enabled" | "inactive7d";
 
 export const adminApi = {
-  me: () => authed<{ name: string }>("/v1/admin/me"),
-  stats: () => authed<AdminStats>("/v1/admin/stats"),
-  users: (cursor?: string) => authed<{ users: AdminUser[]; next: string | null }>(`/v1/admin/users${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`),
+  stats: () => cloudCall<AdminStats>("admin_stats"),
+  learners: (offset = 0) => cloudCall<{ learners: AdminLearner[]; next: number | null; total: number }>("admin_learners", { p_offset: offset, p_limit: 50 }),
   log: () => authed<{ entries: LogEntry[] }>("/v1/admin/log?limit=50"),
   /** dryRun: only count the recipients. */
   broadcast: (text: string, audience: Audience, dryRun: boolean) =>

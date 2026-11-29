@@ -1,4 +1,15 @@
 import english from "../../data/xarita_themes.json" with { type: "json" };
+import type { ResourceKind } from "../content/types";
+
+const KINDS: ResourceKind[] = ["website", "dictionary", "video", "book", "exercise"];
+
+export interface ThemeResource {
+  title: string;
+  url: string;
+  kind: ResourceKind;
+  /** Uzbek: what to do with it. */
+  note?: string;
+}
 
 /**
  * Thematic topics of a subject (/xarita/<subject>/mavzular): everyday themes, one per week, each studied as
@@ -16,7 +27,9 @@ export interface Theme {
   speaking: string[];
   /** Questions to answer (content language). */
   questions: string[];
-  resources: { title: string; url: string }[];
+  resources: ThemeResource[];
+  /** Kinds of resources still to be added (shown as empty places); defaults to video, dictionary, website, exercise. */
+  planned?: ResourceKind[];
 }
 
 export interface ThemePlan {
@@ -46,8 +59,11 @@ function parse(raw: unknown, file: string): ThemePlan {
     if (typeof th.week !== "number" || typeof th.title !== "string" || typeof th.uz !== "string") fail(`${th.id}: week, title, uz`);
     for (const k of ["vocabulary", "speaking", "questions"]) if (!strings(th[k])) fail(`${th.id}: ${k} must be a list of strings`);
     if (!Array.isArray(th.resources)) fail(`${th.id}: resources must be a list`);
+    if (th.planned !== undefined && !(Array.isArray(th.planned) && th.planned.every((k) => KINDS.includes(k)))) fail(`${th.id}: planned must list resource kinds`);
     for (const res of th.resources as Record<string, unknown>[]) {
       if (typeof res.title !== "string" || typeof res.url !== "string" || !res.url.startsWith("https://")) fail(`${th.id}: resources need title + https url`);
+      if (!KINDS.includes(res.kind as ResourceKind)) fail(`${th.id}: resource kind must be one of ${KINDS.join(", ")}`);
+      if (res.note !== undefined && typeof res.note !== "string") fail(`${th.id}: resource note must be a string`);
     }
   }
   return raw as ThemePlan;

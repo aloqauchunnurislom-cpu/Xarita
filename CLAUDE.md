@@ -7,7 +7,11 @@ new subjects are added by adding data only.
 
 ## Stack
 - Next.js 15 (App Router) + TypeScript + Tailwind CSS v4 (`@theme` tokens in `src/app/globals.css`)
-- No backend, no database, no AI calls (yet). No real auth: the profile and progress live in the browser (`localStorage`). All pages are static.
+- No own backend, no AI calls (yet). No real auth: the profile and progress live in the browser (`localStorage`). All pages are static.
+  Supabase (user decision 2026-11-29, `supabase/schema.sql` + README): CloudSync sends each profile's name, level, survey
+  answers and progress COUNTS/IDS via `sync_learner`; signing out calls `forget_learner`; /admin/users reads `admin_*`
+  functions after an e-mail+password sign-in (Supabase Auth user listed in `public.admins`). Tables are closed (RLS, no
+  policies) — any new data path = a new validated security-definer function. Env: NEXT_PUBLIC_SUPABASE_URL / _ANON_KEY.
 - Visuals: CSS/SVG only, no animation/graphics libraries — one exception: React Flow (`@xyflow/react` 12) draws the graph
   map at /xarita/<subject> (user decision 2026-11-25). System font stack (no Google Fonts, works offline).
   Design: a transit / route map ("marshrut sxemasi") on light paper; dark follows the OS unless the learner picks a
@@ -108,6 +112,7 @@ src/
   lib/safe-path.ts          safeLocalPath(): the only way to turn a ?next= value into a same-site path
   lib/site-texts.ts         parseSiteTexts() for editable.json; lib/admin-api.ts — admin session + bot admin API + localApi
   lib/server/local-admin.ts guard + atomic JSON writes for /api/admin (dev only)
+  lib/cloud.ts              Supabase client (plain fetch): cloudRpc, learner id, cloudAuth; components/user/CloudSync
   lib/bot-api.ts            client for the SEPARATE bot server (docs/telegram-bot.md): status/sync/test/unlink;
                             env NEXT_PUBLIC_TELEGRAM_BOT + NEXT_PUBLIC_BOT_API_URL (unset → "coming soon" card)
   lib/ai-links.ts           AI assistants a prompt opens in (prefilled URL, no API call)
@@ -155,7 +160,8 @@ public/space/               photos of the former space design — no longer used
   bot origin — add any new host there). Redirect targets from the URL go through `safeLocalPath()` (lib/safe-path.ts),
   never string checks. The bot only receives IDS (BotSnapshot v2) — titles/links come from `/bot-catalog.json`.
   Linking flows show `confirmCode()` and the bot must ask for confirmation. Stored keys are slugs only.
-- Accounts: there is NO server. The "login" creates a profile stored in this browser only (`lib/user-store.ts`);
+- Accounts: there is NO server login. The "login" creates a profile stored in this browser (`lib/user-store.ts`; a summary goes
+  to Supabase for the author's statistics, see Stack);
   never add a password field or anything that looks like real authentication until a backend exists. Components
   must go through `useUserData()` / `userActions` so the storage can be swapped for a real backend later.
   Data is empty on the server and during hydration — use `useHydrated()` before showing "logged out" UI.

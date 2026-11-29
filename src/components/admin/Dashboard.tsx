@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { t } from "@/i18n";
 import { adminApi, localEditing, useAdminSession, type AdminStats } from "@/lib/admin-api";
 import { botConfigured, botUsername } from "@/lib/bot-api";
+import { cloudConfigured } from "@/lib/cloud";
 import { PageTitle, panel } from "./ui";
 
 export interface ContentSummary {
@@ -40,7 +41,7 @@ export function Dashboard({ content }: { content: ContentSummary[] }) {
   const [stats, setStats] = useState<AdminStats | null>(null);
 
   useEffect(() => {
-    if (!session) return;
+    if (session?.source !== "cloud") return;
     let live = true;
     adminApi.stats().then((s) => live && setStats(s), () => {});
     return () => {
@@ -81,19 +82,20 @@ export function Dashboard({ content }: { content: ContentSummary[] }) {
           </div>
           {stats ? (
             <div className="grid grid-cols-2 gap-4">
-              <Stat value={stats.users.linked} label={t.admin.botStats.linked} />
-              <Stat value={stats.users.enabled} label={t.admin.botStats.enabled} />
-              <Stat value={stats.users.active7d} label={t.admin.botStats.active7d} />
-              <Stat value={stats.sent.today} label={t.admin.botStats.today} />
+              <Stat value={stats.learners.total} label={t.admin.learnerStats.total} />
+              <Stat value={stats.learners.new7d} label={t.admin.learnerStats.new7d} />
+              <Stat value={stats.learners.active7d} label={t.admin.learnerStats.active7d} />
+              <Stat value={stats.survey.total} label={t.admin.learnerStats.survey} />
             </div>
           ) : (
-            <p className="text-sm text-ink-3">{botConfigured ? t.admin.remoteNeedsLogin : t.admin.noBot}</p>
+            <p className="text-sm text-ink-3">{cloudConfigured ? t.admin.remoteNeedsLogin : t.admin.noRemote}</p>
           )}
         </section>
 
         <section className={`${panel} p-5`}>
           <h2 className="mb-2 font-bold text-ink">{t.admin.dashSystem}</h2>
           <ul className="divide-y divide-rule">
+            <Check ok={cloudConfigured} label={t.admin.sys.cloud} />
             <Check ok={Boolean(botUsername)} label={t.admin.sys.botUser} />
             <Check ok={botConfigured} label={t.admin.sys.botApi} />
             <Check ok={Boolean(session)} label={t.admin.sys.session} />

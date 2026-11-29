@@ -1,6 +1,7 @@
 "use client";
 
 import { botConfigured, sendSurvey } from "@/lib/bot-api";
+import { cloudConfigured } from "@/lib/cloud";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -160,7 +161,7 @@ export function Onboarding() {
                     {step === 0 && (
                       <p className="mt-1 text-sm text-ink-2">
                         {t.survey.intro}
-                        {botConfigured && ` ${t.survey.anonNote}`}
+                        {cloudConfigured ? ` ${t.survey.cloudNote}` : botConfigured && ` ${t.survey.anonNote}`}
                       </p>
                     )}
                   </div>

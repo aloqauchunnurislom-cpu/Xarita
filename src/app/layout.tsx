@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
 import { Onboarding } from "@/components/user/Onboarding";
 import { BotSync } from "@/components/user/BotSync";
+import { CloudSync } from "@/components/user/CloudSync";
 import { routeLevels, subjects } from "@/content";
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export const viewport: Viewport = {
  *   (account) — the learner's own space (profile, login): a simple panel, no main menu.
  */
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const syncSubjects = subjects.map((s) => ({ id: s.id, title: s.title, levels: routeLevels(s) }));
   return (
     // suppressHydrationWarning: the inline script adds the `js` class and the saved theme before React hydrates.
     <html lang={htmlLang} data-scroll-behavior="smooth" suppressHydrationWarning>
@@ -49,7 +51,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* the welcome envelope, once a profile exists and the survey is unanswered */}
         <Onboarding />
         {/* sends reminder settings + a progress summary to the Telegram bot, once linked */}
-        <BotSync subjects={subjects.map((s) => ({ id: s.id, title: s.title, levels: routeLevels(s) }))} />
+        <BotSync subjects={syncSubjects} />
+        {/* sends profile, survey and progress summary to the author's statistics (Supabase), when configured */}
+        <CloudSync subjects={syncSubjects} />
       </body>
     </html>
   );
