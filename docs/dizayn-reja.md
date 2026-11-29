@@ -53,9 +53,9 @@ ekran enini toʻldirgan **zonalar** (Londondagi tarif zonalari kabi, fon navbat 
 ## 4. Bosqichlar
 
 ### D1 — Shrift
-- [ ] `next/font/local` (root layout): Sofia Sans → `--font-sans`; Semi Condensed → `--font-station`; kursiv alohida, `preload: false`
-- [ ] Barcha sahifalarni koʻrib chiqish (bosh, kirish, kabinet, resurslar, admin, mavzu): toshish, kesilish yoʻq; `oʻ gʻ ʼ` toʻgʻri
-- [ ] `CLAUDE.md` dagi "System font stack" qatorini yangilash
+- [x] `next/font/local` (root layout): Sofia Sans → `--font-sans`; Semi Condensed → `--font-station`; kursiv alohida, `preload: false`
+- [x] Barcha sahifalarni koʻrib chiqish (bosh, kirish, kabinet, resurslar, admin, mavzu): toshish, kesilish yoʻq; `oʻ gʻ ʼ` toʻgʻri
+- [x] `CLAUDE.md` dagi "System font stack" qatorini yangilash
 
 ### D2 — Keng joylashuv (`src/map/layout.ts`, `wide`)
 - [ ] Oʻqlarni almashtirish: qadam → x ustun, yoʻlak (lane) → y; magistral oʻrtada, qisqa shoxlar yaqin (hozirgi algoritm)
@@ -73,7 +73,7 @@ ekran enini toʻldirgan **zonalar** (Londondagi tarif zonalari kabi, fon navbat 
 - [ ] Zonalar toʻliq enda; React Flow konteyneri toʻliq en, ichki chekka `m = max(24, (en − 1440) / 2)`
 - [ ] Liniya 10px; modul — oq doira + liniya rangi; takrorlash — kattaroq qora halqa; oxirgi bekat — terminal tayoqcha
 - [ ] Nomlar 15px Semi Condensed, fon `var(--zone)`; tepadagi yozuvlar bosh harflarsiz (kichik "eyebrow"lar yoʻq)
-- [ ] Sarlavha qisqa: nom + bitta gap; xarita birinchi ekrandan boshlanadi. "Belgilar" — xaritadan keyin (bosma xarita kabi)
+- [~] Sarlavha qisqa: nom + bitta gap; xarita birinchi ekrandan boshlanadi. "Belgilar" — xaritadan keyin (bosma xarita kabi) — "Belgilar" koʻchirildi (2026-11-29)
 - [ ] Hover / fokus: **bekatgacha boʻlgan butun yoʻl** (hamma ajdodlar) rangda, qolgani xira; bekat ustida "N ta bekatdan keyin"
 - [ ] "Implied" qirralar — juda yengil punktir, hover’da aniq
 
@@ -82,7 +82,7 @@ ekran enini toʻldirgan **zonalar** (Londondagi tarif zonalari kabi, fon navbat 
 - [ ] Lavha ichida chizma: chapda avval keraklilar (shoxlar birlashadi) → halqa → oʻngda keyingilar (shoxlar ajraladi);
       "yana kerak" — punktir + raqamli havolalar. Telefonda vertikal. `Neighbourhood` kartasi oʻrnini oladi
 - [ ] Mavzular — haqiqiy `<table>`: Mavzu | CEFR (xaritada boshqa boʻlsa "A1, xaritada A2") | holat; "pill"lar yoʻq
-- [ ] Dars joyi — qurilayotgan liniya (punktir, 3 ta kelajak bekat: Dars, Mashq va test, AI promptlar)
+- [x] Dars joyi — qurilayotgan liniya (punktir, 3 ta kelajak bekat: Dars, Mashq va test, AI promptlar)
 
 ### D5 — Sifat
 - [ ] Nomlar toʻqnashuvi / kesilishi: 360, 390, 640, 768, 1024, 1180, 1280, 1440, 1920
@@ -91,7 +91,7 @@ ekran enini toʻldirgan **zonalar** (Londondagi tarif zonalari kabi, fon navbat 
 
 ### Keyin, faqat foydalanuvchi soʻrasa
 - Marshrut rejalashtirgich ("qaysi mavzuga yetmoqchisiz?"); bosh sahifa sxemasi va statistikasi hali eski 5 daraja / 11 mavzudan
-- `public/space/` (11 MB, ishlatilmaydi) ni oʻchirish — rozilik kutilmoqda
+- ~~`public/space/` ni oʻchirish~~ — oʻchirildi 2026-11-29
 - OG rasm uchun qalin shrift (endi Sofia Sans bor)
 
 ## 5. Ranglar (oʻlchangan kontrast; rang oʻzgarsa qayta oʻlchash)
@@ -115,3 +115,4 @@ bekatlar) saqlanadi.
 
 ## 7. Jurnal
 - **2026-11-25** — Tahlil, shriftlar tayyorlandi, reja yozildi; eski rejalar oʻchirildi. Keyingi: **D1**.
+- **2026-11-29** — D1 bajarildi (Sofia Sans); "Belgilar" xaritadan keyin; Dars joyi — qurilayotgan liniya. Batafsil: `docs/umumiy-reja.md`. Keyingi: **D2**.

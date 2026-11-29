@@ -67,16 +67,12 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
           </Link>
         )}
       </header>
+      {/* the map first, its key after it — like a printed map (design plan D3) */}
       <div className="mt-8 flex flex-col gap-6">
-        {/* on phones the legend comes after the map */}
-        <div className="order-2 md:order-1">
-          <MapLegend view={view} />
-        </div>
-        <div className="order-1 md:order-2">
-          <MapCanvas view={view}>
-            <StationList view={view} />
-          </MapCanvas>
-        </div>
+        <MapCanvas view={view}>
+          <StationList view={view} />
+        </MapCanvas>
+        <MapLegend view={view} />
       </div>
     </div>
   );

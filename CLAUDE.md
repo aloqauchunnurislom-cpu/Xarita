@@ -16,7 +16,8 @@ new subjects are added by adding data only.
   server: ADMIN_LOGIN / ADMIN_PASSWORD (≥12) env → /admin/login sets an HMAC HttpOnly cookie (12 h); production without
   them = 404; dev without them = open. The Telegram bot sign-in is only for the Bot section.
 - Visuals: CSS/SVG only, no animation/graphics libraries — one exception: React Flow (`@xyflow/react` 12) draws the graph
-  map at /xarita/<subject> (user decision 2026-11-25). System font stack (no Google Fonts, works offline).
+  map at /xarita/<subject> (user decision 2026-11-25). Fonts: Sofia Sans + Semi Condensed (map station names), self-hosted via
+  next/font/local from src/app/fonts (OFL; no Google Fonts).
   Design: a transit / route map ("marshrut sxemasi") on light paper; dark follows the OS unless the learner picks a
   theme (ThemeToggle: device → light → dark, saved in localStorage `xarita:theme`, applied before paint by
   `themeScript` from `lib/theme.ts` in the root layout → `html[data-theme]`).
@@ -55,7 +56,7 @@ src/
       profile/              account panel: greeting, next step, stats, progress per level, settings (backup, reset)
       login/                create a local profile (no password, no server)
     not-found.tsx ("Bunday bekat yoʻq"), globals.css (design tokens), icon.svg, manifest.ts, sitemap.ts, robots.ts,
-    opengraph-image.tsx (drawn with next/og) — absolute URLs come from `site.url` (env NEXT_PUBLIC_SITE_URL).
+    opengraph-image.tsx (drawn with next/og) — absolute URLs come from `site.url` (Vercel production domain, else NEXT_PUBLIC_SITE_URL).
                             Don't set `openGraph` in a page's metadata: it replaces the root one and drops the image
   components/
     layout/                 SiteHeader (sticky; links fold into a menu below md; account = one button → /profile),
@@ -124,7 +125,6 @@ data/                       xarita_topics.json = single source of truth of the g
 scripts/                    validate-map.ts (compiled by tsc, run with plain node)
 manba/                      source notes from the user's NotebookLM + pr-*.txt request files; answers come back
                             here as .txt files (javob.txt = the 4-tense answer)
-public/space/               photos of the former space design — no longer used by any page
 ```
 
 ## Conventions

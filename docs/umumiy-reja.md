@@ -37,14 +37,14 @@
 - [x] Bekat sahifasi: tayyor dars (promptli mavzu sahifasi) bor bekatlarda "Darsni ochish" havolasi (A1–A2 zamonlari)
 
 ### R2 — SEO va infratuzilma
-- [ ] Sitemap: asosiy xarita, barcha bekatlar, tematik mavzular; manzil Vercel’ning haqiqiy production domenidan
-- [ ] PostCSS zaifligini `overrides` bilan yopish
-- [ ] `public/space/` ni oʻchirish
-- [ ] `README.md` — loyiha haqida qisqa, oʻzbekcha
+- [x] Sitemap: asosiy xarita, barcha bekatlar, tematik mavzular; manzil Vercel’ning haqiqiy production domenidan
+- [x] PostCSS zaifligini `overrides` bilan yopish
+- [x] `public/space/` ni oʻchirish
+- [x] `README.md` — loyiha haqida qisqa, oʻzbekcha
 
 ### R3 — Dizayn
-- [ ] D1: Sofia Sans shriftini ulash, sahifalarni tekshirish
-- [ ] Xarita sahifasi: "Belgilar" xaritadan keyin (birinchi ekranda xarita)
+- [x] D1: Sofia Sans shriftini ulash, sahifalarni tekshirish
+- [x] Xarita sahifasi: "Belgilar" xaritadan keyin (birinchi ekranda xarita)
 - [x] Bekat sahifasi: "Dars joyi" — qurilayotgan liniya koʻrinishida
 
 ### R4 — Darajani aniqlash (AI’siz birinchi versiya)
@@ -58,3 +58,7 @@
 - **2026-11-29** — R1: hero raqamlari va sxemasi asosiy xaritadan (4 liniya, 24 modul, 7 takrorlash, 56 mavzu, A1 → B1),
   sxema 4 liniyaga moslandi; AI vaʼdalari toʻgʻrilandi; OG rasm; 6 bekatdan tayyor darslarga havola (`src/map/lessons.ts`),
   "Dars joyi" — qurilayotgan liniya.
+- **2026-11-29** — R2: sitemap (35 ochiq manzil), sayt manzili Vercel production domenidan; PostCSS 8.5.34 (`overrides`,
+  `npm audit` 0); `public/space/` (11 MB) oʻchirildi; README yozildi.
+- **2026-11-29** — R3: Sofia Sans (sayt) + Semi Condensed (xaritadagi bekat nomlari) ulandi, `oʻ gʻ ʼ` tekshirildi,
+  360–1366px’da toshish yoʻq; "Belgilar" xaritadan keyin.

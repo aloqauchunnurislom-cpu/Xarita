@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { htmlLang, t } from "@/i18n";
 import { site } from "@/lib/site";
@@ -7,6 +8,27 @@ import { Onboarding } from "@/components/user/Onboarding";
 import { BotSync } from "@/components/user/BotSync";
 import { CloudSync } from "@/components/user/CloudSync";
 import { routeLevels, subjects } from "@/content";
+
+/**
+ * Sofia Sans (OFL, src/app/fonts/OFL.txt) — self-hosted, no Google Fonts. The files carry the Uzbek ʻ (U+02BB)
+ * and ʼ (U+02BC); arrows fall back to the system font. Semi Condensed is for station names on the map.
+ */
+const sofia = localFont({
+  src: [
+    { path: "./fonts/sofia-sans.woff2", style: "normal", weight: "1 1000" },
+    { path: "./fonts/sofia-sans-italic.woff2", style: "italic", weight: "1 1000" },
+  ],
+  variable: "--font-sofia",
+  display: "swap",
+  fallback: ["system-ui", "Segoe UI", "Roboto", "Arial", "sans-serif"],
+});
+const station = localFont({
+  src: "./fonts/sofia-sans-semi-condensed.woff2",
+  weight: "1 1000",
+  variable: "--font-station-face",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -35,7 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const syncSubjects = subjects.map((s) => ({ id: s.id, title: s.title, levels: routeLevels(s) }));
   return (
     // suppressHydrationWarning: the inline script adds the `js` class and the saved theme before React hydrates.
-    <html lang={htmlLang} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={htmlLang} data-scroll-behavior="smooth" className={`${sofia.variable} ${station.variable}`} suppressHydrationWarning>
       <head>
         {/* Hidden "before" states of entrances apply only when JavaScript runs (see globals.css). */}
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js');${themeScript}` }} />

@@ -209,7 +209,7 @@ function StationView({ id, data }: NodeProps<StationNode>) {
           style={{ marginLeft: labelOffset }}
         >
           <span className="tabular block text-xs font-semibold leading-4 text-ink-3">{node.number}</span>
-          <span lang={lang} className="block [overflow-wrap:anywhere] underline-offset-4 group-hover:underline">{node.title}</span>
+          <span lang={lang} className="block font-station [overflow-wrap:anywhere] underline-offset-4 group-hover:underline">{node.title}</span>
           {(node.start || node.type === "review") && (
             <span className="block pt-1">
               <span
