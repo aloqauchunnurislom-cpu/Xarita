@@ -7,6 +7,7 @@ import { themeScript } from "@/lib/theme";
 import { Onboarding } from "@/components/user/Onboarding";
 import { BotSync } from "@/components/user/BotSync";
 import { CloudSync } from "@/components/user/CloudSync";
+import { AccountSync } from "@/components/user/AccountSync";
 import { routeLevels, subjects } from "@/content";
 import { getMap } from "@/map/load";
 import { mapSubjects } from "@/map/registry";
@@ -82,6 +83,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <BotSync subjects={syncSubjects} />
         {/* sends profile, survey and progress summary to the author's statistics (Supabase), when configured */}
         <CloudSync subjects={syncSubjects} maps={syncMaps} />
+        {/* login + password accounts: keeps this device and the account in step */}
+        <AccountSync />
       </body>
     </html>
   );

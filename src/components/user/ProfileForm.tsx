@@ -3,7 +3,9 @@
 import { useId, useState } from "react";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
+import { account } from "@/lib/account";
 import { userActions, type Profile } from "@/lib/user-store";
+import { AccountFields, accountProblem, authMessage, emptyAccount, type AccountValues } from "./AccountFields";
 
 export interface LevelOption {
   id: string;
@@ -23,26 +25,40 @@ interface Props {
   onCancel?: () => void;
   /** Show the "current level" choice (editing). On sign-up the welcome survey asks it instead. */
   askLevel?: boolean;
+  /** Sign-up: also create a login + password account (lib/account.ts) before saving the profile. */
+  withAccount?: boolean;
 }
 
 const chip =
   "block rounded-full border border-rule-2 bg-card px-4 py-2 text-sm text-ink-2 transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:font-semibold peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--focus)] hover:border-ink";
 
 /** Create / edit the local profile: name, avatar colour, level, daily goal. */
-export function ProfileForm({ levels, initial, submitLabel, onSaved, onCancel, askLevel = true }: Props) {
+export function ProfileForm({ levels, initial, submitLabel, onSaved, onCancel, askLevel = true, withAccount = false }: Props) {
   const uid = useId();
   const [name, setName] = useState(initial?.name ?? "");
   const [avatar, setAvatar] = useState(initial?.avatar ?? 0);
   const [levelId, setLevelId] = useState<string | null>(initial?.levelId ?? null);
   const [goal, setGoal] = useState(initial?.goalMinutes ?? 15);
   const [error, setError] = useState(false);
+  const [creds, setCreds] = useState<AccountValues>(emptyAccount);
+  const [accountError, setAccountError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     const clean = name.trim().replace(/\s+/g, " ");
     if (clean.length < 2 || clean.length > 30) {
       setError(true);
       return;
+    }
+    if (withAccount) {
+      const problem = accountProblem(creds);
+      if (problem) return setAccountError(problem);
+      setBusy(true);
+      const r = await account.signUp(creds.login, creds.password);
+      setBusy(false);
+      if (r !== "ok") return setAccountError(authMessage(r));
     }
     userActions.saveProfile({ name: clean, avatar, levelId, goalMinutes: goal });
     onSaved();
@@ -50,6 +66,23 @@ export function ProfileForm({ levels, initial, submitLabel, onSaved, onCancel, a
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-7">
+      {withAccount && (
+        <div className="space-y-3">
+          <AccountFields
+            value={creds}
+            isNew
+            onChange={(v) => {
+              setCreds(v);
+              setAccountError(null);
+            }}
+          />
+          {accountError && (
+            <p role="alert" className="text-sm text-danger">
+              {accountError}
+            </p>
+          )}
+        </div>
+      )}
       <div>
         <label htmlFor={`${uid}-name`} className="block text-sm font-semibold text-ink">
           {t.auth.nameLabel}
@@ -155,9 +188,10 @@ export function ProfileForm({ levels, initial, submitLabel, onSaved, onCancel, a
       <div className="flex flex-wrap gap-3 pt-1">
         <button
           type="submit"
-          className="rounded-full bg-ink px-6 py-3 font-semibold text-paper transition-opacity hover:opacity-85"
+          disabled={busy}
+          className="rounded-full bg-ink px-6 py-3 font-semibold text-paper transition-opacity hover:opacity-85 disabled:opacity-60"
         >
-          {submitLabel}
+          {busy ? t.account2.busy : submitLabel}
         </button>
         {onCancel && (
           <button

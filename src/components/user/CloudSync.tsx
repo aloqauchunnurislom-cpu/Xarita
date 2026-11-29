@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useSession } from "@/lib/account";
 import { cloudConfigured, cloudRpc, dropLearnerId, learnerId, type LearnerPayload } from "@/lib/cloud";
 import { nextStep, routeProgress } from "@/lib/next-step";
 import { currentStreak, useHydrated, useUserData, type UserData } from "@/lib/user-store";
@@ -80,11 +81,22 @@ const markSent = (key: string | null) => {
 export function CloudSync({ subjects, maps }: { subjects: SyncSubject[]; maps: SyncMap[] }) {
   const hydrated = useHydrated();
   const data = useUserData();
+  const session = useSession();
+  const accountId = session ? session.userId.replace(/-/g, "") : null;
 
   useEffect(() => {
     if (!cloudConfigured || !hydrated) return;
 
+    // with an account the learner is counted once, by the account id, on every device; a browser id left from
+    // a local profile is retired so the same person isn't counted twice
+    if (accountId) {
+      const old = learnerId(false);
+      if (old) void cloudRpc("forget_learner", { p_id: old }).then(dropLearnerId, () => {});
+    }
+
     if (!data.profile) {
+      // signing out of an account keeps its statistics; only a local-only profile's row is removed
+      if (accountId) return;
       const old = learnerId(false);
       if (!old) return;
       markSent(null);
@@ -92,7 +104,7 @@ export function CloudSync({ subjects, maps }: { subjects: SyncSubject[]; maps: S
       return;
     }
 
-    const id = learnerId(true);
+    const id = accountId ?? learnerId(true);
     if (!id) return;
     const body = payload(id, data, subjects, maps);
     if (!body) return;
@@ -107,7 +119,7 @@ export function CloudSync({ subjects, maps }: { subjects: SyncSubject[]; maps: S
       }
     }, 2000);
     return () => clearTimeout(timer);
-  }, [hydrated, data, subjects, maps]);
+  }, [hydrated, data, subjects, maps, accountId]);
 
   return null;
 }

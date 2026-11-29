@@ -83,8 +83,8 @@ qatʼiy sxema, hash’langan kodlar, tasdiqlash tugmalari va infratuzilma talabl
 
 **Qolgan tavsiyalar (foydalanuvchi)**
 - `ADMIN_PASSWORD` — kamida 16 belgili tasodifiy parol (ism + raqamlar emas); boshqa joyda ishlatilmagan.
-- Supabase → Authentication → Sign In / Providers: **Allow new users to sign up — oʻchirish** (sayt Supabase Auth’dan
-  foydalanmaydi; yoqiq qolsa begonalar akkaunt ochib, loyiha nomidan email yuborishi mumkin).
+- ~~Supabase sign-up’ni oʻchirish~~ — 2026-11-29 dan hisoblar bor: sign-up yoqiq, *Confirm email* oʻchiq; trigger faqat
+  `<login>@u.xarita-two.vercel.app` ni qabul qiladi (haqiqiy emaillar rad etiladi → loyiha nomidan xat ketmaydi).
 - Vercel, GitHub, Supabase — uchalasida 2FA; GitHub repo’ni Private qilish (`manba/`, ushbu hujjat).
 - Yangi `schema.sql` ni Supabase SQL Editor’da qayta ishga tushirish (xavfsiz, takroriy ishga tushirishga moslangan).
 
@@ -93,4 +93,13 @@ qatʼiy sxema, hash’langan kodlar, tasdiqlash tugmalari va infratuzilma talabl
 - Mehmon/aʼzo farqi (xarita nomlari, bekat sahifalari) — UX, kirish nazorati emas.
 - Admin sessiyasi holatsiz (HMAC cookie, 12 soat): "Chiqish" cookie’ni oʻchiradi, lekin oʻgʻirlangan cookie muddati
   tugaguncha ishlaydi; parolni almashtirish hamma sessiyalarni bekor qiladi.
+
+## 8. Hisoblar (login + parol, 2026-11-29)
+- `user_data`: RLS — `auth.uid() = user_id` (oʻqish/yozish/qoʻshish); begona qatorga yozish va boshqa id bilan qoʻshish rad
+  etiladi; `accounts` jadvali brauzerga yopiq; maʼlumot faqat JSON obyekt, < 200 KB. Lokal Postgres’da sinaldi.
+- Login formati bazada ham tekshiriladi (`^[a-z0-9_.]{3,32}$`), bir login — bitta hisob.
+- Sessiya tokenlari localStorage’da (supabase-js kabi); XSS boʻlsa oʻgʻirlanishi mumkin — CSP `connect-src` faqat sayt va
+  Supabase’ga ruxsat beradi.
+- Parolni tiklash faqat admin orqali (`/api/admin-account`: admin qulfi + cookie + Origin + service kalit serverda).
+- Kirish urinishlari Supabase Auth’ning oʻz limitlari bilan cheklanadi (Authentication → Rate Limits).
 

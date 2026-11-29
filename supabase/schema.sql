@@ -27,6 +27,57 @@ create table if not exists public.learners (
 alter table public.learners enable row level security;
 revoke all on table public.learners from anon, authenticated;
 
+-- ---------------------------------------------------------------- accounts (login + password, 2026-11-29)
+-- Learners sign up with a LOGIN and a password (no e-mail). Supabase Auth needs an e-mail, so the site uses
+-- "<login>@u.xarita-two.vercel.app" — a fixed, mail-less domain; the trigger below refuses any other address,
+-- so nobody can register real e-mails through this project. Turn "Confirm email" OFF in Authentication settings.
+
+create table if not exists public.accounts (
+  user_id    uuid primary key references auth.users (id) on delete cascade,
+  login      text not null unique check (login ~ '^[a-z0-9_.]{3,32}$'),
+  created_at timestamptz not null default now()
+);
+alter table public.accounts enable row level security;
+revoke all on table public.accounts from anon, authenticated;
+
+-- Each account's own data (profile, survey, progress) — the browser reads and writes ONLY its own row.
+create table if not exists public.user_data (
+  user_id    uuid primary key references auth.users (id) on delete cascade,
+  data       jsonb not null default '{}'::jsonb check (jsonb_typeof(data) = 'object' and octet_length(data::text) < 200000),
+  updated_at timestamptz not null default now()
+);
+alter table public.user_data enable row level security;
+revoke all on table public.user_data from anon, authenticated;
+grant select, insert, update on table public.user_data to authenticated;
+drop policy if exists "own data: read" on public.user_data;
+drop policy if exists "own data: insert" on public.user_data;
+drop policy if exists "own data: update" on public.user_data;
+create policy "own data: read" on public.user_data for select to authenticated using (user_id = auth.uid());
+create policy "own data: insert" on public.user_data for insert to authenticated with check (user_id = auth.uid());
+create policy "own data: update" on public.user_data for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+create or replace function public.on_auth_user_created() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  v_login text := lower(split_part(coalesce(new.email, ''), '@', 1));
+begin
+  if lower(split_part(coalesce(new.email, ''), '@', 2)) <> 'u.xarita-two.vercel.app' or v_login !~ '^[a-z0-9_.]{3,32}$' then
+    raise exception 'sign-up is by login only' using errcode = '22023';
+  end if;
+  insert into public.accounts (user_id, login) values (new.id, v_login);
+  insert into public.user_data (user_id) values (new.id) on conflict do nothing;
+  return new;
+end $$;
+drop trigger if exists xarita_on_auth_user_created on auth.users;
+create trigger xarita_on_auth_user_created after insert on auth.users
+  for each row execute function public.on_auth_user_created();
+
+-- For the admin's "new password" tool (service key only): the account behind a login.
+create or replace function public.admin_account_id(p_login text) returns uuid
+language sql stable security definer set search_path = public as $$
+  select user_id from public.accounts where login = lower(btrim(p_login));
+$$;
+
 -- ---------------------------------------------------------------- rate limits (2026-11-29 security review)
 -- Counters per key and fixed time window. Keys carry a SHA-256 of the client IP, never the IP itself.
 
@@ -211,7 +262,8 @@ begin
     'learners', (select coalesce(jsonb_agg(jsonb_build_object(
         'id', left(t.id, 8), 'name', t.name, 'avatar', t.avatar, 'levelId', t.level_id,
         'survey', t.survey, 'subjects', t.subjects, 'streak', t.streak,
-        'lastLearnedAt', t.last_learned_at, 'firstSeen', t.first_seen, 'lastSeen', t.last_seen)
+        'lastLearnedAt', t.last_learned_at, 'firstSeen', t.first_seen, 'lastSeen', t.last_seen,
+        'login', (select a.login from public.accounts a where replace(a.user_id::text, '-', '') = t.id))
         order by t.last_seen desc), '[]'::jsonb)
       from (select * from learners order by last_seen desc offset v_off limit v_lim) t),
     'next', case when v_off + v_lim < v_total then v_off + v_lim else null end,
@@ -224,6 +276,8 @@ revoke execute on function public.sync_learner(jsonb)               from public,
 revoke execute on function public.forget_learner(text)              from public, anon, authenticated;
 revoke execute on function public.admin_stats()                     from public, anon, authenticated;
 revoke execute on function public.admin_learners(integer, integer)  from public, anon, authenticated;
+revoke execute on function public.admin_account_id(text)            from public, anon, authenticated;
+revoke execute on function public.on_auth_user_created()            from public, anon, authenticated;
 revoke execute on function public.hit_limit(text, interval, integer) from public, anon, authenticated;
 revoke execute on function public.limit_hits(text, interval)        from public, anon, authenticated;
 revoke execute on function public.client_ip_hash()                  from public, anon, authenticated;
@@ -233,6 +287,7 @@ grant execute on function public.sync_learner(jsonb)                to anon, aut
 grant execute on function public.forget_learner(text)               to anon, authenticated;
 grant execute on function public.admin_stats()                      to service_role;
 grant execute on function public.admin_learners(integer, integer)   to service_role;
+grant execute on function public.admin_account_id(text)             to service_role;
 grant execute on function public.admin_login_attempt(text)          to service_role;
 
 -- Removed in the 2026-11-29 revision (admin sign-in moved to the site): drop them if an older version ran.
