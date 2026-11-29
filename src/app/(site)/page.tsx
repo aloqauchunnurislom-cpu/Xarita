@@ -11,7 +11,7 @@ import { Ride, Stop } from "@/components/home/Ride";
 import { RouteDiagram } from "@/components/home/RouteDiagram";
 import { Tangle } from "@/components/home/Tangle";
 import { Ticker } from "@/components/home/Ticker";
-import { mainMapHref } from "@/map/links";
+import { mainMapHref, nodeHref } from "@/map/links";
 import { getMap } from "@/map/load";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -153,14 +153,24 @@ export default function HomePage() {
           <p className={lead}>{t.home.linesText}</p>
           <div className="mt-8">
             <LineStrip
-              subjectId={english.id}
-              levels={english.levels.map((l) => ({
-                id: l.id,
-                code: l.code,
-                title: l.title,
-                summary: l.summary,
-                topics: l.topics.map((tp) => ({ id: tp.id, title: tp.title, minor: tp.importance === "minor" })),
-              }))}
+              levels={graph.levels.map((l, i) => {
+                const stations = l.nodeIds.map((id) => graph.nodes.get(id)!);
+                const modules = stations.filter((n) => n.type === "module").length;
+                return {
+                  id: l.id,
+                  code: String(i + 1),
+                  title: l.title,
+                  summary: t.home.lineSummary(modules, stations.length - modules),
+                  topics: stations.map((n) => ({
+                    id: n.id,
+                    title: n.title,
+                    href: nodeHref(graph.subjectId, n.id),
+                    minor: false,
+                    tag: n.type === "review" ? t.graph.review : undefined,
+                    lang: n.type === "module" ? graph.contentLang : undefined,
+                  })),
+                };
+              })}
             />
           </div>
         </section>

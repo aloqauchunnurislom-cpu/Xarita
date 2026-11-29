@@ -1,8 +1,7 @@
 "use client";
 
-import { GateLink } from "@/components/user/MemberGate";
+import Link from "next/link";
 import { useRef, useState } from "react";
-import { topicHref } from "@/content/links";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
 import { useInView } from "@/components/motion/hooks";
@@ -12,7 +11,8 @@ export interface StripLevel {
   code: string;
   title: string;
   summary: string;
-  topics: { id: string; title: string; minor: boolean }[];
+  /** `minor` draws a small tick instead of a station; `tag` is shown under the name (e.g. "Takrorlash"). */
+  topics: { id: string; title: string; href: string; minor: boolean; tag?: string; lang?: string }[];
 }
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -23,7 +23,7 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
  * line so they never touch it; minor topics are ticks, the ends are terminal bars.
  * Every station links to its topic on the map. Phones get the same line vertically.
  */
-export function LineStrip({ subjectId, levels }: { subjectId: string; levels: StripLevel[] }) {
+export function LineStrip({ levels }: { levels: StripLevel[] }) {
   const [active, setActive] = useState(0);
   // the line draws itself only once it is on screen (and again on every new choice)
   const [viewRef, inView] = useInView<HTMLDivElement>({ threshold: 0.3 });
@@ -96,19 +96,20 @@ export function LineStrip({ subjectId, levels }: { subjectId: string; levels: St
               const above = i % 2 === 0;
               return (
                 <li key={tp.id} className="relative z-10 flex flex-1 justify-center">
-                  <GateLink href={topicHref(subjectId, tp.id)} className="group station-in relative flex flex-col items-center" style={d(200 + i * 90)}>
+                  <Link href={tp.href} className="group station-in relative flex flex-col items-center" style={d(200 + i * 90)}>
                     {tp.minor ? (
                       <span aria-hidden="true" className="block h-5 w-2 -translate-y-2 rounded-sm" style={{ background: c.base }} />
                     ) : (
                       <span aria-hidden="true" className="block h-6 w-6 rounded-full border-[5px] bg-card transition-transform group-hover:scale-125" style={{ borderColor: c.base }} />
                     )}
                     <span
+                      lang={tp.lang}
                       className={`absolute left-1/2 w-36 -translate-x-1/2 text-center text-sm font-semibold leading-tight text-ink group-hover:underline ${above ? "bottom-9" : "top-9"}`}
                     >
                       {tp.title}
-                      {tp.minor && <span className="mt-0.5 block text-[0.7rem] font-medium uppercase tracking-wider text-ink-3">{t.map.minor}</span>}
+                      {tp.tag && <span className="mt-0.5 block text-[0.7rem] font-medium uppercase tracking-wider text-ink-3">{tp.tag}</span>}
                     </span>
-                  </GateLink>
+                  </Link>
                 </li>
               );
             })}
@@ -120,7 +121,7 @@ export function LineStrip({ subjectId, levels }: { subjectId: string; levels: St
             <span aria-hidden="true" className="absolute bottom-3 left-3 top-3 w-2 -translate-x-1/2 rounded-full" style={{ background: c.base }} />
             {level.topics.map((tp, i) => (
               <li key={tp.id} className="relative">
-                <GateLink href={topicHref(subjectId, tp.id)} className="station-in flex items-center gap-4 py-3" style={d(100 + i * 80)}>
+                <Link href={tp.href} className="station-in flex items-center gap-4 py-3" style={d(100 + i * 80)}>
                   <span aria-hidden="true" className="relative z-10 flex w-6 shrink-0 justify-center">
                     {tp.minor ? (
                       <span className="block h-2 w-5 translate-x-2 rounded-sm" style={{ background: c.base }} />
@@ -130,9 +131,9 @@ export function LineStrip({ subjectId, levels }: { subjectId: string; levels: St
                   </span>
                   <span className="font-semibold text-ink">
                     {tp.title}
-                    {tp.minor && <span className="ml-2 text-[0.7rem] font-medium uppercase tracking-wider text-ink-3">{t.map.minor}</span>}
+                    {tp.tag && <span className="ml-2 text-[0.7rem] font-medium uppercase tracking-wider text-ink-3">{tp.tag}</span>}
                   </span>
-                </GateLink>
+                </Link>
               </li>
             ))}
           </ol>

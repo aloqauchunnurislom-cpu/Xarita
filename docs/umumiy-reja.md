@@ -51,11 +51,8 @@
 - [x] "Men nima qila olaman" roʻyxati (CEFR can-do) → qaysi liniyadan boshlash tavsiyasi + profilga daraja
 
 ### R4b — Bosh sahifa: qolgan eski namuna kontent
-- [ ] 3-bekat "Liniyalar" (`LineStrip`) — asosiy xaritadan (4 liniya, bekat sahifalariga oddiy `Link`). **Boshlangan, commit qilinmagan:**
-      `LineStrip.tsx` (`href`/`tag`/`lang`, `GateLink` → `Link`), `page.tsx` (graph’dan levels, `t.home.lineSummary`), `uz.ts`
-      (`lineSummary`, `linesText`). `tsc` oʻtadi. Qolgani: `eslint`; 1366 va 375px’da uzun ingliz nomlari sigʻishini
-      skrinshotda tekshirish; commit + push
-- [ ] 2-bekat (`Demo`) va 4-bekat (`AiCards`) hali eski kontentdan (Present Simple promptlari) — bular haqiqiy A1 darsi, qoldirsa boʻladi;
+- [x] 3-bekat "Liniyalar" (`LineStrip`) — asosiy xaritadan (4 liniya, bekat sahifalariga oddiy `Link`, takrorlash belgisi)
+- [x] 2-bekat (`Demo`) va 4-bekat (`AiCards`) hali eski kontentdan (Present Simple promptlari) — bular haqiqiy A1 darsi, qoldirsa boʻladi;
       matnlari "tayyor darslarda" deb tekshirish
 - [ ] `ResumeCard` / kabinet progressi eski xarita mavzularidan — asosiy xaritada progress yoʻq (`nextNodes(graph, id, done?)` kengaytmasi)
 
@@ -75,7 +72,7 @@
 - **2026-11-29** — R4: `/level-check` — 4 liniya × 4 ta "qila olaman" gapi; ≥3 belgilangan liniya "biladi";
   birinchi bilmagan liniya tavsiya qilinadi; havolalar (birinchi bekat, liniya), profil boʻlsa darajani saqlash.
 - **2026-11-29** — R5 (qisman): hamma tekshiruvlar oʻtdi, jonli sayt tekshirildi; `/admin` endi login soʻraydi (ADMIN_* qoʻyilgan).
-  **TOʻXTALGAN JOY:** R4b — bosh sahifaning "Liniyalar" boʻlimini asosiy xaritaga oʻtkazish (foydalanuvchi toʻxtatdi).
+  R4b — bosh sahifaning "Liniyalar" boʻlimini asosiy xaritaga oʻtkazish (foydalanuvchi toʻxtatdi, keyin "davom et").
 
 ## Keyingi navbat (R4b dan keyin)
 - `docs/dizayn-reja.md`: D2 (keng joylashuv), D3 (hover — butun yoʻl), D4 (stansiya lavhasi, mavzular jadvali), D5 (sifat)
@@ -83,3 +80,4 @@
 - Foydalanuvchidan: Supabase kalitlari, tematik mavzular manbalari, B1–C1 kontent, repo’ni Private qilish, Vercel 2FA
 - **2026-11-29** — Tuzatish: R2 commit’ida README va PostCSS `overrides` tushib qolgan edi (`git add` `public` yoʻqligi uchun
   xato berdi) — alohida commit qilindi.
+- **2026-11-29** — R4b: "Liniyalar" asosiy xaritadan (360/1366px tekshirildi); "Har bekatda AI" → "Darslarda AI", yakuniy matn.
