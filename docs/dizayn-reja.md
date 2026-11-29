@@ -74,7 +74,7 @@ ekran enini toʻldirgan **zonalar** (Londondagi tarif zonalari kabi, fon navbat 
 - [ ] Liniya 10px; modul — oq doira + liniya rangi; takrorlash — kattaroq qora halqa; oxirgi bekat — terminal tayoqcha
 - [ ] Nomlar 15px Semi Condensed, fon `var(--zone)`; tepadagi yozuvlar bosh harflarsiz (kichik "eyebrow"lar yoʻq)
 - [~] Sarlavha qisqa: nom + bitta gap; xarita birinchi ekrandan boshlanadi. "Belgilar" — xaritadan keyin (bosma xarita kabi) — "Belgilar" koʻchirildi (2026-11-29)
-- [ ] Hover / fokus: **bekatgacha boʻlgan butun yoʻl** (hamma ajdodlar) rangda, qolgani xira; bekat ustida "N ta bekatdan keyin"
+- [x] Hover / fokus: **bekatgacha boʻlgan butun yoʻl** (hamma ajdodlar) rangda, qolgani xira (2026-11-29; "N ta bekatdan keyin" yozuvi hali yoʻq)
 - [ ] "Implied" qirralar — juda yengil punktir, hover’da aniq
 
 ### D4 — Bekat sahifasi: "stansiya lavhasi"

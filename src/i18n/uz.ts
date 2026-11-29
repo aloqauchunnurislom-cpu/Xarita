@@ -642,7 +642,7 @@ export const uz = {
     legendReview: "Takrorlash (oʻtish bekati)",
     legendEdge: "Avval shu bekat kerak",
     legendImplied: "Bu ham kerak, lekin boshqa bekat orqali allaqachon talab qilingan",
-    legendHint: "Bekat ustiga boring — unga kerakli va undan keyingi yoʻllar ajralib turadi.",
+    legendHint: "Bekat ustiga boring — unga olib boradigan butun yoʻl va undan keyingi bekatlar ajralib turadi.",
     strandsTitle: "Yondosh yoʻnalishlar",
     strandsText: "Bular alohida bekat emas: modullar bilan yonma-yon boradi.",
     strandRange: (from: string, to: string) => (from === to ? from : `${from} → ${to}`),

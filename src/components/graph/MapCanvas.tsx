@@ -185,8 +185,19 @@ function toEdges(layout: MapLayout, active: string | null): LineEdge[] {
   const yOf = new Map(layout.stations.map((s) => [s.id, s.y]));
   // implied edges first, so they lie under the lines
   const sorted = [...layout.edges].sort((a, b) => Number(b.implied) - Number(a.implied));
+  // the whole way to the active station (every prerequisite, however far back) plus what it opens next
+  const path = new Set<string>();
+  if (active) {
+    const stack = [active];
+    while (stack.length) {
+      const id = stack.pop()!;
+      if (path.has(id)) continue;
+      path.add(id);
+      for (const e of layout.edges) if (e.to === id) stack.push(e.from);
+    }
+  }
   return sorted.map((e) => {
-    const related = active !== null && (e.from === active || e.to === active);
+    const related = active !== null && ((path.has(e.from) && path.has(e.to)) || e.from === active);
     return {
       id: e.id,
       type: "line",
