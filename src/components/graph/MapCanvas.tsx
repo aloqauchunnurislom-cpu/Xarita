@@ -11,10 +11,12 @@ import { strandStyle } from "@/lib/strands";
 import { layoutMap, STATION_R, type MapLayout } from "@/map/layout";
 import { nodeHref } from "@/map/links";
 import type { MapView, ViewNode } from "@/map/view";
+import { useHydrated, useUserData } from "@/lib/user-store";
+import { learnedStations } from "@/map/progress";
 import { Marker } from "./Marker";
 
 type Mode = MapLayout["mode"];
-type StationData = { node: ViewNode; href: string; labelOffset: number; delay: number; mode: Mode; lang?: string };
+type StationData = { node: ViewNode; href: string; labelOffset: number; delay: number; mode: Mode; lang?: string; done: boolean };
 type LevelData = { index: number; layout: MapLayout["levels"][number]; startsHere: boolean };
 type HeaderData = { id: string; title: string; index: number; count: number; mode: Mode };
 type StationNode = Node<StationData, "station">;
@@ -49,7 +51,13 @@ export function MapCanvas({ view, children }: { view: MapView; children: React.R
   }, []);
 
   const layout = useMemo(() => (width > 0 ? layoutMap(view, width) : null), [view, width]);
-  const nodes = useMemo(() => (layout ? toNodes(view, layout) : []), [view, layout]);
+  const { progress } = useUserData();
+  const hydrated = useHydrated();
+  const done = useMemo(
+    () => (hydrated ? learnedStations(progress, view.subjectId, view.nodes.map((n) => n.id)) : new Set<string>()),
+    [hydrated, progress, view],
+  );
+  const nodes = useMemo(() => (layout ? toNodes(view, layout, done) : []), [view, layout, done]);
   const edges = useMemo(() => (layout ? toEdges(layout, active) : []), [layout, active]);
 
   const drawn = layout !== null;
@@ -118,7 +126,7 @@ export function MapCanvas({ view, children }: { view: MapView; children: React.R
 const drawDelay = (y: number, layout: MapLayout) => Math.round((y / layout.height) * 1100);
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-function toNodes(view: MapView, layout: MapLayout): Node[] {
+function toNodes(view: MapView, layout: MapLayout, done: ReadonlySet<string>): Node[] {
   const byId = new Map(view.nodes.map((n) => [n.id, n]));
   const inLevel = (index: number) => view.nodes.filter((n) => n.levelIndex === index);
   const levels: LevelNode[] = layout.levels.map((l) => ({
@@ -166,6 +174,7 @@ function toNodes(view: MapView, layout: MapLayout): Node[] {
       delay: drawDelay(s.y, layout) + 150,
       mode: layout.mode,
       lang: byId.get(s.id)!.type === "module" ? view.contentLang : undefined,
+      done: done.has(s.id),
     },
   }));
   // Reading and Tab order: each line's header, then its stations.
@@ -201,7 +210,7 @@ function StationView({ id, data }: NodeProps<StationNode>) {
       <Handle type="source" position={Position.Bottom} className="graph-handle" isConnectable={false} />
       <Link id={`station-${id}`} href={href} data-station={id} className="graph-station group pointer-events-auto relative block rounded-lg">
         <span className={`station-in absolute left-0 top-0 block rounded-full bg-card ${node.start ? "here-pulse" : ""}`} style={delay(data.delay)}>
-          <Marker type={node.type} levelIndex={node.levelIndex} />
+          <Marker type={node.type} levelIndex={node.levelIndex} filled={data.done} />
         </span>
         <span
           data-label
@@ -219,6 +228,7 @@ function StationView({ id, data }: NodeProps<StationNode>) {
               </span>
             </span>
           )}
+          {data.done && <span className="sr-only"> ({t.graph.learned})</span>}
           <span className="sr-only"> {node.needs.length > 0 ? t.graph.needs(node.needs.join(", ")) : t.graph.needsNothing}</span>
         </span>
       </Link>

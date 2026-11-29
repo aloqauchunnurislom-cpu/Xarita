@@ -198,7 +198,10 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - Metro style, NOT space (user, 2026-11-25). Levels = lines, modules = stations, reviews = interchanges, satellites only on
   their module's page, strands = thin lines beside the map. Parked topics are dropped in `load.ts`. `meta` is never shown.
 - Edges are real prerequisites. "Implied" ones (another prerequisite already requires them) are thin and dashed.
-- No progress yet: `nextNodes(graph, id, done?)` is the extension point; `LessonSlot` is the place for lessons/tests/AI.
+- Progress (2026-11-29): `MarkStation` on station pages ("Oʻrgandim", needs a profile) stores marks in user-store under
+  `"<subject>-xarita"` / lower-case node ids (`src/map/progress.ts`); MapCanvas fills learned stations, `MapProgress` counts them,
+  CloudSync sends the count. `nextNodes(graph, id, done?)` is still unused for real progress. `LessonSlot` links ready lessons
+  (`src/map/lessons.ts`) and shows the line under construction (lesson · practice & test · AI).
 - React Flow must not pan, zoom or trap scrolling; `layoutMap(view, width)` fits the map to the page. After changing label
   fonts or sizes keep `SIZES` in layout.ts in step and re-check overlaps at 360–1920px.
 - No English hard-coding: subject facts (title, contentLang, files) live in `src/map/registry.ts`.

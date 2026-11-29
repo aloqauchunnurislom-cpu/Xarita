@@ -4,9 +4,16 @@ import { useEffect } from "react";
 import { cloudConfigured, cloudRpc, dropLearnerId, learnerId, type LearnerPayload } from "@/lib/cloud";
 import { nextStep, routeProgress } from "@/lib/next-step";
 import { currentStreak, useHydrated, useUserData, type UserData } from "@/lib/user-store";
+import { learnedStations, mapProgressKey, stationKey } from "@/map/progress";
 import type { SyncSubject } from "./BotSync";
 
-function payload(id: string, { profile, progress, survey }: UserData, subjects: SyncSubject[]): LearnerPayload | null {
+/** A main map, slim: its stations in order with their line id. */
+export interface SyncMap {
+  id: string;
+  nodes: { id: string; level: string }[];
+}
+
+function payload(id: string, { profile, progress, survey }: UserData, subjects: SyncSubject[], maps: SyncMap[]): LearnerPayload | null {
   if (!profile) return null;
   let last: string | null = null;
   for (const topics of Object.values(progress)) {
@@ -19,12 +26,26 @@ function payload(id: string, { profile, progress, survey }: UserData, subjects: 
     levelId: profile.levelId,
     survey: survey ? { ...survey.answers } : null,
     surveyAt: survey?.answeredAt ?? null,
-    subjects: subjects.map((s) => {
-      const done = progress[s.id] ?? {};
-      const { learned, total } = routeProgress(s.levels, done);
-      const next = nextStep(s.levels, done, profile.levelId);
-      return { id: s.id, learned, total, next: next ? next.topic.id : null, nextLevel: next ? next.level.id : null };
-    }),
+    subjects: [
+      ...subjects.map((s) => {
+        const done = progress[s.id] ?? {};
+        const { learned, total } = routeProgress(s.levels, done);
+        const next = nextStep(s.levels, done, profile.levelId);
+        return { id: s.id, learned, total, next: next ? next.topic.id : null, nextLevel: next ? next.level.id : null };
+      }),
+      // the main map: "<subject>-xarita", station ids in lower case
+      ...maps.map((m) => {
+        const learned = learnedStations(progress, m.id, m.nodes.map((n) => n.id));
+        const next = m.nodes.find((n) => !learned.has(n.id));
+        return {
+          id: mapProgressKey(m.id),
+          learned: learned.size,
+          total: m.nodes.length,
+          next: next ? stationKey(next.id) : null,
+          nextLevel: next ? next.level.toLowerCase() : null,
+        };
+      }),
+    ],
     streak: currentStreak(progress),
     lastLearnedAt: last,
     profileCreatedAt: profile.createdAt,
@@ -56,7 +77,7 @@ const markSent = (key: string | null) => {
  * root layout, renders nothing. Sends when something changed, and at least once a day a learner visits
  * (so "last seen" stays true). When the profile is removed ("Chiqish"), the row is deleted too.
  */
-export function CloudSync({ subjects }: { subjects: SyncSubject[] }) {
+export function CloudSync({ subjects, maps }: { subjects: SyncSubject[]; maps: SyncMap[] }) {
   const hydrated = useHydrated();
   const data = useUserData();
 
@@ -73,7 +94,7 @@ export function CloudSync({ subjects }: { subjects: SyncSubject[] }) {
 
     const id = learnerId(true);
     if (!id) return;
-    const body = payload(id, data, subjects);
+    const body = payload(id, data, subjects, maps);
     if (!body) return;
     const key = `${today()}|${JSON.stringify(body)}`;
     if (key === lastSent()) return;
@@ -86,7 +107,7 @@ export function CloudSync({ subjects }: { subjects: SyncSubject[] }) {
       }
     }, 2000);
     return () => clearTimeout(timer);
-  }, [hydrated, data, subjects]);
+  }, [hydrated, data, subjects, maps]);
 
   return null;
 }

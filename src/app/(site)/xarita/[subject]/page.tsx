@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MapCanvas } from "@/components/graph/MapCanvas";
 import { MapLegend } from "@/components/graph/MapLegend";
+import { MapProgress } from "@/components/graph/MapProgress";
 import { StationList } from "@/components/graph/StationList";
 import { LineBullet } from "@/components/ui/LineBullet";
 import { t } from "@/i18n";
@@ -39,6 +40,7 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
         <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">{t.graph.title(graph.subjectTitle)}</h1>
         <p className="mt-4 max-w-2xl text-ink-2">{t.graph.intro}</p>
         <p className="tabular mt-3 text-sm font-medium text-ink-3">{t.graph.stats(view.levels.length, view.nodes.length - reviews, reviews)}</p>
+        <MapProgress subjectId={view.subjectId} nodeIds={view.nodes.map((n) => n.id)} />
         <nav aria-label={t.graph.linesNav} className="mt-5">
           <ul className="flex flex-wrap gap-2">
             {view.levels.map((level, i) => (

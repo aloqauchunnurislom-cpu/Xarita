@@ -8,6 +8,8 @@ import { Onboarding } from "@/components/user/Onboarding";
 import { BotSync } from "@/components/user/BotSync";
 import { CloudSync } from "@/components/user/CloudSync";
 import { routeLevels, subjects } from "@/content";
+import { getMap } from "@/map/load";
+import { mapSubjects } from "@/map/registry";
 
 /**
  * Sofia Sans (OFL, src/app/fonts/OFL.txt) — self-hosted, no Google Fonts. The files carry the Uzbek ʻ (U+02BB)
@@ -55,6 +57,10 @@ export const viewport: Viewport = {
  */
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const syncSubjects = subjects.map((s) => ({ id: s.id, title: s.title, levels: routeLevels(s) }));
+  const syncMaps = mapSubjects.flatMap((m) => {
+    const g = getMap(m.id);
+    return g ? [{ id: m.id, nodes: g.levels.flatMap((l) => l.nodeIds.map((id) => ({ id, level: l.id }))) }] : [];
+  });
   return (
     // suppressHydrationWarning: the inline script adds the `js` class and the saved theme before React hydrates.
     <html lang={htmlLang} data-scroll-behavior="smooth" className={`${sofia.variable} ${station.variable}`} suppressHydrationWarning>
@@ -75,7 +81,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* sends reminder settings + a progress summary to the Telegram bot, once linked */}
         <BotSync subjects={syncSubjects} />
         {/* sends profile, survey and progress summary to the author's statistics (Supabase), when configured */}
-        <CloudSync subjects={syncSubjects} />
+        <CloudSync subjects={syncSubjects} maps={syncMaps} />
       </body>
     </html>
   );

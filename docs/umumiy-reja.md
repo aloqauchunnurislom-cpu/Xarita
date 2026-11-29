@@ -54,7 +54,7 @@
 - [x] 3-bekat "Liniyalar" (`LineStrip`) — asosiy xaritadan (4 liniya, bekat sahifalariga oddiy `Link`, takrorlash belgisi)
 - [x] 2-bekat (`Demo`) va 4-bekat (`AiCards`) hali eski kontentdan (Present Simple promptlari) — bular haqiqiy A1 darsi, qoldirsa boʻladi;
       matnlari "tayyor darslarda" deb tekshirish
-- [ ] `ResumeCard` / kabinet progressi eski xarita mavzularidan — asosiy xaritada progress yoʻq (`nextNodes(graph, id, done?)` kengaytmasi)
+- [x] `ResumeCard` / kabinet progressi eski xarita mavzularidan — asosiy xaritada progress yoʻq (`nextNodes(graph, id, done?)` kengaytmasi)
 
 ### R5 — Yakun
 - [~] `tsc`, `eslint`, `validate:map` (0 xato), `npm audit` (0), qorongʻi rejim, jonli sayt (35 sitemap manzili, sarlavhalar,
@@ -81,3 +81,6 @@
 - **2026-11-29** — Tuzatish: R2 commit’ida README va PostCSS `overrides` tushib qolgan edi (`git add` `public` yoʻqligi uchun
   xato berdi) — alohida commit qilindi.
 - **2026-11-29** — R4b: "Liniyalar" asosiy xaritadan (360/1366px tekshirildi); "Har bekatda AI" → "Darslarda AI", yakuniy matn.
+- **2026-11-29** — R4b: asosiy xaritada progress — bekat sahifasida "Oʻrgandim" (profil bilan), xaritada toʻlgan bekatlar,
+  "31 ta bekatdan N tasi", Supabase statistikasiga `english-xarita`, admin jadvalida bekat nomlari. (ResumeCard/kabinet hali eski
+  xarita boʻyicha — keyingi ish.)

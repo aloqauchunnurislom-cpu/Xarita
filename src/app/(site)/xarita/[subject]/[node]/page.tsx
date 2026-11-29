@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonSlot } from "@/components/graph/LessonSlot";
+import { MarkStation } from "@/components/graph/MarkStation";
 import { getSubject } from "@/content";
 import { topicHref } from "@/content/links";
 import { lessonsOf } from "@/map/lessons";
@@ -100,6 +101,9 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
             {node.type === "review" ? t.graph.review : t.graph.module} · <span className="tabular">{stationNumber(graph, node.id)}</span>
           </p>
           <h1 lang={node.type === "module" ? graph.contentLang : undefined} className="mt-1 text-balance text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">{node.title}</h1>
+          <div className="mt-4">
+            <MarkStation subjectId={subjectId} nodeId={node.id} levelIndex={node.levelIndex} href={nodeHref(subjectId, node.id)} />
+          </div>
         </div>
       </header>
 
