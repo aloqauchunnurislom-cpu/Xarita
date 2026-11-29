@@ -211,8 +211,48 @@ export const uz = {
 
   levelCheck: {
     title: "Darajani aniqlash",
-    text: "Bu yerda darajangizni aniqlaydigan test boʻladi. Natijaga qarab xaritaning qaysi nuqtasidan boshlashni bilib olasiz.",
-    note: "Hozircha xaritani A1 darajasidan boshlashingiz yoki oʻzingizga mos darajani tanlashingiz mumkin.",
+    titleEn: "Where do I start?",
+    text: "Har bir liniya uchun toʻrtta gap bor. Ishonch bilan qila oladiganlaringizni belgilang — qaysi liniyadan boshlashni tavsiya qilamiz.",
+    note: "Bu test emas, oʻzingizni baholash: bir daqiqa oladi va hech qayerga yuborilmaydi. AI bilan tekshiradigan test keyin qoʻshiladi.",
+    lineLabel: (n: number) => `${n}-liniya`,
+    canDo: [
+      [
+        "Oʻzimni tanishtira olaman: ismim, yoshim, qayerdanligim (I am…, My name is…).",
+        "a / an / the va koʻplik qoʻshimchasini (-s) toʻgʻri qoʻya olaman.",
+        "There is / there are bilan xonadagi narsalarni ayta olaman.",
+        "have got va can bilan nimam borligi va nima qila olishimni ayta olaman.",
+      ],
+      [
+        "Kundalik odatlarimni Present Simple bilan ayta olaman (I get up at seven…).",
+        "Hozir nima qilayotganimni Present Continuous bilan ayta olaman.",
+        "Kechagi kunimni Past Simple bilan, notoʻgʻri feʼllar bilan birga gapirib bera olaman.",
+        "Rejalarimni be going to / will bilan, maslahatni should bilan ayta olaman.",
+      ],
+      [
+        "Present Perfect va Past Simple farqini bilaman (I have been… / I went…).",
+        "Narsalarni solishtira olaman (bigger, the most interesting).",
+        "If it rains, I will… kabi shart gaplarni tuza olaman.",
+        "Passive (It was built…) va birovning gapini yetkazishni (He said that…) ishlata olaman.",
+      ],
+      [
+        "Past Perfect bilan voqealar ketma-ketligini ayta olaman (When I arrived, they had left).",
+        "Second Conditional bilan xayoliy holatlarni ayta olaman (If I were…).",
+        "must / might / can’t have bilan taxmin qila olaman.",
+        "Bilvosita savol bera olaman (Could you tell me where…?).",
+      ],
+    ],
+    resultTitle: "Tavsiya",
+    resultEmpty: "Gaplarni belgilang — tavsiya shu yerda paydo boʻladi.",
+    startAt: (line: string) => `${line}dan boshlang`,
+    startWhy: (n: number) =>
+      n === 0 ? "Poydevordan boshlash eng toʻgʻri yoʻl: keyingi hamma bekatlar unga tayanadi." : "Oldingi liniyalarni yaxshi bilasiz — ularni takrorlash bekatida tekshirib, shu liniyadan davom eting.",
+    allDone: "Hamma gaplar tanish — B1 yakuniy takrorlashidan oʻzingizni tekshiring.",
+    openLine: "Liniyani xaritada ochish",
+    openFirst: "Birinchi bekatni ochish",
+    save: "Profilimga saqlash",
+    saved: "Saqlandi: xarita va kabinet shu darajadan boshlaydi.",
+    reset: "Tozalash",
+    count: (done: number, total: number) => `${total} tadan ${done} tasi`,
   },
 
   resourcesPage: {

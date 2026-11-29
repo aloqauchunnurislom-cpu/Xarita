@@ -48,7 +48,7 @@
 - [x] Bekat sahifasi: "Dars joyi" — qurilayotgan liniya koʻrinishida
 
 ### R4 — Darajani aniqlash (AI’siz birinchi versiya)
-- [ ] "Men nima qila olaman" roʻyxati (CEFR can-do) → qaysi liniyadan boshlash tavsiyasi + profilga daraja
+- [x] "Men nima qila olaman" roʻyxati (CEFR can-do) → qaysi liniyadan boshlash tavsiyasi + profilga daraja
 
 ### R5 — Yakun
 - [ ] `tsc`, `eslint`, `validate:map`, sahifalar 360–1366px; CLAUDE.md; jurnal; push; jonli saytni tekshirish
@@ -62,3 +62,5 @@
   `npm audit` 0); `public/space/` (11 MB) oʻchirildi; README yozildi.
 - **2026-11-29** — R3: Sofia Sans (sayt) + Semi Condensed (xaritadagi bekat nomlari) ulandi, `oʻ gʻ ʼ` tekshirildi,
   360–1366px’da toshish yoʻq; "Belgilar" xaritadan keyin.
+- **2026-11-29** — R4: `/level-check` — 4 liniya × 4 ta "qila olaman" gapi; ≥3 belgilangan liniya "biladi";
+  birinchi bilmagan liniya tavsiya qilinadi; havolalar (birinchi bekat, liniya), profil boʻlsa darajani saqlash.

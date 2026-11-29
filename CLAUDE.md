@@ -36,7 +36,7 @@ src/
     layout.tsx              bare document (html/body, skip link); two route groups give it a frame:
     (site)/                 public pages with SiteHeader (main menu) + SiteFooter
       page.tsx              home: hero + RouteDiagram, ResumeCard, how it works, the lines, CTA
-      level-check/          placeholder page
+      level-check/          self-assessment (2026-11-29): 4 can-do statements per main-map line → start line (LevelCheck)
       xarita/[subject]/     GRAPH MAP (2026-11-25): open to everyone, driven by data/<subject>_topics.json; [node]/ = one
                             station's page. THE MAIN MAP: every "Xarita" link uses mainMapHref (map/links.ts)
                             mavzular/ = "Tematik mavzular" (2026-11-29): weekly themes, vocabulary → speaking → Q&A,
@@ -78,7 +78,9 @@ src/
                             fallback), Neighbourhood (before → here → next), TopicRow, LessonSlot (empty place for lessons)
     topic/                  TopicPage (client): one topic on its own page — mark learned, what to know, subtopics
                             as a mini line, 3 prompts (copy / open in ChatGPT·Claude), resources, prev/next, ← → keys
-    resources/              ResourceLibrary (client: kind filter)
+    resources/              ResourceLibrary (client: kind filter), KindIcon
+    level/                  LevelCheck (client): can-do self-assessment, nothing sent, can save the profile level
+    themes/                 ThemeResources (interchange-style resources block)
     admin/                  AdminShell, AdminLogin + RemoteGate, Dashboard, ContentEditor, SiteTextsEditor, UsersView,
                             BotView, ui.tsx (Field/Area/Select/StringList/SaveBar/… — admin is plain, no motion)
     user/                   ProfileForm, LoginView, ProfileView, MemberGate + GateLink + loginFor(),
