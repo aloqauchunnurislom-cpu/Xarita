@@ -13,5 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...mapSubjects.map((s) => url(mapHref(s.id), 0.9)),
     ...themeSubjects.map((id) => url(themesHref(id), 0.7)),
     url("/level-check", 0.5),
+    url("/maslahatlar", 0.6),
   ];
 }

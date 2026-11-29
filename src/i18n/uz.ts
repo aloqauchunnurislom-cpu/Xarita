@@ -28,6 +28,7 @@ export const uz = {
     home: "Bosh sahifa",
     map: "Xarita",
     levelCheck: "Darajani aniqlash",
+    tips: "Maslahatlar",
     resources: "Resurslar",
     login: "Kirish",
     profile: "Profil",
@@ -208,6 +209,19 @@ export const uz = {
   placeholder: {
     comingSoon: "Tez kunda",
     backToMap: "Xaritani ochish",
+  },
+
+  tips: {
+    title: "Maslahatlar",
+    titleEn: "A word for the road",
+    text: "Yoʻlda charchaganda, ruhingiz tushganda yoki qayta boshlashga kuch kerak boʻlganda — shu yerga qayting.",
+    featured: "Kun maslahati",
+    more: "Avvalgi maslahatlar",
+    empty: "Hozircha maslahat yoʻq.",
+    copy: "Nusxalash",
+    copied: "Nusxalandi",
+    share: "Maslahat havolasini nusxalash",
+    count: (n: number) => `${n} ta maslahat`,
   },
 
   levelCheck: {

@@ -14,6 +14,7 @@ const NAV = [
   { href: "/", label: t.nav.home },
   { href: mainMapHref, label: t.nav.map },
   { href: "/level-check", label: t.nav.levelCheck },
+  { href: "/maslahatlar", label: t.nav.tips },
 ];
 
 /**

@@ -36,6 +36,7 @@ src/
     layout.tsx              bare document (html/body, skip link); two route groups give it a frame:
     (site)/                 public pages with SiteHeader (main menu) + SiteFooter
       page.tsx              home: hero + RouteDiagram, ResumeCard, how it works, the lines, CTA
+      maslahatlar/          tips & quotes (2026-11-29): data/maslahatlar.json (newest first) via src/content/tips.ts, TipCard frames
       level-check/          self-assessment (2026-11-29): 4 can-do statements per main-map line → start line (LevelCheck)
       xarita/[subject]/     GRAPH MAP (2026-11-25): open to everyone, driven by data/<subject>_topics.json; [node]/ = one
                             station's page. THE MAIN MAP: every "Xarita" link uses mainMapHref (map/links.ts)
