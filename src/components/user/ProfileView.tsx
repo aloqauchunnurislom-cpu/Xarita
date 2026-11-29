@@ -6,7 +6,7 @@ import { t } from "@/i18n";
 import { earlierMapHref, mainMapHref } from "@/map/links";
 import { lineColor, softLine } from "@/lib/lines";
 import { currentStreak, useHydrated, useUserData, userActions } from "@/lib/user-store";
-import { topicHref } from "@/content/links";
+import type { MapRoute } from "@/map/route";
 import { nextStep, routeProgress, type RouteLevel } from "@/lib/next-step";
 import { Avatar } from "@/components/ui/Avatar";
 import { LineBullet } from "@/components/ui/LineBullet";
@@ -19,9 +19,10 @@ import { SURVEY_ORDER } from "@/lib/survey";
 export type ProfileLevel = RouteLevel;
 
 interface Props {
-  subjectId: string;
-  subjectTitle: string;
+  /** Levels of the profile form (a1, a2… — the profile's own level). */
   levels: ProfileLevel[];
+  /** The main map as a route: progress, next station and per-line progress follow it (src/map/route.ts). */
+  route: MapRoute;
 }
 
 const panel = "rounded-2xl border border-rule bg-card";
@@ -135,7 +136,7 @@ function ResetCard({ disabled }: { disabled: boolean }) {
  * The account panel (separate from the public site): who you are, what is next,
  * progress per level, and settings. Plain on purpose — no decorative motion.
  */
-export function ProfileView({ subjectId, subjectTitle, levels }: Props) {
+export function ProfileView({ levels, route }: Props) {
   const hydrated = useHydrated();
   const { profile, progress, survey, reminders } = useUserData();
   const [editing, setEditing] = useState(false);
@@ -161,12 +162,12 @@ export function ProfileView({ subjectId, subjectTitle, levels }: Props) {
     );
   }
 
-  const done = progress[subjectId] ?? {};
-  const { learned, total } = routeProgress(levels, done);
+  const done = progress[route.progressKey] ?? {};
+  const { learned, total } = routeProgress(route.levels, done);
   const percent = total ? Math.round((learned / total) * 100) : 0;
   const streak = currentStreak(progress);
   const myLevel = levels.find((l) => l.id === profile.levelId) ?? null;
-  const next = nextStep(levels, done, profile.levelId);
+  const next = nextStep(route.levels, done, profile.levelId ? route.startLine[profile.levelId] : null);
 
   const stats = [
     { value: `${learned}/${total}`, label: t.profile.statsLearned },
@@ -237,7 +238,7 @@ export function ProfileView({ subjectId, subjectTitle, levels }: Props) {
                 {next.level.code} · {next.level.title}
               </p>
             </div>
-            <Link href={topicHref(subjectId, next.topic.id)} className={`${btnPrimary} self-start sm:self-center`}>
+            <Link href={next.topic.href ?? mainMapHref} className={`${btnPrimary} self-start sm:self-center`}>
               {t.profile.continueCta} <span aria-hidden="true">→</span>
             </Link>
           </>
@@ -268,14 +269,14 @@ export function ProfileView({ subjectId, subjectTitle, levels }: Props) {
           <h2 id="progress-title" className="font-bold text-ink">
             {t.profile.progressTitle}
           </h2>
-          <p className="text-sm text-ink-3">{subjectTitle}</p>
+          <p className="text-sm text-ink-3">{route.title}</p>
         </div>
         <ul className="mt-4 divide-y divide-rule">
-          {levels.map((level, i) => {
+          {route.levels.map((level, i) => {
             const n = level.topics.filter((tp) => done[tp.id]).length;
             return (
               <li key={level.id}>
-                <Link href={mainMapHref} className="group flex items-center gap-4 py-3">
+                <Link href={`${mainMapHref}#level-${level.id}`} className="group flex items-center gap-4 py-3">
                   <LineBullet index={i} code={level.code} size="sm" />
                   <span className="w-28 shrink-0 truncate text-sm font-medium text-ink group-hover:underline sm:w-40">{level.title}</span>
                   {/* the level as a small line: one dot per topic, filled when learned */}

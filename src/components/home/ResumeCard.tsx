@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { topicHref } from "@/content/links";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
 import { nextStep, routeProgress, type RouteLevel } from "@/lib/next-step";
@@ -9,22 +8,25 @@ import { useUserData } from "@/lib/user-store";
 import { LineBullet } from "@/components/ui/LineBullet";
 
 interface Props {
-  subjectId: string;
+  /** Progress key in the browser store: the main map's "<subject>-xarita". */
+  progressKey: string;
   subjectTitle: string;
   levels: RouteLevel[];
+  /** Profile level → line id to start from. */
+  startLine: Record<string, string>;
 }
 
 /**
  * "Continue where you stopped" for returning learners. Renders nothing for a first
  * visit (no profile, nothing learned) and on the server, so new visitors see the plain page.
  */
-export function ResumeCard({ subjectId, subjectTitle, levels }: Props) {
+export function ResumeCard({ progressKey, subjectTitle, levels, startLine }: Props) {
   const { profile, progress } = useUserData();
-  const done = progress[subjectId] ?? {};
+  const done = progress[progressKey] ?? {};
   const { learned, total } = routeProgress(levels, done);
   if (!profile && learned === 0) return null;
 
-  const next = nextStep(levels, done, profile?.levelId);
+  const next = nextStep(levels, done, profile?.levelId ? startLine[profile.levelId] : null);
   const c = lineColor(next?.levelIndex ?? levels.length - 1);
   const percent = total ? (learned / total) * 100 : 0;
 
@@ -56,7 +58,7 @@ export function ResumeCard({ subjectId, subjectTitle, levels }: Props) {
           </div>
           {next && (
             <Link
-              href={topicHref(subjectId, next.topic.id)}
+              href={next.topic.href ?? "/"}
               className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full bg-ink px-5 py-2.5 font-semibold text-paper transition-opacity hover:opacity-85 sm:self-center"
             >
               {t.home.resumeCta} <span aria-hidden="true">→</span>

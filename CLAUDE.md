@@ -114,6 +114,8 @@ src/
   lib/user-store.ts         profile + learned topics in localStorage (useUserData, userActions, currentStreak);
                             everything read is sanitized; exportBackup/importBackup (JSON file, merge)
   lib/next-step.ts          nextStep() / routeProgress() — shared by the map, the account panel and ResumeCard
+  map/route.ts              mapRoute(): the main map as a RouteLevel[] (progress key, station hrefs, profile level → start line)
+                            — ResumeCard and the account panel follow the MAIN map (2026-11-29)
   lib/reminders.ts          Telegram reminder settings (time, ISO weekdays, tz, secret link code) — plain module
   lib/safe-path.ts          safeLocalPath(): the only way to turn a ?next= value into a same-site path
   lib/site-texts.ts         parseSiteTexts() for editable.json; lib/admin-api.ts — admin session + bot admin API + localApi

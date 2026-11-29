@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getSubject, routeLevels, routeTopics } from "@/content";
+import { getSubject, routeTopics } from "@/content";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
 import { AiCards } from "@/components/home/AiCards";
@@ -13,6 +13,7 @@ import { Tangle } from "@/components/home/Tangle";
 import { Ticker } from "@/components/home/Ticker";
 import { mainMapHref, nodeHref } from "@/map/links";
 import { getMap } from "@/map/load";
+import { mapRoute } from "@/map/route";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 const h2 = "mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl";
@@ -40,6 +41,7 @@ export default function HomePage() {
   // the hero tells the truth about the MAIN map (data/xarita_topics.json), not the earlier sample content
   const graph = getMap("english");
   if (!graph) return null;
+  const ticket = mapRoute("english");
   const nodes = [...graph.nodes.values()];
   const reviews = nodes.filter((n) => n.type === "review").length;
   const heroStats: [number, string][] = [
@@ -117,7 +119,7 @@ export default function HomePage() {
       <Ticker />
 
       {/* Returning learners: their ticket */}
-      <ResumeCard subjectId={english.id} subjectTitle={english.title} levels={routeLevels(english)} />
+      {ticket && <ResumeCard progressKey={ticket.progressKey} subjectTitle={ticket.title} levels={ticket.levels} startLine={ticket.startLine} />}
 
       {/* The main line and its stops */}
       <Ride words={t.home.rideWords}>

@@ -7,11 +7,12 @@ export interface RouteLevel {
   id: string;
   code: string;
   title: string;
-  topics: { id: string; title: string }[];
+  /** `href` when the topic's page is not the earlier map's topic page (main-map stations). */
+  topics: { id: string; title: string; href?: string }[];
 }
 
 export interface NextStep {
-  topic: { id: string; title: string };
+  topic: RouteLevel["topics"][number];
   level: RouteLevel;
   levelIndex: number;
 }

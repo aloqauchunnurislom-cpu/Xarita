@@ -84,3 +84,5 @@
 - **2026-11-29** — R4b: asosiy xaritada progress — bekat sahifasida "Oʻrgandim" (profil bilan), xaritada toʻlgan bekatlar,
   "31 ta bekatdan N tasi", Supabase statistikasiga `english-xarita`, admin jadvalida bekat nomlari. (ResumeCard/kabinet hali eski
   xarita boʻyicha — keyingi ish.)
+- **2026-11-29** — Bosh sahifadagi chipta va kabinet asosiy xarita boʻyicha (`src/map/route.ts`: 31 bekat, profil darajasi →
+  boshlanish liniyasi); profil formasidagi daraja tanlovi eski darajalar (a1…) boʻlib qoldi.
