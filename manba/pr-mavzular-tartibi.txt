@@ -2,15 +2,14 @@ XARITA — mavzular ketma-ketligi soʻrovi (NotebookLM bilan muhokama uchun)
 =========================================================================
 
 QANDAY ISHLATISH
-- BITTA chatda ketma-ket yuboring: avval "1-XABAR" (butunligicha), javobini oling, keyin "2-XABAR",
-  keyin "3-XABAR". Chat bitta boʻlgani uchun NotebookLM oldingi javoblarni eslab qoladi.
+- Pastdagi "XABAR" ni butunligicha bitta marta yuboring.
 - Javoblarni manba/mavzular-tartibi.txt ga ketma-ket saqlang (bu soʻrov faylining ustiga yozmang).
 - Javob kesilsa: "Davom ettir, aynan toʻxtagan joydan".
 - Javobdan keyin muhokama qilish mumkin: "Nega X ni Y dan oldin qoʻyding?", "Z ni ikkiga boʻlish kerakmi?"
 
 
 =====================================================================
-1-XABAR (kontekst + A1 tartibi)
+XABAR (hammasi bitta)
 =====================================================================
 
 Sen ingliz tili kurslarini tuzadigan tajribali metodistsan. Oʻzbek tilida soʻzlashuvchilar uchun bepul
@@ -66,7 +65,11 @@ Asos: <nega aynan shu oʻrinda — bir gap + (Kitob, Unit)>
 ## YANGI QOʻSHILGANLAR
 ## OLIB TASHLASH TAVSIYASI
 
-HOZIR FAQAT A1 qismini yoz (A1 bekatlari + ularning takrorlashlari). A2 va B1 ni keyingi xabarlarda soʻrayman.
+HAMMA DARAJANI YOZ, shu tartibda: A1 → A2 → B1 (har biri bekatlari va takrorlashlari bilan), keyin
+"## B1/B2 CHEGARASI" boʻlimida keyinga qoldirilgan mavzular tartibi, eng oxirida butun kurs uchun bitta
+umumiy "## OʻZGARISHLAR", "## YANGI QOʻSHILGANLAR" va "## OLIB TASHLASH TAVSIYASI".
+Har bir bekatni alohida oʻylab yoz — bitta andozani koʻchirma. Javob uzun boʻladi: qisqartirma,
+kesilib qolsa men "Davom ettir" deb yozaman.
 
 MAVZULAR ROʻYXATI (raqam, nomi, CEFR, hozir qaysi bekatda):
 [1] Verb 'to be' (Present) — A1 (hozir: L0-M1)
@@ -172,19 +175,3 @@ L3 B1
   L3-M6: Indirect questions, tags, conjunctions, dependent prepositions, multi-word verbs  — mavzular [61], [62], [63], [64], [65]; oldin: L2-R2
   L3-R2: takrorlash
 
-
-=====================================================================
-2-XABAR (A1 javobidan keyin, oʻsha chatda)
-=====================================================================
-
-Endi xuddi shu qoidalar va format bilan A2 qismini yoz. A1 dagi bekat raqamlarini "Oldin kerak" da
-ishlat. A1 da qolib ketgan mavzu boʻlsa — ayt.
-
-
-=====================================================================
-3-XABAR (A2 javobidan keyin, oʻsha chatda)
-=====================================================================
-
-Endi B1 qismini yoz. Keyin alohida "## B1/B2 CHEGARASI" boʻlimida keyinga qoldirilgan mavzularni
-qanday tartibda qoʻyish kerakligini yoz. Oxirida butun kurs uchun "## OʻZGARISHLAR",
-"## YANGI QOʻSHILGANLAR" va "## OLIB TASHLASH TAVSIYASI" boʻlimlarini bitta umumiy roʻyxat qilib ber.
