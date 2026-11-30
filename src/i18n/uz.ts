@@ -763,6 +763,10 @@ export const uz = {
     yourAnswer: "Sizning javobingiz",
     retry: "Qaytadan boshlash",
     rereadRules: "Qoidalarga qaytish",
+    nextStation: "Keyingi bekat",
+    markAndNext: "Oʻrgandim — keyingi bekatga",
+    markDone: "Oʻrgandim deb belgilash",
+    reviewIntro: (n: number) => `Takrorlash bekati: oldingi ${n} ta bekatdan aralash savollar. Avval testni ishlang, keyin boshqa mashqlarni.`,
   },
 
   // thematic topics (/xarita/<subject>/mavzular)

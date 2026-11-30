@@ -5,6 +5,7 @@ import type { LessonPractice, QuizQuestion } from "@/content/lessons/types";
 import { t } from "@/i18n";
 import type { LineColor } from "@/lib/lines";
 import { Marked } from "./Marked";
+import type { LessonNav } from "./NextStation";
 import { QuizPanel } from "./QuizPanel";
 
 type Kind = "quiz" | "translate" | "fix" | "order" | "speaking";
@@ -13,7 +14,7 @@ type Kind = "quiz" | "translate" | "fix" | "order" | "speaking";
  * "Bilimni sinash": the multiple-choice test plus the other practice kinds a lesson has (translate, fix the mistake,
  * word order, speaking), as small tabs. Nothing is saved or sent.
  */
-export function TestHub({ quiz, practice, c, onRules }: { quiz: QuizQuestion[]; practice?: LessonPractice; c: LineColor; onRules: () => void }) {
+export function TestHub({ quiz, practice, c, onRules, nav }: { quiz: QuizQuestion[]; practice?: LessonPractice; c: LineColor; onRules: () => void; nav?: LessonNav }) {
   const kinds: Kind[] = ["quiz", ...(["translate", "fix", "order", "speaking"] as const).filter((k) => (practice?.[k]?.length ?? 0) > 0)];
   const [kind, setKind] = useState<Kind>("quiz");
 
@@ -35,7 +36,7 @@ export function TestHub({ quiz, practice, c, onRules }: { quiz: QuizQuestion[]; 
         </div>
       )}
       <div key={kind} className="lesson-slide from-right">
-        {kind === "quiz" && <QuizPanel quiz={quiz} c={c} onRules={onRules} />}
+        {kind === "quiz" && <QuizPanel quiz={quiz} c={c} onRules={onRules} nav={nav} />}
         {kind !== "quiz" && <p className="mb-4 text-sm text-ink-2">{t.lesson.practiceHint[kind]}</p>}
         {kind === "translate" && (
           <ol className="space-y-3">

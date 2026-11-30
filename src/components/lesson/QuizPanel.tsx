@@ -5,6 +5,7 @@ import type { QuizQuestion } from "@/content/lessons/types";
 import { t } from "@/i18n";
 import type { LineColor } from "@/lib/lines";
 import { Marked } from "./Marked";
+import { NextStation, type LessonNav } from "./NextStation";
 
 /**
  * A short test, one question at a time: pick an answer → it is checked at once with a one-line reason → next.
@@ -22,7 +23,7 @@ function shuffled(quiz: QuizQuestion[]): QuizQuestion[] {
   });
 }
 
-export function QuizPanel({ quiz: source, c, onRules }: { quiz: QuizQuestion[]; c: LineColor; onRules: () => void }) {
+export function QuizPanel({ quiz: source, c, onRules, nav }: { quiz: QuizQuestion[]; c: LineColor; onRules: () => void; nav?: LessonNav }) {
   const [quiz, setQuiz] = useState(() => shuffled(source));
   const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() => quiz.map(() => null));
@@ -64,7 +65,7 @@ export function QuizPanel({ quiz: source, c, onRules }: { quiz: QuizQuestion[]; 
       </ol>
 
       {finished ? (
-        <Result quiz={quiz} answers={answers} right={right} c={c} onRetry={restart} onRules={onRules} />
+        <Result quiz={quiz} answers={answers} right={right} c={c} onRetry={restart} onRules={onRules} nav={nav} />
       ) : (
         <div key={at} className="lesson-slide from-right mt-5">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-3">{t.lesson.question(at + 1, quiz.length)}</p>
@@ -168,6 +169,7 @@ function Result({
   c,
   onRetry,
   onRules,
+  nav,
 }: {
   quiz: QuizQuestion[];
   answers: (number | null)[];
@@ -175,6 +177,7 @@ function Result({
   c: LineColor;
   onRetry: () => void;
   onRules: () => void;
+  nav?: LessonNav;
 }) {
   const n = quiz.length;
   const r = 34;
@@ -231,9 +234,14 @@ function Result({
         <button type="button" onClick={onRules} className="rounded-full border border-rule-2 px-4 py-2 text-sm font-semibold text-ink hover:border-ink">
           {t.lesson.rereadRules}
         </button>
-        <button type="button" onClick={onRetry} className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-paper">
+        <button
+          type="button"
+          onClick={onRetry}
+          className={`rounded-full px-5 py-2 text-sm font-semibold ${nav && right >= n * 0.7 ? "border border-rule-2 text-ink hover:border-ink" : "bg-ink text-paper"}`}
+        >
           {t.lesson.retry}
         </button>
+        {nav && <NextStation nav={nav} passed={right >= n * 0.7} />}
       </div>
     </div>
   );

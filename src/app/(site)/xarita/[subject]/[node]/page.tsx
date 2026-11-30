@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonSlot } from "@/components/graph/LessonSlot";
 import { StationLessonView } from "@/components/lesson/StationLessonView";
-import { stationLesson } from "@/content/lessons";
+import { reviewLesson, stationLesson } from "@/content/lessons";
 import { MarkStation } from "@/components/graph/MarkStation";
 import { MemberGate } from "@/components/user/MemberGate";
 import { getSubject } from "@/content";
@@ -70,7 +70,24 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
   const implied = impliedPrerequisites(graph.nodes, node.id);
   const next = nextNodes(graph, node.id);
   const strands = strandsOf(graph, node.id);
-  const stationLessonData = stationLesson(subjectId, node.id);
+  const stationLessonData =
+    stationLesson(subjectId, node.id) ??
+    (node.type === "review"
+      ? reviewLesson(node.covers.flatMap((tp) => {
+          const home = homeOf(graph, tp);
+          const l = home && stationLesson(subjectId, home.id);
+          return l ? [l] : [];
+        }))
+      : undefined);
+  // the next station in learning order (file order), for "keyingi bekat" after the test
+  const order = graph.levels.flatMap((l) => l.nodeIds);
+  const nextId = order[order.indexOf(node.id) + 1];
+  const nextNode = nextId ? graph.nodes.get(nextId) : undefined;
+  const nav = {
+    subjectId,
+    nodeId: node.id,
+    next: nextNode && { href: nodeHref(subjectId, nextNode.id), title: nextNode.title, number: stationNumber(graph, nextNode.id) },
+  };
   const content = getSubject(subjectId);
   const lessons = lessonsOf(subjectId, node.id).flatMap((topicId) => {
     const topic = content?.levels.flatMap((l) => l.topics).find((tp) => tp.id === topicId);
@@ -132,7 +149,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
         <div>
           {stationLessonData && (
             <div className="mb-10">
-              <StationLessonView lesson={stationLessonData} levelIndex={node.levelIndex} />
+              <StationLessonView lesson={stationLessonData} levelIndex={node.levelIndex} nav={nav} />
             </div>
           )}
           {node.type === "module" ? (
