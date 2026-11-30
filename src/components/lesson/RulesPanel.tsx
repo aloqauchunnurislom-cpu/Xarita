@@ -118,7 +118,7 @@ export function RulesPanel({ rules, c, onDone }: { rules: LessonRule[]; c: LineC
           </div>
         )}
 
-        {rule.switcher && <Switcher sw={rule.switcher} c={c} />}
+        {rule.switcher && (rule.switcher.targets ? <RouteSwitch sw={rule.switcher} c={c} /> : <Switcher sw={rule.switcher} c={c} />)}
 
         {rule.examples && (
           <ul className="mt-4 space-y-2">
@@ -200,6 +200,100 @@ function Switcher({ sw, c }: { sw: NonNullable<LessonRule["switcher"]>; c: LineC
             {op.key}
           </button>
         ))}
+      </div>
+      <p key={i} className="lesson-swap mt-3 text-2xl font-extrabold text-ink" aria-live="polite">
+        <Marked text={o.en} c={c} lang="en" />
+      </p>
+      <p className="text-sm text-ink-3">{o.uz}</p>
+    </div>
+  );
+}
+
+const ROW = 32;
+
+/**
+ * The switch drawn as a tiny route map: options (pronouns) are stations on the left, targets (am / is / are) are
+ * interchanges on the right, octilinear lines join them. Choosing a station lights its route and its target.
+ */
+function RouteSwitch({ sw, c }: { sw: NonNullable<LessonRule["switcher"]>; c: LineColor }) {
+  const [i, setI] = useState(0);
+  const o = sw.options[i];
+  const targets = sw.targets!;
+  const rows = sw.options.length;
+  const h = rows * ROW;
+  const W = 120;
+  const y = (row: number) => row * ROW + ROW / 2;
+  // a target sits in the middle of the rows that lead to it
+  const ty = targets.map((_, t) => {
+    const r = sw.options.flatMap((op, k) => (op.to === t ? [k] : []));
+    return r.length ? y((r[0] + r[r.length - 1]) / 2) : y(t);
+  });
+  const path = (k: number) => {
+    const y1 = y(k);
+    const y2 = ty[sw.options[k].to ?? 0];
+    const d = Math.abs(y2 - y1);
+    const mid = W / 2;
+    return `M 6 ${y1} H ${mid - d / 2} L ${mid + d / 2} ${y2} H ${W - 6}`;
+  };
+
+  return (
+    <div className="mt-4 rounded-xl border border-rule bg-paper px-3 py-3">
+      <p className="text-sm font-semibold text-ink-2">{sw.label}</p>
+      <div className="mt-2 flex items-stretch">
+        <div className="flex w-14 shrink-0 flex-col" role="group" aria-label={sw.label}>
+          {sw.options.map((op, k) => (
+            <button
+              key={op.key}
+              type="button"
+              lang="en"
+              aria-pressed={k === i}
+              onClick={() => setI(k)}
+              className={`flex items-center justify-end pr-2 text-sm font-bold transition-colors ${k === i ? "text-ink" : "text-ink-3 hover:text-ink"}`}
+              style={{ height: ROW }}
+            >
+              {op.key}
+            </button>
+          ))}
+        </div>
+        <svg viewBox={`0 0 ${W} ${h}`} width={W} height={h} className="shrink-0 overflow-visible" aria-hidden="true">
+          {sw.options.map((op, k) => (
+            <path key={op.key} d={path(k)} fill="none" stroke="var(--rule-2)" strokeWidth="2" strokeLinejoin="round" />
+          ))}
+          <path key={i} className="draw-line" pathLength={1} d={path(i)} fill="none" stroke={c.base} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          {sw.options.map((op, k) => (
+            <circle
+              key={op.key}
+              cx="6"
+              cy={y(k)}
+              r={k === i ? 6 : 4.5}
+              fill={k === i ? c.base : "var(--card)"}
+              stroke={k === i ? c.base : "var(--rule-2)"}
+              strokeWidth="2.5"
+              className="cursor-pointer"
+              onClick={() => setI(k)}
+            />
+          ))}
+        </svg>
+        <div className="relative w-16 shrink-0" style={{ height: h }}>
+          {targets.map((tg, t) => {
+            const on = o.to === t;
+            return (
+              <span
+                key={tg}
+                lang="en"
+                className={`absolute left-1 flex h-7 items-center rounded-full border-[3px] px-2.5 text-sm font-extrabold transition-colors ${on ? "lesson-pop" : ""}`}
+                style={{
+                  top: ty[t] - 14,
+                  borderColor: on ? c.base : "var(--rule-2)",
+                  background: on ? c.base : "var(--card)",
+                  color: on ? c.fg : "var(--ink-3)",
+                }}
+              >
+                {tg}
+              </span>
+            );
+          })}
+        </div>
       </div>
       <p key={i} className="lesson-swap mt-3 text-2xl font-extrabold text-ink" aria-live="polite">
         <Marked text={o.en} c={c} lang="en" />

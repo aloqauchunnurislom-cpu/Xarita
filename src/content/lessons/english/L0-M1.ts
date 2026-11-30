@@ -25,14 +25,16 @@ const lesson: StationLesson = {
         enCols: [0, 1, 2],
       },
       switcher: {
-        label: "Egani tanlang — gap oʻzgaradi:",
+        label: "Olmoshni bosing — uning yoʻli koʻrinadi:",
+        targets: ["am", "is", "are"],
         options: [
-          { key: "I", en: "I [am] a student.", uz: "Men talabaman." },
-          { key: "you", en: "You [are] a student.", uz: "Siz talabasiz." },
-          { key: "he", en: "He [is] a student.", uz: "U talaba." },
-          { key: "she", en: "She [is] a student.", uz: "U talaba." },
-          { key: "we", en: "We [are] students.", uz: "Biz talabamiz." },
-          { key: "they", en: "They [are] students.", uz: "Ular talaba." },
+          { key: "I", to: 0, en: "I [am] a student.", uz: "Men talabaman." },
+          { key: "he", to: 1, en: "He [is] a student.", uz: "U talaba." },
+          { key: "she", to: 1, en: "She [is] a student.", uz: "U talaba." },
+          { key: "it", to: 1, en: "It [is] a good book.", uz: "Bu yaxshi kitob." },
+          { key: "you", to: 2, en: "You [are] a student.", uz: "Siz talabasiz." },
+          { key: "we", to: 2, en: "We [are] students.", uz: "Biz talabamiz." },
+          { key: "they", to: 2, en: "They [are] students.", uz: "Ular talaba." },
         ],
       },
       examples: [

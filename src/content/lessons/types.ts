@@ -19,10 +19,15 @@ export interface FormulaPart {
   kind?: "key" | "slot";
 }
 
-/** "Choose and see": pick one option (a pronoun…), the sentence under it changes. */
+/**
+ * "Choose and see": pick one option (a pronoun…), the sentence under it changes. With `targets` it is drawn as a
+ * small route map: options on the left, targets on the right (am / is / are), each option's `to` = its target index;
+ * the chosen route lights up. Keep options grouped by target so the lines don't cross.
+ */
 export interface LessonSwitch {
   label: string;
-  options: { key: string; en: string; uz: string }[];
+  targets?: string[];
+  options: { key: string; en: string; uz: string; to?: number }[];
 }
 
 export interface LessonRule {
