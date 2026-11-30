@@ -208,13 +208,17 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   rebuild). Old L0/L1 marks are migrated by migrateMapProgress (src/map/progress.ts), old URLs redirect (next.config.ts).
   Station lessons: src/content/lessons (rules · examples · tests + practice), level rules in docs/daraja-mezoni.md,
   the reviewed collection of rules and tests in manba/testlar-toplam.md.
-- Edges are real prerequisites. "Implied" ones (another prerequisite already requires them) are thin and dashed.
+- Drawing (redesign 2026-11-30, user: "chiroyli, ekranga sig'adigan, biroz animatsiyali"): each line is ONE track through its
+  stations in file order — wide (≥ SNAKE_MIN 720px) it snakes in rows (a row ends after a review) with half-circle turns,
+  names under the stations; phones get one vertical track. The track draws itself station by station; the travelled part
+  is solid, the rest lighter; the first unlearned station pulses as "Keyingi bekat". Real prerequisites (the JSON edges)
+  are no longer drawn on the map — station pages show them (Neighbourhood).
 - Progress (2026-11-29): `MarkStation` on station pages ("Oʻrgandim", needs a profile) stores marks in user-store under
   `"<subject>-xarita"` / lower-case node ids (`src/map/progress.ts`); MapCanvas fills learned stations, `MapProgress` counts them,
   CloudSync sends the count. `nextNodes(graph, id, done?)` is still unused for real progress. `LessonSlot` links ready lessons
   (`src/map/lessons.ts`) and shows the line under construction (lesson · practice & test · AI).
 - React Flow must not pan, zoom or trap scrolling; `layoutMap(view, width)` fits the map to the page. After changing label
-  fonts or sizes keep `SIZES` in layout.ts in step and re-check overlaps at 360–1920px.
+  fonts or sizes keep `SIZES` in layout.ts in step and re-check overlaps at 360–1920px. File order = learning order.
 - No English hard-coding: subject facts (title, contentLang, files) live in `src/map/registry.ts`.
 - Not here yet: tests, AI prompts, lesson content, login, bot. Never show book/unit references.
 

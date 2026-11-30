@@ -116,3 +116,4 @@ bekatlar) saqlanadi.
 ## 7. Jurnal
 - **2026-11-25** — Tahlil, shriftlar tayyorlandi, reja yozildi; eski rejalar oʻchirildi. Keyingi: **D1**.
 - **2026-11-29** — D1 bajarildi (Sofia Sans); "Belgilar" xaritadan keyin; Dars joyi — qurilayotgan liniya. Batafsil: `docs/umumiy-reja.md`. Keyingi: **D2**.
+- **2026-11-30** — Xarita chizmasi qayta qilindi (foydalanuvchi soʻrovi): har liniya — bitta ilonsimon yoʻl (qatorda 5 bekat + takrorlash, yarim aylana burilishlar), telefonda tik yoʻl; liniya bekatma-bekat chiziladi, oʻtilgan qism toʻq, "Keyingi bekat" pulsda. Keyingi: **D2**.
