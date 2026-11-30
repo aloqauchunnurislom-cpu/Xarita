@@ -1,0 +1,179 @@
+XARITA — darajaga mos MISOLLAR va TESTLAR soʻrovi (NotebookLM uchun, A1–A2)
+==========================================================================
+
+QANDAY ISHLATISH
+- Har safar NotebookLM'ga yuboring: "UMUMIY QOIDALAR" (butunligicha) + pastdan BITTA bekat soʻrovi.
+- Javobni manba/testlar.txt fayliga ketma-ket qoʻshib boring. Bu (soʻrov) faylning ustiga yozmang.
+- Javob kesilib qolsa: "Davom ettir, aynan toʻxtagan joydan".
+- Tekshiring: "To be" bekati javobida saw, went, will, is going, lives kabi shakllar boʻlsa —
+  "Ruxsat etilmagan grammatika ishlatilgan, qayta yoz" deb qaytaring.
+
+
+=====================================================================
+UMUMIY QOIDALAR
+=====================================================================
+
+Sen ingliz tili boʻyicha tajribali metodistsan. Oʻzbek tilida soʻzlashuvchilar uchun bepul sayt qilyapmiz.
+Kurs bekatlardan iborat: oʻquvchi bekatlarni tartib bilan oʻtadi. Har bir bekat uchun MISOLLAR va TEST
+kerak. Qoidalar tayyor — ularni yozma.
+
+ENG MUHIM TALAB — DARAJAGA MOSLIK
+1. Har bir gapda (misolda ham, test savolida ham, notoʻgʻri variantlarda ham) faqat:
+   - shu bekatning mavzusi, va
+   - soʻrovda "OLDIN OʻRGANILGAN" deb sanalgan grammatika ishlatilsin.
+2. Boshqa hech qanday grammatika boʻlmasin. Ayniqsa: oʻquvchi hali oʻrganmagan zamonlar
+   (o'tgan zamon -ed / saw / went, will, going to, -ing shakllari, have done), modal feʼllar,
+   murakkab qoʻshma gaplar. Agar gapni shu cheklov bilan tuzib boʻlmasa — boshqa gap tuz.
+3. Soʻzlar oddiy va kundalik boʻlsin: A1 bekatlarida faqat A1 soʻzlari (oila, kasb, uy, maktab, shahar,
+   ovqat, ranglar, raqamlar, kunlar…), A2 bekatlarida A2 gacha. Ismlar va joylar — oʻzbekcha
+   (Aziz, Malika, Toshkent, Samarqand, Chorsu…).
+4. Gaplar qisqa: A1 da 3–8 soʻz, A2 da 12 soʻzgacha.
+
+MANBA
+5. Daftardagi manbalardagi shu mavzu mashqlariga tayan (mashq turlari, qiyinlik). Darslik gaplarini
+   aynan koʻchirma — oʻzing tuz.
+
+TIL
+6. Har bir inglizcha gapdan keyin tabiiy oʻzbekcha tarjima (lotin, oʻ / gʻ harflari bilan).
+   Tarjima soʻzma-soʻz emas, oʻzbekcha qanday aytilsa shunday.
+7. Misollarda mavzuning soʻz(lar)ini kvadrat qavsga ol: She [is] a teacher.
+
+TEST TALABLARI
+8. Bekatning har bir mavzusidan savol boʻlsin (mavzular soni koʻp boʻlsa, teng taqsimla).
+9. Savol turlari aralash: boʻsh joyni toʻldirish (___), "Qaysi gap toʻgʻri?", "Qaysi gapda xato bor?".
+10. Har bir savolda 3 ta variant va faqat BITTA toʻgʻri javob. Notoʻgʻri variantlar — oʻzbeklar haqiqatan
+    qiladigan xatolar (masalan: I is, She teacher, he → his oʻrniga her). Ikkala variant ham toʻgʻri
+    boʻlib qoladigan savol tuzma (masalan isn't va is not birga).
+11. Izoh — bitta qisqa gap, oʻzbekcha: nega aynan shu javob.
+12. Savollar oddiydan qiyinga.
+
+JAVOB FORMATI — aynan shu (dastur bilan oʻqiymiz):
+
+# <bekat raqami> <bekat nomi>
+
+## MISOLLAR
+### <guruh nomi, mavzuga mos: Tasdiq / Inkor / Savol, yoki my / your / his…>
+- <EN> — <UZ>
+(4–6 guruh, har birida 5–6 gap; bekatning har bir mavzusi uchun kamida bitta guruh)
+
+## TEST
+1. Savol: <EN>
+   Tarjima: <UZ>
+   A) … B) … C) …
+   Javob: <harf>
+   Izoh: <bir gap>
+2. …
+
+OXIRIDA OʻZINGNI TEKSHIR (javobga yozma): har bir gapni, har bir variantni bittalab oʻqib chiq —
+unda "OLDIN OʻRGANILGAN" roʻyxatida yoʻq grammatika bormi? Boʻlsa, gapni almashtir.
+
+
+=====================================================================
+GRAMMATIKA ROʻYXATI (soʻrovlarda shu belgilar ishlatiladi)
+=====================================================================
+B1.1  to be (hozirgi): am / is / are — darak, inkor, savol, qisqa javob; olmoshlar I/me…, my/your…, 's
+B1.2  a / an / the; koʻplik (-s, -es, children…), sanaladigan / sanalmaydigan; this/that/these/those;
+      there is / there are; it's (ob-havo, vaqt, masofa)
+B1.3  have got / has got; can / can't (could — faqat iltimos: Could you…?); buyruq (Sit down, Don't…), Let's
+B2.1  Present Simple (I live, she works, do/does); and/but/or/because/so, savol soʻz tartibi;
+      in/on/at, under, next to…; some/any/much/many/a lot of
+B2.2  Present Continuous (I am working); Present Simple va Continuous farqi
+B2.3  was / were; Past Simple (-ed va notoʻgʻri feʼllar: went, saw…)
+B2.4  must / mustn't / should
+B2.5  will va be going to
+B3.1  Past Continuous; used to
+B3.2  Present Perfect: tajriba va natija (ever, never, just, already, yet)
+B3.3  Present Perfect: for / since; Present Perfect va Past Simple farqi
+B3.4  have to / don't have to; may / might; shall; kelajak rejalari (I'm meeting… / The train leaves…)
+B3.5  qiyosiy va orttirma daraja; sifat va ravish (-ly, good / well)
+B3.6  Zero va First Conditional
+B3.7  Passive (hozirgi va oʻtgan oddiy)
+B3.8  Reported speech (darak, savol, buyruq)
+B3.9  Defining relative clauses (who / which / that / where)
+B3.10 -ing / to + feʼl; phrasal verbs; myself…, each other; because / so that / to / although
+
+
+=====================================================================
+SOʻROVLAR (har safar bittasini UMUMIY QOIDALAR bilan)
+=====================================================================
+
+01. Bekat 1.1 "To be + pronouns & possessives"
+    Mavzular: [1] Verb 'to be' (Present), [17] Pronouns & possessives (I/me, my/your…, 's)
+    OLDIN OʻRGANILGAN: hech narsa — bu birinchi bekat.
+    Demak: faqat to be bilan gaplar (kim, kasb, qanday, qayerda, qayerdan, yosh, kimning).
+    Boshqa feʼl ishlatma (live, like, have, go, saw… mumkin emas; buyruq ham hali oʻtilmagan).
+    Toʻldiruvchi olmoshlarini (me, him, us…) to be li gap ichida koʻrsat:
+    "This gift is for [them].", "Is this letter for [me]?", "Ali is with [her]."
+
+02. Bekat 1.2 "Noun phrase basics"
+    Mavzular: [16] a/an/the, [15] koʻplik va sanaladigan otlar, [4] this/that/these/those,
+    [2] there is/are, [3] it's
+    OLDIN OʻRGANILGAN: B1.1
+
+03. Bekat 1.3 "Have got, can, imperative"
+    Mavzular: [10] have / have got, [12] can / could, [11] buyruq va Let's
+    OLDIN OʻRGANILGAN: B1.1   (B1.2 hali oʻtilmagan boʻlishi mumkin: there is / this-these ishlatma;
+    a / an va oddiy koʻplik mumkin — ularsiz gap tuzib boʻlmaydi)
+
+04. Bekat 2.1 "Present Simple"
+    Mavzular: [5] Present Simple, [21] bogʻlovchilar va savol tartibi, [20] vaqt va joy predloglari,
+    [18] some/any/much/many/a lot of
+    OLDIN OʻRGANILGAN: B1.1, B1.2, B1.3
+
+05. Bekat 2.2 "Present Continuous"
+    Mavzular: [6] Present Continuous, [7] Present Simple va Continuous (+ stative verbs)
+    OLDIN OʻRGANILGAN: B1.1, B1.2, B1.3, B2.1
+
+06. Bekat 2.3 "Past Simple"
+    Mavzular: [8] was / were, [9] Past Simple (regular & irregular)
+    OLDIN OʻRGANILGAN: B1.1, B1.2, B1.3, B2.1, B2.2
+
+07. Bekat 2.4 "must / mustn't / should"
+    Mavzu: [13] Must / Mustn't / Should
+    OLDIN OʻRGANILGAN: B1.1, B1.2, B1.3, B2.1   (oʻtgan zamon va Continuous ishlatma)
+
+08. Bekat 2.5 "will & be going to"
+    Mavzu: [14] Will & be going to
+    OLDIN OʻRGANILGAN: B1.1, B1.2, B1.3, B2.1, B2.2, B2.3
+
+09. Bekat 3.1 "Past Continuous + used to"
+    Mavzular: [22] Past Continuous, [23] Used to
+    OLDIN OʻRGANILGAN: B1.1 – B2.5
+
+10. Bekat 3.2 "Present Perfect: experience & result"
+    Mavzu: [24] Present Perfect (ever/never, just/already/yet)
+    OLDIN OʻRGANILGAN: B1.1 – B2.5
+
+11. Bekat 3.3 "Present Perfect: duration + vs Past Simple"
+    Mavzular: [25] for / since, [26] Present Perfect va Past Simple
+    OLDIN OʻRGANILGAN: B1.1 – B2.5, B3.2
+
+12. Bekat 3.4 "have to, may/might, shall + future arrangements"
+    Mavzular: [29] have to / don't have to / must vs have to, [30] may / might, shall,
+    [27] kelajak rejalari va jadvallar
+    OLDIN OʻRGANILGAN: B1.1 – B2.5
+
+13. Bekat 3.5 "Comparatives, superlatives, adjectives & adverbs"
+    Mavzular: [19] qiyosiy va orttirma daraja, [37] sifat va ravish
+    OLDIN OʻRGANILGAN: B1.1 – B2.5
+
+14. Bekat 3.6 "Zero & First Conditional"
+    Mavzu: [31] Zero & First Conditional
+    OLDIN OʻRGANILGAN: B1.1 – B2.5
+
+15. Bekat 3.7 "Passive (simple tenses)"
+    Mavzu: [28] Passive (Present Simple va Past Simple)
+    OLDIN OʻRGANILGAN: B1.1 – B2.5, B3.2
+
+16. Bekat 3.8 "Reported speech"
+    Mavzular: [33] darak gaplar, [34] savol va buyruqlar
+    OLDIN OʻRGANILGAN: B1.1 – B2.5, B3.1, B3.2, B3.3
+
+17. Bekat 3.9 "Defining relative clauses"
+    Mavzu: [35] who / which / that / where
+    OLDIN OʻRGANILGAN: B1.1 – B2.5
+
+18. Bekat 3.10 "Verb patterns, phrasal verbs, reflexives, linking clauses"
+    Mavzular: [36] -ing va to + feʼl, [39] phrasal verbs, [38] myself… / each other,
+    [40] sabab, maqsad, qarama-qarshilik bogʻlovchilari
+    OLDIN OʻRGANILGAN: B1.1 – B2.5
