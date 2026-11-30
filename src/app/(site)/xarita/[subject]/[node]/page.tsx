@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonSlot } from "@/components/graph/LessonSlot";
+import { StationLessonView } from "@/components/lesson/StationLessonView";
+import { stationLesson } from "@/content/lessons";
 import { MarkStation } from "@/components/graph/MarkStation";
 import { MemberGate } from "@/components/user/MemberGate";
 import { getSubject } from "@/content";
@@ -68,6 +70,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
   const implied = impliedPrerequisites(graph.nodes, node.id);
   const next = nextNodes(graph, node.id);
   const strands = strandsOf(graph, node.id);
+  const stationLessonData = stationLesson(subjectId, node.id);
   const content = getSubject(subjectId);
   const lessons = lessonsOf(subjectId, node.id).flatMap((topicId) => {
     const topic = content?.levels.flatMap((l) => l.topics).find((tp) => tp.id === topicId);
@@ -127,6 +130,11 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
 
       <div className="rise mt-8 grid items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem]" style={{ "--d": "80ms" } as React.CSSProperties}>
         <div>
+          {stationLessonData && (
+            <div className="mb-10">
+              <StationLessonView lesson={stationLessonData} levelIndex={node.levelIndex} />
+            </div>
+          )}
           {node.type === "module" ? (
             <>
               <section aria-labelledby="anchor-title">
@@ -172,7 +180,8 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
           />
         </div>
 
-        <LessonSlot levelIndex={node.levelIndex} lessons={lessons} />
+        {/* a station with its own lesson (rules · examples · test) no longer needs the "under construction" slot */}
+        {!stationLessonData && <LessonSlot levelIndex={node.levelIndex} lessons={lessons} />}
       </div>
     </article>
     </MemberGate>

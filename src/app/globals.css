@@ -664,6 +664,50 @@ svg .station-in {
     animation: fade-in 0.4s ease-out;
   }
 
+  /* station lesson (src/components/lesson): parts open, rules slide in from the side you travel to */
+  .lesson-open {
+    animation: lesson-open 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .lesson-slide.from-right {
+    animation: lesson-from-right 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .lesson-slide.from-left {
+    animation: lesson-from-left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .lesson-chip {
+    display: inline-block;
+    animation: station-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.4) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .lesson-row {
+    animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .lesson-swap {
+    animation: rise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .lesson-pop {
+    animation: pop 0.35s ease-out;
+  }
+  .lesson-shake {
+    animation: lesson-shake 0.4s ease-in-out;
+  }
+  .lesson-here {
+    animation: lesson-blink 1.4s ease-in-out infinite;
+  }
+  .lesson-ring {
+    animation: lesson-ring 1s cubic-bezier(0.6, 0, 0.2, 1) 0.15s both;
+  }
+  .lesson-fill {
+    transition: width 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  .lesson-chevron,
+  .lesson-knob {
+    transition:
+      transform 0.25s var(--ease-out),
+      left 0.25s var(--ease-out);
+  }
+
   /* page entrance */
   .rise {
     animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -934,4 +978,27 @@ svg .station-in {
   0% { transform: scale(0.6); }
   60% { transform: scale(1.2); }
   100% { transform: scale(1); }
+}
+@keyframes lesson-open {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lesson-from-right {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lesson-from-left {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lesson-shake {
+  0%, 100% { transform: none; }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+@keyframes lesson-blink {
+  50% { opacity: 0.45; }
+}
+@keyframes lesson-ring {
+  from { stroke-dashoffset: var(--len); }
 }

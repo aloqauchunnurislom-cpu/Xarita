@@ -1,0 +1,109 @@
+"use client";
+
+import { useState } from "react";
+import type { ExampleGroup } from "@/content/lessons/types";
+import { t } from "@/i18n";
+import type { LineColor } from "@/lib/lines";
+import { Marked } from "./Marked";
+
+/**
+ * Example sentences, filtered by group (Tasdiq / Inkor / Savol / …). With the translation hidden every card becomes a
+ * small self-check: read the English, guess the meaning, tap to see it.
+ */
+export function ExamplesPanel({ groups, c, onDone }: { groups: ExampleGroup[]; c: LineColor; onDone: () => void }) {
+  const [group, setGroup] = useState<string>("all");
+  const [hideUz, setHideUz] = useState(false);
+  const [shown, setShown] = useState<Set<string>>(new Set());
+  const visible = groups.filter((g) => group === "all" || g.id === group);
+
+  const reveal = (key: string) =>
+    setShown((s) => {
+      const n = new Set(s);
+      if (n.has(key)) n.delete(key);
+      else n.add(key);
+      return n;
+    });
+
+  const chip = (id: string, label: string) => (
+    <button
+      key={id}
+      type="button"
+      aria-pressed={group === id}
+      onClick={() => setGroup(id)}
+      className={`rounded-full border px-3 py-1 text-sm font-semibold transition-colors ${group === id ? "border-ink bg-ink text-paper" : "border-rule-2 text-ink hover:border-ink"}`}
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.lesson.parts[1].label}>
+          {chip("all", t.lesson.allGroups)}
+          {groups.map((g) => chip(g.id, g.title))}
+        </div>
+        <button
+          type="button"
+          aria-pressed={hideUz}
+          onClick={() => {
+            setHideUz((h) => !h);
+            setShown(new Set());
+          }}
+          className="inline-flex items-center gap-2 text-sm font-semibold text-ink-2 hover:text-ink"
+        >
+          <span aria-hidden="true" className="relative inline-block h-5 w-9 rounded-full transition-colors" style={{ background: hideUz ? c.base : "var(--rule-2)" }}>
+            <span className={`lesson-knob absolute top-0.5 h-4 w-4 rounded-full bg-card ${hideUz ? "left-[18px]" : "left-0.5"}`} />
+          </span>
+          {t.lesson.hideUz}
+        </button>
+      </div>
+
+      <div key={group} className="mt-4 space-y-5">
+        {visible.map((g) => (
+          <section key={g.id} aria-label={g.title}>
+            {group === "all" && <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-ink-3">{g.title}</h3>}
+            <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+              {g.items.map((e, i) => {
+                const key = `${g.id}-${i}`;
+                const open = !hideUz || shown.has(key);
+                const body = (
+                  <>
+                    <span className="block font-semibold text-ink"><Marked text={e.en} c={c} lang="en" /></span>
+                    {open ? (
+                      <span key="uz" className="lesson-swap block text-sm text-ink-2">{e.uz}</span>
+                    ) : (
+                      <span className="block text-sm italic text-ink-3">{t.lesson.tapToReveal}</span>
+                    )}
+                  </>
+                );
+                return (
+                  <li key={key} className="lesson-row" style={{ "--d": `${i * 60}ms` } as React.CSSProperties}>
+                    {hideUz ? (
+                      <button
+                        type="button"
+                        aria-expanded={open}
+                        onClick={() => reveal(key)}
+                        className="h-full w-full rounded-xl border border-rule bg-paper px-3 py-2.5 text-left transition-colors hover:border-ink"
+                      >
+                        {body}
+                      </button>
+                    ) : (
+                      <div className="h-full rounded-xl border border-rule bg-paper px-3 py-2.5">{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <div className="mt-6 flex justify-end">
+        <button type="button" onClick={onDone} className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-paper">
+          {t.lesson.toQuiz} <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  );
+}

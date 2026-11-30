@@ -709,6 +709,44 @@ export const uz = {
     themesLinkHint: "Kundalik mavzular: soʻzlar, speaking, savol-javob",
   },
 
+  // a station's lesson: rules → examples → test (src/components/lesson)
+  lesson: {
+    title: "Dars",
+    titleEn: "Lesson",
+    parts: [
+      { id: "rules", label: "Qoidalar", labelEn: "Rules", count: (n: number) => `${n} ta qoida` },
+      { id: "examples", label: "Misollar", labelEn: "Examples", count: (n: number) => `${n} ta misol` },
+      { id: "quiz", label: "Bilimni sinash", labelEn: "Test yourself", count: (n: number) => `${n} ta savol` },
+    ],
+    close: "Yopish",
+    ruleStep: (i: number, n: number) => `${i}-qoida · ${n} tadan`,
+    formula: "Gap tuzilishi",
+    warn: "Diqqat",
+    tip: "Maslahat",
+    next: "Keyingi qoida",
+    toExamples: "Misollarni koʻrish",
+    toQuiz: "Bilimni sinash",
+    allGroups: "Hammasi",
+    hideUz: "Tarjimani yashirish",
+    showUz: "Tarjimani koʻrsatish",
+    tapToReveal: "Tarjimasini koʻrish uchun bosing",
+    question: (i: number, n: number) => `${i}-savol · ${n} tadan`,
+    correct: "Toʻgʻri!",
+    wrong: "Notoʻgʻri",
+    rightAnswer: (a: string) => `Toʻgʻri javob: ${a}`,
+    nextQuestion: "Keyingi savol",
+    finish: "Natijani koʻrish",
+    resultTitle: "Natija",
+    score: (ok: number, n: number) => `${n} ta savoldan ${ok} tasi toʻgʻri`,
+    verdict: (ok: number, n: number) =>
+      ok === n ? "Aʼlo! Bekat sizniki — «Oʻrgandim» deb belgilashingiz mumkin." : ok >= n * 0.7 ? "Yaxshi natija. Xatolarni koʻrib chiqing va yana bir bor urinib koʻring." : "Qoidalarni yana bir bor oʻqib chiqing, keyin qaytadan sinab koʻring.",
+    mistakes: "Xatolar",
+    yourAnswer: "Sizning javobingiz",
+    retry: "Qaytadan boshlash",
+    rereadRules: "Qoidalarga qaytish",
+    draft: "Namuna: bu dars shablonni tanlash uchun yozilgan.",
+  },
+
   // thematic topics (/xarita/<subject>/mavzular)
   themes: {
     title: "Tematik mavzular",
