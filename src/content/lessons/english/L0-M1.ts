@@ -11,7 +11,7 @@ const lesson: StationLesson = {
     {
       title: "To be: am, is, are",
       titleEn: "Affirmative",
-      text: "To be — «boʻlmoq» feʼli. Hozirgi zamonda u egaga qarab uch shaklga kiradi: am, is, are. Oʻzbek tilida bu maʼno «-man, -san, -dir» qoʻshimchalari bilan beriladi yoki umuman tushib qoladi, ingliz tilida esa feʼl shart. Ogʻzaki nutqda qisqa shakllari ishlatiladi: I'm, he's, we're.",
+      text: "Inglizcha gapda doim feʼl boʻlishi kerak. Gapda harakat boʻlmasa — kimligimiz, qanday ekanimiz yoki qayerdaligimiz haqida gapirsak — feʼl oʻrnida to be keladi. Oʻzbekchada buni qoʻshimcha bildiradi: «Men talaba-man». Inglizchada esa alohida soʻz: «I am a student». Qaysi soʻz kelishi egaga bogʻliq: I — am, he / she / it — is, you / we / they — are.",
       formula: [{ text: "Ega" }, { text: "am / is / are", kind: "key" }, { text: "kim? qanday? qayerda?", kind: "slot" }],
       table: {
         head: ["Ega", "To be", "Qisqa shakl", "Oʻzbekcha"],
