@@ -2,11 +2,11 @@ import type { StationLesson } from "../types";
 
 /**
  * 1.1 To be + pronouns & possessives (A1) — the first station, so every sentence uses ONLY: am / is / are (+ not,
- * questions, short answers), I…they, my…their. Criteria: docs/daraja-mezoni.md. Rules after manba/qoidalar.txt
+ * questions, short answers) and I…they; possessives (my, his…) are a separate topic. Criteria: docs/daraja-mezoni.md. Rules after manba/qoidalar.txt
  * (NotebookLM, 2026-11-30), simplified by hand. Book references are not shown on the site.
  */
 const lesson: StationLesson = {
-  intro: "Birinchi bekat: am / is / are va my, your, his, her… Avval qoidalar, keyin misollar, oxirida test.",
+  intro: "Birinchi bekat: am / is / are. Avval qoidalar, keyin misollar, oxirida test.",
   rules: [
     {
       title: "To be: am, is, are",
@@ -28,7 +28,7 @@ const lesson: StationLesson = {
       },
       examples: [
         { en: "I [am] from Tashkent.", uz: "Men Toshkentdanman." },
-        { en: "Ali [is] my brother.", uz: "Ali — mening akam." },
+        { en: "Ali [is] a teacher.", uz: "Ali — oʻqituvchi." },
         { en: "The book [is] new.", uz: "Kitob yangi." },
       ],
       warn: "✗ I student. → ✓ I [am] a student. Oʻzbekchada alohida feʼl yoʻq, inglizchada am / is / are tushib qolmaydi.",
@@ -76,30 +76,6 @@ const lesson: StationLesson = {
       ],
       warn: "✗ You are a student? → ✓ [Are] you a student? Savolda soʻz tartibi oʻzgaradi.",
     },
-    {
-      title: "Kimning? my, your, his, her…",
-      titleEn: "Possessives",
-      text: "Narsa kimga tegishli ekanini aytish uchun otdan oldin my, your, his, her, our, their qoʻyiladi. Bu soʻzlar oʻzgarmaydi: my book, my books.",
-      formula: [{ text: "my / your / his / her / our / their", kind: "key" }, { text: "narsa", kind: "slot" }],
-      table: {
-        head: ["Olmosh", "Kimning?", "Oʻzbekcha"],
-        rows: [
-          ["I", "my", "mening"],
-          ["you", "your", "sizning"],
-          ["he", "his", "uning (erkak)"],
-          ["she", "her", "uning (ayol)"],
-          ["we", "our", "bizning"],
-          ["they", "their", "ularning"],
-        ],
-        enCols: [0, 1],
-      },
-      examples: [
-        { en: "[My] name is Aziz.", uz: "Mening ismim Aziz." },
-        { en: "[Her] bag is red.", uz: "Uning sumkasi qizil." },
-        { en: "[Our] teacher is kind.", uz: "Oʻqituvchimiz mehribon." },
-      ],
-      warn: "Oʻzbekchada «uning» bitta, inglizchada ikkita: erkak — his, ayol — her. ✗ Malika and his mother. → ✓ Malika and [her] mother.",
-    },
   ],
   examples: [
     {
@@ -130,22 +106,10 @@ const lesson: StationLesson = {
       title: "Savol",
       items: [
         { en: "[Are] you tired? — Yes, I [am].", uz: "Charchadingizmi? — Ha." },
-        { en: "[Is] he your brother? — No, he [isn't].", uz: "U akangizmi? — Yoʻq." },
+        { en: "[Is] he a teacher? — No, he [isn't].", uz: "U oʻqituvchimi? — Yoʻq." },
         { en: "[Is] she a doctor? — Yes, she [is].", uz: "U shifokormi? — Ha." },
         { en: "[Are] they at school? — No, they [aren't].", uz: "Ular maktabdami? — Yoʻq." },
         { en: "[Is] the book new? — Yes, it [is].", uz: "Kitob yangimi? — Ha." },
-      ],
-    },
-    {
-      id: "possessives",
-      title: "Kimning?",
-      items: [
-        { en: "[My] name is Malika.", uz: "Mening ismim Malika." },
-        { en: "[Your] book is here.", uz: "Kitobingiz shu yerda." },
-        { en: "[His] car is black.", uz: "Uning mashinasi qora." },
-        { en: "[Her] mother is a teacher.", uz: "Uning onasi oʻqituvchi." },
-        { en: "[Our] school is big.", uz: "Maktabimiz katta." },
-        { en: "[Their] house is old.", uz: "Ularning uyi eski." },
       ],
     },
   ],
@@ -153,7 +117,7 @@ const lesson: StationLesson = {
     { prompt: "I ___ a student.", uz: "Men talabaman.", options: ["am", "is", "are"], answer: 0, explain: "I bilan faqat am." },
     { prompt: "She ___ a doctor.", uz: "U shifokor.", options: ["am", "is", "are"], answer: 1, explain: "She (bitta odam) bilan is." },
     { prompt: "We ___ at home.", uz: "Biz uydamiz.", options: ["am", "is", "are"], answer: 2, explain: "We bilan are." },
-    { prompt: "Aziz ___ my brother.", uz: "Aziz — mening akam.", options: ["am", "is", "are"], answer: 1, explain: "Aziz — bitta odam (he), shuning uchun is." },
+    { prompt: "Aziz ___ a teacher.", uz: "Aziz — oʻqituvchi.", options: ["am", "is", "are"], answer: 1, explain: "Aziz — bitta odam (he), shuning uchun is." },
     {
       prompt: "Qaysi gap toʻgʻri?",
       uz: "U oʻqituvchi.",
@@ -170,9 +134,8 @@ const lesson: StationLesson = {
     },
     { prompt: "___ you a student?", uz: "Siz talabamisiz?", options: ["Am", "Is", "Are"], answer: 2, explain: "You bilan are; savolda u oldinga chiqadi." },
     { prompt: "Is Malika at home? — Yes, she ___.", uz: "Malika uydami? — Ha.", options: ["is", "are", "am"], answer: 0, explain: "She bilan is: Yes, she is." },
-    { prompt: "___ name is Aziz.", uz: "Mening ismim Aziz.", options: ["I", "My", "Me"], answer: 1, explain: "Otdan (name) oldin my." },
-    { prompt: "Malika and ___ mother are at home.", uz: "Malika va uning onasi uyda.", options: ["his", "her", "their"], answer: 1, explain: "Malika — ayol, shuning uchun her." },
-    { prompt: "Ali is here. ___ bag is red.", uz: "Ali shu yerda. Uning sumkasi qizil.", options: ["His", "Her", "He"], answer: 0, explain: "Ali — erkak, shuning uchun his." },
+    { prompt: "It ___ cold today.", uz: "Bugun sovuq.", options: ["am", "is", "are"], answer: 1, explain: "It bilan is." },
+    { prompt: "Are they at school? — No, they ___.", uz: "Ular maktabdami? — Yoʻq.", options: ["isn't", "aren't", "am not"], answer: 1, explain: "They bilan are → aren't." },
   ],
 };
 

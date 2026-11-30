@@ -15,7 +15,7 @@ Bittasidan oʻtmasa — gap almashtiriladi.
 
 ## 1.1 "To be" bekati uchun aniq roʻyxat
 - Bor: am / is / are; is not / are not (isn't, aren't); savol (Is he…? Are you…?) va qisqa javob (Yes, I am.);
-  I, you, he, she, it, we, they; my, your, his, her, our, their.
-- Yoʻq (keyingi bekatlarda): me / him / us / them, ’s (Ali's), its / it's, I'm / he's / we're qisqartmalari
+  I, you, he, she, it, we, they.
+- Yoʻq (keyingi bekatlarda): my / your / his / her… (egalik — alohida mavzu), me / him / us / them, ’s (Ali's), its / it's, I'm / he's / we're qisqartmalari
   (jadvalda eslatiladi, gaplarda yoʻq), boshqa har qanday feʼl (live, like, have, go, saw…), buyruq, a / the qoidasi
   (a teacher — tayyor ibora sifatida mumkin).
