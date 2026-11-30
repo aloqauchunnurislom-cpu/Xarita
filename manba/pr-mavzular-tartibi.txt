@@ -1,0 +1,190 @@
+XARITA — mavzular ketma-ketligi soʻrovi (NotebookLM bilan muhokama uchun)
+=========================================================================
+
+QANDAY ISHLATISH
+- BITTA chatda ketma-ket yuboring: avval "1-XABAR" (butunligicha), javobini oling, keyin "2-XABAR",
+  keyin "3-XABAR". Chat bitta boʻlgani uchun NotebookLM oldingi javoblarni eslab qoladi.
+- Javoblarni manba/mavzular-tartibi.txt ga ketma-ket saqlang (bu soʻrov faylining ustiga yozmang).
+- Javob kesilsa: "Davom ettir, aynan toʻxtagan joydan".
+- Javobdan keyin muhokama qilish mumkin: "Nega X ni Y dan oldin qoʻyding?", "Z ni ikkiga boʻlish kerakmi?"
+
+
+=====================================================================
+1-XABAR (kontekst + A1 tartibi)
+=====================================================================
+
+Sen ingliz tili kurslarini tuzadigan tajribali metodistsan. Oʻzbek tilida soʻzlashuvchilar uchun bepul
+oʻquv sayti qilyapmiz. Kurs metro xaritasiga oʻxshaydi: har bir BEKAT — bitta grammatik mavzu, oʻquvchi
+bekatlarni tartib bilan oʻtadi. Har bir bekatda: qoidalar → misollar → test.
+
+MUAMMO
+Hozirgi xaritada bitta bekatga bir nechta mavzu tiqilgan (masalan, birinchi bekat "to be" + olmoshlar +
+egalik; ikkinchi bekat 5 ta mavzu). Natijada oʻquvchiga bir bekatda juda koʻp yangi narsa tushadi va
+misollarda oʻquvchi hali oʻrganmagan grammatika chiqib qoladi.
+
+VAZIFA
+Daftardagi manbalarga (Destination A1/A2/B1, Essential Grammar in Use, English Grammar in Use, Oxford Guide
+to English Grammar va boshqalar) tayanib, mavzularning YANGI KETMA-KETLIGINI tuz.
+
+QOIDALAR
+1. Bitta bekat = bitta grammatik gʻoya. Oʻquvchi uni 1–4 kunda oʻzlashtira olsin.
+   Katta mavzuni boʻl (masalan: "Pronouns & possessives" → I/you/he… ; my/your/his… ; me/him/us… ; Ali's ;
+   mine/yours…). Juda kichik, bir-biridan ajralmaydigan qismlarni birlashtir (masalan, to be ning darak,
+   inkor va soʻrogʻi — bitta bekat boʻlishi mumkin).
+2. Tartib — haqiqiy bogʻliqlik boʻyicha: bekatning misollarini faqat oldingi bekatlar grammatikasi bilan
+   tuzish mumkin boʻlsin. Masalan, "can" bekatiga "have got" kerak boʻlmasa, ularni bir-biriga bogʻlama.
+3. Manbalardagi tartibga tayan (darsliklar qaysi unitda nimani oʻrgatadi). Har bir bekat uchun bitta
+   qisqa asos yoz: (Kitob, Unit).
+4. Allaqachon qabul qilingan qarorlar:
+   - Birinchi bekat — faqat to be (am / is / are). Egalik soʻzlari (my, your…) — alohida bekat.
+   - Alifbo, talaffuz, raqamlar, sana-vaqt, tayyor iboralar, eng koʻp ishlatiladigan soʻzlar — bekat EMAS,
+     ular xarita yonidan boradigan alohida "yoʻnalishlar". Ularni roʻyxatga qoʻshma.
+   - Har 4–6 bekatdan keyin TAKRORLASH bekati.
+   - Darajalar: A1 → A2 → B1. B1/B2 chegarasidagi mavzular — oxirida, alohida roʻyxat.
+5. Roʻyxatdagi har bir mavzu yangi tartibda bir joyda boʻlsin (yoki boʻlaklari). Manbalarda bor, lekin
+   roʻyxatda yoʻq muhim A1–B1 mavzu topsang — qoʻsh va "YANGI" deb belgila. Ortiqcha deb hisoblagan
+   mavzuni — "OLIB TASHLASH" boʻlimiga yoz va sababini ayt.
+6. Oʻzbek oʻquvchisini hisobga ol: oʻzbek tilida yoʻq narsalar (artikl, to be, -s qoʻshimchasi, zamonlar
+   koʻpligi) alohida, yetarli vaqt bilan berilsin.
+
+JAVOB FORMATI (aynan shu — dastur bilan oʻqiymiz):
+
+## <daraja: A1 / A2 / B1>
+
+### <raqam, masalan 1.1> <bekat nomi inglizcha> | <oʻzbekcha nomi>
+Mavzu: <roʻyxatdagi raqam(lar) va qaysi qismi, masalan: [17] — faqat my/your/his/her/our/their ; yoki YANGI>
+Nima oʻrganiladi: <1–2 gap>
+Oldin kerak: <bekat raqamlari, masalan 1.1, 1.3 ; birinchi boʻlsa: —>
+Hajm: <kichik (1–2 kun) / oʻrta (3–4 kun)>
+Asos: <nega aynan shu oʻrinda — bir gap + (Kitob, Unit)>
+
+### TAKRORLASH <raqam>: <qaysi bekatlarni qamraydi>
+
+(oxirida)
+## OʻZGARISHLAR
+- <hozirgi xaritaga nisbatan nima boʻlindi / birlashtirildi / koʻchirildi — har biri bir qator>
+## YANGI QOʻSHILGANLAR
+## OLIB TASHLASH TAVSIYASI
+
+HOZIR FAQAT A1 qismini yoz (A1 bekatlari + ularning takrorlashlari). A2 va B1 ni keyingi xabarlarda soʻrayman.
+
+MAVZULAR ROʻYXATI (raqam, nomi, CEFR, hozir qaysi bekatda):
+[1] Verb 'to be' (Present) — A1 (hozir: L0-M1)
+[2] There is / There are — A1 (hozir: L0-M2)
+[3] It's (introductory it) — A1 (hozir: L0-M2)
+[4] Demonstratives this/that/these/those — A1 (hozir: L0-M2)
+[5] Present Simple — A1 (hozir: L1-M1)
+[6] Present Continuous — A1 (hozir: L1-M2)
+[7] Present Simple vs Continuous (+ stative verbs) — A1 (hozir: L1-M2)
+[8] Past Simple of 'to be' (was/were) — A1 (hozir: L1-M3)
+[9] Past Simple regular & irregular — A1 (hozir: L1-M3)
+[10] Have / Have got — A1 (hozir: L0-M3)
+[11] Imperative & Let's — A1 (hozir: L0-M3)
+[12] Can / Could — A1 (hozir: L0-M3)
+[13] Must / Mustn't / Should — A1 (hozir: L1-M4)
+[14] Will & be going to — A1 (hozir: L1-M5)
+[15] Nouns: plural & countability — A1 (hozir: L0-M2)
+[16] Articles a/an/the — A1 (hozir: L0-M2)
+[17] Pronouns & possessives — A1 (hozir: L0-M1)
+[18] Quantifiers (some/any/much/many/a lot of) — A1 (hozir: L1-M1)
+[19] Comparatives & superlatives — A1 (hozir: L2-M5)
+[20] Prepositions of time & place — A1 (hozir: L1-M1)
+[21] Basic conjunctions & question word order — A1 (hozir: L1-M1)
+[22] Past Continuous — A2 (hozir: L2-M1)
+[23] Used to — A2 (hozir: L2-M1)
+[24] Present Perfect: experience & result — A2 (hozir: L2-M2)
+[25] Present Perfect: duration (for/since) — A2 (hozir: L2-M3)
+[26] Present Perfect vs Past Simple — A2 (hozir: L2-M3)
+[27] Future arrangements & timetables — A2 (hozir: L2-M4)
+[28] Passive (simple tenses) — A2 (hozir: L2-M7)
+[29] Modals: have to / don't have to / must vs have to — A2 (hozir: L2-M4)
+[30] Modals: may/might, shall — A2 (hozir: L2-M4)
+[31] Zero & First Conditional — A2 (hozir: L2-M6)
+[32] Second Conditional — A2 (hozir: L3-M5)
+[33] Reported speech (statements) — A2 (hozir: L2-M8)
+[34] Reported questions & commands — A2 (hozir: L2-M8)
+[35] Defining relative clauses — A2 (hozir: L2-M9)
+[36] Verb patterns: -ing vs infinitive — A2 (hozir: L2-M10)
+[37] Adjectives & adverbs — A2 (hozir: L2-M5)
+[38] Reflexive & reciprocal pronouns — A2 (hozir: L2-M10)
+[39] Phrasal verbs (foundational) — A2 (hozir: L2-M10)
+[40] Clauses of reason, purpose, contrast — A2 (hozir: L2-M10)
+[41] Present Perfect Continuous — B1 (hozir: L3-M1)
+[42] Present Perfect Simple vs Continuous — B1 (hozir: L3-M1)
+[43] Past Perfect Simple — B1 (hozir: L3-M2)
+[44] Past Perfect Continuous — B1 (hozir: L3-M2)
+[45] Future Continuous & Future Perfect — B1 (hozir: L3-M3)
+[46] Future in time & condition clauses — B1 (hozir: L3-M3)
+[47] Modals of deduction (present) — B1 (hozir: L3-M4)
+[48] Modals of deduction (past) — B1/B2 border (hozir: xaritada yoʻq, keyinga qoldirilgan)
+[49] Modals of past obligation & criticism — B1/B2 border (hozir: xaritada yoʻq, keyinga qoldirilgan)
+[50] needn't have vs didn't need to — B1 (hozir: L3-M4)
+[51] Had better & would rather — B1 (hozir: L3-M4)
+[52] Passive in continuous & perfect tenses — B1/B2 border (hozir: xaritada yoʻq, keyinga qoldirilgan)
+[53] Impersonal passive — B1/B2 border (hozir: xaritada yoʻq, keyinga qoldirilgan)
+[54] Causative have/get something done — B1/B2 border (hozir: xaritada yoʻq, keyinga qoldirilgan)
+[55] Third Conditional — B1/B2 border (hozir: xaritada yoʻq, keyinga qoldirilgan)
+[56] Wish & regret structures — B1/B2 border (hozir: xaritada yoʻq, keyinga qoldirilgan)
+[57] Non-defining relative clauses — B1/B2 border (hozir: xaritada yoʻq, keyinga qoldirilgan)
+[58] Participle clauses — B1/B2 border (hozir: xaritada yoʻq, keyinga qoldirilgan)
+[59] Gerund vs infinitive with change of meaning — B1 (hozir: L3-M5)
+[60] Be used to / get used to / used to — B1 (hozir: L3-M5)
+[61] Embedded & indirect questions — B1 (hozir: L3-M6)
+[62] Question tags & auxiliary echo — B1 (hozir: L3-M6)
+[63] Advanced conjunctions & prepositions — B1 (hozir: L3-M6)
+[64] Dependent prepositions — B1 (hozir: L3-M6)
+[65] Phrasal verbs (multi-word) — B1 (hozir: L3-M6)
+
+HOZIRGI XARITA (solishtirish uchun; bu tartib majburiy emas):
+L0 A1 Poydevor (Foundation)
+  L0-M1: To be + pronouns & possessives  — mavzular [1], [17]; oldin: —
+  L0-M2: Noun phrase basics: articles, plurals, this/that, there is/are, it's  — mavzular [16], [15], [4], [2], [3]; oldin: L0-M1
+  L0-M3: Have got, can, imperative  — mavzular [10], [12], [11]; oldin: L0-M1
+  L0-R1: takrorlash
+L1 A1
+  L1-M1: Present Simple  — mavzular [5], [21], [20], [18]; oldin: L0-R1
+  L1-M2: Present Continuous (+ contrast with Present Simple, stative verbs)  — mavzular [6], [7]; oldin: L1-M1
+  L1-R1: takrorlash
+  L1-M3: Past Simple (was/were, regular, irregular)  — mavzular [9], [8]; oldin: L1-R1
+  L1-M4: Basic modals: must / mustn't / should  — mavzular [13]; oldin: L0-M3, L1-M1
+  L1-M5: Future: be going to & will  — mavzular [14]; oldin: L1-M3
+  L1-R2: takrorlash
+L2 A2 poydevori (A2 foundation)
+  L2-M1: Past Continuous + used to  — mavzular [22], [23]; oldin: L1-R2
+  L2-M2: Present Perfect: experience & result  — mavzular [24]; oldin: L1-R2
+  L2-M3: Present Perfect: duration + vs Past Simple  — mavzular [25], [26]; oldin: L2-M2
+  L2-R1: takrorlash
+  L2-M4: Modals: have to, may/might, shall + future arrangements  — mavzular [29], [30], [27]; oldin: L1-M4, L1-R2
+  L2-M5: Comparatives, superlatives, adjectives & adverbs  — mavzular [19], [37]; oldin: L1-R2
+  L2-M6: Zero & First Conditional  — mavzular [31]; oldin: L1-M5, L1-R2
+  L2-M7: Passive (simple tenses)  — mavzular [28]; oldin: L1-M3, L2-M2
+  L2-M8: Reported speech  — mavzular [33], [34]; oldin: L1-M3, L2-R1
+  L2-M9: Defining relative clauses  — mavzular [35]; oldin: L1-R2
+  L2-M10: Verb patterns, phrasal verbs, reflexives, linking clauses  — mavzular [36], [39], [38], [40]; oldin: L1-R2
+  L2-R2: takrorlash
+L3 B1
+  L3-M1: Present Perfect Continuous + Simple vs Continuous  — mavzular [41], [42]; oldin: L2-R2
+  L3-M2: Past Perfect  — mavzular [43], [44]; oldin: L2-R2
+  L3-M3: Future in time clauses, Future Continuous/Perfect  — mavzular [46], [45]; oldin: L2-R2
+  L3-R1: takrorlash
+  L3-M4: Modals of deduction, needn't have, had better/would rather  — mavzular [47], [50], [51]; oldin: L2-R2, L2-M4
+  L3-M5: Second Conditional + gerund/infinitive meaning + be used to  — mavzular [32], [59], [60]; oldin: L2-R2, L2-M6, L2-M10
+  L3-M6: Indirect questions, tags, conjunctions, dependent prepositions, multi-word verbs  — mavzular [61], [62], [63], [64], [65]; oldin: L2-R2
+  L3-R2: takrorlash
+
+
+=====================================================================
+2-XABAR (A1 javobidan keyin, oʻsha chatda)
+=====================================================================
+
+Endi xuddi shu qoidalar va format bilan A2 qismini yoz. A1 dagi bekat raqamlarini "Oldin kerak" da
+ishlat. A1 da qolib ketgan mavzu boʻlsa — ayt.
+
+
+=====================================================================
+3-XABAR (A2 javobidan keyin, oʻsha chatda)
+=====================================================================
+
+Endi B1 qismini yoz. Keyin alohida "## B1/B2 CHEGARASI" boʻlimida keyinga qoldirilgan mavzularni
+qanday tartibda qoʻyish kerakligini yoz. Oxirida butun kurs uchun "## OʻZGARISHLAR",
+"## YANGI QOʻSHILGANLAR" va "## OLIB TASHLASH TAVSIYASI" boʻlimlarini bitta umumiy roʻyxat qilib ber.
