@@ -239,14 +239,17 @@ function StationView({ id, data }: NodeProps<StationNode>) {
           className={`rise block w-fit rounded-md bg-card px-1 text-ink ${wide ? "mx-auto text-center text-[0.78125rem] font-medium leading-4" : "text-sm font-semibold leading-[18px]"}`}
           style={{ ...below, ...delay(data.delay + 80) }}
         >
-          <span className="tabular block text-xs font-semibold leading-4 text-ink-3">{node.number}</span>
+          <span className={`tabular flex items-center gap-1.5 text-xs font-semibold leading-4 text-ink-3 ${wide ? "justify-center" : ""}`}>
+            {node.number}
+            {data.next && <span className="rounded-full bg-ink px-1.5 text-[0.625rem] leading-4 text-paper">{t.graph.here}</span>}
+          </span>
           <span lang={lang} className="block font-station [overflow-wrap:anywhere] underline-offset-4 group-hover:underline">{node.title}</span>
-          {(node.start || node.type === "review" || data.next) && (
+          {(node.start || node.type === "review") && (
             <span className="block pt-1">
               <span
-                className={`inline-block rounded-full px-2 text-[0.65rem] font-semibold leading-[18px] ${data.next || node.start ? "bg-ink text-paper" : "border border-rule-2 leading-4 text-ink-2"}`}
+                className={`inline-block rounded-full px-2 text-[0.65rem] font-semibold leading-[18px] ${node.start ? "bg-ink text-paper" : "border border-rule-2 leading-4 text-ink-2"}`}
               >
-                {data.next ? t.graph.here : node.start ? t.graph.start : t.graph.review}
+                {node.start ? t.graph.start : t.graph.review}
               </span>
             </span>
           )}
