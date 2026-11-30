@@ -1,0 +1,280 @@
+"use client";
+
+import { useState } from "react";
+import type { LessonPractice, QuizQuestion } from "@/content/lessons/types";
+import { t } from "@/i18n";
+import type { LineColor } from "@/lib/lines";
+import { Marked } from "./Marked";
+import { QuizPanel } from "./QuizPanel";
+
+type Kind = "quiz" | "translate" | "fix" | "order" | "speaking";
+
+/**
+ * "Bilimni sinash": the multiple-choice test plus the other practice kinds a lesson has (translate, fix the mistake,
+ * word order, speaking), as small tabs. Nothing is saved or sent.
+ */
+export function TestHub({ quiz, practice, c, onRules }: { quiz: QuizQuestion[]; practice?: LessonPractice; c: LineColor; onRules: () => void }) {
+  const kinds: Kind[] = ["quiz", ...(["translate", "fix", "order", "speaking"] as const).filter((k) => (practice?.[k]?.length ?? 0) > 0)];
+  const [kind, setKind] = useState<Kind>("quiz");
+
+  return (
+    <div>
+      {kinds.length > 1 && (
+        <div className="relative -mx-1 mb-5 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label={t.lesson.practiceTabsLabel}>
+          {kinds.map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={kind === k}
+              onClick={() => setKind(k)}
+              className={`shrink-0 rounded-full border px-3 py-1 text-sm font-semibold transition-colors ${kind === k ? "border-ink bg-ink text-paper" : "border-rule-2 text-ink hover:border-ink"}`}
+            >
+              {t.lesson.practiceTabs[k]}
+            </button>
+          ))}
+        </div>
+      )}
+      <div key={kind} className="lesson-slide from-right">
+        {kind === "quiz" && <QuizPanel quiz={quiz} c={c} onRules={onRules} />}
+        {kind !== "quiz" && <p className="mb-4 text-sm text-ink-2">{t.lesson.practiceHint[kind]}</p>}
+        {kind === "translate" && (
+          <ol className="space-y-3">
+            {practice!.translate!.map((it, i) => (
+              <TypeCard key={i} n={i + 1} prompt={<span className="font-semibold text-ink">{it.uz}</span>} answers={it.en} c={c} />
+            ))}
+          </ol>
+        )}
+        {kind === "fix" && (
+          <ol className="space-y-3">
+            {practice!.fix!.map((it, i) => (
+              <TypeCard
+                key={i}
+                n={i + 1}
+                prompt={
+                  <span lang="en" className="font-semibold text-ink">
+                    <span aria-hidden="true" className="mr-1.5 text-danger">✗</span>
+                    <s className="decoration-danger decoration-2">{it.wrong}</s>
+                  </span>
+                }
+                answers={it.right}
+                explain={it.explain}
+                c={c}
+              />
+            ))}
+          </ol>
+        )}
+        {kind === "order" && (
+          <ol className="space-y-3">
+            {practice!.order!.map((it, i) => (
+              <OrderCard key={i} n={i + 1} words={it.words} answer={it.answer} c={c} />
+            ))}
+          </ol>
+        )}
+        {kind === "speaking" && (
+          <ol className="space-y-3">
+            {practice!.speaking!.map((it, i) => (
+              <SpeakCard key={i} n={i + 1} q={it.q} uz={it.uz} sample={it.sample} c={c} />
+            ))}
+          </ol>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const CONTRACTIONS: [RegExp, string][] = [
+  [/\bi'm\b/g, "i am"],
+  [/\b(he|she|it|that|what|where|who|there)'s\b/g, "$1 is"],
+  [/\b(you|we|they)'re\b/g, "$1 are"],
+  [/\b(i|you|we|they)'ve\b/g, "$1 have"],
+  [/\b(i|you|he|she|it|we|they)'ll\b/g, "$1 will"],
+  [/\bcan't\b/g, "cannot"],
+  [/\bcan not\b/g, "cannot"],
+  [/\bwon't\b/g, "will not"],
+  [/\b(\w+)n't\b/g, "$1 not"],
+];
+
+/** Compare answers loosely: case, punctuation, spaces and contractions (isn't = is not) don't matter. */
+export function normalize(s: string): string {
+  let x = s.toLowerCase().replace(/[’‘`]/g, "'");
+  for (const [re, to] of CONTRACTIONS) x = x.replace(re, to);
+  return x
+    .replace(/[^a-z0-9' ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const card = "rounded-xl border border-rule bg-paper px-3 py-3 sm:px-4";
+const num = "tabular mr-2 text-sm font-bold text-ink-3";
+
+/** Type the answer → check (loose match against every accepted answer), or just show it. */
+function TypeCard({ n, prompt, answers, explain, c }: { n: number; prompt: React.ReactNode; answers: string[]; explain?: string; c: LineColor }) {
+  const [value, setValue] = useState("");
+  const [state, setState] = useState<"idle" | "ok" | "bad" | "shown">("idle");
+  const check = () => {
+    if (!value.trim()) return;
+    setState(answers.some((a) => normalize(a) === normalize(value)) ? "ok" : "bad");
+  };
+  return (
+    <li className={card}>
+      <p>
+        <span className={num}>{n}.</span>
+        {prompt}
+      </p>
+      <form
+        className="mt-2 flex flex-wrap gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          check();
+        }}
+      >
+        <input
+          lang="en"
+          value={value}
+          onChange={(e) => {
+            setValue(e.target.value);
+            if (state === "bad") setState("idle");
+          }}
+          placeholder={t.lesson.answerPlaceholder}
+          aria-label={t.lesson.answerPlaceholder}
+          autoComplete="off"
+          autoCapitalize="sentences"
+          spellCheck={false}
+          className={`min-w-0 flex-1 rounded-lg border-2 bg-card px-3 py-2 text-ink outline-none transition-colors focus:border-ink ${state === "ok" ? "border-ok" : state === "bad" ? "lesson-shake border-danger" : "border-rule"}`}
+        />
+        <button type="submit" className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">
+          {t.lesson.check}
+        </button>
+        {state !== "ok" && state !== "shown" && (
+          <button type="button" onClick={() => setState("shown")} className="rounded-full border border-rule-2 px-3 py-2 text-sm font-semibold text-ink hover:border-ink">
+            {t.lesson.showAnswer}
+          </button>
+        )}
+      </form>
+      <div aria-live="polite">
+        {state === "ok" && (
+          <p className="lesson-row mt-2 text-sm font-bold text-ok">
+            ✓ {t.lesson.correct} {explain && <span className="font-normal text-ink-2">{explain}</span>}
+          </p>
+        )}
+        {state === "bad" && <p className="lesson-row mt-2 text-sm font-semibold text-danger">{t.lesson.tryAgain}</p>}
+        {state === "shown" && (
+          <p className="lesson-row mt-2 text-sm text-ink-2">
+            {t.lesson.rightIs}{" "}
+            <strong className="text-ink">
+              <Marked text={`[${answers[0]}]`} c={c} lang="en" />
+            </strong>
+            {answers.length > 1 && <span lang="en" className="text-ink-3"> / {answers.slice(1).join(" / ")}</span>}
+            {explain && <span className="block text-ink-3">{explain}</span>}
+          </p>
+        )}
+      </div>
+    </li>
+  );
+}
+
+function shuffle<T>(xs: T[]): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** Word chips: tap to add to the sentence, tap a placed word to take it back. */
+function OrderCard({ n, words, answer, c }: { n: number; words: string[]; answer: string; c: LineColor }) {
+  // the panel renders only after a click, so shuffling here never runs on the server
+  const [pool] = useState(() => shuffle(words.map((w, i) => ({ w, i }))));
+  const [picked, setPicked] = useState<number[]>([]);
+  const [state, setState] = useState<"idle" | "ok" | "bad">("idle");
+  const sentence = picked.map((i) => words[i]).join(" ");
+  const full = picked.length === words.length;
+
+  const add = (i: number) => {
+    setPicked((p) => [...p, i]);
+    setState("idle");
+  };
+  const remove = (i: number) => {
+    setPicked((p) => p.filter((x) => x !== i));
+    setState("idle");
+  };
+
+  return (
+    <li className={card}>
+      <p className="flex items-start">
+        <span className={num}>{n}.</span>
+        <span
+          lang="en"
+          className={`flex min-h-10 flex-1 flex-wrap items-center gap-1.5 rounded-lg border-2 border-dashed px-2 py-1.5 ${state === "ok" ? "border-ok" : state === "bad" ? "lesson-shake border-danger" : "border-rule-2"}`}
+        >
+          {picked.map((i) => (
+            <button key={i} type="button" onClick={() => remove(i)} className="lesson-chip rounded-lg px-2.5 py-1 text-sm font-bold" style={{ background: c.base, color: c.fg }}>
+              {words[i]}
+            </button>
+          ))}
+        </span>
+      </p>
+      <div lang="en" className="mt-2 flex flex-wrap gap-1.5 pl-6">
+        {pool.map(({ w, i }) =>
+          picked.includes(i) ? (
+            <span key={i} aria-hidden="true" className="rounded-lg border border-dashed border-rule px-2.5 py-1 text-sm text-transparent">
+              {w}
+            </span>
+          ) : (
+            <button key={i} type="button" onClick={() => add(i)} className="rounded-lg border border-rule-2 bg-card px-2.5 py-1 text-sm font-semibold text-ink hover:border-ink">
+              {w}
+            </button>
+          ),
+        )}
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-2 pl-6">
+        <button
+          type="button"
+          disabled={!full}
+          onClick={() => setState(normalize(sentence) === normalize(answer) ? "ok" : "bad")}
+          className="rounded-full bg-ink px-4 py-1.5 text-sm font-semibold text-paper disabled:opacity-40"
+        >
+          {t.lesson.check}
+        </button>
+        {picked.length > 0 && (
+          <button type="button" onClick={() => (setPicked([]), setState("idle"))} className="rounded-full border border-rule-2 px-3 py-1.5 text-sm font-semibold text-ink hover:border-ink">
+            {t.lesson.reset}
+          </button>
+        )}
+        <span aria-live="polite" className="text-sm">
+          {state === "ok" && <span className="font-bold text-ok">✓ {t.lesson.correct}</span>}
+          {state === "bad" && (
+            <span className="text-ink-2">
+              {t.lesson.rightIs} <strong lang="en" className="text-ink">{answer}</strong>
+            </span>
+          )}
+        </span>
+      </div>
+    </li>
+  );
+}
+
+/** A question to answer aloud; the sample answer stays hidden until asked for. */
+function SpeakCard({ n, q, uz, sample, c }: { n: number; q: string; uz?: string; sample: string; c: LineColor }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <li className={card}>
+      <p>
+        <span className={num}>{n}.</span>
+        <span lang="en" className="font-semibold text-ink">{q}</span>
+      </p>
+      {uz && <p className="pl-6 text-sm text-ink-3">{uz}</p>}
+      <div className="mt-2 pl-6">
+        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="text-sm font-semibold text-ink underline decoration-rule-2 underline-offset-4 hover:decoration-ink">
+          {open ? t.lesson.sampleHide : t.lesson.sample}
+        </button>
+        {open && (
+          <p lang="en" className="lesson-row mt-1.5 rounded-lg border-l-4 bg-card px-3 py-2 text-ink" style={{ borderColor: c.base }}>
+            {sample}
+          </p>
+        )}
+      </div>
+    </li>
+  );
+}

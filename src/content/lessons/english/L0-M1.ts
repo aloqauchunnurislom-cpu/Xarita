@@ -137,6 +137,32 @@ const lesson: StationLesson = {
     { prompt: "It ___ cold today.", uz: "Bugun sovuq.", options: ["am", "is", "are"], answer: 1, explain: "It bilan is." },
     { prompt: "Are they at school? — No, they ___.", uz: "Ular maktabdami? — Yoʻq.", options: ["isn't", "aren't", "am not"], answer: 1, explain: "They bilan are → aren't." },
   ],
+  practice: {
+    translate: [
+      { uz: "Men talabaman.", en: ["I am a student."] },
+      { uz: "U shifokor emas.", en: ["He is not a doctor.", "She is not a doctor."] },
+      { uz: "Siz tayyormisiz?", en: ["Are you ready?"] },
+      { uz: "Biz uydamiz.", en: ["We are at home."] },
+      { uz: "Ular maktabda emas.", en: ["They are not at school."] },
+    ],
+    fix: [
+      { wrong: "I is a teacher.", right: ["I am a teacher."], explain: "I bilan am." },
+      { wrong: "They is happy.", right: ["They are happy."], explain: "They bilan are." },
+      { wrong: "She not is at home.", right: ["She is not at home."], explain: "Not feʼldan keyin keladi." },
+      { wrong: "You are tired?", right: ["Are you tired?"], explain: "Savolda are oldinga chiqadi." },
+      { wrong: "Aziz doctor.", right: ["Aziz is a doctor."], explain: "Feʼl tushib qolgan: is." },
+    ],
+    order: [
+      { words: ["I", "am", "a", "student."], answer: "I am a student." },
+      { words: ["She", "is", "not", "at", "home."], answer: "She is not at home." },
+      { words: ["Are", "you", "ready?"], answer: "Are you ready?" },
+    ],
+    speaking: [
+      { q: "Are you a student?", uz: "Siz talabamisiz?", sample: "Yes, I am. / No, I am not. I am a teacher." },
+      { q: "Are you tired today?", uz: "Bugun charchadingizmi?", sample: "Yes, I am. / No, I am not." },
+      { q: "Is it cold today?", uz: "Bugun sovuqmi?", sample: "Yes, it is. / No, it is not. It is hot." },
+    ],
+  },
 };
 
 export default lesson;

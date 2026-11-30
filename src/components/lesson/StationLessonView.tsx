@@ -5,7 +5,7 @@ import type { StationLesson } from "@/content/lessons/types";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
 import { ExamplesPanel } from "./ExamplesPanel";
-import { QuizPanel } from "./QuizPanel";
+import { TestHub } from "./PracticePanels";
 import { RulesPanel } from "./RulesPanel";
 
 type Part = "rules" | "examples" | "quiz";
@@ -31,7 +31,7 @@ export function StationLessonView({ lesson, levelIndex }: { lesson: StationLesso
   const counts: Record<Part, number> = {
     rules: lesson.rules.length,
     examples: lesson.examples.reduce((n, g) => n + g.items.length, 0),
-    quiz: lesson.quiz.length,
+    quiz: lesson.quiz.length + Object.values(lesson.practice ?? {}).reduce((n, xs) => n + (xs?.length ?? 0), 0),
   };
 
   const go = (part: Part) => {
@@ -91,7 +91,7 @@ export function StationLessonView({ lesson, levelIndex }: { lesson: StationLesso
           <div key={open} className="lesson-open mt-5 border-t border-rule pt-5">
             {open === "rules" && <RulesPanel rules={lesson.rules} c={c} onDone={() => go("examples")} />}
             {open === "examples" && <ExamplesPanel groups={lesson.examples} c={c} onDone={() => go("quiz")} />}
-            {open === "quiz" && <QuizPanel quiz={lesson.quiz} c={c} onRules={() => go("rules")} />}
+            {open === "quiz" && <TestHub quiz={lesson.quiz} practice={lesson.practice} c={c} onRules={() => go("rules")} />}
           </div>
         )}
       </div>

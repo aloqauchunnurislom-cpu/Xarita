@@ -59,10 +59,23 @@ export interface QuizQuestion {
   explain: string;
 }
 
+/** More ways to test yourself beside the multiple-choice quiz (all optional). */
+export interface LessonPractice {
+  /** Uzbek → English; `en` = every accepted answer (contractions are accepted automatically) */
+  translate?: { uz: string; en: string[] }[];
+  /** a wrong sentence to correct */
+  fix?: { wrong: string; right: string[]; explain: string }[];
+  /** words to put in order; `answer` = the sentence */
+  order?: { words: string[]; answer: string }[];
+  /** a question to answer aloud, with a sample answer (… = the learner's own words) */
+  speaking?: { q: string; uz?: string; sample: string }[];
+}
+
 export interface StationLesson {
   /** a sentence under the three buttons */
   intro: string;
   rules: LessonRule[];
   examples: ExampleGroup[];
   quiz: QuizQuestion[];
+  practice?: LessonPractice;
 }
