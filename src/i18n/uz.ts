@@ -744,7 +744,6 @@ export const uz = {
     yourAnswer: "Sizning javobingiz",
     retry: "Qaytadan boshlash",
     rereadRules: "Qoidalarga qaytish",
-    draft: "Namuna: bu dars shablonni tanlash uchun yozilgan.",
   },
 
   // thematic topics (/xarita/<subject>/mavzular)

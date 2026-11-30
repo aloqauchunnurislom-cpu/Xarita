@@ -10,7 +10,20 @@ import { Marked } from "./Marked";
  * A short test, one question at a time: pick an answer → it is checked at once with a one-line reason → next.
  * The dots above are the test's own little line (green = right, red = wrong). Nothing is saved or sent yet.
  */
-export function QuizPanel({ quiz, c, onRules }: { quiz: QuizQuestion[]; c: LineColor; onRules: () => void }) {
+/** The options in a new order (the panel only renders after a click, so this never runs on the server). */
+function shuffled(quiz: QuizQuestion[]): QuizQuestion[] {
+  return quiz.map((q) => {
+    const order = q.options.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+  });
+}
+
+export function QuizPanel({ quiz: source, c, onRules }: { quiz: QuizQuestion[]; c: LineColor; onRules: () => void }) {
+  const [quiz, setQuiz] = useState(() => shuffled(source));
   const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() => quiz.map(() => null));
   const [finished, setFinished] = useState(false);
@@ -23,6 +36,7 @@ export function QuizPanel({ quiz, c, onRules }: { quiz: QuizQuestion[]; c: LineC
     setAnswers((a) => a.map((v, i) => (i === at ? k : v)));
   };
   const restart = () => {
+    setQuiz(shuffled(source));
     setAnswers(quiz.map(() => null));
     setAt(0);
     setFinished(false);

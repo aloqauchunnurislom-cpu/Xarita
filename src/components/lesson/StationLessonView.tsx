@@ -95,8 +95,6 @@ export function StationLessonView({ lesson, levelIndex }: { lesson: StationLesso
           </div>
         )}
       </div>
-
-      <p className="mt-4 text-xs text-ink-3">{t.lesson.draft}</p>
     </section>
   );
 }

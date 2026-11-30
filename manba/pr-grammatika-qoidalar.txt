@@ -1,0 +1,143 @@
+XARITA — A1–A2 grammatik qoidalar soʻrovi (NotebookLM uchun)
+=============================================================
+
+QANDAY ISHLATISH
+- Har safar NotebookLM'ga ikki narsani birga yuboring:
+  "UMUMIY QOIDALAR" (butunligicha) + pastdagi roʻyxatdan BITTA soʻrov.
+- Bitta soʻrovda 1 ta (baʼzan 2 ta yaqin) mavzu. Koʻproq yubormang — aks holda NotebookLM
+  bitta andozani hamma mavzuga koʻchirib qoʻyadi (oldingi javobda shunday boʻldi).
+- Har bir javobni manba/qoidalar.txt fayliga ketma-ket qoʻshib boring (avvalgisining ostiga).
+  Bu faylning (soʻrov faylining) ustiga yozmang.
+- Javob kesilib qolsa: "Davom ettir, aynan toʻxtagan joydan" deb yozing.
+- Javobda boshqa mavzuning gaplari (masalan, "to be" darsida "She works…") koʻrinsa,
+  shu soʻrovni yangi chatda qayta yuboring.
+
+
+=====================================================================
+UMUMIY QOIDALAR
+=====================================================================
+
+Sen ingliz tili grammatikasi boʻyicha tajribali metodistsan. Oʻzbek tilida soʻzlashuvchilar uchun bepul
+oʻquv sayti qilyapmiz. Har bir mavzu sahifasida uch qism bor: QOIDALAR → MISOLLAR → TEST.
+Quyida berilgan mavzu(lar) uchun shu uch qismni tayyorla.
+
+ENG MUHIM TALAB
+- Faqat soʻralgan mavzu haqida yoz. Har bir qoida, misol va test savoli aynan shu mavzuning
+  grammatikasini koʻrsatsin. Umumiy andoza, umumiy gaplar ("bu mavzu muloqotda muhim…") yozma.
+- Avval daftardagi manbalardan shu mavzuga tegishli unit/sahifalarni top va oʻqi, keyin yoz.
+
+MANBA
+1. Faqat shu daftardagi manbalarga tayan. Manbada yoʻq narsani oʻylab topma; topilmasa shu joyga
+   [MANBADA YOʻQ] deb yoz.
+2. Har bir qoidadan keyin aniq manbani yoz: (Kitob, Unit, sahifa). Taxminiy raqam yozma —
+   aniq bilmasang faqat kitob nomini yoz.
+3. Darslik matnini koʻchirma — qoidani oʻz soʻzlaring bilan, qisqa va aniq yoz. Misollarni ham
+   oʻzing tuz (manbadagi andoza asosida), darslik gaplarini aynan olma.
+
+TIL
+4. Tushuntirishlar — oʻzbek tilida, lotin yozuvi (oʻ, gʻ harflari bilan). Inglizcha misollar va
+   atamalar inglizcha qoladi. Har bir inglizcha gapdan keyin tabiiy oʻzbekcha tarjima.
+5. Oddiy tilda yoz: oʻquvchi A1–A2 darajada, grammatik atamalarni bilmasligi mumkin. Atama ishlatsang,
+   birinchi marta qavs ichida oʻzbekcha izohla.
+
+QOIDALARNI QANDAY TUZISH
+6. Mavzuni 3–6 ta qoidaga ajrat. Tartib: eng oddiydan murakkabga
+   (shakl → darak → inkor → soʻroq/qisqa javob → qoʻllanish → istisnolar). Mavzuga mos kelmasa,
+   bu tartibni majburlama — masalan, artikl yoki predlogda "inkor" qoidasi kerak emas.
+7. Bitta qoida = bitta fikr. Tushuntirish 2–4 gapdan oshmasin.
+8. Oʻzbek tili bilan solishtir: oʻzbekchada qanday aytiladi va farqi nimada. Oʻzbeklar aynan shu
+   mavzuda qiladigan tipik xatolarni koʻrsat (xato gap → toʻgʻri gap).
+9. Boshqa mavzuga tegishli narsani tushuntirma — faqat "bu boshqa mavzuda" deb eslat.
+10. Misollarda qoida haqidagi soʻz(lar)ni kvadrat qavsga ol: She [is] a teacher. / [Are] you ready?
+    Faqat shu mavzuning soʻzlarini qavsga ol.
+
+JAVOB FORMATI — aynan shu sarlavhalar va tartib (javobni dastur bilan oʻqiymiz, oʻzgartirma):
+
+# [<mavzu raqami>] <mavzu nomi inglizcha>
+
+## QOIDALAR
+
+### Qoida 1: <oʻzbekcha sarlavha> | <inglizcha sarlavha>
+Tushuntirish: <2–4 gap>
+Formula: <gap tuzilishi, masalan: Ega + am/is/are + not + … ; kerak boʻlmasa: yoʻq>
+Jadval: <kerak boʻlsa markdown jadval; boʻlmasa: yoʻq>
+Misollar:
+- <EN gap> — <UZ tarjima>
+- <EN gap> — <UZ tarjima>
+- <EN gap> — <UZ tarjima>
+Diqqat: <oʻzbeklarning tipik xatosi: ✗ xato gap → ✓ toʻgʻri gap + bir gap izoh; boʻlmasa: yoʻq>
+Maslahat: <eslab qolish yoki farqlashning qisqa yoʻli; boʻlmasa: yoʻq>
+Manba: (Kitob, Unit, sahifa)
+
+### Qoida 2: …
+(va hokazo, 3–6 ta qoida)
+
+## MISOLLAR
+### <guruh nomi, mavzuga mos: masalan Tasdiq / Inkor / Savol, yoki a / an / the, yoki in / on / at>
+- <EN> — <UZ>
+(3–5 ta guruh, har birida 4–6 ta gap. Kundalik hayotdan, oʻzbek oʻquvchisiga tanish vaziyatlar:
+maktab, oila, ish, bozor, Toshkent, Samarqand… Gaplar takrorlanmasin.)
+
+## TEST
+(10 ta savol. Turlari aralash: boʻsh joyni toʻldirish, toʻgʻri gapni tanlash, xatoni topish.
+Variantlar — oʻzbeklar haqiqatan adashadigan shakllar. Toʻgʻri javob har xil harfda boʻlsin.
+Har bir savolda faqat BITTA toʻgʻri variant boʻlsin. Har bir savol faqat shu mavzuni tekshirsin.)
+1. Savol: <EN gap, boʻsh joy ___ bilan yoki "Qaysi gap toʻgʻri?">
+   Tarjima: <UZ>
+   A) … B) … C) …
+   Javob: <harf>
+   Izoh: <nega aynan shu — bitta gap>
+2. …
+
+## BOSHQA MAVZULAR BILAN CHEGARA
+<1–3 qator: bu mavzuga oʻxshash, lekin boshqa mavzuda oʻrganiladigan narsalar>
+
+OXIRIDA OʻZINGNI TEKSHIR (javobga yozma, faqat bajar):
+- Har bir misol va test savoli soʻralgan mavzuni koʻrsatyaptimi?
+- Boshqa mavzudan olingan andoza gaplar qolmadimi?
+- Toʻgʻri javoblar A, B, C oʻrtasida aralashganmi? Har savolda bitta toʻgʻri javobmi?
+
+
+=====================================================================
+SOʻROVLAR (har safar bittasini UMUMIY QOIDALAR bilan yuboring)
+=====================================================================
+
+--- A1 POYDEVOR ---
+01. Mavzu: [1] Verb 'to be' (Present: am/is/are — darak, inkor, soʻroq, qisqa javob, qisqartmalar) — A1
+02. Mavzu: [17] Pronouns & possessives (I/you/he…, my/your/his/her/its/our/their, possessive 's) — A1
+03. Mavzu: [16] Articles a/an/the — A1
+04. Mavzu: [15] Nouns: plural & countability (-s/-es/-ies, irregular plurals, countable/uncountable) — A1
+05. Mavzular: [4] Demonstratives this/that/these/those — A1  va  [3] It's (introductory it: weather, time, distance) — A1
+06. Mavzu: [2] There is / There are — A1
+07. Mavzu: [10] Have / Have got — A1
+08. Mavzu: [12] Can / Could (ability, permission, requests) — A1
+09. Mavzu: [11] Imperative & Let's — A1
+
+--- A1 ---
+10. Mavzu: [5] Present Simple — A1
+11. Mavzu: [21] Basic conjunctions (and, but, or, because, so) & question word order — A1
+12. Mavzu: [20] Prepositions of time & place (in/on/at, under, next to, between …) — A1
+13. Mavzu: [18] Quantifiers (some/any/much/many/a lot of) — A1
+14. Mavzu: [6] Present Continuous — A1
+15. Mavzu: [7] Present Simple vs Present Continuous (+ stative verbs) — A1
+16. Mavzu: [8] Past Simple of 'to be' (was/were) — A1
+17. Mavzu: [9] Past Simple regular & irregular — A1
+18. Mavzu: [13] Must / Mustn't / Should — A1
+19. Mavzu: [14] Will & be going to — A1
+
+--- A2 ---
+20. Mavzular: [22] Past Continuous — A2  va  [23] Used to — A2
+21. Mavzu: [24] Present Perfect: experience & result (ever/never, just/already/yet) — A2
+22. Mavzu: [25] Present Perfect: duration (for/since, How long…?) — A2
+23. Mavzu: [26] Present Perfect vs Past Simple — A2
+24. Mavzu: [29] Modals: have to / don't have to / must vs have to — A2
+25. Mavzular: [30] Modals: may/might, shall — A2  va  [27] Future arrangements & timetables (Present Continuous / Present Simple for future) — A2
+26. Mavzu: [19] Comparatives & superlatives — A1/A2
+27. Mavzu: [37] Adjectives & adverbs (-ly, good/well, word order) — A2
+28. Mavzu: [31] Zero & First Conditional — A2
+29. Mavzu: [28] Passive (Present Simple & Past Simple passive) — A2
+30. Mavzular: [33] Reported speech (statements) — A2  va  [34] Reported questions & commands — A2
+31. Mavzu: [35] Defining relative clauses (who/which/that/where) — A2
+32. Mavzu: [36] Verb patterns: -ing vs infinitive (enjoy doing, want to do …) — A2
+33. Mavzular: [39] Phrasal verbs (foundational) — A2  va  [38] Reflexive & reciprocal pronouns (myself…, each other) — A2
+34. Mavzu: [40] Clauses of reason, purpose, contrast (because, so that, to + verb, although, but) — A2
