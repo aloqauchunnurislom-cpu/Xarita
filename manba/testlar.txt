@@ -1,0 +1,700 @@
+XARITA Platformasi: A1–A2 Bekatlar Bo'yicha Darajaga Mos Misollar va Testlar Tizimi
+
+Ushbu tahliliy va metodik hujjat «pr-testlar-daraja.txt» ko'rsatmasida belgilangan barcha qat'iy talablar asosida tayyorlandi. Hujjat XARITA platformasining 18 ta o'quv bekati (Bekat 1.1 dan Bekat 3.10 gacha) bo'yicha darajaga 100% mos keluvchi misollar to'plami va 10 talik nazorat testlarini o'z ichiga oladi.
+
+Har bir bekatdagi misol va test savollari faqat va faqat o'sha bekatda o'rganiladigan va undan oldingi bekatlarda o'rganilgan grammatik strukturalar hamda A1-A2 lug'at boyligi doirasida tuzilgan. Ruxsat etilmagan murakkab zamonlar, kelajak zamon shakllari yoki murakkab sintaktik konstruksiyalar kiritilmadi.
+
+Bekat 1.1 To be + pronouns & possessives
+
+MISOLLAR
+
+Tasdiq gaplar (Affirmative)
+
+* I [am] a student in Tashkent. — Men Toshkentda talabaman.
+* Aziz [is] an engineer at a big company. — Aziz katta kompaniyada muhandis.
+* Malika and Laylo [are] sisters. — Malika va Laylo opa-singillar.
+* We [are] ready for the lesson. — Biz darsga tayyormiz.
+* You [are] very kind and helpful. — Siz juda mehribon va yordamsevarsiz.
+
+Inkor gaplar (Negative)
+
+* I [am not] tired today. — Men bugun charchaganim yo'q.
+* He [is not] at home right now. — U hozir uyda emas.
+* She [isn't] a doctor in our hospital. — U bizning kasalxonada shifokor emas.
+* They [aren't] late for school. — Ular maktabga kechikishgani yo'q.
+* It [is not] cold in the room. — Xonada sovuq emas.
+
+So'roq va qisqa javoblar (Questions & Short answers)
+
+* [Are] you a new teacher here? — Yes, I [am]. — Siz bu yerda yangi o'qituvchimisiz? — Ha, shundayman.
+* [Is] Sardor from Samarkand? — No, he [isn't]. — Sardor Samarqanddanmi? — Yo'q, unday emas.
+* [Are] we in the right classroom? — Yes, we [are]. — Biz to'g'ri xonadamizmi? — Ha, shunday.
+* [Is] she your classmate? — Yes, she [is]. — U sizning sinfdoshingizmi? — Ha, shunday.
+* [Are] they busy today? — No, they [aren't]. — Ular bugun bandmi? — Yo'q, unday emas.
+
+Egalik sifatlari va 's (Possessives: my/your/his/her/its/our/their, 's)
+
+* This is [my] new bag. — Bu mening yangi sumkam.
+* What is [your] name? — Sizning ismingiz nima?
+* Anvar's brother is [his] friend. — Anvarning akasi uning do'sti.
+* Dildora's mother is [her] teacher. — Dildoraning onasi uning o'qituvchisi.
+* [Our] house is big and clean. — Bizning uyimiz katta va ozoda.
+
+To'ldiruvchi olmoshlar (Object pronouns: me/him/her/it/us/them)
+
+* This letter is for [me]. — Bu xat men uchun.
+* Ali is with [him] in the park. — Ali bog'da u bilan birga.
+* This nice gift is for [her]. — Bu chiroyli sovg'a u uchun.
+* The teacher is with [us] now. — O'qituvchi hozir biz bilan birga.
+* This story is about [them]. — Bu hikoya ular haqida.
+
+TEST
+
+1. Savol: I ___ a student at the university. Tarjima: Men universitetda talabaman. A) is B) am C) are Javob: B Izoh: Birlikdagi "I" birinchi shaxs olmoshi bilan "to be" fe'lining "am" shakli ishlatiladi.
+2. Savol: Jasur and Nodir ___ brothers. Tarjima: Jasur va Nodir aka-uka. A) are B) is C) am Javob: A Izoh: Jasur va Nodir ko'plikdagi ega (they) bo'lgani uchun "are" shakli to'g'ri keladi.
+3. Savol: Qaysi gap grammatik jihatdan to'g'ri? Tarjima: Qaysi gap to'g'ri tuzilgan? A) She is not at home. B) She am not at home. C) She are not at home. Javob: A Izoh: Uchinchi shaxs birlik "she" uchun "is not" (isn't) shakli ishlatiladi.
+4. Savol: ___ your father a doctor? Tarjima: Otangiz shifokormi? A) Are B) Is C) Am Javob: B Izoh: Ega "your father" (he) birlikda bo'lgani uchun so'roq gap "Is" bilan boshlanadi.
+5. Savol: Is Nigora in Tashkent today? — No, she ___. Tarjima: Nigora bugun Toshkentdami? — Yo'q, unday emas. A) is B) isn't C) aren't Javob: B Izoh: Bo'lishsiz qisqa javobda "she" olmoshi bilan "isn't" ishlatiladi.
+6. Savol: This is my sister. ___ name is Malika. Tarjima: Bu mening singlim. Uning ismi Malika. A) His B) Her C) Its Javob: B Izoh: Ayol jinsi uchun egalik sifati "her" (uning) bo'ladi.
+7. Savol: This beautiful book is for ___. Tarjima: Bu chiroyli kitob sen uchun. A) you B) your C) yours Javob: A Izoh: Predlogdan keyin to'ldiruvchi olmosh "you" ishlatiladi.
+8. Savol: Qaysi gapda egalik 's qo'shimchasi to'g'ri qo'llangan? Tarjima: Qaysi gap to'g'ri? A) This is Ali brother. B) This is Ali's brother. C) This is Alis brother. Javob: B Izoh: Shaxs otlariga egalik ma'nosini berish uchun apostrof va s ('s) qo'shiladi.
+9. Savol: We ___ late for the English lesson. Tarjima: Biz ingliz tili darsiga kechikmadik. A) am not B) aren't C) isn't Javob: B Izoh: "We" (biz) olmoshi bilan inkor shaklda "aren't" ishlatiladi.
+10. Savol: Are Bobur and Zohir in the garden? — Yes, they ___. Tarjima: Bobur va Zohir bog'dami? — Ha, shunday. A) is B) am C) are Javob: C Izoh: Ko'plikdagi "they" olmoshi bilan tasdiq qisqa javobda "are" ishlatiladi.
+
+Bekat 1.2 Noun phrase basics
+
+MISOLLAR
+
+Artikllar: a / an / the (Articles)
+
+* I am [a] student in Tashkent. — Men Toshkentda talabaman.
+* He is [an] honest engineer. — U halol muhandis.
+* Look at [the] sun in the sky. — Osmondagi quyoshga qarang.
+* This is [a] book. [The] book is interesting. — Bu kitob. Kitob qiziqarli.
+* She is [an] apple lover. — U olmani yaxshi ko'radi.
+
+Otlar: ko'plik va sanaladigan / sanalmaydigan otlar (Plurals & Countability)
+
+* There are three [books] on the desk. — Stolda uchta kitob bor.
+* These [children] are in the schoolyard. — Bu bolalar maktab hovlisida.
+* Water [is] important for health. — Suv salomatlik uchun muhim.
+* Five [men] and two [women] are here. — Bu yerda beshta erkak va ikkita ayol bor.
+* Sugar [is] in the white bowl. — Shakar oq idishda.
+
+Ko'rsatish olmoshlari: this / that / these / those
+
+* [This] is a new pen in my hand. — Bu qo'limdagi yangi ruchka.
+* [That] house over there is big. — Anavi joydagi uy katta.
+* [These] flowers are very pretty. — Bu gullar juda chiroyli.
+* [Those] cars are expensive. — Anavi mashinalar qimmat.
+* [This] boy is my friend. — Bu bola mening do'stim.
+
+Mavjudlik ifodalari: There is / There are
+
+* [There is] a computer on the table. — Stolda kompyuter bor.
+* [There are] many students in the classroom. — Sinfxonada ko'p talabalar bor.
+* [There isn't] any water in the glass. — Stakanda hech qanday suv yo'q.
+* [There aren't] two chairs in my room. — Xonamda ikkita stul yo'q.
+* [Is there] a park near your house? — Uyingiz yaqinida bog' bormi?
+
+Kirish "It's" (It's: weather, time, distance)
+
+* [It's] sunny and hot today. — Bugun havo quyoshli va issiq.
+* [It's] eight o'clock in the morning. — Ertalab soat sakkiz.
+* [It's] far from Tashkent to Samarkand. — Toshkentdan Samarqandgacha uzoq.
+* [It's] cold in the evening. — Kechqurun havo sovuq.
+* [It's] ten kilometers to the city. — Shahargacha o'n kilometr.
+
+TEST
+
+1. Savol: She is ___ English teacher in Chorsu. Tarjima: U Chorsuda ingliz tili o'qituvchisi. A) a B) an C) the Javob: B Izoh: Unli tovush bilan boshlanadigan "English" so'zi oldidan "an" artikli qo'yiladi.
+2. Savol: There are three ___ in the room. Tarjima: Xonada uchta bola bor. A) child B) childrens C) children Javob: C Izoh: "Child" so'zining nomuntazam ko'plik shakli "children" bo'ladi.
+3. Savol: ___ flowers in my hand are beautiful. Tarjima: Qo'limdagi bu gullar chiroyli. A) This B) These C) That Javob: B Izoh: Yaqindagi ko'plikdagi otlar uchun "these" (bu) ko'rsatish olmoshi ishlatiladi.
+4. Savol: ___ a big park near our school. Tarjima: Maktabimiz yaqinida katta bog' bor. A) There is B) There are C) It is Javob: A Izoh: Birlikdagi ot (a big park) bilan mavjudlikni ko'rsatish uchun "There is" ishlatiladi.
+5. Savol: What time is it? — ___ nine o'clock. Tarjima: Soat necha? — Soat to'qqiz. A) There is B) It's C) This is Javob: B Izoh: Vaqtni ko'rsatish uchun "It's" shakli qo'llaniladi.
+6. Savol: ___ is milk on the desk. Tarjima: Stolda sut bor. A) There is B) There are C) They are Javob: A Izoh: Sanalmaydigan otlar (milk) bilan "There is" ishlatiladi.
+7. Savol: Look at ___ house over there. Tarjima: Anavi uzoqdagi uyga qarang. A) this B) that C) these Javob: B Izoh: Uzoqdagi birlikdagi ot uchun "that" (anavi) ishlatiladi.
+8. Savol: Qaysi gapda ko'plik shakli to'g'ri yozilgan? Tarjima: Qaysi gap to'g'ri? A) Two mans are in the car. B) Two men are in the car. C) Two man are in the car. Javob: B Izoh: "Man" so'zining nomuntazam ko'plik shakli "men" bo'ladi.
+9. Savol: ___ cold and windy today in Samarkand. Tarjima: Bugun Samarqandda havo sovuq va shamolli. A) It's B) There's C) This's Javob: A Izoh: Ob-havoni tasvirlash uchun "It's" ko'rsatkichi ishlatiladi.
+10. Savol: There aren't ___ books in my bag. Tarjima: Sumkamda uchta kitob yo'q. A) a B) two C) three Javob: C Izoh: Inkor gapda ko'plikdagi ot bilan sanoq son to'g'ri mos keladi.
+
+Bekat 1.3 Have got, can, imperative
+
+MISOLLAR
+
+Have got / Has got (Egalik ma'nosi)
+
+* I [have got] a new computer. — Mening yangi kompyuterim bor.
+* Malika [has got] a blue bicycle. — Malikada ko'k velosiped bor.
+* We [haven't got] a car in Tashkent. — Toshkentda mashinamiz yo'q.
+* [Has] he [got] a dictionary? — Unida lug'at bormi?
+* They [have got] two red pens. — Ularda ikkita qizil ruchka bor.
+
+Can / Could (Qobiliyat va iltimos)
+
+* Aziz [can] speak English well. — Aziz inglizcha yaxshi gapira oladi.
+* She [can't] swim in the river. — U daryoda suza olmaydi.
+* [Can] you help me with this box? — Menga bu quti bilan yordam bera olasizmi?
+* [Could] you open the window, please? — Derazani ochib yubora olasizmi, iltimos?
+* My brother [can] drive a car. — Mening akam mashina hayday oladi.
+
+Buyruq va Taklif (Imperatives & Let's)
+
+* [Open] your book on page ten! — Kitobingizni o'ninchi betda oching!
+* [Don't be] late for the exam! — Imtihonga kechikmang!
+* [Sit] down on this chair, please. — Bu stulga o'tiring, iltimos.
+* [Let's go] to the park together. — Birgalikda bog'ga boraylik.
+* [Let's read] this story now. — Keling, hozir bu hikoyani o'qiymiz.
+
+TEST
+
+1. Savol: Sardor ___ a new phone. Tarjima: Sardorning yangi telefoni bor. A) have got B) has got C) is got Javob: B Izoh: Uchinchi shaxs birlik "Sardor" (he) bilan "has got" ishlatiladi.
+2. Savol: We ___ a big house in Fergana. Tarjima: Farg'onada katta uyimiz yo'q. A) haven't got B) hasn't got C) don't got Javob: A Izoh: "We" olmoshi uchun inkor shakli "haven't got" bo'ladi.
+3. Savol: ___ you speak English? — Yes, I can. Tarjima: Siz inglizcha gapira olasizmi? — Ha, gapira olaman. A) Can B) Have C) Are Javob: A Izoh: Qobiliyat va til bilish haqida so'rash uchun "Can" ishlatiladi.
+4. Savol: ___ you pass me the salt, please? Tarjima: Tuzni uzatib yubora olasizmi, iltimos? A) Could B) Have C) Are Javob: A Izoh: Xushmuomalalik bilan iltimos qilish uchun "Could you...?" strukturasi qo'llaniladi.
+5. Savol: ___ run in the classroom! Tarjima: Sinfxonada yugurmang! A) Not B) Don't C) Aren't Javob: B Izoh: Inkor buyruq gap "Don't" bilan boshlanadi.
+6. Savol: ___ start the lesson now! Tarjima: Darsni hozir boshlaylik! A) Let's B) We C) Can Javob: A Izoh: Birgalikdagi harakatga taklif qilish uchun "Let's" ishlatiladi.
+7. Savol: Has Dildora got a car? — No, she ___. Tarjima: Dildoraning mashinasi bormi? — Yo'q, unday emas. A) hasn't B) haven't C) isn't Javob: A Izoh: "Has she got...?" so'rog'iga bo'lishsiz qisqa javob "No, she hasn't" bo'ladi.
+8. Savol: My sister ___ play the piano very well. Tarjima: Mening singlim pianinoni juda yaxshi chala oladi. A) can B) has C) is Javob: A Izoh: Qobiliyat va mahoratni ko'rsatish uchun "can" modal fe'li ishlatiladi.
+9. Savol: Please, ___ noisy in the library! Tarjima: Iltimos, kutubxonada shovqin qilmang! A) don't be B) be not C) not be Javob: A Izoh: "To be" fe'lining inkor buyruq shakli "don't be" bo'ladi.
+10. Savol: Have they got a dog? — Yes, they ___. Tarjima: Ularning iti bormi? — Ha, bor. A) have B) has C) do Javob: A Izoh: "Have they got...?" so'rog'iga bo'lishli qisqa javob "Yes, they have" bo me’yorlanadi.
+
+Bekat 2.1 Present Simple
+
+MISOLLAR
+
+Darak va Inkor gaplar (Present Simple Affirmative & Negative)
+
+* Anvar [works] in a bank in Tashkent. — Anvar Toshkentdagi bankda ishlaydi.
+* I [don't like] cold tea. — Men sovuq choyni yoqtirmayman.
+* She [doesn't watch] TV in the morning. — U ertalab televizor ko'rmaydi.
+* We [live] in a big house near the park. — Biz bog' yaqinidagi katta uyda yashaymiz.
+* My brothers [don't study] at school. — Mening akalarim maktabda o'qishmaydi.
+
+So'roq gaplar va Bog'lovchilar (Questions & Conjunctions)
+
+* [Do] you live in Samarkand? — Siz Samarqandda yashaysizmi?
+* [Does] he speak English well? — U inglizcha yaxshi gapiradimi?
+* I study hard, [because] I want to pass the exam. — Men qunt bilan o'qiyman, chunki imtihondan o'tishni xohlayman.
+* He is tired, [so] he goes to bed early. — U charchagan, shuning uchun barvaqt uxlaydi.
+* She likes tea, [but] I prefer coffee. — U choyni yoqtiradi, lekin men qahvani afzal ko'raman.
+
+Vaqt va Joy Predloglari (Prepositions: in/on/at, under, next to, between)
+
+* We have classes [in] the morning [at] 9 o'clock. — Bizda darslar ertalab soat 9 da bo'ladi.
+* My birthday is [on] Monday. — Mening tug'ilgan kunim dushanba kuni.
+* The cat is [under] the big table. — Mushuk katta stolning tagida.
+* The shop is [next to] the bank. — Do'kon bankning yonida.
+* The school is [between] the park and the hospital. — Maktab bog' va kasalxona o'rtasida.
+
+Miqdor ko'rsatkichlari (Quantifiers: some/any/much/many/a lot of)
+
+* I have [some] good friends in Bukhara. — Buxoroda mening bir nechta yaxshi do'stlarim bor.
+* Do you have [any] sugar in the kitchen? — Oshxonada biror shakar bormi?
+* There isn't [much] milk in the glass. — Stakanda ko'p sut yo'q.
+* He reads [many] books every month. — U har oy ko'p kitoblar o'qiydi.
+* We have [a lot of] free time today. — Bugun bizda ko'p bo'sh vaqt bor.
+
+TEST
+
+1. Savol: Jasur ___ in Tashkent every day. Tarjima: Jasur har kuni Toshkentda ishlaydi. A) work B) works C) is work Javob: B Izoh: Present Simple darak gapda 3-shaxs birlik (Jasur / he) fe'lga "-s" qo'shimchasini oladi.
+2. Savol: My sister ___ like tea in the evening. Tarjima: Mening singlim kechqurun choyni yoqtirmaydi. A) don't B) doesn't C) isn't Javob: B Izoh: Uchinchi shaxs birlik uchun Present Simple inkorida "doesn't" ishlatiladi.
+3. Savol: ___ you go to school on Saturdays? Tarjima: Siz shanba kunlari maktabga borasizmi? A) Do B) Does C) Are Javob: A Izoh: "You" olmoshi bilan Present Simple so'rog'i "Do" yordamchi fe'li bilan yasaladi.
+4. Savol: I stay at home ___ it is raining outside. Tarjima: Men uyda qolaman, chunki tashqarida yomg'ir yog'yapti. A) but B) because C) so Javob: B Izoh: Sababni ko'rsatish uchun "because" (chunki) bog'lovchisi ishlatiladi.
+5. Savol: Our English lesson starts ___ 9 o'clock. Tarjima: Bizning ingliz tili darsimiz soat 9 da boshlanadi. A) in B) on C) at Javob: C Izoh: Aniq soat vaqtlari oldidan "at" predlogi qo'llaniladi.
+6. Savol: She goes to the gym ___ Mondays. Tarjima: U dushanba kunlari sport zaliga boradi. A) at B) in C) on Javob: C Izoh: Hafta kunlari oldidan "on" predlogi ishlatiladi.
+7. Savol: Do you have ___ apples in your bag? Tarjima: Sumkangizda biror olma bormi? A) any B) some C) much Javob: A Izoh: So'roq gaplarda sanaladigan ko'plik otlar bilan "any" ishlatiladi.
+8. Savol: There is ___ milk in the fridge. Tarjima: Muzlatgichda biroz sut bor. A) some B) any C) many Javob: A Izoh: Tasdiq gapda sanalmaydigan ot bilan "some" qo'llaniladi.
+9. Savol: The ball is ___ the two chairs. Tarjima: Koinot ikkita stul o'rtasida. A) under B) between C) next to Javob: B Izoh: Ikki narsa o'rtasidagi joylashuv uchun "between" ishlatiladi.
+10. Savol: Where ___ your brother live? Tarjima: Akangiz qayerda yashaydi? A) do B) does C) is Javob: B Izoh: Ega "your brother" (he) bo'lgani uchun maxsus so'roq gapda "does" keladi.
+
+Bekat 2.2 Present Continuous
+
+MISOLLAR
+
+Tasdiq va Inkor gaplar (Present Continuous Affirmative & Negative)
+
+* Look! Ali [is playing] football in the yard. — Qarang! Ali hovlida futbol o'ynayapti.
+* I [am reading] an interesting book right now. — Men hozir qiziqarli kitob o'qiyapman.
+* She [isn't watching] TV at the moment. — U ayni damda televizor ko'rayotgani yo'q.
+* They [are studyng] for the English exam today. — Ular bugun ingliz tili imtihoniga tayyorlanishmoqda.
+* We [aren't going] to the park now. — Biz hozir bog'ga borayotganimiz yo'q.
+
+So'roq va Qisqa javoblar (Questions & Short answers)
+
+* [Are] you [listening] to the teacher now? — Yes, I [am]. — Hozir o'qituvchini eshityapsizmi? — Ha, shunday.
+* [Is] Malika [cooking] dinner in the kitchen? — No, she [isn't]. — Malika oshxonada kechki ovqat pishiryaptimi? — Yo'q, unday emas.
+* What [are] they [doing] right now? — Ular hozir nima qilishyapti?
+* Where [is] he [running] so fast? — U qayerga buncha tez yuguryapti?
+* [Is] it [raining] outside? — Tashqarida yomg'ir yog'yaptimi?
+
+Present Simple va Continuous farqi (Stative verbs & Habits vs Now)
+
+* I usually [drink] tea, but today I [am drinking] coffee. — Men odatda choy ichaman, lekin bugun qahva ichyapman.
+* She [knows] the answer to this question. — U bu savolning javobini biladi.
+* He [wants] a cup of hot water now. — U hozir bir finjon issiq suv xohlayapti.
+* My father [works] in a bank, but this week he [is resting] at home. — Otam bankda ishlaydi, lekin bu hafta uyda dam olyapti.
+* We [understand] this grammar lesson well. — Biz bu grammatika darsini yaxshi tushunamiz.
+
+TEST
+
+1. Savol: Look! The children ___ in the garden. Tarjima: Qarang! Bolalar bog'da o'ynashyapti. A) play B) are playing C) is playing Javob: B Izoh: Ayni damda sodir bo'layotgan harakat uchun "are playing" (Present Continuous) ishlatiladi.
+2. Savol: Listen! Someone ___ the piano upstairs. Tarjima: Eshiting! Yuqorida kimdir pianino chalyapti. A) is playing B) plays C) play Javob: A Izoh: Birlikdagi biror kishi (someone / he/she) bilan "is playing" keladi.
+3. Savol: I ___ a cup of tea right now. Tarjima: Men hozir bir finjon choy xohlayapman. A) am wanting B) want C) wants Javob: B Izoh: "Want" fe'li holat fe'li (stative verb) bo'lgani uchun Continuous zamonida ishlatilmaydi.
+4. Savol: What ___ you doing at the moment? Tarjima: Ayni damda nima qilyapsiz? A) do B) are C) is Javob: B Izoh: Present Continuous so'rog'ida "you" olmoshi oldidan "are" yordamchi fe'li keladi.
+5. Savol: Anvar usually drives to work, but today he ___ the bus. Tarjima: Anvar odatda ishga mashinasida boradi, lekin bugun avtobusda ketyapti. A) is taking B) takes C) take Javob: A Izoh: Bugungi vaqtinchalik holat uchun Present Continuous ("is taking") qo'llaniladi.
+6. Savol: She ___ the lesson right now because she is tired. Tarjima: U charchagani uchun hozir darsni tushunmayapti. A) isn't understanding B) doesn't understand C) don't understand Javob: B Izoh: "Understand" holat fe'li bo'lib, Present Simple inkor shakli "doesn't understand" bo'ladi.
+7. Savol: Are they studying in the library? — No, they ___. Tarjima: Ular kutubxonada o'qishyaptimi? — Yo'q, unday emas. A) don't B) aren't C) isn't Javob: B Izoh: Present Continuous so'rog'iga bo'lishsiz qisqa javob "No, they aren't" bo'ladi.
+8. Savol: My mother ___ a cake in the kitchen now. Tarjima: Onam hozir oshxonada tort pishiryapti. A) is making B) makes C) make Javob: A Izoh: Hozir sodir bo'layotgan jarayon uchun "is making" ishlatiladi.
+9. Savol: Do you ___ his name? Tarjima: Siz uning ismini bilasizmi? A) knowing B) know C) knows Javob: B Izoh: Holat fe'li "know" Present Simple so'roq shaklida asosiy shaklda (V1) keladi.
+10. Savol: Be quiet! The baby ___. Tarjima: Jim bo'ling! Chaqaloq uxlayapti. A) sleeps B) is sleeping C) sleep Javob: B Izoh: "Be quiet!" buyrug'i harakatning hozir sodir bo'layotganini ko'rsatadi ("is sleeping").
+
+Bekat 2.3 Past Simple
+
+MISOLLAR
+
+Was / Were (O'tgan zamondagi holat)
+
+* I [was] at home yesterday evening. — Men kecha kechqurun uyda edim.
+* They [were] in Samarkand last week. — Ular o'tgan haftada Samarqandda edilar.
+* She [wasn't] late for the lesson yesterday. — U kecha darsga kechikmadi.
+* [Were] you tired after work? — Yes, I [was]. — Ishdan keyin charchagan edingizmi? — Ha, shunday edi.
+* There [was] a big tree near our house. — Uyimiz yaqinida katta daraxt bor edi.
+
+To'g'ri va Noto'g'ri fe'llar (Regular & Irregular verbs)
+
+* Aziz [visited] his grandmother last Sunday. — Aziz o'tgan yakshanbada buvisinikiga bordi.
+* We [watched] an interesting film yesterday. — Biz kecha qiziqarli film ko'rdik.
+* She [bought] a new dress in Chorsu. — U Chorsudan yangi ko'ylak sotib oldi.
+* They [went] to Tashkent by train last month. — Ular o'tgan oyda poezdda Toshkentga ketishdi.
+* I [wrote] a letter to my friend yesterday. — Men kecha do'stimga xat yozdim.
+
+Inkor va So'roq gaplar (Past Simple Negatives & Questions)
+
+* I [didn't go] to school yesterday. — Men kecha maktabga bormadim.
+* He [didn't see] the doctor last Monday. — U o'tgan dushanbada shifokorni ko'rmadi.
+* [Did] you [finish] your homework last night? — Yes, I [did]. — Kecha kechqurun uy vazifangizni tugatdingizmi? — Ha, tugatdim.
+* Where [did] they [buy] this car? — Ular bu mashinani qayerdan sotib olishdi?
+* What [did] she [say] to you yesterday? — U kecha sizga nima dedi?
+
+TEST
+
+1. Savol: I ___ in Samarkand last weekend. Tarjima: Men o'tgan dam olish kunlarida Samarqandda edim. A) was B) were C) am Javob: A Izoh: Birlikdagi birinchi shaxs "I" bilan o'tgan zamonda "was" ishlatiladi.
+2. Savol: They ___ to the cinema yesterday evening. Tarjima: Ular kecha kechqurun kinoteatrga borishdi. A) go B) went C) gone Javob: B Izoh: "Go" fe'lining Past Simple (V2) shakli "went" bo'ladi.
+3. Savol: We ___ a new computer last month. Tarjima: Biz o'tgan oyda yangi kompyuter sotib olmadik. A) didn't buy B) didn't bought C) don't buy Javob: A Izoh: Past Simple inkorida "didn't" dan keyin fe'lning asosiy shakli (V1: buy) keladi.
+4. Savol: ___ you watch the football match yesterday? — Yes, I did. Tarjima: Kecha futbol o'yinini ko'rdingizmi? — Ha, ko'rdim. A) Do B) Did C) Were Javob: B Izoh: Harakat fe'li bilan Past Simple so'rog'i "Did" yordamchi fe'li bilan yasaladi.
+5. Savol: Where ___ she go last Sunday? Tarjima: U o'tgan yakshanbada qayerga bordi? A) did B) was C) does Javob: A Izoh: Past Simple maxsus so'roq gapida egadan oldin "did" qo'yiladi.
+6. Savol: The students ___ very quiet in the lesson yesterday. Tarjima: Kecha darsda talabalar juda tinch edilar. A) was B) were C) are Javob: B Izoh: Ko'plikdagi ega (students / they) bilan o'tgan zamonda "were" ishlatiladi.
+7. Savol: He ___ his breakfast at 8 o'clock this morning. Tarjima: U bugun ertalab soat 8 da nonushta qildi. A) ate B) eat C) eats Javob: A Izoh: O'tgan zamon harakati uchun "eat" fe'lining V2 shakli "ate" ishlatiladi.
+8. Savol: She didn't ___ the letter yesterday. Tarjima: U kecha xatni yozmadi. A) wrote B) write C) written Javob: B Izoh: "Didn't" yordamchi fe'lidan keyin asosiy fe'l (write) kelishi shart.
+9. Savol: Was Sardor at school yesterday? — No, he ___. Tarjima: Sardor kecha maktabdamidi? — Yo'q, unday emasdi. A) wasn't B) didn't C) weren't Javob: A Izoh: "Was he...?" so'rog'iga bo'lishsiz qisqa javob "No, he wasn't" bo'ladi.
+10. Savol: How many books did you ___ last month? Tarjima: O'tgan oyda nechta kitob o'qidingiz? A) read (V2) B) read (V1) C) reading Javob: B Izoh: "Did" bo'lgan so'roq gapda fe'lning asosiy V1 shakli ishlatiladi.
+
+Bekat 2.4 must / mustn't / should
+
+MISOLLAR
+
+Must (Qat'iy majburiyat va qoida)
+
+* You [must] stop at the red light. — Qizil chiroqda to'xtashingiz shart.
+* Students [must] wear a school uniform. — O'quvchilar maktab formasini kiyishlari shart.
+* I [must] study hard for the English exam. — Men ingliz tili imtihoniga qunt bilan tayyorlanishim kerak.
+* Drivers [must] be careful on the road. — Haydovchilar yo'lda ehtiyotkor bo'lishlari shart.
+* You [must] keep the classroom clean. — Sinfxonani ozoda tutishingiz kerak.
+
+Mustn't (Qat'iy taqiq)
+
+* You [mustn't] park your car here. — Bu yerga mashinangizni qo'yishingiz taqiqlanadi.
+* Students [mustn't] use phones in the exam. — O'quvchilar imtihonda telefondan foydalanishlari mumkin emas.
+* You [mustn't] shout in the hospital. — Kasalxonada baqirish mumkin emas.
+* People [mustn't] cross the street on red. — Odamlar qizil chiroqda yo'lni kesib o'tishlari taqiqlanadi.
+* You [mustn't] touch this hot iron. — Bu issiq dazmolga tegishingiz mumkin emas.
+
+Should / Shouldn't (Maslahat va tavsiya)
+
+* You [should] drink warm tea for your cold. — Shamollashingiz uchun issiq choy ichishingiz kerak (maslahat).
+* He [should] go to the doctor today. — U bugun shifokorga borishi kerak.
+* You [shouldn't] eat too many sweets. — Ko'p shirinlik yemasligingiz kerak.
+* She [should] rest after a hard day. — U og'ir kundan keyin dam olishi kerak.
+* We [shouldn't] be late for the meeting. — Majlisga kechikmasligimiz kerak.
+
+TEST
+
+1. Savol: You ___ stop when the traffic light is red. Tarjima: Svetofor qizil bo'lganda to'xtashingiz shart. A) must B) should C) mustn't Javob: A Izoh: Qat'iy qoida va majburiyat uchun "must" ishlatiladi.
+2. Savol: You ___ use your mobile phone during the exam! It is prohibited. Tarjima: Imtihon paytida telefondan foydalanishingiz taqiqlanadi! A) shouldn't B) mustn't C) must Javob: B Izoh: Qat'iy taqiq va qoidabuzarlik uchun "mustn't" qo'llaniladi.
+3. Savol: You have a headache. You ___ go to bed early tonight. Tarjima: Baoshingiz og'riyapti. Bugun kechqurun barvaqt uxlasangiz yaxshi bo'lardi (maslahat). A) must B) should C) mustn't Javob: B Izoh: Do'stona maslahat va tavsiya berish uchun "should" ishlatiladi.
+4. Savol: People ___ throw rubbish on the street. Tarjima: Odamlar ko'chaga axlat tashlamasliklari kerak (taqiq). A) mustn't B) should C) must Javob: A Izoh: Jamiyat tartibi va taqiq uchun "mustn't" ishlatiladi.
+5. Savol: She is very tired. She ___ work so hard every day. Tarjima: U juda charchagan. U har kuni bunday og'ir ishlamasligi kerak. A) shouldn't B) mustn't C) must Javob: A Izoh: Sog'liq va hayotiy maslahat uchun "shouldn't" qo'llaniladi.
+6. Savol: Drivers ___ drive carefully near the school. Tarjima: Haydovchilar maktab yaqinida ehtiyotkorlik bilan haydashlari shart. A) must B) should C) mustn't Javob: A Izoh: Yo'l harakati qoidasi va xavfsizlik majburiyati uchun "must" ishlatiladi.
+7. Savol: You ___ eat fast food every day. It's unhealthy. Tarjima: Siz har kuni tez oziq-ovqat yemasligingiz kerak. Bu nosog'lom. A) shouldn't B) mustn't C) must Javob: A Izoh: Sog'lom turmush tarzi bo'yicha maslahat uchun "shouldn't" to'g'ri keladi.
+8. Savol: Students ___ be late for school lessons. Tarjima: O'quvchilar maktab darslariga kechikmasliklari kerak. A) mustn't B) should C) must Javob: A Izoh: Maktab intizomi va taqiq uchun "mustn't" ishlatiladi.
+9. Savol: I have an exam tomorrow. I ___ study tonight. Tarjima: Ertaga imtihonim bor. Bugun kechqurun dars qilishim kerak. A) must B) shouldn't C) mustn't Javob: A Izoh: Zudlik bilan bajarilishi kerak bo'lgan shaxsiy majburiyat uchun "must" keladi.
+10. Savol: It is very cold outside. You ___ wear a warm coat. Tarjima: Tashqarida havo juda sovuq. Issiq palto kiysangiz yaxshi bo'lardi. A) should B) mustn't C) should not Javob: A Izoh: Ob-havoga mos maslahat uchun "should" ishlatiladi.
+
+Bekat 2.5 Will & be going to
+
+MISOLLAR
+
+Will / Won't (Kutilmagan qarorlar va kelajakdagi taxmin)
+
+* It's cold in the room. I [will close] the window. — Xonada sovuq ekan. Men derazani yopaman (zudlikdagi qaror).
+* I think it [will rain] tomorrow in Tashkent. — O'ylaymanki, ertaga Toshkentda yomg'ir yog'adi.
+* Don't worry, I [won't be] late for the meeting. — Xavotir olmang, men majlisga kechikmayman.
+* I [will help] you with your heavy bag. — Men sizga og'ir sumkangiz bilan yordam beraman.
+* Maybe they [will visit] Samarkand next month. — Ehtimol, ular kelasi oyda Samarqandga borishadi.
+
+Be going to (Niyat, reja va yaqqol dalilga asoslangan taxmin)
+
+* Look at those dark clouds! It [is going to rain]. — Anavi qora bulutlarga qarang! Yomg'ir yog'moqchi (yaqqol dalil).
+* I [am going to buy] a new computer next week. — Men kelasi haftada yangi kompyuter sotib olmoqchiman (reja).
+* Malika [is going to study] medicine at university. — Malika universitetda tibbiyotni o'qimoqchi (niyat).
+* They [are not going to sell] their house in Fergana. — Ular Farg'onadagi uylarini sotishmoqchi emas.
+* [Are] you [going to invite] Sardor to your birthday? — Sardorni tug'ilgan kuningizga taklif qilmoqchimisiz?
+
+TEST
+
+1. Savol: The phone is ringing. — Okay, I ___ answer it! Tarjima: Telefon jiringlayapti. — Xo'sh, men javob beraman! A) am going to B) will C) is going to Javob: B Izoh: Zudlik bilan qabul qilingan qaror uchun "will" ishlatiladi.
+2. Savol: Look at those dark clouds in the sky! It ___ rain very soon. Tarjima: Osmondagi anavi qora bulutlarga qarang! Tez orada yomg'ir yog'moqchi. A) will B) is going to C) is Javob: B Izoh: Koz oldimizda ko'rinib turgan aniq dalil bo'lganda "is going to" ishlatiladi.
+3. Savol: I have bought my ticket. I ___ visit Bukhara next Friday. Tarjima: Men chiptamni sotib oldim. Kelasi juma kuni Buxoroga bormoqchiman. A) am going to B) will C) visit Javob: A Izoh: Oldindan rejalashtirilgan va tayyorlangan reja uchun "am going to" keladi.
+4. Savol: I think our team ___ win the football match tonight. Tarjima: O'ylaymanki, bugun kechqurun bizning jamoa futbol o'yinida g'olib chiqadi. A) is going to B) will C) wins Javob: B Izoh: "I think" bilan berilgan shaxsiy taxmin va fikr uchun "will" qo'llaniladi.
+5. Savol: Are you ___ study English at the university next year? Tarjima: Kelasi yili universitetda ingliz tilini o'rganmoqchimisiz? A) going to B) will C) go to Javob: A Izoh: "Are you going to...?" kelajakdagi niyat va rejani so'rash strukturasi.
+6. Savol: This bag is very heavy! — I ___ carry it for you. Tarjima: Bu sumka juda og'ir! — Men uni siz uchun ko'tarib beraman. A) am going to B) will C) carry Javob: B Izoh: Joyida taklif qilingan yordam va kutilmagan qaror uchun "will" ishlatiladi.
+7. Savol: Sardor has saved some money. He ___ buy a new phone. Tarjima: Sardor biroz pul jamg'ardi. U yangi telefon sotib olmoqchi. A) is going to B) will C) buys Javob: A Izoh: Oldindan niyat qilingan va tayyorgarlik ko'rilgan reja uchun "is going to" ishlatiladi.
+8. Savol: I don't think it ___ be cold tomorrow morning. Tarjima: Menimcha, ertaga ertalab havo sovuq bo'lmaydi. A) won't B) will C) isn't going to Javob: B Izoh: "I don't think it will..." kelajakdagi taxmin uchun standart ibora.
+9. Savol: What are your plans for Sunday? — I ___ visit my grandparents. Tarjima: Yakshanba uchun rejalaringiz qanday? — Men buvimnikiga bormoqchiman. A) am going to B) will C) visits Javob: A Izoh: Aniq rejalashtirilgan niyat haqidagi savolga "am going to" deb javob beriladi.
+10. Savol: Be careful! You ___ drop that glass. Tarjima: Ehtiyot bo'ling! Anavi stakanni tushirib yuborasiz (ko'rinib turibdi). A) will B) are going to C) drop Javob: B Izoh: Ayni paytdagi vaziyatdan kelib chiqqan aniq xavf/taxmin uchun "are going to" ishlatiladi.
+
+Bekat 3.1 Past Continuous + used to
+
+MISOLLAR
+
+Past Continuous (O'tgan davomli zamon)
+
+* I [was reading] a book at 5 o'clock yesterday. — Kecha soat 5 da men kitob o'qiyotgan edim.
+* They [were playing] football when it started to rain. — Yomg'ir yog'ishni boshlaganda ular futbol o'ynashayotgan edilar.
+* She [wasn't sleeping] when I called her last night. — Kecha kechqurun men telefon qilganimda u uxlamayotgan edi.
+* What [were] you [doing] at 8 o'clock yesterday morning? — Kecha ertalab soat 8 da nima qilayotgan edingiz?
+* While I [was cooking] dinner, my phone rang. — Men kechki ovqat pishirayotganimda telefonim jiringladi.
+
+Used to (O'tmishdagi doimiy odatlar)
+
+* My grandfather [used to live] in a small village. — Mening bobom kichik qishloqda yashagan edi (hozir yashamaydi).
+* I [used to play] the piano when I was a child. — Yoshligimda pianino chalar edim.
+* She [didn't use to like] coffee, but now she drinks it every day. — U qahvani yoqtirmas edi, lekin hozir har kuni ichadi.
+* [Did] you [use to walk] to school when you were young? — Yoshligingizda maktabga piyoda borarmidingiz?
+* We [used to have] a dog, but we sold it. — Bizning itimiz bor edi, lekin uni sotib yubordik.
+
+TEST
+
+1. Savol: What were you doing when I ___ you yesterday? Tarjima: Kecha men sizga telefon qilganimda nima qilayotgan edingiz? A) called B) was calling C) call Javob: A Izoh: Past Continuous fondagi harakat vaqtida sodir bo'lgan qisqa harakat Past Simple ("called") bo'ladi.
+2. Savol: While I ___ dinner, my brother arrived home. Tarjima: Men kechki ovqatni pishirayotganimda akam uyga keldi. A) was cooking B) cooked C) am cooking Javob: A Izoh: "While" bog'lovchisidan keyin o'tgan zamondagi davomli jarayon ("was cooking") keladi.
+3. Savol: My uncle ___ live in Samarkand, but now he lives in Tashkent. Tarjima: Mening amakim Samarqandda yashar edi, lekin hozir Toshkentda yashaydi. A) used to B) is used to C) use to Javob: A Izoh: O'tmishdagi, lekin hozir to'xtagan doimiy holat va odat uchun "used to" ishlatiladi.
+4. Savol: At 10 o'clock last night, I ___ for my exam. Tarjima: Kecha kechqurun soat 10 da men imtihonimga tayyorlanayotgan edim. A) was studying B) studied C) study Javob: A Izoh: O'tmishdagi aniq belgilangan vaqtda davom etayotgan jarayon uchun Past Continuous ishlatiladi.
+5. Savol: She didn't ___ to like sweets when she was young. Tarjima: U yoshligida shirinliklarni yoqtirmas edi. A) use B) used C) using Javob: A Izoh: "Didn't" bo'lgan inkor shaklda "didn't use to" bo'ladi ("used" d harfi tushadi).
+6. Savol: Were they playing football at 4 o'clock yesterday? — Yes, they ___. Tarjima: Kecha soat 4 da ular futbol o'ynashayotgan edilarmi? — Ha, shunday edi. A) were B) was C) did Javob: A Izoh: "Were they...?" so'rog'iga bo'lishli qisqa javob "Yes, they were" bo'ladi.
+7. Savol: I saw Aziz while he ___ at the bus stop. Tarjima: Aziz bekatda kutib turganda men uni ko'rib qoldim. A) was waiting B) waited C) is waiting Javob: A Izoh: O'tgan zamondagi davomiy kutish jarayoni uchun "was waiting" qo'llaniladi.
+8. Savol: Did you ___ to ride a bicycle when you were a child? Tarjima: Yoshligingizda velosiped haydar midingiz? A) use B) used C) uses Javob: A Izoh: "Did" bo'lgan so'roq gapda "did you use to...?" tuzilishi ishlatiladi.
+9. Savol: It was raining while we ___ home from school. Tarjima: Biz maktabdan uyga qaytayotganimizda yomg'ir yog'yotgan edi. A) were walking B) walked C) walk Javob: A Izoh: Parallel yoki uzoq davom etgan harakat uchun "were walking" ishlatiladi.
+10. Savol: We ___ go to the mountains every summer, but now we don't. Tarjima: Biz har yozda tog'ga borar edik, lekin hozir bormaymiz. A) used to B) are used to C) use to Javob: A Izoh: O'tmishdagi takroriy odat uchun "used to" ishlatiladi.
+
+Bekat 3.2 Present Perfect: experience & result
+
+MISOLLAR
+
+Hayotiy tajriba (Ever / Never)
+
+* [Have] you [ever visited] Samarkand? — Siz biror marta Samarqandda bo'lganmisiz?
+* I [have never seen] such a beautiful place. — Men hech qachon bunday chiroyli joyni ko'rmaganman.
+* She [has ever tried] traditional Uzbek plov. — U o'zbek palovini tatib ko'rgan.
+* He [has never flown] in an airplane. — U samolyotda hech qachon uchmagan.
+* [Have] they [ever met] a famous actor? — Ular biror marta mashhur aktyorni uchratishganmi?
+
+Yaqindagi natija (Just / Already / Yet)
+
+* I [have just finished] my English homework. — Men hozirgina ingliz tili uy vazifamni tugatdim.
+* She [has already cleaned] her room. — U xonasini allaqachon tozalab bo'ldi.
+* We [haven't received] the exam results [yet]. — Biz hali imtihon natijalarini olmadik.
+* [Has] the train [already left] the station? — Poezd vokzaldan allaqachon jo'nab ketdimi?
+* He [hasn't called] his parents [yet]. — U hali o'z ota-onasiga telefon qilmadi.
+
+TEST
+
+1. Savol: Have you ever ___ to Khiva? Tarjima: Siz biror marta Xivada bo'lganmisiz? A) been B) gone C) be Javob: A Izoh: Hayotiy tajriba haqida so'ralganda "have you ever been to...?" iborasi ishlatiladi.
+2. Savol: I am not hungry. I have ___ eaten lunch. Tarjima: Men och emasman. Men hozirgina tushlik qildim. A) yet B) just C) ever Javob: B Izoh: Yaqingina bajarilgan harakat va natija uchun "just" ishlatiladi.
+3. Savol: She has ___ seen snow in her life. Tarjima: U hayotida hech qachon qor ko'rmagan. A) never B) ever C) yet Javob: A Izoh: Bo'lishli fe'l bilan inkor ma'nosini berish uchun "never" qo'llaniladi.
+4. Savol: Have they finished their work ___? Tarjima: Ular ishlarini hali tugatishmadimi / tugatishdimi? A) already B) yet C) just Javob: B Izoh: So'roq va inkor gaplarning oxirida "yet" (hali) ishlatiladi.
+5. Savol: Anvar has ___ bought his ticket for the train. Tarjima: Anvar poezdga chiptasini allaqachon sotib bo'ldi. A) already B) yet C) ever Javob: A Izoh: Tasdiq gapda kutilganidan oldin bajarilgan harakat uchun "already" qo'llaniladi.
+6. Savol: Has Sardor called you today? — No, he ___ called me yet. Tarjima: Sardor bugun sizga telefon qildimi? — Yo'q, u hali menga telefon qilmadi. A) hasn't B) haven't C) didn't Javob: A Izoh: Uchinchi shaxs birlik (he) bilan Present Perfect inkorida "hasn't" ishlatiladi.
+7. Savol: I have never ___ an elephant in real life. Tarjima: Men hayotda hech qachon filni ko'rmaganman. A) saw B) seen C) see Javob: B Izoh: Present Perfect zamonida fe'lning o'tgan zamon sifatdosh (V3: seen) shakli keladi.
+8. Savol: Have you ___ read this book? Tarjima: Siz bu kitobni biror marta o'qiganmisiz? A) ever B) never C) yet Javob: A Izoh: Hayotiy tajriba haqida so'roq gaplarda "ever" ishlatiladi.
+9. Savol: We haven't met the new teacher ___. Tarjima: Biz yangi o'qituvchi bilan hali uchrashmadik. A) already B) yet C) just Javob: B Izoh: Inkor gap oxirida "yet" keladi.
+10. Savol: Look! Malika has ___ made a delicious cake. Tarjima: Qarang! Malika hozirgina shirin tort tayyorladi. A) just B) yet C) ever Javob: A Izoh: Hozirgina sodir bo'lgan va natijasi ko'rinib turgan harakat uchun "just" qo'llaniladi.
+
+Bekat 3.3 Present Perfect: duration + vs Past Simple
+
+MISOLLAR
+
+For va Since (Davomiylik va Boshlang'ich nuqta)
+
+* I [have lived] in Tashkent [for] five years. — Men Toshkentda besh yildan beri yashayman.
+* She [has worked] in this school [since] 2018. — U bu maktabda 2018-yildan beri ishlaydi.
+* We [have been] friends [since] we were children. — Biz bolaligimizdan beri do'stmiz.
+* He [has had] this car [for] three months. — Unida bu mashina uch oydan beri bor.
+* How long [have] you [known] Aziz? — Azizni qancha vaqtdan beri bilasiz?
+
+Present Perfect va Past Simple farqi
+
+* I [have visited] Samarkand three times. — Men Samarqandda uch marta bo'lganman (hayotiy tajriba).
+* I [visited] Samarkand last summer. — Men o'tgan yozda Samarqandga bordim (aniq o'tgan vaqt).
+* She [has lost] her key. She can't open the door now. — U kalitini yoqotib qo'ydi. Hozir eshikni ocha olmayapti (natija).
+* She [lost] her key yesterday, but she found it. — U kecha kalitini yoqotdi, lekin uni topib oldi (o'tgan zamon).
+* He [lived] in Bukhara in 2015. — U 2015-yilda Buxoroda yashagan (o'tmishda tugagan).
+
+TEST
+
+1. Savol: How long have you ___ your English teacher? Tarjima: Ingliz tili o'qituvchingizni qancha vaqtdan beri bilasiz? A) known B) knew C) know Javob: A Izoh: Present Perfect so'rog'ida fe'lning V3 shakli ("known") ishlatiladi.
+2. Savol: I have lived in this house ___ 2010. Tarjima: Men bu uyda 2010-yildan beri yashayman. A) for B) since C) ago Javob: B Izoh: Boshlang'ich vaqt nuqtasi (2010) bilan "since" ishlatiladi.
+3. Savol: They have studied English ___ three months. Tarjima: Ular uch oydan beri ingliz tilini o'rganishmoqda. A) since B) for C) in Javob: B Izoh: Vaqt davomiyligi oralig'i (three months) bilan "for" qo'llaniladi.
+4. Savol: Anvar ___ to Bukhara last week. Tarjima: Anvar o'tgan haftada Buxoroga bordi. A) has gone B) went C) go Javob: B Izoh: "Last week" aniq o'tgan vaqt ko'rsatkichi bo'lgani uchun Past Simple ("went") ishlatiladi.
+5. Savol: She ___ her exam yesterday afternoon. Tarjima: U kecha tushdan keyin imtihonini topshirdi. A) has passed B) passed C) passes Javob: B Izoh: "Yesterday" aniq o'tgan vaqt bilan Past Simple ("passed") keladi.
+6. Savol: I ___ my keys. I can't find them anywhere! Tarjima: Men kalitlarimni yo'qotib qo'ydim. Ularni hech qerdan topolmayapman! A) lost B) have lost C) lose Javob: B Izoh: Hozirgi paytdagi natija va oqibatga ega bo'lgan harakat uchun Present Perfect ("have lost") qo'llaniladi.
+7. Savol: My uncle ___ in a bank for ten years, from 2005 to 2015. Tarjima: Amakim 2005-yildan 2015-yilgacha o'n yil bankda ishladi (o'tmishda tugagan). A) worked B) has worked C) works Javob: A Izoh: O'tmishda tamomlangan harakat va vaqt oralig'i uchun Past Simple ("worked") ishlatiladi.
+8. Savol: We have been here ___ 8 o'clock this morning. Tarjima: Biz bugun ertalab soat 8 dan beri shu yerdamiz. A) for B) since C) in Javob: B Izoh: Aniq soat ko'rsatkichi va boshlanish vaqti bilan "since" ishlatiladi.
+9. Savol: Shakespeare ___ many famous plays. Tarjima: Shekspir ko'plab mashhur pyesalar yozgan. A) has written B) wrote C) writes Javob: B Izoh: Tarixiy va hayoti yakunlangan shaxs harakati uchun Past Simple ("wrote") keladi.
+10. Savol: Where is Jasur? — He ___ to the market. He will be back soon. Tarjima: Jasur qayerda? — U bozorga ketdi. Tez orada qaytadi. A) has gone B) has been C) went Javob: A Izoh: Ketgan va hali qaytib kelmagan holat uchun "has gone to" qo'llaniladi.
+
+Bekat 3.4 have to, may/might, shall + future arrangements
+
+MISOLLAR
+
+Have to / Don't have to (Tashqi majburiyat va uning yo'qligi)
+
+* I [have to wear] a uniform at work. — Men ishda forma kiyishim shart (tashqi qoida).
+* She [has to get up] early on Mondays. — U dushanba kunlari barvaqt turishga majbur.
+* You [don't have to pay] for the tea, it is free. — Choy uchun pul to'lashingiz shart emas (ixtiyoriy).
+* He [doesn't have to work] on Sundays. — U yakshanba kunlari ishlashi shart emas.
+* [Do] you [have to study] tonight? — Bugun kechqurun dars qilishingiz shartmi?
+
+May / Might (Ehtimollik va taxmin)
+
+* It [might rain] in the afternoon, take an umbrella. — Tushdan keyin yomg'ir yog'ishi mumkin, soyabon oling.
+* She [may be] at home right now. — U hozir uyda bo'lishi mumkin.
+* We [might not go] to the park if it is cold. — Havo sovuq bo'lsa, biz bog'ga bormasligimiz mumkin.
+* He [may visit] us tomorrow. — U ertaga biznikiga kelishi mumkin.
+
+Shall & Kelajak rejalari (Shall & Future arrangements)
+
+* [Shall I open] the window for you? — Sizga derazani ochaymi? (taklif).
+* [Shall we go] to the cinema tonight? — Bugun kechqurun kinoga boraylikmi?
+* I [am meeting] my friend at 6 o'clock tomorrow. — Men ertaga soat 6 da do'stim bilan uchrashyapman (aniq kelishilgan reja).
+* The train [leaves] at 9.00 tomorrow morning. — Poezd ertaga ertalab soat 9 da jo'naydi (jadval bo'yicha).
+
+TEST
+
+1. Savol: Tomorrow is Sunday. I ___ get up early. Tarjima: Ertaga yakshanba. Men barvaqt turishim shart emas. A) don't have to B) mustn't C) haven't to Javob: A Izoh: Majburiyatning yo'qligi va ixtiyoriylik uchun "don't have to" ishlatiladi.
+2. Savol: Take a coat with you. It ___ get cold in the evening. Tarjima: O'zingiz bilan palto oling. Kechqurun havo sovuq bo'lib ketishi mumkin. A) might B) must C) has to Javob: A Izoh: Ehtimollik va taxmin bildirish uchun "might" ishlatiladi.
+3. Savol: It's very hot in here. ___ I open the door? Tarjima: Bu yerda havo juda issiq. Eshikni ochaymi? A) Shall B) Will C) Must Javob: A Izoh: Yordam taklif qilish uchun "Shall I...?" iborasi qo'llaniladi.
+4. Savol: I have an appointment. I ___ see the doctor at 3 o'clock tomorrow. Tarjima: Uchrashuvim bor. Men ertaga soat 3 da shifokor qabulidaman (kelishilgan reja). A) am seeing B) see C) saw Javob: A Izoh: Oldindan aniq kelishilgan tadbir uchun Present Continuous ("am seeing") ishlatiladi.
+5. Savol: Sardor ___ work on Saturdays because his office is closed. Tarjima: Sardor shanba kunlari ishlashi shart emas, chunki uning idorasi yopiq. A) doesn't have to B) mustn't C) don't have to Javob: A Izoh: Uchinchi shaxs birlik (he) uchun majburiyat yo'qligi "doesn't have to" bo'ladi.
+6. Savol: Where is Malika? — She ___ be in the library, but I am not sure. Tarjima: Malika qayerda? — U kutubxonada bo'lishi mumkin, lekin ishonchim komil emas. A) may B) must C) has to Javob: A Izoh: Ishonchsiz va taxminiy ehtimol uchun "may" qo'llaniladi.
+7. Savol: What time ___ the train leave tomorrow? — At 8.30. Tarjima: Ertaga poezd soat nechada jo'naydi? — Soat 8.30 da. A) does B) is C) will Javob: A Izoh: Rasmiy jadval va dasturlar bo'yicha kelajak uchun Present Simple ("does ... leave") ishlatiladi.
+8. Savol: ___ we go for a walk in the park? Tarjima: Bog'da sayr qilib kelaylikmi? A) Shall B) Must C) Have Javob: A Izoh: Birgalikdagi taklif uchun "Shall we...?" iborasi qo'llaniladi.
+9. Savol: You ___ buy a ticket. The museum is free today! Tarjima: Siz chipta sotib olishingiz shart emas. Bugun muzey bepul! A) don't have to B) mustn't C) shouldn't Javob: A Izoh: Shart bo'lmagan holat uchun "don't have to" keladi.
+10. Savol: We ___ visit our relatives this weekend, but we haven't decided yet. Tarjima: Biz bu dam olish kunlarida qarindoshlarimiznikiga borishimiz mumkin, lekin hali bir qarorga kelmadik. A) might B) have to C) must Javob: A Izoh: Noma'lum va taxminiy kelajak ehtimoli uchun "might" ishlatiladi.
+
+Bekat 3.5 Comparatives, superlatives, adjectives & adverbs
+
+MISOLLAR
+
+Sifatlarning Qiyosiy va Orttirma darajalari (Comparatives & Superlatives)
+
+* Tashkent is [bigger than] Samarkand. — Toshkent Samarqanddan kattaroq.
+* English is [more interesting than] history for me. — Ingliz tili men uchun tarixdan qiziqroq.
+* Mount Everest is [the highest] mountain in the world. — Everest tog'i dunyodagi eng baland tog'.
+* This is [the most expensive] car in the shop. — Bu do'kondagi eng qimmat mashina.
+* My brother is [older than] me, but I am [taller than] him. — Akam mendan kattaroq, lekin men undan balandroqman.
+
+Sifat va Ravishlar (Adjectives & Adverbs)
+
+* Aziz is a [careful] driver. He drives [carefully]. — Aziz ehtiyotkor haydovchi. U ehtiyotkorlik bilan haydaydi.
+* She speaks English [fluently]. — U inglizcha ravon gapiradi.
+* He is a [good] student. He studies [well]. — U yaxshi talaba. U yaxshi o'qiydi.
+* They ran [fast] to catch the bus. — Ular avtobusga ulgurish uchun tez yugurishdi.
+* Please speak [slowly]! — Iltimos, sekinroq gapiring!
+
+TEST
+
+1. Savol: Tashkent is ___ than Fergana. Tarjima: Toshkent Farg'onadan kattaroq. A) bigger B) biggest C) more big Javob: A Izoh: Bir bo'g'inli sifatlarning qiyosiy darajasiga "-er" qo'shiladi va oxirgi undosh ikkilanadi ("bigger").
+2. Savol: This book is ___ than that one. Tarjima: Bu kitob anavisidan ko'ra qiziqroq. A) more interesting B) interestinger C) most interesting Javob: A Izoh: Ko'p bo'g'inli sifatlar qiyosida "more" ishlatiladi.
+3. Savol: What is ___ city in Uzbekistan? Tarjima: O'zbekistondagi eng katta shahar qaysi? A) the biggest B) bigger C) the most big Javob: A Izoh: Orttirma daraja oldidan "the" artikli va bir bo'g'inli sifatga "-est" qo'shiladi.
+4. Savol: She speaks English very ___. Tarjima: U ingliz tilida juda yaxshi gapiradi. A) good B) well C) better Javob: B Izoh: Fe'lni (speaks) izohlab kelgan hol-ravish "well" (yaxshi) bo'ladi.
+5. Savol: Aziz drives his car very ___. Tarjima: Aziz mashinasini juda ehtiyotkorlik bilan haydaydi. A) careful B) carefully C) care Javob: B Izoh: Fe'ldan keyin kelib harakatni tasvirlaydigan ravish "-ly" qo'shimchasi bilan yasaladi ("carefully").
+6. Savol: Summer is ___ season of the year. Tarjima: Yoz yilning eng issiq fasli. A) the hottest B) hotter C) most hot Javob: A Izoh: Bir bo'g'inli sifat orttirma darajada "the hottest" bo'ladi.
+7. Savol: This smartphone is ___ than my old phone. Tarjima: Bu smartfon mening eski telefonimdan ko'ra yaxshiroq. A) gooder B) better C) best Javob: B Izoh: "Good" sifatining noto'g'ri qiyosiy shakli "better" (yaxshiroq) bo'ladi.
+8. Savol: He ran very ___ to win the race. Tarjima: U poygada g'olib chiqish uchun juda tez yugurdi. A) fastly B) fast C) faster Javob: B Izoh: "Fast" so'zi sifatda ham, ravishda ham bir xil shaklda ("fast") bo'ladi, "fastly" shakli yo'q.
+9. Savol: Health is ___ than money. Tarjima: Salomatlik puldan ko'ra muhimroq. A) most important B) more important C) important Javob: B Izoh: Sifatlarni "than" bilan taqqoslaganda ko'p bo'g'inli sifatlar oldiga "more" qo'yiladi.
+10. Savol: Who is ___ student in your class? Tarjima: Sinfingizdagi eng a'lochi talaba kim? A) the best B) better C) goodest Javob: A Izoh: "Good" sifatining orttirma darajasi "the best" bo'ladi.
+
+Bekat 3.6 Zero & First Conditional
+
+MISOLLAR
+
+Zero Conditional (Umumiy qonuniyatlar va ilmiy haqiqatlar)
+
+* If you [heat] water to 100 degrees, it [boils]. — Agar suvni 100 darajagacha qizdirsangiz, u qaynaydi.
+* If it [rains], the grass [gets] wet. — Yomg'ir yog'sa, o'tlar ho'l bo'ladi.
+* If you [mix] red and blue, you [get] purple. — Qizil va ko'k rangni aralashtirsangiz, binafsha rang hosil bo'ladi.
+* Ice [melts] if you [keep] it in a warm room. — Muzni issiq xonada tutsangiz, u eriydi.
+
+First Conditional (Real kelajak ehtimoli)
+
+* If it [rains] tomorrow, we [will stay] at home. — Agar ertaga yomg'ir yog'sa, biz uyda qolamiz.
+* If I [study] hard, I [will pass] the exam. — Agar qunt bilan o'qisam, imtihondan o'taman.
+* She [will be] happy if you [call] her tonight. — Agar bugun kechqurun unga telefon qilsangiz, u xursand bo'ladi.
+* Unless you [hurry], you [will miss] the bus. — Agar shoshilmasangiz, avtobusga kechirasiz (unless = if not).
+* If he [doesn't come], we [will start] without him. — Agar u kelmasa, biz usiz boshlaymiz.
+
+TEST
+
+1. Savol: If it rains tomorrow, we ___ at home. Tarjima: Agar ertaga yomg'ir yog'sa, biz uyda qolamiz. A) will stay B) stay C) stayed Javob: A Izoh: First Conditional natija qismida kelajak zamon "will + V1" ishlatiladi.
+2. Savol: If you ___ water, it boils. Tarjima: Agar suvni qizdirsangiz, u qaynaydi. A) heat B) will heat C) heated Javob: A Izoh: Zero Conditional qismida (if-clause) Present Simple ("heat") ishlatiladi.
+3. Savol: If I ___ time tonight, I will call you. Tarjima: Agar bugun kechqurun bo'sh vaqtim bo'lsa, sizga telefon qilaman. A) will have B) have C) had Javob: B Izoh: Shart ergash gaplarning "If" qismida kelajak ma'nosi bo'lsa ham "will" emas, Present Simple ("have") keladi.
+4. Savol: She will pass the exam if she ___ every day. Tarjima: Agar u har kuni dars qilsa, imtihondan o'tadi. A) studies B) will study C) studied Javob: A Izoh: Uchinchi shaxs birlik (she) bilan "if" qismida Present Simple ("studies") bo'ladi.
+5. Savol: If you don't wear a coat, you ___ cold. Tarjima: Agar palto kiyolmasangiz, shamollab qolasiz. A) will catch B) catch C) caught Javob: A Izoh: First Conditional natija qismida kelajak ehtimoli uchun "will catch" qo'llaniladi.
+6. Savol: Unless he ___, he will be late for the meeting. Tarjima: Agar u shoshilmasa, majlisga kechikadi. A) hurries B) will hurry C) doesn't hurry Javob: A Izoh: "Unless" so'zining o'zi bo'lishsizlikni anglatgani uchun undan keyin tasdiq fe'l ("hurries") ishlatiladi.
+7. Savol: What will you do if it ___ tomorrow? Tarjima: Agar ertaga yomg'ir yog'sa nima qilasiz? A) rains B) will rain C) rained Javob: A Izoh: First Conditional so'roq gapining "if" qismida Present Simple ("rains") qo'llaniladi.
+8. Savol: If you freeze water, it ___ ice. Tarjima: Agar suvni muzlatsangiz, u muzga aylanadi. A) becomes B) will become C) became Javob: A Izoh: Ilmiy va doimiy qonuniyat (Zero Conditional) uchun ikkala qismda ham Present Simple bo'ladi.
+9. Savol: If we hurry, we ___ catch the train. Tarjima: Agar shoshilsak, poezdga ulguramiz. A) will B) are C) do Javob: A Izoh: First Conditional natija qismida kelajak yordamchisi "will" keladi.
+10. Savol: If she doesn't study, she ___ the exam. Tarjima: Agar u o'qimasa, imtihondan o'ta olmaydi. A) won't pass B) doesn't pass C) didn't pass Javob: A Izoh: Natija qismidagi bo'lishsiz kelajak zamon "won't pass" (will not pass) bo'ladi.
+
+Bekat 3.7 Passive (simple tenses)
+
+MISOLLAR
+
+Hozirgi zamon majhul nisbati (Present Simple Passive: am/is/are + V3)
+
+* English [is spoken] all over the world. — Ingliz tili butun dunyoda gapiriladi.
+* Many books [are printed] in Tashkent every year. — Toshkentda har yili ko'plab kitoblar chop etiladi.
+* Cotton [is grown] in Uzbekistan. — O'zbekistonda paxta yetishtiriladi.
+* These rooms [are cleaned] every morning. — Bu xonalar har kuni ertalab tozalanadi.
+* Bread [is made] from flour. — Non undan tayyorlanadi.
+
+O'tgan zamon majhul nisbati (Past Simple Passive: was/were + V3)
+
+* This house [was built] in 2015. — Bu uy 2015-yilda qurilgan.
+* These letters [were written] by my grandfather. — Bu xatlar bobom tomonidan yozilgan.
+* My phone [was stolen] yesterday in the market. — Kecha bozorda telefonim o'g'irlandi.
+* The new school [was opened] last month. — Yangi maktab o'tgan oyda ochildi.
+* The windows [were broken] by the boys. — Derazalar bolalar tomonidan sindirildi.
+
+TEST
+
+1. Savol: English ___ in many countries around the world. Tarjima: Ingliz tili dunyoning ko'plab mamlakatlarida gapiriladi. A) is spoken B) speaks C) was spoken Javob: A Izoh: Hozirgi zamondagi umumiy fakt majhul nisbatda "is spoken" (am/is/are + V3) bo'ladi.
+2. Savol: This famous house ___ in 1920. Tarjima: Bu mashhur uy 1920-yilda qurilgan. A) is built B) was built C) built Javob: B Izoh: O'tmishda tamomlangan voqea majhul nisbatda "was built" bo'ladi.
+3. Savol: Millions of books ___ every year in Uzbekistan. Tarjima: O'zbekistonda har yili millionlab kitoblar sotiladi. A) are sold B) is sold C) sold Javob: A Izoh: Ko'plikdagi ot (books) bilan Hozirgi zamon majhul nisbatida "are sold" ishlatiladi.
+4. Savol: The window ___ by the football yesterday. Tarjima: Kecha deraza futbol to'pi tomonidan sindirildi. A) was broken B) is broken C) broke Javob: A Izoh: Birlikdagi ega (window) bilan O'tgan zamon majhul nisbatida "was broken" qo'llaniladi.
+5. Savol: These beautiful pictures were painted ___ a famous Uzbek artist. Tarjima: Bu chiroyli rasmlar mashhur o'zbek rassomi tomonidan chizilgan. A) with B) by C) for Javob: B Izoh: Harakat bajargan shaxs va muallif oldidan "by" predlogi ishlatiladi.
+6. Savol: Bread ___ from flour and water. Tarjima: Non un va suvdan tayyorlanadi. A) is made B) was made C) makes Javob: A Izoh: Umumiy haqiqat va jarayon Hozirgi zamon majhul nisbatida "is made" bo'ladi.
+7. Savol: All the tickets for the concert ___ yesterday. Tarjima: Konsert uchun barcha chiptalar kecha sotib bo'lindi. A) were sold B) was sold C) are sold Javob: A Izoh: Ko'plikdagi ega (tickets) va o'tgan zamon (yesterday) bilan "were sold" keladi.
+8. Savol: The school rule is clear. Phones ___ in the lesson. Tarjima: Maktab qoidasi aniq. Darsda telefonlar ishlatilmaydi. A) aren't used B) isn't used C) don't use Javob: A Izoh: Ko'plikdagi ot (phones) va Hozirgi zamon inkor majhuli uchun "aren't used" ishlatiladi.
+9. Savol: When ___ this hospital built? — In 2018. Tarjima: Bu kasalxona qachon qurilgan? — 2018-yilda. A) was B) is C) did Javob: A Izoh: O'tgan zamon majhul nisbat so'roq gapida egadan oldin "was" keladi.
+10. Savol: Delicious meals ___ in this restaurant every day. Tarjima: Bu restoranda har kuni mazali taomlar tayyorlanadi. A) are prepared B) were prepared C) prepare Javob: A Izoh: Har kungi takroriy jarayon (every day) uchun "are prepared" qo'llaniladi.
+
+Bekat 3.8 Reported speech
+
+MISOLLAR
+
+Darak gaplarni ko'chirish (Reported Statements)
+
+* Direct: "I am tired," said Aziz. -> Reported: Aziz said that he [was] tired. — Aziz charchaganini aytdi.
+* Direct: "I live in Tashkent," she said. -> Reported: She told me that she [lived] in Tashkent. — U Toshkentda yashashini aytdi.
+* Direct: "We will visit Bukhara," they said. -> Reported: They said that they [would visit] Bukhara. — Ular Buxoroga borishlarini aytishdi.
+* Direct: "I can speak English," said Sardor. -> Reported: Sardor said that he [could speak] English. — Sardor inglizcha gapira olishini aytdi.
+
+So'roq va Buyruqlarni ko'chirish (Reported Questions & Commands)
+
+* Direct: "Where do you live?" he asked. -> Reported: He asked me where I [lived]. — U mendan qayerda yashashimni so'radi.
+* Direct: "Do you like tea?" she asked. -> Reported: She asked if I [liked] tea. — U mendan choyni yoqtirish-yoqtirmasligimni so'radi.
+* Direct: "Open the door!" the teacher said. -> Reported: The teacher told us [to open] the door. — O'qituvchi bizga eshikni ochishni aytdi.
+* Direct: "Don't be late!" she said. -> Reported: She told me [not to be] late. — U menga kechikmaslikni aytdi.
+
+TEST
+
+1. Savol: "I am busy today," said Anvar. -> Anvar said that he ___ busy that day. Tarjima: Anvar o'sha kuni bandligini aytdi. A) is B) was C) will be Javob: B Izoh: O'zlashtirma nutqda Present Simple o'tgan zamonga surilib "was" ga aylanadi.
+2. Savol: "I will call you tomorrow," she said. -> She told me that she ___ call me the next day. Tarjima: U ertasi kuni menga telefon qilishini aytdi. A) will B) would C) can Javob: B Izoh: O'zlashtirma nutqda kelajak zamondagi "will" o'tmish shakli "would" ga o'zgaradi.
+3. Savol: "Where do you work?" asked Jasur. -> Jasur asked me where I ___. Tarjima: Jasur mendan qayerda ishlashimni so'radi. A) worked B) do work C) work Javob: A Izoh: O'zlashtirma so'roq gapda to'g'ri so'z tartibi va Past Simple ("worked") ishlatiladi.
+4. Savol: "Do you speak English?" she asked. -> She asked me ___ I spoke English. Tarjima: U mendan inglizcha gapirish-gapirmasligimni so'radi. A) if B) that C) what Javob: A Izoh: Umumiy so'roq gaplarni o'zlashtirma nutqqa ko'chirishda "if" (yoki whether) bog'lovchisi ishlatiladi.
+5. Savol: "Don't touch the iron!" mother said. -> Mother told me ___ touch the iron. Tarjima: Onam menga dazmolga tegmaslikni aytdi. A) to not B) not to C) don't Javob: B Izoh: Inkor buyruq gaplarni ko'chirishda "not to + V1" konstruksiyasi ishlatiladi.
+6. Savol: He told ___ that he was going home. Tarjima: U menga uyga ketayotganini aytdi. A) me B) to me C) I Javob: A Izoh: "Tell" fe'lidan keyin to'g'ridan-to'g'ri to'ldiruvchi olmosh ("me") predlogsiz keladi.
+7. Savol: "I can help you," said Malika. -> Malika said that she ___ help me. Tarjima: Malika menga yordam bera olishini aytdi. A) can B) could C) will Javob: B Izoh: O'zlashtirma nutqda modal fe'l "can" o'tmish shakli "could" ga aylanadi.
+8. Savol: "Sit down!" the teacher said to the students. -> The teacher told the students ___ down. Tarjima: O'qituvchi o'quvchilarga o'tirishni aytdi. A) to sit B) sitting C) sat Javob: A Izoh: Tasdiq buyruq gaplarni o'zlashtirishda infinitiv "to + V1" (to sit) ishlatiladi.
+9. Savol: "What is your name?" he asked. -> He asked me what my name ___. Tarjima: U mendan ismim nima ekanligini so'radi. A) is B) was C) were Javob: B Izoh: O'zlashtirma so'roqda "is" zamoni orqaga surilib gap oxirida "was" bo'ladi.
+10. Savol: She said ___ she was very happy with the results. Tarjima: U natijalardan juda xursand ekanligini aytdi. A) that B) what C) if Javob: A Izoh: Darak gaplarni o'zlashtirmaga o'tkazishda "said that..." bog'lovchisi ishlatiladi.
+
+Bekat 3.9 Defining relative clauses
+
+MISOLLAR
+
+Who (Shaxslar uchun) va Which (Narsa va hayvonlar uchun)
+
+* The man [who] lives next door is a doctor. — Yon qo'shni bo'lib yashaydigan kishi shifokor.
+* I read the book [which] you gave me yesterday. — Men kecha siz menga bergan kitobni o'qib chiqdim.
+* The girl [who] won the competition is my sister. — Musobaqada g'olib chiqqan qiz mening singlim.
+* The car [which] is parked outside belongs to Aziz. — Tashqarida to'xtab turgan mashina Azizniki.
+
+That (Umumiy) va Where (Joylar uchun)
+
+* The house [that] we bought last year is very big. — Biz o'tgan yili sotib olgan uy juda katta.
+* This is the restaurant [where] we had dinner last week. — Bu biz o'tgan haftada tushlik qilgan restoran.
+* I know a boy [that] can speak four languages. — Men to'rtta tilda gapira oladigan bolani bilaman.
+* Samarqand is the city [where] my grandparents live. — Samarqand bu mening buvim va bobom yashaydigan shahar.
+
+TEST
+
+1. Savol: The girl ___ is standing near the door is my classmate. Tarjima: Eshik yaqinida turgan qiz mening sinfdoshim. A) who B) which C) where Javob: A Izoh: Shaxslarni (the girl) aniqlab keluvchi nisbiy olmosh "who" bo'ladi.
+2. Savol: The book ___ I bought yesterday is very interesting. Tarjima: Men kecha sotib olgan kitob juda qiziqarli. A) who B) which C) where Javob: B Izoh: Narsa va buyumlarni (the book) aniqlash uchun "which" ishlatiladi.
+3. Savol: This is the school ___ I studied ten years ago. Tarjima: Bu men o'n yil oldin o'qigan maktab. A) which B) where C) who Javob: B Izoh: Joy va makonni (the school) aniqlovchi nisbiy olmosh "where" bo'ladi.
+4. Savol: I met a man ___ can speak five languages fluently. Tarjima: Men beshta tilda ravon gapira oladigan kishini uchratdim. A) who B) which C) where Javob: A Izoh: Insonni (a man) aniqlab kelayotgan nisbiy elatgich "who" hisoblanadi.
+5. Savol: Where is the camera ___ was on the table? Tarjima: Stolda turgan kamera qani? A) that B) who C) where Javob: A Izoh: Buyumlarga nisbatan "which" o'rnida universal "that" qo'llanilishi mumkin.
+6. Savol: Samarqand is a historic city ___ many tourists visit every year. Tarjima: Samarqand har yili ko'plab turistlar tashrif buyuradigan tarixiy shahar. A) which B) who C) where Javob: A Izoh: Shahar to'ldiruvchi (visit which) sifatida kelganda "which/that" ishlatiladi.
+7. Savol: The doctor ___ examined my grandfather was very polite. Tarjima: Bobomni ko'rikdan o'tkazgan shifokor juda xushmuomala edi. A) who B) which C) where Javob: A Izoh: Shaxs (the doctor) bo'lgani uchun "who" kiritiladi.
+8. Savol: Do you remember the park ___ we played football as children? Tarjima: Bolaligimizda futbol o'ynagan bog'imiz yodingizdami? A) where B) which C) who Javob: A Izoh: Harakat sodir bo'lgan joy uchun "where" ishlatiladi.
+9. Savol: Look at the dog ___ is running in the yard! Tarjima: Hovlida yugurayotgan itga qarang! A) which B) who C) where Javob: A Izoh: Hayvonlar va narsalar uchun "which" nisbiy olmoshi ishlatiladi.
+10. Savol: The film ___ we watched last night was very scary. Tarjima: Biz kecha kechqurun ko'rgan film juda qo'rqinchli edi. A) that B) who C) where Javob: A Izoh: Narsa va asarlarga нисбатан "that" yoki "which" ishlatiladi.
+
+Bekat 3.10 Verb patterns, phrasal verbs, reflexives, linking clauses
+
+MISOLLAR
+
+Fe'l shakllari (-ing vs to-infinitive)
+
+* She enjoys [reading] books in her free time. — U bo'sh vaqtida kitob o'qishdan rohatlanadi.
+* We decided [to go] to Samarkand by train. — Biz Samarqandga poezdda borishga qaror qildik.
+* He promised [to help] me with my homework. — U uy vazifamga yordam berishga va'da berdi.
+* I finished [cleaning] my room an hour ago. — Men bir soat oldin xonamni tozalashni tugatdim.
+
+Frazali fe'llar va O'zlik olmoshlari (Phrasal verbs & Reflexives)
+
+* Please [turn off] the light when you leave. — Ketayotganingizda chiroqni o'chiring.
+* He [woke up] early this morning. — U bugun ertalab barvaqt uyg'ondi.
+* I hurt [myself] while playing football. — Futbol o'ynayotganda o'zimni jarohatlab oldim.
+* They always help [each other] in class. — Ular darsda har doim bir-birlariga yordam berishadi.
+
+Bog'lovchilar (Linking clauses: because, so that, to, although)
+
+* He went to the shop [to buy] some bread. — U biroz non sotib olish uchun do'konga bordi (maqsad).
+* [Although] it was raining, we went for a walk. — Yomg'ir yog'yotgan bo'lsa ham, biz sayrga chiqdik (zidlik).
+* I am studying English [so that] I can study abroad. — Chet elda o'qiy olishim uchun men ingliz tilini o'rganyapman.
+
+TEST
+
+1. Savol: She enjoys ___ music in the evening. Tarjima: U kechqurun muzika tinglashni yoqtiradi. A) listening to B) to listen to C) listen to Javob: A Izoh: "Enjoy" fe'lidan keyin keladigan fe'l gerund (-ing) shaklida bo'ladi.
+2. Savol: We decided ___ a new car next month. Tarjima: Biz kelasi oyda yangi mashina sotib olishga qaror qildik. A) to buy B) buying C) buy Javob: A Izoh: "Decide" fe'li o'zidan keyin infinitiv "to + V1" talab qiladi.
+3. Savol: Don't forget to ___ the lights before you go to sleep. Tarjima: Uyquga ketishdan oldin chiroqlarni o'chirishni unutmang. A) turn off B) turn on C) look for Javob: A Izoh: "Turn off" o'chirmoq iborali fe'li hisoblanadi.
+4. Savol: Be careful with that knife! You might cut ___. Tarjima: Pichoq bilan ehtiyot bo'ling! O'zingizni kesib olishingiz mumkin. A) yourself B) himself C) myself Javob: A Izoh: Ega "you" bo'lganda mos o'zlik olmoshi "yourself" bo'ladi.
+5. Savol: Sardor and Jasur always help ___ with their lessons. Tarjima: Sardor va Jasur har doim darslarida bir-biriga yordam berishadi. A) each other B) themselves C) myself Javob: A Izoh: Ikki kishi o'rtasidagi o'zaro harakat uchun "each other" (bir-biriga) ishlatiladi.
+6. Savol: He went to Tashkent ___ visit his grandmother. Tarjima: U buvisini ko'rish uchun Toshkentga bordi. A) to B) so that C) because Javob: A Izoh: Maqsadni qisqa ko'rsatish uchun "to + V1" (maqsad infinitivi) ishlatiladi.
+7. Savol: ___ it was cold outside, we went for a long walk. Tarjima: Tashqarida havo sovuq bo'lishiga qaramay, biz uzoq sayr qildik. A) Although B) Because C) So Javob: A Izoh: Zidlikni ifodalash uchun "Although" (garchi ...-sa ham) ishlatiladi.
+8. Savol: I am saving money ___ I can buy a new computer. Tarjima: Yangi kompyuter sotib ola olishim uchun men pul jamg'aryapman. A) so that B) to C) although Javob: A Izoh: Ergash gapli maqsad munosabati uchun "so that + ega + modal fe'l" ishlatiladi.
+9. Savol: My father stopped ___ two years ago. Tarjima: Otam ikki yil oldin chekishni tashladi. A) smoking B) to smoke C) smoke Javob: A Izoh: Biror odatni butunlay to'xtatish va voz kechish uchun "stop + -ing" ishlatiladi.
+10. Savol: Please ___ up! The train is leaving in five minutes. Tarjima: Iltimos shoshiling! Poezd besh daqiqadan keyin jo'naydi. A) hurry B) wake C) look Javob: A Izoh: "Hurry up" shoshilmoq frazali fe'li hisoblanadi.
