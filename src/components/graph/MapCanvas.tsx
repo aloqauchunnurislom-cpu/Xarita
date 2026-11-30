@@ -201,7 +201,9 @@ function toEdges(layout: MapLayout, done: ReadonlySet<string>): LineEdge[] {
 function StationView({ id, data }: NodeProps<StationNode>) {
   const { node, href, labelOffset, markerLeft, mode, lang } = data;
   const wide = mode === "wide";
-  const below = wide ? { marginTop: STATION_R * 2 + 8 } : { marginLeft: labelOffset };
+  // wide: the name sits under the station — padding on the wrapper (a child's margin would collapse through it)
+  const box = wide ? { paddingTop: STATION_R * 2 + 8 } : undefined;
+  const below = wide ? {} : { marginLeft: labelOffset };
   const marker = (filled: boolean) => (
     <span
       className={`station-in absolute top-0 block rounded-full bg-card ${data.next ? "here-pulse" : ""}`}
@@ -216,7 +218,7 @@ function StationView({ id, data }: NodeProps<StationNode>) {
       <>
         <Handle type="target" position={Position.Top} className="graph-handle" isConnectable={false} />
         <Handle type="source" position={Position.Bottom} className="graph-handle" isConnectable={false} />
-        <span id={`station-${id}`} data-station={id} aria-hidden="true" className="pointer-events-auto relative block">
+        <span id={`station-${id}`} data-station={id} aria-hidden="true" className="pointer-events-auto relative block" style={box}>
           {marker(false)}
           <span
             className={`block h-3 rounded-full bg-card-2 ${wide ? "mx-auto" : ""}`}
@@ -230,7 +232,7 @@ function StationView({ id, data }: NodeProps<StationNode>) {
     <>
       <Handle type="target" position={Position.Top} className="graph-handle" isConnectable={false} />
       <Handle type="source" position={Position.Bottom} className="graph-handle" isConnectable={false} />
-      <Link id={`station-${id}`} href={href} data-station={id} className="graph-station group pointer-events-auto relative block rounded-lg">
+      <Link id={`station-${id}`} href={href} data-station={id} className="graph-station group pointer-events-auto relative block rounded-lg" style={box}>
         {marker(data.done)}
         <span
           data-label
