@@ -330,6 +330,20 @@ body {
 [data-mode="compact"] .graph-line path {
   stroke-width: 5;
 }
+/* The train (MapCanvas TrainView): carried along the line by offset-path. Resting state = at its stop. */
+.map-ride {
+  position: absolute;
+  left: 0;
+  top: 0;
+  offset-rotate: auto;
+  offset-anchor: center;
+  offset-distance: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--ink) 30%, transparent));
+}
+.map-ride.is-loop {
+  offset-distance: 0%;
+}
 /* Once something is learned, the travelled part of the line is solid and the way ahead a little lighter. */
 .graph-frame:has(.is-travelled) .graph-line:not(.is-travelled) path {
   stroke-opacity: 0.42;
@@ -764,6 +778,16 @@ svg .station-in {
   .pop {
     animation: pop 0.35s ease-out;
   }
+  /* the train rolls in after the line has drawn itself, slows down at the platform */
+  .map-ride {
+    animation: map-ride 2.8s cubic-bezier(0.45, 0, 0.15, 1) 1.5s both;
+  }
+  .map-ride.is-loop {
+    animation: map-ride-loop 10s linear 1.8s infinite both;
+  }
+  .map-ride-light {
+    animation: blink 1.6s steps(2) infinite;
+  }
   .theme-icon {
     animation: theme-in 0.4s var(--ease-out);
   }
@@ -1005,4 +1029,15 @@ svg .station-in {
 }
 @keyframes lesson-ring {
   from { stroke-dashoffset: var(--len); }
+}
+@keyframes map-ride {
+  from { offset-distance: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  to { offset-distance: 100%; opacity: 1; }
+}
+@keyframes map-ride-loop {
+  0% { offset-distance: 0%; opacity: 0; }
+  6% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
 }

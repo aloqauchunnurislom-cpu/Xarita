@@ -24,6 +24,7 @@ type LevelNode = Node<LevelData, "level">;
 type HeaderNode = Node<HeaderData, "header">;
 type StrandNode = Node<{ index: number }, "strand">;
 type LineEdge = Edge<{ path: string }, "line">;
+type TrainNode = Node<{ path: string; color: string; loop: boolean }, "train">;
 
 /**
  * The map itself. React Flow only draws: panning and zooming are off, the map is laid out for the width
@@ -54,7 +55,11 @@ export function MapCanvas({ view, children }: { view: MapView; children: React.R
   );
   // "Keyingi bekat": the first station on the line not learned yet (only once something is learned)
   const next = gated || done.size === 0 ? null : (view.nodes.find((n) => !done.has(n.id))?.id ?? null);
-  const nodes = useMemo(() => (layout ? toNodes(view, layout, done, gated, next) : []), [view, layout, done, gated, next]);
+  const nodes = useMemo(() => {
+    if (!layout) return [];
+    const train = trainNode(view, layout, gated || done.size === 0 ? null : next, done.size === view.nodes.length);
+    return [...toNodes(view, layout, done, gated, next), ...(train ? [train] : [])];
+  }, [view, layout, done, gated, next]);
   const edges = useMemo(() => (layout ? toEdges(layout, done) : []), [layout, done]);
 
   const drawn = layout !== null;
@@ -181,6 +186,40 @@ function toNodes(view: MapView, layout: MapLayout, done: ReadonlySet<string>, ga
   return [...levels, ...strands, ...headers.flatMap((h) => [h, ...stations.filter((s) => s.data.node.levelIndex === h.data.index)])];
 }
 
+/**
+ * The train: rides the last stretch of the line to "Keyingi bekat" and waits there (or to the end, when everything is
+ * learned). Before anything is learned it shuttles along the first row. A node at (0, 0), so the path's coordinates
+ * are the map's; it sits under the stations (zIndex 1), like a train at the platform.
+ */
+function trainNode(view: MapView, layout: MapLayout, next: string | null, finished: boolean): TrainNode | null {
+  const idx = (id: string) => view.nodes.findIndex((n) => n.id === id);
+  let from: number;
+  let to: number;
+  if (next) {
+    to = idx(next);
+    from = Math.max(0, to - 6);
+  } else if (finished) {
+    to = view.nodes.length - 1;
+    from = Math.max(0, to - 6);
+  } else {
+    from = 0;
+    to = Math.max(1, view.nodes.findIndex((n) => n.type === "review"));
+  }
+  const parts = layout.edges.filter((e) => e.order >= from && e.order < to).map((e) => e.path);
+  if (parts.length === 0) return null;
+  const last = view.nodes[to] ?? view.nodes[view.nodes.length - 1];
+  return {
+    id: "train",
+    type: "train",
+    position: { x: 0, y: 0 },
+    width: 1,
+    height: 1,
+    zIndex: 1,
+    selectable: false,
+    data: { path: parts.join(" "), color: lineColor(last.levelIndex).base, loop: !next && !finished },
+  };
+}
+
 function toEdges(layout: MapLayout, done: ReadonlySet<string>): LineEdge[] {
   const total = layout.stations.length;
   return layout.edges.map((e) => ({
@@ -278,7 +317,9 @@ function HeaderView({ data }: NodeProps<HeaderNode>) {
   const { mode, index } = data;
   return (
     <div id={`level-${data.id}`} className="graph-header flex h-full items-center gap-3">
-      <LineBullet index={index} code={String(index + 1)} size={mode === "wide" ? "lg" : "md"} />
+      <span className="station-in shrink-0 rounded-full">
+        <LineBullet index={index} code={String(index + 1)} size={mode === "wide" ? "lg" : "md"} />
+      </span>
       <div className="min-w-0 rounded-md bg-card pr-2">
         <p className={`text-[0.7rem] font-semibold uppercase leading-4 text-ink-3 ${mode === "wide" ? "tracking-[0.14em]" : "tracking-wide"}`}>
           {t.graph.lineLabel(index + 1)} · {t.graph.stations(data.count)}
@@ -304,10 +345,31 @@ function StrandView({ data }: NodeProps<StrandNode>) {
   );
 }
 
+/** A small metro car; `offset-path` carries it along the line, `offset-rotate: auto` turns it in the curves. */
+function TrainView({ data }: NodeProps<TrainNode>) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`map-ride ${data.loop ? "is-loop" : ""}`}
+      style={{ offsetPath: `path("${data.path}")`, "--c": data.color } as React.CSSProperties}
+    >
+      <svg width="44" height="20" viewBox="0 0 44 20">
+        <rect x="1" y="2" width="40" height="16" rx="5" fill="var(--ink)" />
+        <path d="M33 2h3a6 6 0 0 1 6 6v4a6 6 0 0 1-6 6h-3z" fill="var(--c)" />
+        <rect x="6" y="6" width="6" height="5" rx="1.5" fill="var(--paper)" />
+        <rect x="15" y="6" width="6" height="5" rx="1.5" fill="var(--paper)" />
+        <rect x="24" y="6" width="6" height="5" rx="1.5" fill="var(--paper)" />
+        <rect x="4" y="13" width="28" height="2" rx="1" fill="var(--c)" />
+        <circle cx="40" cy="10" r="1.6" fill="var(--paper)" className="map-ride-light" />
+      </svg>
+    </div>
+  );
+}
+
 function LineView({ data, style }: EdgeProps<LineEdge>) {
   // pathLength: lets the draw-line animation work for any length
   return <path d={data!.path} fill="none" style={style} className="draw-line" pathLength={1} />;
 }
 
-const NODE_TYPES = { station: StationView, level: LevelView, header: HeaderView, strand: StrandView };
+const NODE_TYPES = { station: StationView, level: LevelView, header: HeaderView, strand: StrandView, train: TrainView };
 const EDGE_TYPES = { line: LineView };
