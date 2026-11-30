@@ -64,7 +64,15 @@ const nextConfig: NextConfig = {
   // The earlier map stays in the repo, but /maps/english leads to the main map. `?eski=1` (earlierMapHref in
   // src/map/links.ts) still opens it. Temporary (307), so browsers don't remember it. Topic pages are not redirected.
   async redirects() {
-    return [{ source: "/maps/english", missing: [{ type: "query", key: "eski" }], destination: "/xarita/english", permanent: false }];
+    // 2026-11-30: A1 was rebuilt (A1-01 … A1-35); old station links lead to the first station that took over the topic
+    const oldA1: Record<string, string> = {
+      "L0-M1": "A1-01", "L0-M2": "A1-02", "L0-M3": "A1-12", "L0-R1": "A1-R3",
+      "L1-M1": "A1-18", "L1-M2": "A1-28", "L1-R1": "A1-R6", "L1-M3": "A1-29", "L1-M4": "L2-M4", "L1-M5": "A1-34", "L1-R2": "A1-R7",
+    };
+    return [
+      { source: "/maps/english", missing: [{ type: "query", key: "eski" }], destination: "/xarita/english", permanent: false },
+      ...Object.entries(oldA1).map(([from, to]) => ({ source: `/xarita/english/${from}`, destination: `/xarita/english/${to}`, permanent: false })),
+    ];
   },
   async headers() {
     return [

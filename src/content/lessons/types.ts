@@ -1,5 +1,5 @@
 /**
- * A station's lesson on the main map: rules → examples → a short test (user request 2026-11-29; first: English L0-M1,
+ * A station's lesson on the main map: rules → examples → a short test (user request 2026-11-29; first: English A1-01,
  * "to be"). The same template is meant for every station, so all three parts are plain data.
  *
  * Text markup: in English strings `[word]` marks the part the rule is about (drawn in the line's colour);

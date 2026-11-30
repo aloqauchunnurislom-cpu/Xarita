@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { LINE_COUNT } from "./lines";
+import { migrateMapProgress } from "@/map/progress";
 import { SURVEY_ORDER, SURVEY_VERSION, isAnswer, type SurveyAnswers, type SurveyRecord } from "./survey";
 import { defaultReminders, sanitizeReminders, type ReminderSettings } from "./reminders";
 
@@ -82,6 +83,7 @@ function sanitize(d: unknown): UserData | null {
       }
     }
   }
+  migrateMapProgress(progress);
   return { profile, survey: sanitizeSurvey(d.survey), progress, reminders: sanitizeReminders(d.reminders) };
 }
 

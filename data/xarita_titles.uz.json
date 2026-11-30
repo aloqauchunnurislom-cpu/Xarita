@@ -1,19 +1,21 @@
 {
-  "L0": { "from": "A1 Poydevor (Foundation)", "uz": "Boshlangʻich poydevor" },
-  "L1": { "from": "A1", "uz": "A1" },
-  "L2": { "from": "A2 poydevori (A2 foundation)", "uz": "A2 poydevori" },
-  "L3": { "from": "B1", "uz": "B1" },
-
-  "L0-R1": { "from": "Foundation review", "uz": "Poydevorni takrorlash" },
-  "L1-R1": { "from": "Present Simple vs Continuous (+ stative verbs)", "uz": "Present Simple vs Continuous (+ stative verbs)" },
-  "L1-R2": { "from": "Present / Past / Future mix", "uz": "Aralash takrorlash: Present / Past / Future" },
-  "L2-R1": { "from": "Past Simple / Past Continuous / Present Perfect", "uz": "Past Simple / Past Continuous / Present Perfect" },
-  "L2-R2": { "from": "A2 final mixed review", "uz": "A2 yakuniy aralash takrorlash" },
-  "L3-R1": { "from": "Perfect & future tenses mix", "uz": "Aralash takrorlash: Perfect va Future zamonlari" },
-  "L3-R2": { "from": "B1 final mixed review", "uz": "B1 yakuniy aralash takrorlash" },
-
-  "S-PHON": { "from": "Pronunciation & phonics (alphabet, minimal pairs, -s/-ed endings, shadowing)", "uz": "Talaffuz va fonika (alifbo, minimal juftliklar, -s/-ed qoʻshimchalari, shadowing)" },
-  "S-CHUNK": { "from": "Survival phrases & chunks (ready-made phrases used before the rule)", "uz": "Eng zarur iboralar va chunklar (qoidadan oldin ishlatiladigan tayyor iboralar)" },
-  "S-VOCAB": { "from": "High-frequency vocabulary", "uz": "Eng koʻp ishlatiladigan soʻzlar" },
-  "S-NUM": { "from": "Numbers, dates, time", "uz": "Sonlar, sanalar, vaqt" }
+  "L0": {"from": "A1 Poydevor (Foundation)", "uz": "Boshlangʻich poydevor"},
+  "L1": {"from": "A1", "uz": "A1"},
+  "L2": {"from": "A2 poydevori (A2 foundation)", "uz": "A2 poydevori"},
+  "L3": {"from": "B1", "uz": "B1"},
+  "A1-R1": {"from": "Review: to be, nouns, articles, my / your", "uz": "Takrorlash: to be, otlar, artikllar, my / your"},
+  "A1-R2": {"from": "Review: this / that, possessives, there is, prepositions of place", "uz": "Takrorlash: this / that, egalik, there is, joy predloglari"},
+  "A1-R3": {"from": "Review: it, have got, imperatives, can, countable nouns", "uz": "Takrorlash: it, have got, buyruq, can, sanaladigan otlar"},
+  "A1-R4": {"from": "Review: some / any, much / many, Present Simple", "uz": "Takrorlash: some / any, much / many, Present Simple"},
+  "A1-R5": {"from": "Review: Present Simple questions, object pronouns, and / but / or", "uz": "Takrorlash: Present Simple savollari, me / him, and / but / or"},
+  "A1-R6": {"from": "Review: because / so, at / on / in, Present Continuous, Past Simple", "uz": "Takrorlash: because / so, at / on / in, Present Continuous, Past Simple"},
+  "A1-R7": {"from": "A1 final mixed review", "uz": "A1 yakuniy aralash takrorlash"},
+  "L2-R1": {"from": "Past Simple / Past Continuous / Present Perfect", "uz": "Past Simple / Past Continuous / Present Perfect"},
+  "L2-R2": {"from": "A2 final mixed review", "uz": "A2 yakuniy aralash takrorlash"},
+  "L3-R1": {"from": "Perfect & future tenses mix", "uz": "Aralash takrorlash: Perfect va Future zamonlari"},
+  "L3-R2": {"from": "B1 final mixed review", "uz": "B1 yakuniy aralash takrorlash"},
+  "S-PHON": {"from": "Pronunciation & phonics (alphabet, minimal pairs, -s/-ed endings, shadowing)", "uz": "Talaffuz va fonika (alifbo, minimal juftliklar, -s/-ed qoʻshimchalari, shadowing)"},
+  "S-CHUNK": {"from": "Survival phrases & chunks (ready-made phrases used before the rule)", "uz": "Eng zarur iboralar va chunklar (qoidadan oldin ishlatiladigan tayyor iboralar)"},
+  "S-VOCAB": {"from": "High-frequency vocabulary", "uz": "Eng koʻp ishlatiladigan soʻzlar"},
+  "S-NUM": {"from": "Numbers, dates, time", "uz": "Sonlar, sanalar, vaqt"}
 }

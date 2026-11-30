@@ -1,5 +1,5 @@
 import type { StationLesson } from "./types";
-import toBe from "./english/L0-M1";
+import toBe from "./english/A1-01";
 
 /**
  * Lessons of main-map stations, keyed by subject → graph node id. The station page (server) picks one and passes it
@@ -7,7 +7,7 @@ import toBe from "./english/L0-M1";
  */
 const lessons: Record<string, Record<string, StationLesson>> = {
   english: {
-    "L0-M1": toBe,
+    "A1-01": toBe,
   },
 };
 

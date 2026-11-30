@@ -6,9 +6,9 @@
  */
 export const readyLessons: Record<string, Record<string, string[]>> = {
   english: {
-    "L1-M1": ["a1-present-simple"],
-    "L1-M2": ["a1-present-continuous"],
-    "L1-M3": ["a1-past-simple", "a1-irregular-verbs"],
+    "A1-18": ["a1-present-simple"],
+    "A1-28": ["a1-present-continuous"],
+    "A1-30": ["a1-past-simple", "a1-irregular-verbs"],
     "L2-M2": ["a2-present-perfect"],
     "L2-M3": ["a2-present-perfect"],
     "L2-R1": ["a2-four-tenses-review"],

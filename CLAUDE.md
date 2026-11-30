@@ -203,6 +203,11 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - Thematic topics are shown on the map page as `ThemesRibbon` (4 week cards, above the map; user request 2026-11-29).
 - Metro style, NOT space (user, 2026-11-25). Levels = lines, modules = stations, reviews = interchanges, satellites only on
   their module's page, strands = thin lines beside the map. Parked topics are dropped in `load.ts`. `meta` is never shown.
+- A1 (2026-11-30, user approved A1 only): rebuilt from manba/mavzular-tartibi.md into 35 one-idea stations A1-01…A1-35
+  (lines L0 = 1–15, L1 = 16–35) with a review A1-R1…R7 after every 5; A2/B1 still the old modules (they wait for the same
+  rebuild). Old L0/L1 marks are migrated by migrateMapProgress (src/map/progress.ts), old URLs redirect (next.config.ts).
+  Station lessons: src/content/lessons (rules · examples · tests + practice), level rules in docs/daraja-mezoni.md,
+  the reviewed collection of rules and tests in manba/testlar-toplam.md.
 - Edges are real prerequisites. "Implied" ones (another prerequisite already requires them) are thin and dashed.
 - Progress (2026-11-29): `MarkStation` on station pages ("Oʻrgandim", needs a profile) stores marks in user-store under
   `"<subject>-xarita"` / lower-case node ids (`src/map/progress.ts`); MapCanvas fills learned stations, `MapProgress` counts them,
