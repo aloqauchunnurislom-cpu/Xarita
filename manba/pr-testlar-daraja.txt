@@ -27,7 +27,9 @@ ENG MUHIM TALAB — DARAJAGA MOSLIK
 3. Soʻzlar oddiy va kundalik boʻlsin: A1 bekatlarida faqat A1 soʻzlari (oila, kasb, uy, maktab, shahar,
    ovqat, ranglar, raqamlar, kunlar…), A2 bekatlarida A2 gacha. Ismlar va joylar — oʻzbekcha
    (Aziz, Malika, Toshkent, Samarqand, Chorsu…).
-4. Gaplar qisqa: A1 da 3–8 soʻz, A2 da 12 soʻzgacha.
+4. Gaplar qisqa: A1 da 3–6 soʻz, bitta gap; A2 da 10 soʻzgacha.
+4a. Bir gapda faqat bitta yangi narsa: shu bekatning qoidasi. Qolgan hamma narsa oʻquvchiga tanish boʻlsin.
+4b. Qiyin soʻzlar (programmer, engineer, laptop, office, results, presentation…) ishlatma.
 
 MANBA
 5. Daftardagi manbalardagi shu mavzu mashqlariga tayan (mashq turlari, qiyinlik). Darslik gaplarini
@@ -100,10 +102,11 @@ SOʻROVLAR (har safar bittasini UMUMIY QOIDALAR bilan)
 01. Bekat 1.1 "To be + pronouns & possessives"
     Mavzular: [1] Verb 'to be' (Present), [17] Pronouns & possessives (I/me, my/your…, 's)
     OLDIN OʻRGANILGAN: hech narsa — bu birinchi bekat.
-    Demak: faqat to be bilan gaplar (kim, kasb, qanday, qayerda, qayerdan, yosh, kimning).
-    Boshqa feʼl ishlatma (live, like, have, go, saw… mumkin emas; buyruq ham hali oʻtilmagan).
-    Toʻldiruvchi olmoshlarini (me, him, us…) to be li gap ichida koʻrsat:
-    "This gift is for [them].", "Is this letter for [me]?", "Ali is with [her]."
+    Faqat shular boʻlsin: am / is / are; is not / are not (isn't, aren't); savol (Is he…? Are you…?) va qisqa
+    javob (Yes, I am. / No, he isn't.); I, you, he, she, it, we, they; my, your, his, her, our, their.
+    BOʻLMASIN: me / him / us / them, 's (Ali's), its / it's, I'm / he's / we're, boshqa har qanday feʼl
+    (live, like, have, go, help, saw…), buyruq. Gap 3–6 soʻz. Soʻzlar: oila, kasb (teacher, student, doctor),
+    uy, maktab, shahar, oddiy sifatlar (big, small, happy, tired, hungry, new, old), ranglar.
 
 02. Bekat 1.2 "Noun phrase basics"
     Mavzular: [16] a/an/the, [15] koʻplik va sanaladigan otlar, [4] this/that/these/those,
