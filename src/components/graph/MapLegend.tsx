@@ -20,7 +20,7 @@ export function MapLegend({ view }: { view: MapView }) {
     { key: "module", mark: <Marker type="module" levelIndex={0} />, label: t.graph.legendModule },
     { key: "review", mark: <Marker type="review" levelIndex={0} />, label: t.graph.legendReview },
     { key: "edge", mark: line(false), label: t.graph.legendEdge },
-    { key: "implied", mark: line(true), label: t.graph.legendImplied },
+    { key: "here", mark: <span className="here-pulse block rounded-full"><Marker type="module" levelIndex={0} /></span>, label: t.graph.legendHere },
   ];
   const levelOf = (nodeId: string) => view.nodes.find((n) => n.id === nodeId)!.levelIndex;
 
@@ -40,7 +40,7 @@ export function MapLegend({ view }: { view: MapView }) {
             </li>
           ))}
         </ul>
-        <p className="mt-3 hidden text-sm text-ink-3 [@media(hover:hover)]:block">{t.graph.legendHint}</p>
+        <p className="mt-3 text-sm text-ink-3">{t.graph.legendHint}</p>
       </section>
       {view.strands.length > 0 && (
         <section aria-labelledby="strands-title">

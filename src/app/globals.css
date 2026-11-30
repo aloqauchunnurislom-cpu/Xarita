@@ -330,6 +330,10 @@ body {
 [data-mode="compact"] .graph-line path {
   stroke-width: 5;
 }
+/* Once something is learned, the travelled part of the line is solid and the way ahead a little lighter. */
+.graph-frame:has(.is-travelled) .graph-line:not(.is-travelled) path {
+  stroke-opacity: 0.42;
+}
 .graph-implied path {
   stroke: var(--rule-2);
   stroke-width: 1.5;

@@ -16,19 +16,14 @@ import { learnedStations } from "@/map/progress";
 import { Marker } from "./Marker";
 
 type Mode = MapLayout["mode"];
-type StationData = { node: ViewNode; href: string; labelOffset: number; delay: number; mode: Mode; lang?: string; done: boolean; gated: boolean };
+type StationData = { node: ViewNode; href: string; labelOffset: number; markerLeft: number; delay: number; mode: Mode; lang?: string; done: boolean; next: boolean; gated: boolean };
 type LevelData = { index: number; layout: MapLayout["levels"][number]; startsHere: boolean };
 type HeaderData = { id: string; title: string; index: number; count: number; mode: Mode };
 type StationNode = Node<StationData, "station">;
 type LevelNode = Node<LevelData, "level">;
 type HeaderNode = Node<HeaderData, "header">;
 type StrandNode = Node<{ index: number }, "strand">;
-type LineEdge = Edge<{ path: string; implied: boolean }, "line">;
-
-const HANDLES = [
-  { type: "target" as const, position: Position.Top, x: STATION_R, y: STATION_R, width: 1, height: 1 },
-  { type: "source" as const, position: Position.Bottom, x: STATION_R, y: STATION_R, width: 1, height: 1 },
-];
+type LineEdge = Edge<{ path: string }, "line">;
 
 /**
  * The map itself. React Flow only draws: panning and zooming are off, the map is laid out for the width
@@ -38,8 +33,6 @@ const HANDLES = [
 export function MapCanvas({ view, children }: { view: MapView; children: React.ReactNode }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
-  /** The station under the pointer or with keyboard focus. */
-  const [active, setActive] = useState<string | null>(null);
 
   useLayoutEffect(() => {
     const frame = frameRef.current!;
@@ -59,8 +52,10 @@ export function MapCanvas({ view, children }: { view: MapView; children: React.R
     () => (hydrated ? learnedStations(progress, view.subjectId, view.nodes.map((n) => n.id)) : new Set<string>()),
     [hydrated, progress, view],
   );
-  const nodes = useMemo(() => (layout ? toNodes(view, layout, done, gated) : []), [view, layout, done, gated]);
-  const edges = useMemo(() => (layout ? toEdges(layout, active) : []), [layout, active]);
+  // "Keyingi bekat": the first station on the line not learned yet (only once something is learned)
+  const next = gated || done.size === 0 ? null : (view.nodes.find((n) => !done.has(n.id))?.id ?? null);
+  const nodes = useMemo(() => (layout ? toNodes(view, layout, done, gated, next) : []), [view, layout, done, gated, next]);
+  const edges = useMemo(() => (layout ? toEdges(layout, done) : []), [layout, done]);
 
   const drawn = layout !== null;
 
@@ -79,17 +74,8 @@ export function MapCanvas({ view, children }: { view: MapView; children: React.R
     return () => clearTimeout(timer);
   }, [drawn]);
 
-  const stationOf = (e: React.SyntheticEvent) => (e.target as HTMLElement).closest<HTMLElement>("[data-station]")?.dataset.station ?? null;
-
   return (
-    <div
-      ref={frameRef}
-      className="graph-frame"
-      onPointerOver={(e) => e.pointerType === "mouse" && setActive(stationOf(e))}
-      onPointerLeave={() => setActive(null)}
-      onFocus={(e) => setActive(stationOf(e))}
-      onBlur={() => setActive(null)}
-    >
+    <div ref={frameRef} className="graph-frame">
       {layout ? (
         <div className="mx-auto" style={{ width: layout.width, height: layout.height }} data-mode={layout.mode}>
           <ReactFlow
@@ -124,13 +110,15 @@ export function MapCanvas({ view, children }: { view: MapView; children: React.R
 
 // ── From layout to React Flow ────────────────────────────────────────────────
 
-/** Entrance order: the map is drawn from top to bottom within about a second. */
-const drawDelay = (y: number, layout: MapLayout) => Math.round((y / layout.height) * 1100);
+/** Entrance: the line draws itself station by station, like a train passing — at most about 1.6 s. */
+const drawDelay = (order: number, total: number) => Math.round((order / Math.max(1, total)) * 1600);
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-function toNodes(view: MapView, layout: MapLayout, done: ReadonlySet<string>, gated: boolean): Node[] {
+function toNodes(view: MapView, layout: MapLayout, done: ReadonlySet<string>, gated: boolean, next: string | null): Node[] {
   const byId = new Map(view.nodes.map((n) => [n.id, n]));
+  const total = layout.stations.length;
   const inLevel = (index: number) => view.nodes.filter((n) => n.levelIndex === index);
+  const wide = layout.mode === "wide";
   const levels: LevelNode[] = layout.levels.map((l) => ({
     id: `region:${l.index}`,
     type: "level",
@@ -141,7 +129,7 @@ function toNodes(view: MapView, layout: MapLayout, done: ReadonlySet<string>, ga
     data: { index: l.index, layout: l, startsHere: inLevel(l.index).some((n) => n.start) },
   }));
   const headers: HeaderNode[] = layout.levels.map((l) => {
-    const r = layout.mode === "wide" ? 24 : 20; // the bullet sits on the trunk line
+    const r = wide ? 24 : 20; // the bullet sits on the line
     return {
       id: `header:${l.index}`,
       type: "header",
@@ -161,63 +149,67 @@ function toNodes(view: MapView, layout: MapLayout, done: ReadonlySet<string>, ga
     zIndex: 0,
     data: { index: i },
   }));
-  const stations: StationNode[] = layout.stations.map((s) => ({
-    id: s.id,
-    type: "station",
-    position: { x: s.x - STATION_R, y: s.y - STATION_R },
-    width: s.labelX + s.labelWidth - (s.x - STATION_R),
-    height: Math.max(STATION_R * 2, s.height),
-    handles: HANDLES,
-    zIndex: 2,
-    data: {
-      node: byId.get(s.id)!,
-      href: nodeHref(view.subjectId, s.id),
-      labelOffset: s.labelX - s.x + STATION_R,
-      delay: drawDelay(s.y, layout) + 150,
-      mode: layout.mode,
-      lang: byId.get(s.id)!.type === "module" ? view.contentLang : undefined,
-      done: done.has(s.id),
-      gated,
-    },
-  }));
+  const stations: StationNode[] = layout.stations.map((s) => {
+    const left = wide ? s.labelX : s.x - STATION_R;
+    const markerLeft = s.x - STATION_R - left;
+    return {
+      id: s.id,
+      type: "station",
+      position: { x: left, y: s.y - STATION_R },
+      width: wide ? s.labelWidth : s.labelX + s.labelWidth - left,
+      height: wide ? STATION_R * 2 + 8 + s.height : Math.max(STATION_R * 2, s.height),
+      handles: [
+        { type: "target" as const, position: Position.Top, x: markerLeft + STATION_R, y: STATION_R, width: 1, height: 1 },
+        { type: "source" as const, position: Position.Bottom, x: markerLeft + STATION_R, y: STATION_R, width: 1, height: 1 },
+      ],
+      zIndex: 2,
+      data: {
+        node: byId.get(s.id)!,
+        href: nodeHref(view.subjectId, s.id),
+        markerLeft,
+        labelOffset: wide ? 0 : s.labelX - left,
+        delay: drawDelay(s.order, total) + 120,
+        mode: layout.mode,
+        lang: byId.get(s.id)!.type === "module" ? view.contentLang : undefined,
+        done: done.has(s.id),
+        next: s.id === next,
+        gated,
+      },
+    };
+  });
   // Reading and Tab order: each line's header, then its stations.
   return [...levels, ...strands, ...headers.flatMap((h) => [h, ...stations.filter((s) => s.data.node.levelIndex === h.data.index)])];
 }
 
-function toEdges(layout: MapLayout, active: string | null): LineEdge[] {
-  const yOf = new Map(layout.stations.map((s) => [s.id, s.y]));
-  // implied edges first, so they lie under the lines
-  const sorted = [...layout.edges].sort((a, b) => Number(b.implied) - Number(a.implied));
-  // the whole way to the active station (every prerequisite, however far back) plus what it opens next
-  const path = new Set<string>();
-  if (active) {
-    const stack = [active];
-    while (stack.length) {
-      const id = stack.pop()!;
-      if (path.has(id)) continue;
-      path.add(id);
-      for (const e of layout.edges) if (e.to === id) stack.push(e.from);
-    }
-  }
-  return sorted.map((e) => {
-    const related = active !== null && ((path.has(e.from) && path.has(e.to)) || e.from === active);
-    return {
-      id: e.id,
-      type: "line",
-      source: e.from,
-      target: e.to,
-      zIndex: related ? 1 : 0,
-      className: `${e.implied ? "graph-implied" : "graph-line"}${related ? " is-related" : ""}${active && !related ? " is-dim" : ""}`,
-      style: { "--c": lineColor(e.levelIndex).base, ...delay(drawDelay(yOf.get(e.from)!, layout)) } as React.CSSProperties,
-      data: { path: e.path, implied: e.implied },
-    };
-  });
+function toEdges(layout: MapLayout, done: ReadonlySet<string>): LineEdge[] {
+  const total = layout.stations.length;
+  return layout.edges.map((e) => ({
+    id: e.id,
+    type: "line",
+    source: e.from,
+    target: e.to,
+    zIndex: 0,
+    // the part of the line already travelled is solid, the rest a little lighter
+    className: `graph-line${done.has(e.from) && done.has(e.to) ? " is-travelled" : ""}`,
+    style: { "--c": lineColor(e.levelIndex).base, ...delay(drawDelay(e.order, total)) } as React.CSSProperties,
+    data: { path: e.path },
+  }));
 }
 
 // ── Drawing ──────────────────────────────────────────────────────────────────
 
 function StationView({ id, data }: NodeProps<StationNode>) {
-  const { node, href, labelOffset, mode, lang } = data;
+  const { node, href, labelOffset, markerLeft, mode, lang } = data;
+  const wide = mode === "wide";
+  const below = wide ? { marginTop: STATION_R * 2 + 8 } : { marginLeft: labelOffset };
+  const marker = (filled: boolean) => (
+    <span
+      className={`station-in absolute top-0 block rounded-full bg-card ${data.next ? "here-pulse" : ""}`}
+      style={{ left: markerLeft, ...delay(data.delay) }}
+    >
+      <Marker type={node.type} levelIndex={node.levelIndex} filled={filled} />
+    </span>
+  );
   if (data.gated) {
     // the outline for guests: the station's sign only — no name, no link
     return (
@@ -225,10 +217,11 @@ function StationView({ id, data }: NodeProps<StationNode>) {
         <Handle type="target" position={Position.Top} className="graph-handle" isConnectable={false} />
         <Handle type="source" position={Position.Bottom} className="graph-handle" isConnectable={false} />
         <span id={`station-${id}`} data-station={id} aria-hidden="true" className="pointer-events-auto relative block">
-          <span className="station-in absolute left-0 top-0 block rounded-full bg-card" style={delay(data.delay)}>
-            <Marker type={node.type} levelIndex={node.levelIndex} />
-          </span>
-          <span className="block h-3 rounded-full bg-card-2" style={{ marginLeft: labelOffset, width: Math.min(140, 40 + node.title.length * 2), marginTop: 8 }} />
+          {marker(false)}
+          <span
+            className={`block h-3 rounded-full bg-card-2 ${wide ? "mx-auto" : ""}`}
+            style={{ ...below, ...(wide ? {} : { marginTop: 8 }), width: Math.min(140, 40 + node.title.length * 2) }}
+          />
         </span>
       </>
     );
@@ -238,22 +231,20 @@ function StationView({ id, data }: NodeProps<StationNode>) {
       <Handle type="target" position={Position.Top} className="graph-handle" isConnectable={false} />
       <Handle type="source" position={Position.Bottom} className="graph-handle" isConnectable={false} />
       <Link id={`station-${id}`} href={href} data-station={id} className="graph-station group pointer-events-auto relative block rounded-lg">
-        <span className={`station-in absolute left-0 top-0 block rounded-full bg-card ${node.start ? "here-pulse" : ""}`} style={delay(data.delay)}>
-          <Marker type={node.type} levelIndex={node.levelIndex} filled={data.done} />
-        </span>
+        {marker(data.done)}
         <span
           data-label
-          className={`block w-fit rounded-md bg-card pr-1 text-ink ${mode === "wide" ? "text-[0.78125rem] font-medium leading-[17px]" : "text-sm font-semibold leading-[18px]"}`}
-          style={{ marginLeft: labelOffset }}
+          className={`rise block w-fit rounded-md bg-card px-1 text-ink ${wide ? "mx-auto text-center text-[0.78125rem] font-medium leading-4" : "text-sm font-semibold leading-[18px]"}`}
+          style={{ ...below, ...delay(data.delay + 80) }}
         >
           <span className="tabular block text-xs font-semibold leading-4 text-ink-3">{node.number}</span>
           <span lang={lang} className="block font-station [overflow-wrap:anywhere] underline-offset-4 group-hover:underline">{node.title}</span>
-          {(node.start || node.type === "review") && (
+          {(node.start || node.type === "review" || data.next) && (
             <span className="block pt-1">
               <span
-                className={`inline-block rounded-full px-2 text-[0.65rem] font-semibold leading-[18px] ${node.start ? "bg-ink text-paper" : "border border-rule-2 leading-4 text-ink-2"}`}
+                className={`inline-block rounded-full px-2 text-[0.65rem] font-semibold leading-[18px] ${data.next || node.start ? "bg-ink text-paper" : "border border-rule-2 leading-4 text-ink-2"}`}
               >
-                {node.start ? t.graph.start : t.graph.review}
+                {data.next ? t.graph.here : node.start ? t.graph.start : t.graph.review}
               </span>
             </span>
           )}
@@ -274,9 +265,6 @@ function LevelView({ data }: NodeProps<LevelNode>) {
         // the line begins at its sign
         <span className="absolute w-1.5" style={{ left: l.x - 3, top: l.bulletY - l.top, height: l.firstY - l.bulletY, background: lineColor(index).base }} />
       )}
-      {l.leaders.map((g) => (
-        <span key={g.y} className="absolute border-t border-dotted border-rule-2" style={{ left: g.x, top: g.y, width: g.width }} />
-      ))}
     </div>
   );
 }
@@ -312,8 +300,8 @@ function StrandView({ data }: NodeProps<StrandNode>) {
 }
 
 function LineView({ data, style }: EdgeProps<LineEdge>) {
-  // pathLength: lets the draw-line animation work for any length (dashed lines don't draw themselves)
-  return <path d={data!.path} fill="none" style={style} className={data!.implied ? undefined : "draw-line"} pathLength={data!.implied ? undefined : 1} />;
+  // pathLength: lets the draw-line animation work for any length
+  return <path d={data!.path} fill="none" style={style} className="draw-line" pathLength={1} />;
 }
 
 const NODE_TYPES = { station: StationView, level: LevelView, header: HeaderView, strand: StrandView };

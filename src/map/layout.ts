@@ -1,13 +1,17 @@
 import type { MapView, ViewNode } from "./view.ts";
 
 /**
- * Places the map like a metro scheme, for the width that is available. Pure and deterministic.
+ * Places the map like a metro line, for the width that is available. Pure and deterministic.
+ * (Redesign 2026-11-30, user request: "chiroyli, ekranga sig'adigan" — the branching layout looked like a ladder.)
  *
- *  - Levels are stacked top to bottom; inside a level, nodes are split into chains. The longest chain is
- *    the trunk; the others run in lanes beside it, shorter ones closer (they nest, so lines rarely cross).
- *  - wide:    a row per step of the learning order, parallel nodes side by side, trunk in the middle.
- *  - compact: a row per node, trunk on the left, names on the right of all lanes (phones, tablets).
- *  - Lines only go down, sideways (in the gap between two rows) and around 45° corners.
+ *  - The learning order IS the line: every line (level) is one track through its stations in file order.
+ *    Real prerequisites stay on the station pages; the map shows the way to walk.
+ *  - wide (≥ SNAKE_MIN): the track snakes across the card — a row runs left → right, turns down in a half circle,
+ *    runs back right → left, … A row ends after a review, so every 5 stations + their review sit on one row.
+ *    Names sit under the stations.
+ *  - compact (phones): one straight vertical track, names on the right, a little air after each review.
+ *  - From one line to the next the track leaves its card at the side, crosses the gap and enters the next card
+ *    through the line's bullet.
  */
 export interface MapLayout {
   mode: "wide" | "compact";
@@ -15,25 +19,24 @@ export interface MapLayout {
   height: number;
   /** Where the strands' gutter begins. */
   usable: number;
-  stations: { id: string; x: number; y: number; labelX: number; labelWidth: number; height: number }[];
-  /** Faint guides from a station to its name, when the name is far away (compact). */
-  levels: { leaders: { x: number; y: number; width: number }[]; index: number; top: number; height: number; x: number; bulletY: number; /** y of the trunk's first station */ firstY: number }[];
-  edges: { id: string; from: string; to: string; implied: boolean; levelIndex: number; path: string }[];
+  /** In learning order. `labelX`/`labelWidth`: the name's box (under the station when wide, beside it when compact). */
+  stations: { id: string; x: number; y: number; labelX: number; labelWidth: number; height: number; order: number }[];
+  levels: { index: number; top: number; height: number; x: number; bulletY: number; /** y of the line's first station */ firstY: number }[];
+  /** The track between two neighbouring stations (`levelIndex` = the line of `to`). */
+  edges: { id: string; from: string; to: string; levelIndex: number; order: number; path: string }[];
   strands: { id: string; x: number; top: number; bottom: number }[];
 }
 
 export const STATION_R = 14;
-/** From this width on, parallel nodes fit side by side. */
-export const WIDE_MIN = 1180;
+/** From this width on the track snakes across the page. */
+export const SNAKE_MIN = 720;
 
 const SIZES = {
-  wide: { font: 12.5, line: 17, rowGap: 48, bus: 18, header: 112, corner: 12, strandPitch: 10, gutter: 58, pad: 30 },
-  compact: { font: 14, line: 18, rowGap: 34, bus: 14, header: 108, corner: 7, strandPitch: 6, gutter: 34, pad: 26 },
+  wide: { font: 12.5, line: 16, header: 104, rowGap: 30, labelGap: 8, gutter: 52, pad: 24, levelGap: 40 },
+  compact: { font: 14, line: 18, header: 96, rowGap: 14, labelGap: 10, gutter: 30, pad: 20, levelGap: 36 },
 };
-const LANE_COMPACT = 17;
-const LEVEL_GAP = 20;
-
-type Lane = { offset: number; spans: [number, number][] };
+/** Number + name lines, plus the tag line (start / review). */
+const labelExtra = (n: ViewNode) => 16 + (n.start || n.type === "review" ? 22 : 0);
 
 /** Height of the text when wrapped at `width` (a rough average letter width; errs on the tall side). */
 export function textLines(text: string, width: number, font: number): number {
@@ -49,196 +52,151 @@ export function textLines(text: string, width: number, font: number): number {
   return lines;
 }
 
-export function layoutMap(view: MapView, available: number): MapLayout {
-  const mode = available >= WIDE_MIN ? "wide" : "compact";
-  const s = SIZES[mode];
-  const width = Math.round(mode === "wide" ? Math.min(available, 1240) : available);
-  const real = view.edges.filter((e) => !e.implied);
+/** A level's stations cut into rows: a row ends after a review, and never holds more than `cols`. */
+function rowsOf(nodes: ViewNode[], cols: number): ViewNode[][] {
+  const rows: ViewNode[][] = [];
+  let cur: ViewNode[] = [];
+  for (const n of nodes) {
+    cur.push(n);
+    if (n.type === "review" || cur.length === cols) {
+      rows.push(cur);
+      cur = [];
+    }
+  }
+  if (cur.length) rows.push(cur);
+  return rows;
+}
 
-  const at = new Map<string, { x: number; y: number; row: number }>();
-  /** y of the sideways line just above / below a node's row. */
-  const busAbove = new Map<string, number>();
-  const busBelow = new Map<string, number>();
-  /** y of the sideways line under a level's header. */
-  const levelBus: number[] = [];
-  /** Nodes whose line continues straight from this prerequisite. */
-  const straight = new Map<string, string>();
+export function layoutMap(view: MapView, available: number): MapLayout {
+  const width = Math.round(Math.min(available, 1240));
+  const mode: MapLayout["mode"] = width >= SNAKE_MIN ? "wide" : "compact";
+  const s = SIZES[mode];
+  const usable = width - s.gutter;
   const stations: MapLayout["stations"] = [];
   const levels: MapLayout["levels"] = [];
+  const at = new Map<string, { x: number; y: number; dir: 1 | -1; turnX: number; levelIndex: number }>();
+  /** Per level: the left and right turning x and the bottom of its card. */
+  const sides: { left: number; right: number; bottom: number }[] = [];
   let top = 0;
+  let order = 0;
 
   view.levels.forEach((_, levelIndex) => {
     const nodes = view.nodes.filter((n) => n.levelIndex === levelIndex);
-    const ids = new Set(nodes.map((n) => n.id));
-    const inside = real.filter((e) => ids.has(e.from) && ids.has(e.to));
-    const preds = (id: string) => inside.filter((e) => e.to === id).map((e) => e.from);
-    const succs = (id: string) => inside.filter((e) => e.from === id).map((e) => e.to);
-    /** Longest way down to the level's end / up to its start. */
-    const down = longest(nodes, succs);
-    const up = longest(nodes, preds);
 
-    // 1. Rows: the learning step (wide) or one row per node in a valid learning order (compact).
-    const ordered = [...nodes].sort((a, b) => up.get(a.id)! - up.get(b.id)!);
-    const row = new Map<string, number>();
-    if (mode === "wide") for (const n of nodes) row.set(n.id, up.get(n.id)!);
-    else topological(nodes, preds).forEach((n, i) => row.set(n.id, i));
-
-    // 2. Chains: start from the node with the longest way ahead, follow the longest way down.
-    const free = new Set(ids);
-    const chains: string[][] = [];
-    const byLength = [...ordered].sort((a, b) => down.get(b.id)! - down.get(a.id)!);
-    for (const n of byLength) {
-      if (!free.has(n.id)) continue;
-      const chain: string[] = [];
-      for (let cur: string | undefined = n.id; cur; ) {
-        chain.push(cur);
-        free.delete(cur);
-        if (chain.length > 1) straight.set(cur, chain[chain.length - 2]);
-        const open: string[] = succs(cur).filter((x) => free.has(x));
-        cur = open.sort((a, b) => down.get(b)! - down.get(a)!)[0];
+    if (mode === "compact") {
+      const x = s.pad + STATION_R;
+      const labelX = x + STATION_R + s.labelGap;
+      const labelWidth = usable - labelX;
+      let y = top + s.header + STATION_R;
+      for (const n of nodes) {
+        const h = labelExtra(n) + textLines(n.title, labelWidth, s.font) * s.line;
+        at.set(n.id, { x, y, dir: 1, turnX: x, levelIndex });
+        stations.push({ id: n.id, x, y, labelX, labelWidth, height: Math.max(STATION_R * 2, h), order: order++ });
+        y += Math.max(STATION_R * 2, h) + s.rowGap + (n.type === "review" ? 14 : 0);
       }
-      chains.push(chain);
+      const height = y - top - s.rowGap;
+      levels.push({ index: levelIndex, top, height, x, bulletY: top + 40, firstY: at.get(nodes[0].id)!.y });
+      sides.push({ left: x, right: x, bottom: top + height });
+      top += height + s.levelGap;
+      return;
     }
 
-    // 3. Lanes: a chain needs its lane from where it branches off to where it joins again.
-    const span = (chain: string[]): [number, number] => {
-      const entry = preds(chain[0]).map((p) => row.get(p)!);
-      const last = chain[chain.length - 1];
-      const exit = succs(last).map((x) => row.get(x)!);
-      return [entry.length ? Math.max(...entry) + 0.5 : -0.5, exit.length ? Math.max(...exit) - 0.5 : row.get(last)!];
-    };
-    const [trunk, ...sides] = chains;
-    const lanes: Lane[] = [{ offset: 0, spans: [[-1, Infinity]] }];
-    const laneOf = new Map<string, Lane>(trunk.map((id) => [id, lanes[0]]));
-    for (const chain of sides.map((c) => ({ c, r: span(c) })).sort((a, b) => a.r[1] - a.r[0] - (b.r[1] - b.r[0]))) {
-      let lane = lanes.find((l) => l.spans.every(([a, b]) => chain.r[1] < a || chain.r[0] > b));
-      if (!lane) {
-        const k = lanes.length; // 1, 2, 3 … → wide: −1, +1, −2, +2 …
-        lane = { offset: mode === "wide" ? (k % 2 === 1 ? -(k + 1) / 2 : k / 2) : k, spans: [] };
-        lanes.push(lane);
-      }
-      lane.spans.push(chain.r);
-      for (const id of chain.c) laneOf.set(id, lane);
+    // wide: the snake
+    const cols = Math.max(3, Math.min(6, Math.floor((usable - 2 * s.pad) / 150)));
+    const rows = rowsOf(nodes, cols);
+    // The turns run outside the edge stations' names. Label width, row height, turn radius and column step
+    // depend on each other: settle them in two passes.
+    let labelWidth = 170;
+    let labelH = 0;
+    let r = 0;
+    let left = 0;
+    let right = 0;
+    let step = 0;
+    for (let pass = 0; pass < 3; pass++) {
+      labelH = Math.max(...nodes.map((n) => labelExtra(n) + textLines(n.title, labelWidth, s.font) * s.line));
+      r = (STATION_R * 2 + s.labelGap + labelH + s.rowGap) / 2;
+      left = s.pad + r + labelWidth / 2 + 6;
+      right = usable - 10 - r - labelWidth / 2 - 6;
+      step = (right - left) / (cols - 1);
+      labelWidth = Math.floor(Math.min(190, step - 16));
     }
-
-    // 4. Coordinates.
-    const right = Math.max(...lanes.map((l) => l.offset));
-    const left = -Math.min(...lanes.map((l) => l.offset));
-    const usable = width - s.gutter;
-    const trunkX = mode === "wide" ? Math.round((s.pad + usable) / 2) : s.pad;
-    const pitch =
-      mode === "wide" ? Math.min(176, (trunkX - s.pad) / Math.max(left, 1), (usable - trunkX) / (right + 0.9)) : LANE_COMPACT;
-    const x = (id: string) => Math.round(trunkX + laneOf.get(id)!.offset * pitch);
-
-    const labelXOf = (id: string) => (mode === "wide" ? x(id) + STATION_R + 6 : s.pad + right * pitch + STATION_R + 10);
-    /** Wide: up to the nearest lane on the right that is in use beside this row. */
-    const labelEnd = (id: string) => {
-      if (mode === "compact") return usable;
-      const own = laneOf.get(id)!;
-      const r = row.get(id)!;
-      const busy = lanes.filter((l) => l.offset > own.offset && l.spans.some(([a, b]) => a <= r && b >= r));
-      const next = Math.min(...busy.map((l) => trunkX + l.offset * pitch));
-      return Math.min(next - STATION_R - 4, usable, x(id) + 250);
-    };
-    const labelWidthOf = (id: string) => Math.floor(labelEnd(id) - labelXOf(id));
-    const labelHeight = (n: ViewNode) => {
-      const extra = 16 + (n.start || n.type === "review" ? 22 : 0); // number line, tag line
-      return extra + textLines(n.title, labelWidthOf(n.id), s.font) * s.line;
-    };
-
-    const rows = Math.max(...row.values()) + 1;
-    const rowTop: number[] = [];
-    let y = top + s.header;
-    for (let r = 0; r < rows; r++) {
-      rowTop.push(y);
-      y += Math.max(STATION_R * 2, ...nodes.filter((n) => row.get(n.id) === r).map(labelHeight)) + s.rowGap;
-    }
-    levelBus[levelIndex] = rowTop[0] - s.bus;
-    for (const n of nodes) {
-      const r = row.get(n.id)!;
-      const cy = rowTop[r] + STATION_R;
-      at.set(n.id, { x: x(n.id), y: cy, row: r });
-      busAbove.set(n.id, rowTop[r] - s.bus);
-      busBelow.set(n.id, (rowTop[r + 1] ?? y) - s.bus);
-      stations.push({ id: n.id, x: x(n.id), y: cy, labelX: labelXOf(n.id), labelWidth: labelWidthOf(n.id), height: labelHeight(n) });
-    }
-    const height = y - s.rowGap + 24 - top;
-    const leaders = stations
-      .filter((st) => ids.has(st.id) && st.labelX - st.x > STATION_R + 24)
-      .map((st) => ({ x: st.x + STATION_R + 4, y: st.y - top, width: st.labelX - st.x - STATION_R - 10 }));
-    levels.push({ leaders, index: levelIndex, top, height, x: trunkX, bulletY: top + 40, firstY: at.get(trunk[0])!.y });
-    top += height + LEVEL_GAP;
+    labelH = Math.max(...nodes.map((n) => labelExtra(n) + textLines(n.title, labelWidth, s.font) * s.line));
+    const pitch = STATION_R * 2 + s.labelGap + labelH + s.rowGap;
+    const outer = labelWidth / 2 + 6;
+    rows.forEach((row, ri) => {
+      const dir: 1 | -1 = ri % 2 === 0 ? 1 : -1;
+      const y = top + s.header + STATION_R + ri * pitch;
+      row.forEach((n, k) => {
+        const x = Math.round(dir === 1 ? left + k * step : right - k * step);
+        at.set(n.id, { x, y, dir, turnX: dir === 1 ? right + outer : left - outer, levelIndex });
+        stations.push({ id: n.id, x, y, labelX: Math.round(x - labelWidth / 2), labelWidth, height: labelH, order: order++ });
+      });
+    });
+    const height = s.header + rows.length * pitch - s.rowGap + 4;
+    levels.push({ index: levelIndex, top, height, x: Math.round(left), bulletY: top + 40, firstY: at.get(nodes[0].id)!.y });
+    sides.push({ left, right, bottom: top + height });
+    top += height + s.levelGap;
   });
 
-  const height = top - LEVEL_GAP;
-  const levelOf = new Map(view.nodes.map((n) => [n.id, n.levelIndex]));
+  const height = top - s.levelGap;
 
-  const edges = view.edges.map((e): MapLayout["edges"][number] => {
-    const a = at.get(e.from)!;
-    const b = at.get(e.to)!;
-    const levelIndex = levelOf.get(e.to)!;
-    const base = { id: `${e.from}>${e.to}`, from: e.from, to: e.to, implied: e.implied, levelIndex };
-    if (e.implied) {
-      // A loose arc to the left of both ends, behind everything.
-      const cx = mode === "wide" ? Math.min(a.x, b.x) - 64 : -6;
-      return { ...base, path: `M ${a.x} ${a.y} C ${cx} ${a.y + 40}, ${cx} ${b.y - 40}, ${b.x} ${b.y}` };
+  // the track: from every station to the next one in learning order
+  const edges: MapLayout["edges"] = [];
+  const seq = view.nodes;
+  for (let i = 0; i + 1 < seq.length; i++) {
+    const a = at.get(seq[i].id)!;
+    const b = at.get(seq[i + 1].id)!;
+    let path: string;
+    if (a.levelIndex !== b.levelIndex) {
+      // leave at the side the row was running to, cross the gap between the cards, come down through the bullet
+      const side = sides[a.levelIndex];
+      const exitX = a.dir === 1 ? usable - 8 : s.pad - 6;
+      const gapY = side.bottom + s.levelGap / 2;
+      path = mode === "compact" ? `M ${a.x} ${a.y} V ${b.y}` : orth([[a.x, a.y], [exitX, a.y], [exitX, gapY], [b.x, gapY], [b.x, b.y]], 16);
+    } else if (a.y === b.y || mode === "compact") {
+      path = `M ${a.x} ${a.y} ${a.y === b.y ? `H ${b.x}` : `V ${b.y}`}`;
+    } else {
+      // turn down to the next row in a half circle at the side the row was running to
+      const rr = (b.y - a.y) / 2;
+      const sweep = a.dir === 1 ? 1 : 0;
+      path = `M ${a.x} ${a.y} H ${a.turnX} A ${rr} ${rr} 0 0 ${sweep} ${a.turnX} ${b.y} H ${b.x}`;
     }
-    let bus: number;
-    if (levelOf.get(e.from) !== levelIndex) bus = levelBus[levelIndex]; // into a new level: branch under its header
-    else if (branchesFrom(e.from, e.to)) bus = busBelow.get(e.from)!; // leaves the line early, runs in its own lane
-    else bus = busAbove.get(e.to)!; // joins another line late
-    return { ...base, path: linePath(a, b, bus, s.corner) };
-  });
-
-  /** The lane of `to` starts at its latest prerequisite inside the level; other prerequisites join from their own lanes. */
-  function branchesFrom(from: string, to: string): boolean {
-    if (straight.has(to)) return false;
-    const entry = real.filter((e) => e.to === to && levelOf.get(e.from) === levelOf.get(to)).map((e) => e.from);
-    return entry.sort((p, q) => at.get(q)!.row - at.get(p)!.row)[0] === from;
+    edges.push({ id: `${seq[i].id}>${seq[i + 1].id}`, from: seq[i].id, to: seq[i + 1].id, levelIndex: b.levelIndex, order: i, path });
   }
 
   const strands = view.strands.map((st, i) => ({
     id: st.id,
-    x: width - s.gutter + 8 + i * s.strandPitch,
+    x: width - s.gutter + 10 + i * (mode === "wide" ? 9 : 6),
     top: at.get(st.startsAt)!.y,
     bottom: levels[st.lastLevel].top + levels[st.lastLevel].height - 16,
   }));
 
-  return { mode, width, height, usable: width - s.gutter, stations, levels, edges, strands };
+  return { mode, width, height, usable, stations, levels, edges, strands };
 }
 
-/** Down, across at `bus`, down again, with 45° corners. */
-function linePath(a: { x: number; y: number }, b: { x: number; y: number }, bus: number, corner: number): string {
-  if (a.x === b.x) return `M ${a.x} ${a.y} V ${b.y}`;
-  const dir = Math.sign(b.x - a.x);
-  const c = Math.min(corner, Math.abs(b.x - a.x) / 2);
-  return `M ${a.x} ${a.y} V ${bus - c} L ${a.x + dir * c} ${bus} H ${b.x - dir * c} L ${b.x} ${bus + c} V ${b.y}`;
-}
-
-/** Length of the longest path from each node along `step`. */
-function longest(nodes: ViewNode[], step: (id: string) => string[]): Map<string, number> {
-  const memo = new Map<string, number>();
-  const visit = (id: string): number => {
-    const known = memo.get(id);
-    if (known !== undefined) return known;
-    const value = Math.max(0, ...step(id).map((n) => visit(n) + 1));
-    memo.set(id, value);
-    return value;
-  };
-  for (const n of nodes) visit(n.id);
-  return memo;
-}
-
-/** File order, moved only where a node is listed before its prerequisite. */
-function topological(nodes: ViewNode[], preds: (id: string) => string[]): ViewNode[] {
-  const placed = new Set<string>();
-  const rest = [...nodes];
-  const result: ViewNode[] = [];
-  while (rest.length > 0) {
-    const i = Math.max(0, rest.findIndex((n) => preds(n.id).every((p) => placed.has(p))));
-    const [n] = rest.splice(i, 1);
-    placed.add(n.id);
-    result.push(n);
+/** Straight segments through the points with rounded corners. */
+function orth(points: [number, number][], radius: number): string {
+  let d = `M ${points[0][0]} ${points[0][1]}`;
+  for (let i = 1; i < points.length; i++) {
+    const [x, y] = points[i];
+    const next = points[i + 1];
+    if (!next) {
+      d += ` L ${x} ${y}`;
+      break;
+    }
+    const [px, py] = points[i - 1];
+    const inLen = Math.hypot(x - px, y - py);
+    const outLen = Math.hypot(next[0] - x, next[1] - y);
+    const c = Math.min(radius, inLen / 2, outLen / 2);
+    if (c < 1) {
+      d += ` L ${x} ${y}`;
+      continue;
+    }
+    const ax = x - ((x - px) / inLen) * c;
+    const ay = y - ((y - py) / inLen) * c;
+    const bx = x + ((next[0] - x) / outLen) * c;
+    const by = y + ((next[1] - y) / outLen) * c;
+    d += ` L ${ax} ${ay} Q ${x} ${y} ${bx} ${by}`;
   }
-  return result;
+  return d;
 }
