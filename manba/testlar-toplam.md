@@ -147,7 +147,7 @@ qayta koʻrib chiqilmoqda — tartib oʻzgarsa, "Oldin oʻrganilgan" qatorlari h
    Formula: my / your / his / her / its / our / their + ot.
 2. **Oʻzgarmaydi.** Egalik soʻzi koʻplikda ham oʻzgarmaydi: [my] book — [my] books. Undan keyin doim ot keladi.
    Diqqat: ✗ This bag is my. → ✓ This is [my] bag.
-3. **his yoki her?** Oʻzbekchada «uning» bitta, inglizchada egasiga qarab: erkak — [his], ayol — [her], narsa yoki hayvon — [its].
+3. **his yoki her?** Oʻzbekchada «uning» bitta, inglizchada egasiga qarab: erkak — [his], ayol — [her], narsa yoki hayvon — [its] (uy hayvonini egalari koʻpincha he / she deydi).
    Diqqat: ✗ Malika and his mother. → ✓ Malika and [her] mother.
 
 ### Test (bitta javobni tanlang)
@@ -158,7 +158,7 @@ qayta koʻrib chiqilmoqda — tartib oʻzgarsa, "Oldin oʻrganilgan" qatorlari h
 5. They are at home. ___ house is big. — Ular uyda. Ularning uyi katta. — a) Their ✓ b) They c) Our — they → their.
 6. Qaysi gap toʻgʻri? — Bu mening sumkam. — a) This is my bag. ✓ b) This is I bag. c) This bag is my. — my otdan oldin keladi.
 7. Is this ___ pen? — Bu sizning ruchkangizmi? — a) you b) your ✓ c) yours — otdan oldin your.
-8. The cat is hungry. ___ bowl is empty. — Mushuk och. Uning idishi boʻsh. — a) Its ✓ b) His c) Her — hayvon uchun its.
+8. The house is old. ___ door is red. — Uy eski. Uning eshigi qizil. — a) Its ✓ b) His c) Her — narsa uchun its.
 
 ### Tarjima (oʻzbekchadan inglizchaga)
 1. Mening ismim Malika. → My name is Malika.
@@ -190,7 +190,7 @@ qayta koʻrib chiqilmoqda — tartib oʻzgarsa, "Oldin oʻrganilgan" qatorlari h
 **Yoʻq:** there is, this / that, boshqa feʼllar (to be dan tashqari).
 
 ### Qoidalar
-1. **a / an — «bitta, qandaydir».** Birlikdagi sanaladigan ot oldidan, narsa birinchi marta tilga olinganda: [a] book, [an] apple. Oʻzbekchada bunga mos soʻz yoʻq (baʼzan «bitta»), lekin inglizchada tushirib boʻlmaydi.
+1. **a / an — «bitta, qandaydir».** Birlikdagi sanaladigan ot oldidan, qaysi biri ekani aniq boʻlmaganda: [a] book, [an] apple. Kasblar bilan ham: She is [a] teacher. Oʻzbekchada bunga mos soʻz yoʻq (baʼzan «bitta»), lekin inglizchada tushirib boʻlmaydi.
    Diqqat: ✗ She is doctor. → ✓ She is [a] doctor. Kasbdan oldin ham a / an kerak.
 2. **a yoki an?** Harfga emas, tovushga qarang: undosh tovush oldidan [a] (a car, a university), unli tovush oldidan [an] (an apple, an egg, an hour).
 3. **the — «oʻsha, maʼlum».** Ikkalamiz ham qaysi biri ekanini bilsak yoki narsa yagona boʻlsa: [the] sun, [the] door. Koʻplik va birlik bilan bir xil.
@@ -330,14 +330,14 @@ qayta koʻrib chiqilmoqda — tartib oʻzgarsa, "Oldin oʻrganilgan" qatorlari h
 
 ### Qoidalar
 1. **Bor.** Biror joyda nimadir borligini aytish uchun: [There is] + birlik (There is a book on the table.), [There are] + koʻplik (There are two cats in the room.). Oʻzbekchada «… bor» gapning oxirida, inglizchada [there is / are] boshida.
-   Diqqat: ✗ On the table is a book. (oʻzbekcha tartib) → ✓ [There is] a book on the table.
+   Diqqat: ✗ Is a book on the table. (oʻzbekcha «… bor» tartibi) → ✓ [There is] a book on the table.
 2. **Yoʻq.** [There isn't] a… / [There aren't] … : There isn't a bus. / There aren't cars.
 3. **Savol.** [Is there] a…? — Yes, there is. / No, there isn't. [Are there] …? — Yes, there are.
 
 ### Test (bitta javobni tanlang)
 1. ___ a cat in the room. — Xonada mushuk bor. — a) There is ✓ b) There are c) It is — bitta mushuk, there is.
 2. ___ two pens on the table. — Stolda ikkita ruchka bor. — a) There is b) There are ✓ c) They are — koʻplik, there are.
-3. Qaysi gap toʻgʻri? — Sumkada kitob bor. — a) In the bag is a book. b) There is a book in the bag. ✓ c) There are a book in the bag. — there is + birlik.
+3. Qaysi gap toʻgʻri? — Sumkada kitob bor. — a) In the bag a book. b) There is a book in the bag. ✓ c) There are a book in the bag. — there is + birlik.
 4. ___ a bank near here? — Bu yerda bank bormi? — a) Are there b) There is c) Is there ✓ — savol: Is there…?
 5. Is there a park here? — No, there ___ . — Yoʻq. — a) isn't ✓ b) aren't c) is — birlik, isn't.
 6. There ___ three children in the car. — Mashinada uchta bola bor. — a) is b) are ✓ c) am — children koʻplik.
@@ -351,7 +351,7 @@ qayta koʻrib chiqilmoqda — tartib oʻzgarsa, "Oldin oʻrganilgan" qatorlari h
 4. Sumkada kitob bormi? → Is there a book in the bag?
 5. Parkda bolalar bor. → There are children in the park.
 ### Xatoni toping
-1. ✗ On the table is a book. → ✓ There is a book on the table. — there is gap boshida.
+1. ✗ Is a book on the table. → ✓ There is a book on the table. — there is kerak.
 2. ✗ There is two cats. → ✓ There are two cats. — koʻplik: there are.
 3. ✗ There are a park here. → ✓ There is a park here. — bitta: there is.
 4. ✗ Is there two rooms? → ✓ Are there two rooms? — koʻplik: Are there.
@@ -421,7 +421,7 @@ qayta koʻrib chiqilmoqda — tartib oʻzgarsa, "Oldin oʻrganilgan" qatorlari h
 ### Qoidalar
 1. **Ali's book.** Odam yoki hayvonga tegishli narsa uchun otga ’s qoʻshiladi: [Ali's] book — Alining kitobi. Oʻzbekchadagi «-ning» ga oʻxshaydi.
    Formula: ism / ot + ’s + narsa.
-   Diqqat: ✗ the book of Ali → ✓ [Ali's] book.
+   Diqqat: ✗ Ali book (oʻzbekchadagidek qoʻshimchasiz) → ✓ [Ali's] book. «the book of Ali» ham notoʻgʻri emas, lekin odamlar haqida ’s tabiiyroq.
 2. **Koʻplik.** -s bilan tugaydigan koʻplikka faqat apostrof: the boys' room, my parents' house. -s siz koʻplikka (children, women) ’s: the [children's] room.
 3. **’s ning ikki maʼnosi.** [Ali's] car — Alining mashinasi. Ali's here — Ali is here (qisqartma). Bu mavzuda faqat birinchisi.
 
@@ -431,7 +431,7 @@ qayta koʻrib chiqilmoqda — tartib oʻzgarsa, "Oldin oʻrganilgan" qatorlari h
 3. My ___ name is Aziz. — Akamning ismi Aziz. — a) brother's ✓ b) brothers c) brother — bitta aka: brother's.
 4. The ___ room is big. — Bolalarning xonasi katta. — a) childrens' b) children's ✓ c) childs' — children + ’s.
 5. My ___ house is old. — Ota-onamning uyi eski. — a) parent's b) parents' ✓ c) parents — koʻplik -s + '.
-6. Qaysi gapda xato bor? — a) This is Aziz's pen. b) The book of Malika is new. ✓ c) Ali's car is red. — odam uchun ’s: Malika's book.
+6. Qaysi gapda xato bor? — a) This is Aziz's pen. b) Malika book is new. ✓ c) Ali's car is red. — ’s tushib qolgan: Malika's book.
 7. ___ cat is white. — Dilshodning mushugi oq. — a) Dilshod's ✓ b) Dilshods c) Dilshod — ism + ’s.
 8. These are the ___ bags. — Bular oʻqituvchilarning sumkalari. — a) teacher's b) teachers' ✓ c) teachers — koʻp oʻqituvchi: teachers'.
 
@@ -443,7 +443,7 @@ qayta koʻrib chiqilmoqda — tartib oʻzgarsa, "Oldin oʻrganilgan" qatorlari h
 5. Ota-onamning uyi eski. → My parents' house is old.
 ### Xatoni toping
 1. ✗ This is Ali book. → ✓ This is Ali's book. — egalik: ’s.
-2. ✗ the book of Malika → ✓ Malika's book — odamda ’s.
+2. ✗ Malikas book → ✓ Malika's book — apostrof kerak.
 3. ✗ the childrens' room → ✓ the children's room — children + ’s.
 4. ✗ My parent's house (ikkalasi) → ✓ My parents' house — koʻplik: s'.
 5. ✗ Aziz's is car red. → ✓ Aziz's car is red. — ’s + narsa.
@@ -794,7 +794,7 @@ qayta koʻrib chiqilmoqda — tartib oʻzgarsa, "Oldin oʻrganilgan" qatorlari h
 **Yoʻq:** a few / a little (keyin), boshqa zamonlar.
 
 ### Qoidalar
-1. **some — any.** [some] — tasdiq gapda: I have some apples. [any] — inkor va savolda: I don't have [any] milk. Have you got [any] bread? Iltimos va taklifda ham some: Can I have [some] water?
+1. **some — any.** [some] — odatda tasdiq gapda: I have some apples. [any] — odatda inkor va savolda: I don't have [any] milk. Have you got [any] bread? Iltimos va taklifda ham some: Can I have [some] water?
 2. **many — much.** Sanaladigan koʻplik bilan [many]: many books. Sanalmaydigan bilan [much]: much water. Asosan inkor va savolda: I don't have [much] money. How [many] brothers have you got?
    Diqqat: ✗ How much apples? → ✓ How [many] apples?
 3. **a lot of.** Ikkalasi bilan ham, ayniqsa tasdiq gapda: [a lot of] books, [a lot of] water.
@@ -1037,7 +1037,7 @@ qayta koʻrib chiqilmoqda — tartib oʻzgarsa, "Oldin oʻrganilgan" qatorlari h
 4. He ___ eat so much sugar. It's bad for him. — U shuncha koʻp shakar yemagani maʼqul. — a) shouldn't ✓ b) should c) must — salbiy maslahat: shouldn't.
 5. Qaysi gap toʻgʻri? — U shifokorga borishi kerak. — a) She must to see a doctor. b) She musts see a doctor. c) She must see a doctor. ✓ — must + feʼl.
 6. Students ___ be late for lessons. — Talabalar darsga kechikmasligi shart. — a) mustn't ✓ b) should c) must — taqiq: mustn't.
-7. ___ I take an umbrella? — Soyabon olsam maʼqulmi? — a) Must b) Should ✓ c) Do — maslahat soʻrash: Should I…?
+7. ___ I take an umbrella? — Soyabon olsam maʼqulmi? — a) Am b) Should ✓ c) Does — maslahat soʻrash: Should I…?
 8. Qaysi gapda xato bor? — a) You should read more. b) We must wear a uniform. c) He shoulds study. ✓ — should -s olmaydi.
 
 ### Tarjima (oʻzbekchadan inglizchaga)
@@ -1111,7 +1111,7 @@ qayta koʻrib chiqilmoqda — tartib oʻzgarsa, "Oldin oʻrganilgan" qatorlari h
 
 # A2
 
-Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Gaplar 10 soʻzgacha, soʻzlar A2 gacha.
+Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga yuqoridagi barcha A1 mavzulari (A1 Poydevor + A1) kiradi. Gaplar 10 soʻzgacha, soʻzlar A2 gacha.
 
 ## T22 — Past Continuous · A2
 
@@ -1123,7 +1123,7 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 1. **Oʻtmishda davom etayotgan ish.** Oʻtmishdagi bir paytda jarayonda boʻlgan harakat: At 8 o'clock I [was having] dinner. Oʻzbekchadagi «… edim, …-yotgan edim» ga mos.
    Formula: Ega + was / were + feʼl-ing.
 2. **Uzilgan harakat.** Uzun harakat (Past Continuous) + qisqa harakat (Past Simple): I [was walking] home when my phone rang.
-   Diqqat: ✗ I was walking when my phone was ringing. (qisqa harakat) → ✓ I [was walking] when my phone rang.
+   Diqqat: ✗ I walking home when my phone rang. → ✓ I [was walking] home when my phone rang. (was tushib qolmaydi)
 3. **while.** Bir vaqtda ketgan ikki uzun harakat: I [was cooking] while she [was reading].
 
 ### Test (bitta javobni tanlang)
@@ -1144,7 +1144,7 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 5. Soat oltida nima qilayotgan edingiz? → What were you doing at six o'clock?
 ### Xatoni toping
 1. ✗ We was working. → ✓ We were working. — we bilan were.
-2. ✗ I was sleeping when the phone was ringing. → ✓ I was sleeping when the phone rang. — qisqa harakat: Past Simple.
+2. ✗ I was sleep when the phone rang. → ✓ I was sleeping when the phone rang. — was + -ing.
 3. ✗ She was cook dinner. → ✓ She was cooking dinner. — -ing kerak.
 4. ✗ I was knowing him. → ✓ I knew him. — know -ing olmaydi.
 5. ✗ What you were doing? → ✓ What were you doing? — savolda were oldinga.
@@ -1238,8 +1238,8 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 1. ✗ I have saw it. → ✓ I have seen it. — have + V3.
 2. ✗ She have finished. → ✓ She has finished. — she bilan has.
 3. ✗ I have visited Khiva last year. → ✓ I visited Khiva last year. — aniq vaqt: Past Simple.
-4. ✗ Have you finished already? (savol) → ✓ Have you finished yet? — savolda yet.
-5. ✗ I have never went there. → ✓ I have never been there. — V3: been.
+4. ✗ I haven't finished already. → ✓ I haven't finished yet. — inkorda yet.
+5. ✗ I have never went there. → ✓ I have never been there. / I have never gone there. — have + V3 (went emas).
 ### Soʻz tartibi
 1. [been / I / have / to London] → I have been to London.
 2. [ever / you / have / eaten plov / ?] → Have you ever eaten plov?
@@ -1266,7 +1266,7 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 ### Test (bitta javobni tanlang)
 1. I have lived in Tashkent ___ 2015. — 2015-yildan beri Toshkentda yashayman. — a) for b) since ✓ c) from — boshlangan nuqta: since.
 2. She has worked here ___ six years. — U bu yerda olti yildan beri ishlaydi. — a) for ✓ b) since c) during — davomiylik: for.
-3. We ___ each other since school. — Maktabdan beri bir-birimizni bilamiz. — a) know b) have known ✓ c) knew — hozir ham davom etadi: Present Perfect.
+3. We ___ him since school. — Uni maktabdan beri bilamiz. — a) know b) have known ✓ c) knew — hozir ham davom etadi: Present Perfect.
 4. How long ___ you had this car? — Bu mashina sizda qachondan beri bor? — a) do b) did c) have ✓ — How long have…?
 5. He has been ill ___ Monday. — U dushanbadan beri kasal. — a) since ✓ b) for c) ago — boshlangan nuqta.
 6. I have waited ___ an hour. — Bir soatdan beri kutyapman. — a) since b) for ✓ c) from — davomiylik.
@@ -1309,7 +1309,7 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 
 ### Test (bitta javobni tanlang)
 1. I ___ Malika yesterday. — Kecha Malikani koʻrdim. — a) have seen b) saw ✓ c) see — yesterday: Past Simple.
-2. I ___ this book. It's very good. — Bu kitobni oʻqiganman. Juda yaxshi. — a) have read ✓ b) read last week c) am reading — vaqt aytilmagan, tajriba.
+2. I ___ this book. It's very good. — Bu kitobni oʻqiganman. Juda yaxshi. — a) have read ✓ b) has read c) have readed — I bilan have + V3 (read).
 3. When ___ you arrive? — Qachon yetib keldingiz? — a) have b) did ✓ c) has — When…? → Past Simple.
 4. She ___ in Moscow from 2010 to 2015. — U 2010-yildan 2015-yilgacha Moskvada yashadi. — a) lived ✓ b) has lived c) lives — tugagan davr.
 5. We ___ here since January. — Yanvardan beri shu yerdamiz. — a) were b) are c) have been ✓ — hozirgacha davom etadi.
@@ -1401,7 +1401,7 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 ### Test (bitta javobni tanlang)
 1. Take an umbrella. It ___ rain. — Soyabon oling. Yomgʻir yogʻishi mumkin. — a) might ✓ b) must c) shall — ehtimol: might.
 2. I'm not sure. I ___ come tomorrow. — Bilmayman. Ertaga kelmasligim mumkin. — a) mustn't b) might not ✓ c) don't — ehtimolli inkor: might not.
-3. ___ I come in? — Kirsam maylimi? — a) May ✓ b) Shall c) Might — rasmiy ruxsat: May I.
+3. ___ I come in? — Kirsam maylimi? — a) May ✓ b) Am c) Does — rasmiy ruxsat: May I.
 4. It's hot. ___ I open the window? — Issiq. Derazani ochaymi? — a) May b) Must c) Shall ✓ — yordam taklifi: Shall I.
 5. ___ we go to the park? — Parkka boramizmi? — a) Shall ✓ b) Might c) Do — birga taklif: Shall we.
 6. Qaysi gap toʻgʻri? — U kech qolishi mumkin. — a) She might be late. ✓ b) She might is late. c) She mights be late. — might + be.
@@ -1448,7 +1448,7 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 3. What ___ you doing on Saturday? — Shanba kuni nima qilyapsiz? — a) do b) are ✓ c) will — reja soʻrash: are you doing.
 4. The film ___ at 8 o'clock. — Kino soat sakkizda boshlanadi. — a) starts ✓ b) is start c) start — jadval: Present Simple.
 5. We ___ to Bukhara next week. We have tickets. — Kelasi hafta Buxoroga ketyapmiz. — a) go b) are going ✓ c) went — kelishilgan reja.
-6. Qaysi gap toʻgʻri? — U dushanba kuni shifokorga boryapti. — a) She sees the doctor on Monday. b) She is seeing the doctor on Monday. ✓ c) She seeing the doctor on Monday. — shaxsiy reja: Present Continuous.
+6. Qaysi gap toʻgʻri? — U dushanba kuni shifokorga boryapti. — a) She see the doctor on Monday. b) She is seeing the doctor on Monday. ✓ c) She seeing the doctor on Monday. — shaxsiy reja: Present Continuous.
 7. What time ___ the shop open tomorrow? — Ertaga doʻkon soat nechada ochiladi? — a) does ✓ b) is c) do — jadval: Present Simple.
 8. Qaysi gapda xato bor? — a) I'm playing tennis on Sunday. b) The bus leaves at 5. c) We are fly to Paris tomorrow. ✓ — are flying.
 
@@ -1460,8 +1460,8 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 5. Kelasi hafta Buxoroga ketyapmiz. → We are going to Bukhara next week.
 ### Xatoni toping
 1. ✗ The train is leave at 6. → ✓ The train leaves at 6. — jadval: Present Simple.
-2. ✗ I meet Aziz tomorrow (kelishilgan). → ✓ I am meeting Aziz tomorrow. — reja: Present Continuous.
-3. ✗ What do you do on Saturday? (reja) → ✓ What are you doing on Saturday? — reja soʻrash.
+2. ✗ I am meet Aziz tomorrow. → ✓ I am meeting Aziz tomorrow. — reja: am + -ing.
+3. ✗ What you are doing on Saturday? → ✓ What are you doing on Saturday? — savolda are oldinga.
 4. ✗ We are fly to Paris. → ✓ We are flying to Paris. — -ing kerak.
 5. ✗ The lesson is start at 9. → ✓ The lesson starts at 9. — jadval.
 ### Soʻz tartibi
@@ -1666,7 +1666,7 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 **Yoʻq:** Past Perfect bilan murakkab oʻzgarishlar (B1).
 
 ### Qoidalar
-1. **Birovning gapini aytib berish.** "I am tired," Ali said. → Ali [said] (that) he [was] tired. Zamon bir qadam orqaga: am / is → was, like → liked, will → would, can → could.
+1. **Birovning gapini aytib berish.** "I am tired," Ali said. → Ali [said] (that) he [was] tired. Zamon odatda bir qadam orqaga: am / is → was, like → liked, will → would, can → could. (Gap hozir ham toʻgʻri boʻlsa, zamon saqlanishi mumkin: He said he is tired. Boshida orqaga surishni oʻrganing.)
 2. **say yoki tell.** say + gap: He [said] that… tell + kishi + gap: He [told me] that… 
    Diqqat: ✗ He said me that… → ✓ He [told] me that… / He [said] that…
 3. **Olmosh va vaqt.** I → he / she, my → his / her; now → then, today → that day, tomorrow → the next day.
@@ -1797,14 +1797,15 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 ## T36 — Feʼl + -ing yoki to + feʼl · A2
 
 **Oldin oʻrganilgan:** butun A1.
-**Ruxsat:** A1 + enjoy, like, love, finish, stop, mind + -ing; want, need, decide, hope, plan, learn, would like + to; maqsad: to + feʼl.
+**Ruxsat:** A1 + enjoy, finish, stop, mind + -ing; like / love + -ing yoki to; want, need, decide, hope, plan, learn, would like + to; maqsad: to + feʼl.
 **Yoʻq:** maʼno oʻzgaradigan feʼllar (remember, try — B1).
 
 ### Qoidalar
-1. **-ing oladigan feʼllar.** enjoy, finish, mind, stop, like / love: I [enjoy reading]. She [finished cleaning].
+1. **-ing oladigan feʼllar.** enjoy, finish, mind, stop: I [enjoy reading]. She [finished cleaning].
    Diqqat: ✗ I enjoy to swim. → ✓ I [enjoy swimming].
 2. **to oladigan feʼllar.** want, need, decide, hope, plan, learn, would like: I [want to buy] a car. He [decided to stay].
    Diqqat: ✗ I want buy… / ✗ I want buying… → ✓ I [want to buy]…
+   like / love — ikkalasi ham mumkin: I [like reading]. = I [like to read].
 3. **Maqsad — to.** Nima uchun? → to + feʼl: I went to the shop [to buy] bread. Oʻzbekchadagi «… -ish uchun».
 
 ### Test (bitta javobni tanlang)
@@ -1850,7 +1851,8 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 1. **Feʼl + kichik soʻz = yangi maʼno.** look — qaramoq, [look for] — qidirmoq, [look after] — qarab turmoq (gʻamxoʻrlik). Maʼnoni soʻzlardan emas, butunligicha yodlash kerak.
 2. **Ajraladiganlari.** turn on, put on, take off — narsa oʻrtaga ham, oxirga ham tushadi: [Turn on] the light. / [Turn] the light [on]. Olmosh boʻlsa — faqat oʻrtaga: [Turn] it [on].
    Diqqat: ✗ Turn on it. → ✓ [Turn] it [on].
-3. **Ajralmaydiganlari.** look for, look after, get up: I'm [looking for] my keys. (✗ looking my keys for)
+3. **Ajralmaydiganlari.** look for, look after — narsa doim oxirida: I'm [looking for] my keys. (✗ looking my keys for)
+4. **Obyektsizlari.** get up, wake up, sit down, come back — ulardan keyin narsa kelmaydi: I [get up] at 7.
 
 ### Test (bitta javobni tanlang)
 1. I ___ at 7 every morning. — Har kuni ertalab yettida turaman. — a) get up ✓ b) get on c) give up — turmoq: get up.
@@ -1965,7 +1967,7 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 2. ✗ because the rain → ✓ because of the rain — ot bilan: because of.
 3. ✗ Although it was late, but I worked. → ✓ Although it was late, I worked. — but ortiqcha.
 4. ✗ I study for pass the exam. → ✓ I study to pass the exam. — maqsad: to.
-5. ✗ Speak loudly so everyone hears you. (maqsad) → ✓ Speak loudly so that everyone can hear you. — so that + can.
+5. ✗ Speak loudly for everyone can hear you. → ✓ Speak loudly so that everyone can hear you. — maqsad + gap: so that.
 ### Soʻz tartibi
 1. [because / I stayed home / it was cold] → I stayed home because it was cold.
 2. [although / tired / he was / he worked] → Although he was tired, he worked.
@@ -1975,3 +1977,21 @@ Eslatma: A2 mavzularida "Oldin oʻrganilgan" ga butun A1 (T1 … T14) kiradi. Ga
 2. Tell about a day when you worked although you were tired. — Although I was tired, I …
 3. Why do people go to the gym? — They go to the gym to be healthy.
 
+
+---
+
+## Tekshiruv jurnali
+
+**1-tekshiruv (2026-11-30, tashqi AI, umumiy baho 6.5–7/10).** Qabul qilindi va tuzatildi:
+- Grammatik jihatdan toʻgʻri, lekin "xato" deb berilgan gaplar almashtirildi: T2 (On the table is a book), T17b (the book of Malika),
+  T22 (the phone was ringing), T24 (Have you finished already?), T27 (She sees the doctor on Monday; I meet Aziz tomorrow),
+  T40 (so everyone hears you). Endi har bir "xato" gap aniq grammatik xato.
+- T24 Xato 5: ikkala toʻgʻri javob qabul qilinadi (been / gone).
+- Qoidalar aniqlashtirildi: T16 (a / an kasblar bilan ham), T17a (uy hayvonlari he / she), T18 (some / any — "odatda"),
+  T33 (zamon "odatda" orqaga suriladi), T36 (like / love — -ing ham, to ham), T39 (obyektsiz phrasal verbs alohida guruh).
+- A2 eslatmasi: "Oldin oʻrganilgan" = barcha A1 mavzulari (T1 … T14 emas).
+- Oʻzimiz qoʻshimcha topgan ikki javobli savollar: T13 Test 7 (Do I take…?), T30 Test 3 (Shall I come in?), T26 Test 2 (am reading),
+  T25 Test 3 (each other — hali oʻtilmagan), T17a Test 8 (mushuk — his / her ham boʻlishi mumkin).
+
+Keyinga qoldirildi (alohida qaror kerak): speaking uchun ochiq / vaziyatli topshiriqlar, har 4–5 mavzudan keyin aralash test,
+har bir mavzuning soʻzlar roʻyxati, A2 / A2+ belgisi, takrorlash jadvali (3–7–14 kun), xatolarni kuzatish.
