@@ -607,7 +607,10 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 - [+] U3 B1-21…B1-30: 21 qoida (`rules/b1-3.ts`), darslar (`english/b1-g3.ts`). Jami: 107 dars · 296 qoida · 859 test savoli · 0 / 0
 
 **B14 — Oʻqish matnlari (§4 R)**
-- [ ] R1 · R2 · R3; commit + push
+- [+] R1 maʼlumot va tekshiruvchi (`src/content/reading/`, `checkReading`: bekat grammatikasi, soʻz soni, savollar, oʻzbek harflari)
+- [+] R2 `/xarita/english/oqish` (roʻyxat, ochiq) va `/oqish/<id>` (matn · tarjima · lugʻat · savollar, aʼzolar uchun);
+      xarita sahifasida «Oʻqish matnlari» kartasi, bekat sahifasida «Shu bekatdan keyin oʻqing», sitemap
+- [+] R3 17 matn: A1 · 1-qism 4, A1 · 2-qism 4, A2 5, B1 4 (79…203 soʻz, 85 savol); brauzerda 1280 / 380 px tekshirildi; commit + push
 
 **B15 — Notoʻgʻri feʼllar (§4 N)**
 - [ ] N1 · N2 · N3; commit + push
@@ -721,3 +724,6 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 - **2026-12-01** — B13: B1-01…B1-30 — 66 qoida (oʻzbekcha qiyos, formula / jadval, ✗ → ✓, eslab qolish yoʻli), 240 test savoli,
   120 tarjima, 120 xato, 90 tartib, 90 gapirish; hammasi yangi gaplar (V qoidasi). Tekshiruvchi: B1-24 *told him not to* ni
   B1-12 ga, passiv *must be done* ni B1-07 ga qoldiradi; qoida matnidagi oʻzbek harflari ham tekshiriladi. **B13 tugadi.**
+- **2026-12-01** — B14: oʻqish matnlari. Har matn bekatga bogʻlangan (`after`), tekshiruvchi uning gaplarini shu bekat grammatikasi
+  bilan solishtiradi (17 matn · 0 / 0). Faktlar tekshirildi (Ichan-qalʼa — YuNESKO 1990, Registon madrasalari XV va XVII asr,
+  Issiqkoʻl, shivit oshi). `uz.ts` va bekat sahifasidagi foydalanuvchining commit qilinmagan qatorlari commit’ga kirmadi (Q5).

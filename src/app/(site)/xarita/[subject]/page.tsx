@@ -7,8 +7,10 @@ import { StationList } from "@/components/graph/StationList";
 import { LineBullet } from "@/components/ui/LineBullet";
 import { t } from "@/i18n";
 import { MapGate } from "@/components/graph/MapGate";
+import { MapExtras, type MapExtra } from "@/components/reading/MapExtras";
+import { readingTexts } from "@/content/reading";
 import { ThemesRibbon } from "@/components/themes/ThemesRibbon";
-import { mapHref } from "@/map/links";
+import { mapHref, readingHref } from "@/map/links";
 import { getMap } from "@/map/load";
 import { getThemes } from "@/map/themes";
 import { mapSubjects } from "@/map/registry";
@@ -35,6 +37,12 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
   const view = toView(graph);
   const reviews = view.nodes.filter((n) => n.type === "review").length;
   const themes = getThemes(graph.subjectId);
+  const reading = readingTexts(graph.subjectId);
+  const extras: MapExtra[] = [
+    ...(reading.length > 0
+      ? [{ href: readingHref(graph.subjectId), title: t.reading.mapLink, titleEn: t.reading.titleEn, hint: t.reading.mapLinkHint, meta: t.reading.count(reading.length), lineIndex: 2, code: "Aa" }]
+      : []),
+  ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
@@ -62,6 +70,7 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
       {/* the map first, its key after it — like a printed map (design plan D3) */}
       <div className="mt-8 flex flex-col gap-6">
         {themes && <ThemesRibbon subjectId={graph.subjectId} plan={themes} lang={graph.contentLang} />}
+        <MapExtras items={extras} />
         <MapGate href={mapHref(graph.subjectId)} />
         <MapCanvas view={view}>
           <StationList view={view} />

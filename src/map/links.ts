@@ -13,4 +13,8 @@ export const earlierMapHref = "/maps/english?eski=1";
 /** Thematic topics of a subject (vocabulary → speaking → Q&A). */
 export const themesHref = (subjectId: string) => `/xarita/${subjectId}/mavzular`;
 
+/** Graded reading texts (plan §4 R): the list and one text. */
+export const readingHref = (subjectId: string) => `/xarita/${subjectId}/oqish`;
+export const readingTextHref = (subjectId: string, id: string) => `/xarita/${subjectId}/oqish/${id}`;
+
 export const nodeHref = (subjectId: string, nodeId: string) => `/xarita/${subjectId}/${encodeURIComponent(nodeId)}`;

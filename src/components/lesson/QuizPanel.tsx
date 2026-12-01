@@ -23,7 +23,8 @@ function shuffled(quiz: QuizQuestion[]): QuizQuestion[] {
   });
 }
 
-export function QuizPanel({ quiz: source, c, onRules, nav }: { quiz: QuizQuestion[]; c: LineColor; onRules: () => void; nav?: LessonNav }) {
+/** `backLabel` replaces "Qoidalarni qayta oʻqish" (a reading text goes back to the text, not to rules). */
+export function QuizPanel({ quiz: source, c, onRules, nav, backLabel }: { quiz: QuizQuestion[]; c: LineColor; onRules: () => void; nav?: LessonNav; backLabel?: string }) {
   const [quiz, setQuiz] = useState(() => shuffled(source));
   const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() => quiz.map(() => null));
@@ -65,7 +66,7 @@ export function QuizPanel({ quiz: source, c, onRules, nav }: { quiz: QuizQuestio
       </ol>
 
       {finished ? (
-        <Result quiz={quiz} answers={answers} right={right} c={c} onRetry={restart} onRules={onRules} nav={nav} />
+        <Result quiz={quiz} answers={answers} right={right} c={c} onRetry={restart} onRules={onRules} nav={nav} backLabel={backLabel} />
       ) : (
         <div key={at} className="lesson-slide from-right mt-5">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-3">{t.lesson.question(at + 1, quiz.length)}</p>
@@ -179,6 +180,7 @@ function Result({
   onRetry,
   onRules,
   nav,
+  backLabel,
 }: {
   quiz: QuizQuestion[];
   answers: (number | null)[];
@@ -187,6 +189,7 @@ function Result({
   onRetry: () => void;
   onRules: () => void;
   nav?: LessonNav;
+  backLabel?: string;
 }) {
   const n = quiz.length;
   const r = 34;
@@ -241,7 +244,7 @@ function Result({
 
       <div className="mt-6 flex flex-wrap justify-end gap-2">
         <button type="button" onClick={onRules} className="rounded-full border border-rule-2 px-4 py-2 text-sm font-semibold text-ink hover:border-ink">
-          {t.lesson.rereadRules}
+          {backLabel ?? t.lesson.rereadRules}
         </button>
         <button
           type="button"

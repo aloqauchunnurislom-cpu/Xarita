@@ -6,10 +6,11 @@
  */
 import { readFileSync } from "node:fs";
 import { english } from "../src/content/lessons/english/index.ts";
-import { checkLessons } from "../src/content/lessons/check.ts";
+import { checkLessons, checkReading } from "../src/content/lessons/check.ts";
+import { englishReading } from "../src/content/reading/english.ts";
 
 interface MapFile {
-  levels: { nodes: { id: string; type: string }[] }[];
+  levels: { id: string; title: string; nodes: { id: string; type: string }[] }[];
 }
 
 const map = JSON.parse(readFileSync("data/xarita_topics.json", "utf8")) as MapFile;
@@ -23,6 +24,22 @@ const count = (k: "quiz" | "rules") => ids.reduce((n, id) => n + english[id][k].
 console.log(`\nsrc/content/lessons/english: ${ids.length} lessons · ${count("rules")} rules · ${count("quiz")} test questions`);
 for (const severity of ["error", "warning"] as const)
   for (const i of issues.filter((x) => x.severity === severity)) console.log(`  ${severity.toUpperCase().padEnd(8)} ${i.lesson.padEnd(6)} ${i.at.padEnd(22)} ${i.message}`);
-const errors = issues.filter((i) => i.severity === "error").length;
+let errors = issues.filter((i) => i.severity === "error").length;
 console.log(`  → ${errors} error · ${issues.length - errors} warning`);
+
+// reading texts (plan §4 R): the level of a station is the CEFR name at the start of its line title ("A1 · 1-qism")
+const titles = JSON.parse(readFileSync("data/xarita_titles.uz.json", "utf8")) as Record<string, unknown>;
+const levelOf = (nodeId: string) => {
+  const line = map.levels.find((l) => l.nodes.some((n) => n.id === nodeId));
+  const t = line && titles[line.id];
+  const title = (typeof t === "string" ? t : typeof t === "object" && t && "uz" in t ? String((t as { uz: unknown }).uz) : "") || line?.title || "";
+  return /\b(A1|A2|B1|B2|C1)\b/.exec(title)?.[1];
+};
+const readingIssues = checkReading(englishReading, order, levelOf);
+console.log(`\nsrc/content/reading/english.ts: ${englishReading.length} texts · ${englishReading.reduce((n, r) => n + r.questions.length, 0)} questions`);
+for (const severity of ["error", "warning"] as const)
+  for (const i of readingIssues.filter((x) => x.severity === severity)) console.log(`  ${severity.toUpperCase().padEnd(8)} ${i.lesson.padEnd(22)} ${i.at.padEnd(18)} ${i.message}`);
+const readingErrors = readingIssues.filter((i) => i.severity === "error").length;
+console.log(`  → ${readingErrors} error · ${readingIssues.length - readingErrors} warning`);
+errors += readingErrors;
 process.exitCode = errors > 0 ? 1 : 0;

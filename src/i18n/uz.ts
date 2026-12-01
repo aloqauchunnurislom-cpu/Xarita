@@ -802,6 +802,36 @@ export const uz = {
     list: "Mavzular roʻyxati",
   },
 
+  /** Graded reading texts of the map (plan docs/reja.md §4 R). */
+  reading: {
+    title: "Oʻqish",
+    titleEn: "Reading",
+    metaDescription: "Darajangizga mos qisqa matnlar: har biri xaritadagi bekatdan keyin oʻqiladi — lugʻat, tarjima va savollar bilan.",
+    intro:
+      "Har bir matn xaritadagi bitta bekatga bogʻlangan: unda faqat shu bekatgacha oʻrganilgan grammatika ishlatiladi. Avval matnni oʻqing, notanish soʻzlarni lugʻatdan qarang, keyin savollarga javob bering. Tarjimani oxirida, oʻzingizni tekshirish uchun oching.",
+    count: (n: number) => `${n} ta matn`,
+    words: (n: number) => `${n} soʻz`,
+    questionsCount: (n: number) => `${n} ta savol`,
+    after: (number: string) => `${number}-bekatdan keyin`,
+    lineEmpty: "Bu liniya uchun matnlar tayyorlanmoqda.",
+    listLabel: "Matnlar roʻyxati",
+    text: "Matn",
+    translation: "Tarjimasi",
+    glossary: "Lugʻat",
+    glossaryEn: "Words",
+    questions: "Matn boʻyicha savollar",
+    questionsHint: "Har bir savolning javobi matnda bor. Javob bergach, izohni oʻqing.",
+    backToText: "Matnni qayta oʻqish",
+    backToList: "Barcha matnlar",
+    stationLink: "Bekatga",
+    readAfterTitle: "Shu bekatdan keyin oʻqing",
+    readAfterHint: "Matnda faqat shu bekatgacha oʻrganilgan grammatika bor.",
+    mapLink: "Oʻqish matnlari",
+    mapLinkHint: "Bekatlarga bogʻlangan qisqa matnlar: lugʻat, tarjima, savollar",
+    extrasLabel: "Butun xarita uchun boʻlimlar",
+    open: "Oʻqish",
+  },
+
   notFound: {
     title: "Bunday bekat yoʻq",
     text: "Bu sahifa mavjud emas yoki koʻchirilgan. Liniyaga qayting — u sizni kerakli joyga olib boradi.",

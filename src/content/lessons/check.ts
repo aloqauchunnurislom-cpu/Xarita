@@ -1,3 +1,4 @@
+import type { ReadingText } from "../reading/types.ts";
 import type { StationLesson } from "./types.ts";
 
 /**
@@ -38,7 +39,7 @@ export const LEVEL_RULES: LevelRule[] = [
   { from: "A1-20", what: "always / never… (A1-20)", re: /\b(always|usually|often|sometimes|never)\b/i },
   { from: "A1-21", what: "doesn't / does (A1-21)", re: /\b(doesn't|does)\b/i },
   // a sentence-initial Don't is an imperative (A1-13); don't inside a sentence is the Present Simple negative
-  { from: "A1-21", what: "don't in a statement (A1-21)", re: /(?<!^|[.!?—]\s?)\bdon't\b/i },
+  { from: "A1-21", what: "don't in a statement (A1-21)", re: /(?<!^|[.!?—:\n]\s?)\bdon't\b/i },
   { from: "A1-22", what: "Do / Does …? (A1-22)", re: /(^|[.!?—]\s*)(Do|Does)\s+(I|you|he|she|it|we|they|your|my|the|[A-Z][a-z]+)\b/ },
   { from: "A1-23", what: "wh-question with do / does (A1-23)", re: /\b(what|where|when|who|why|how)\b[^.!?]*\b(do|does)\b/i },
   { from: "A1-24", what: "me / him / us / them (A1-24)", re: /\b(me|him|us|them)\b/i },
@@ -252,6 +253,59 @@ export function checkLessons(lessons: Record<string, StationLesson>, order: stri
       for (const rule of LEVEL_RULES)
         if (pos(rule.from) > here && rule.re.test(s)) warn(at, `${rule.what} before its station: "${raw}"`);
     }
+  }
+  return issues;
+}
+
+/** Word limits of a reading text by level (plan §4 R1). */
+const READING_WORDS: Record<string, [number, number]> = { A1: [55, 140], A2: [120, 240], B1: [170, 300] };
+
+/**
+ * Checks of the reading texts (plan docs/reja.md §4 R): stable ids, a real station in `after`, the level guard of
+ * LEVEL_RULES on every English sentence, test items, Uzbek letters and the length for the level.
+ */
+export function checkReading(texts: ReadingText[], order: string[], levelOf: (nodeId: string) => string | undefined): LessonIssue[] {
+  const issues: LessonIssue[] = [];
+  const ids = new Set<string>();
+  for (const r of texts) {
+    const err = (at: string, message: string) => issues.push({ severity: "error", lesson: r.id, at, message });
+    const warn = (at: string, message: string) => issues.push({ severity: "warning", lesson: r.id, at, message });
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(r.id)) err("id", "the id must be a lower-case slug");
+    if (ids.has(r.id)) err("id", "two texts with the same id");
+    ids.add(r.id);
+    const here = order.indexOf(r.after);
+    if (here === -1) err("after", `no module station ${r.after} on the map`);
+
+    const english: [string, string][] = [];
+    r.paragraphs.forEach((p, i) => english.push([`abzats ${i + 1}`, p.en]));
+    r.questions.forEach((q, i) => {
+      english.push([`savol ${i + 1}`, q.prompt], ...q.options.map((o, k): [string, string] => [`savol ${i + 1} variant ${k + 1}`, o]));
+      if (q.answer < 0 || q.answer >= q.options.length) err(`savol ${i + 1}`, `answer ${q.answer} is not an option`);
+      if (new Set(q.options.map(norm)).size !== q.options.length) err(`savol ${i + 1}`, `two options are the same: ${q.options.join(" | ")}`);
+      if (!q.explain.trim()) err(`savol ${i + 1}`, "no explanation");
+    });
+    for (const [at, raw] of english)
+      for (const rule of LEVEL_RULES) {
+        const from = rule.from === null ? Infinity : order.indexOf(rule.from);
+        if ((from === -1 ? Infinity : from) > here && rule.re.test(raw)) warn(at, `${rule.what} after ${r.after}: "${raw.slice(0, 90)}"`);
+      }
+
+    const uz: [string, string][] = [["title", r.title], ["topic", r.topic]];
+    r.paragraphs.forEach((p, i) => uz.push([`abzats ${i + 1} uz`, p.uz]));
+    r.glossary.forEach((g, i) => uz.push([`lugʻat ${i + 1}`, g.uz]));
+    r.questions.forEach((q, i) => {
+      if (q.uz) uz.push([`savol ${i + 1} uz`, q.uz]);
+      uz.push([`savol ${i + 1} izoh`, q.explain]);
+    });
+    // explanations quote the English text, so English contractions and o'clock are not Uzbek letters
+    for (const [at, s] of uz) if (/[oOgG]['‘’`´](?=[a-zA-Zʻ])(?!(clock|s|t|ll|re|ve|d|m)\b)/.test(s)) err(at, `oʻ / gʻ must use ʻ (U+02BB): "${s.slice(0, 80)}"`);
+
+    const level = levelOf(r.after);
+    const n = r.paragraphs.reduce((sum, p) => sum + p.en.split(/\s+/).filter((x) => /[A-Za-z]/.test(x)).length, 0);
+    const lim = level ? READING_WORDS[level] : undefined;
+    if (lim && (n < lim[0] || n > lim[1])) warn("matn", `${n} words — ${level} texts have ${lim[0]}–${lim[1]}`);
+    if (r.paragraphs.length !== r.paragraphs.filter((p) => p.uz.trim()).length) err("matn", "a paragraph without a translation");
+    if (r.questions.length < 4) warn("savollar", `${r.questions.length} questions (4–6 expected)`);
   }
   return issues;
 }
