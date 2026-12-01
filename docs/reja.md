@@ -447,6 +447,12 @@ I'd like a cup of tea, please.»
 - [+] `tsc`, `lint`, `validate:map`, `validate:lessons`; dev server boʻlsa — A1-01, A1-12, A1-19, A1-R4 sahifalari; jonli sayt
       deploy’dan keyin; push; foydalanuvchiga hisobot (§6 savollari bilan); X4
 
+**B8 — Kitoblar asosida mavzular ketma-ketligi (A1–B1)** — foydalanuvchi: «155 ta kitobni oʻrganib, A1–B1 ketma-ketligini tuz»
+- [+] Kitoblar saralandi; Headway (Beginner → Intermediate), Round-Up 1–4, Essential Grammar in Use, Grammar Practice for
+      Elementary, English Grammar in Use, Destination B1 mundarijalari oʻqildi (matn koʻchirilmadi)
+- [+] `manba/mavzular-tartibi.md` yangilandi: A1 35 + 4 yangi, A2 38, B1 30; har bekatda kitobdagi oʻrni; tartib tekshirildi
+- [?] Foydalanuvchi tasdigʻi (hujjatning §6 savollari) → keyin `data/xarita_topics.json`, keyin qoidalar va testlar (B9…)
+
 ---
 
 ## 6. Foydalanuvchi qarori kerak (`data/xarita_topics.json` yoki mazmun egasi)
@@ -507,3 +513,6 @@ I'd like a cup of tea, please.»
   yoʻq va 4-qoida bor, *Malika's got…* qabul qilinadi, `~` javob koʻrinmaydi lekin qabul qilinadi, A1-19 6-savol toʻliq,
   A1-R4 testi bor, eski xaritada kitob havolasi yoʻq va 54 ta feʼl, darajani aniqlash yangilangan — 13/13 tekshiruv oʻtdi.
   **Reja bajarildi; keyingisi — §6 savollariga foydalanuvchi javobi, soʻng §7.**
+- **2026-12-01** — B8: `ingliz tili/` dagi kitoblar saralandi (A1–B1 uchun 10 tasi asos, IELTS / B2+ / lugʻat / test kitoblari
+  keyingi bosqichlarga). Kitoblar §6 Q1 (tartib toʻgʻri) va Q2 (*I'd like*, *could*, *Can I…?*, yoʻl soʻrash — A1 ga)
+  savollariga javob berdi. Yangi ketma-ketlik — `manba/mavzular-tartibi.md`; xarita hali oʻzgarmadi.
