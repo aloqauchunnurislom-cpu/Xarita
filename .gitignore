@@ -43,3 +43,6 @@ next-env.d.ts
 
 # downloaded reference PDFs (copyrighted; links in docs/reja.md §2)
 /manba/tashqi/
+
+# English books (copyrighted, large — kept local)
+ingliz tili/
