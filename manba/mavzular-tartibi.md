@@ -195,5 +195,11 @@ Bular EGU / HI ning B1+ qismi yoki DB2 da.
 2. A2 (38) va B1 (30) roʻyxati — shu tartibda `data/xarita_topics.json` ga kiritilsinmi? (Hozirgi A2 / B1 eski modullar.)
 3. B1 oxiridagi *wish*, *Third Conditional*, *have something done* — B1 da qolsinmi (Destination B1, Headway Intermediate) yoki B2 ga?
 
+4. **«Boshlangʻich poydevor» chizigʻi (L0, A1-01…A1-15).** Xaritada daraja belgisisiz koʻrinadi, shuning uchun «A1 dan oldingi,
+   hech bir darajaga kirmagan» boʻlib koʻrinadi. Kitoblar boʻyicha bu mavzularning hammasi **A1** (Headway Beginner 1–8, Round-Up 1–2).
+   Taklif: L0 → «A1 · 1-qism», L1 → «A1 · 2-qism» (`data/xarita_titles.uz.json`). A1 dan oldingi haqiqiy narsalar (alifbo,
+   sonlar, salomlashish, kunlar, ranglar) — hozir yon chiziqlarda (S-PHON, S-CHUNK, S-NUM, S-VOCAB) va bekat emas; kitoblarda ular
+   Headway Beginner 1–6 lugʻat / «Everyday English» qismida. Kerak boʻlsa — alohida «Starter (A1 dan oldin)» chizigʻi.
+
 Keyingi bosqich (tasdiqdan keyin): har bekatning qoidasi va testlarini shu kitoblar mundarijasi va daraja mezoni
 (`docs/daraja-mezoni.md`) bilan qayta koʻrib chiqish; lugʻat — 4000 Essential Words, Oxford Picture Dictionary.
