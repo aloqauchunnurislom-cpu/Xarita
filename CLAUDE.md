@@ -226,7 +226,8 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - React Flow must not pan, zoom or trap scrolling; `layoutMap(view, width)` fits the map to the page. After changing label
   fonts or sizes keep `SIZES` in layout.ts in step and re-check overlaps at 360–1920px. File order = learning order.
 - No English hard-coding: subject facts (title, contentLang, files) live in `src/map/registry.ts`.
-- Not here yet: tests, AI prompts, lesson content, login, bot. Never show book/unit references.
+- Not here yet: AI prompts on stations, checkpoint tests, login, bot (A1 stations have lessons + tests since 2026-11-30).
+  Never show book/unit references.
 
 ## The plan (ONE plan)
 There is ONE plan for everything: `docs/reja.md` (Uzbek; user decision 2026-12-01: "avvalgi barcha rejalarni o'chir va

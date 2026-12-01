@@ -406,6 +406,7 @@ I'd like a cup of tea, please.»
 | X1 | `manba/grammatika-manbalar.md` | Purdue OWL havolasi (404) | olib tashlanadi; §2 manbalariga havola | ishlamaydi |
 | X2 | `CLAUDE.md`, `README.md`, `src/lib/lines.ts`, `docs/xavfsizlik-audit.md` §6 | eski rejalarga havola | `docs/reja.md` ga | yagona reja |
 | X3 | `.gitignore` | — | `/manba/tashqi/` | yuklangan manbalar git’ga kirmaydi |
+| X4 | `CLAUDE.md`, xarita boʻlimi | «Not here yet: tests, AI prompts, lesson content…» | darslar va testlar borligi aytiladi | eskirgan maʼlumot (B7 da topildi) |
 
 ---
 
@@ -443,8 +444,8 @@ I'd like a cup of tea, please.»
 - [+] K6, D05-3, D12-6, D17-3, D20-3, D21-2, D25-2, D30-2 (tekshiruvchi topganlari); qayta tekshiruv — 0 ogohlantirish
 
 **B7 — Yakun**
-- [ ] `tsc`, `lint`, `validate:map`, `validate:lessons`; dev server boʻlsa — A1-01, A1-12, A1-19, A1-R4 sahifalari; jonli sayt
-      deploy’dan keyin; push; foydalanuvchiga hisobot (§6 savollari bilan)
+- [+] `tsc`, `lint`, `validate:map`, `validate:lessons`; dev server boʻlsa — A1-01, A1-12, A1-19, A1-R4 sahifalari; jonli sayt
+      deploy’dan keyin; push; foydalanuvchiga hisobot (§6 savollari bilan); X4
 
 ---
 
@@ -501,3 +502,8 @@ I'd like a cup of tea, please.»
 - **2026-12-01** — B6: `npm run validate:lessons` (K5): birinchi ishga tushirishda 0 xato, 9 ogohlantirish → 7 ta yangi band
   (K6 «~» javoblar, D05-3, D12-6, D17-3, D20-3, D21-2, D25-2, D30-2) §4 ga yozilib bajarildi → 0 xato, 0 ogohlantirish.
   Ataylab buzilgan namunada hamma 12 turdagi xato ushlandi. `tsc`, `eslint`, `validate:map` — toza.
+- **2026-12-01** — B7: GitHub’dagi daraxt alohida tekshirildi (`tsc`, `eslint`, `validate:lessons` 0/0, `validate:map` 0 xato).
+  Jonli sayt (xarita-two.vercel.app, Supabase va boshqa tashqi soʻrovlar toʻsilgan holda) brauzerda: A1-12 qoidalarida qavs
+  yoʻq va 4-qoida bor, *Malika's got…* qabul qilinadi, `~` javob koʻrinmaydi lekin qabul qilinadi, A1-19 6-savol toʻliq,
+  A1-R4 testi bor, eski xaritada kitob havolasi yoʻq va 54 ta feʼl, darajani aniqlash yangilangan — 13/13 tekshiruv oʻtdi.
+  **Reja bajarildi; keyingisi — §6 savollariga foydalanuvchi javobi, soʻng §7.**
