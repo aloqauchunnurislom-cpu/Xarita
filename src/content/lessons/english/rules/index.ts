@@ -10,9 +10,19 @@ import { a2Rules3 } from "./a2-3.ts";
 
 /**
  * The rules of every station, rewritten on 2026-12-01 from the coursebooks (plan docs/reja.md §4 Q). They live apart from
- * the lessons so the tests and practice (../a1-g*.ts) stay untouched; an A1 lesson file takes its rules with rulesOf().
+ * the lessons so the tests and practice (../a1-g*.ts, ../a2-g*.ts) can change without touching them: a lesson file takes
+ * its rules with rulesOf() (and, for A2, its intro with introOf()).
  */
-export const rulesByStation: Record<string, LessonRule[]> = { ...a1Rules1, ...a1Rules2, ...a1Rules3, ...a1Rules4, ...a1Rules5 };
+const a2 = { ...a2Rules1, ...a2Rules2, ...a2Rules3 };
+
+export const rulesByStation: Record<string, LessonRule[]> = {
+  ...a1Rules1,
+  ...a1Rules2,
+  ...a1Rules3,
+  ...a1Rules4,
+  ...a1Rules5,
+  ...Object.fromEntries(Object.entries(a2).map(([id, r]) => [id, r.rules])),
+};
 
 export function rulesOf(stationId: string): LessonRule[] {
   const rules = rulesByStation[stationId];
@@ -20,7 +30,21 @@ export function rulesOf(stationId: string): LessonRule[] {
   return rules;
 }
 
-/** A2 stations: rules only for now — examples and tests come in a later step (plan B10), so the lists are empty. */
-export const a2Lessons: Record<string, StationLesson> = Object.fromEntries(
-  Object.entries({ ...a2Rules1, ...a2Rules2, ...a2Rules3 }).map(([id, r]) => [id, { intro: r.intro, rules: r.rules, examples: [], quiz: [] }]),
-);
+/** The one-line intro of an A2 station (written together with its rules). */
+export function introOf(stationId: string): string {
+  const r = a2[stationId as keyof typeof a2];
+  if (!r) throw new Error(`No intro written for station ${stationId}`);
+  return r.intro;
+}
+
+/**
+ * A2 stations whose lesson file (examples, test, practice) is not written yet: their rules only, so the station page shows
+ * the rules and keeps the "under construction" slot. `written` = ids that already have a full lesson.
+ */
+export function rulesOnlyLessons(written: string[]): Record<string, StationLesson> {
+  return Object.fromEntries(
+    Object.entries(a2)
+      .filter(([id]) => !written.includes(id))
+      .map(([id, r]) => [id, { intro: r.intro, rules: r.rules, examples: [], quiz: [] }]),
+  );
+}

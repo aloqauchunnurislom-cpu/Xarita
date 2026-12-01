@@ -445,6 +445,24 @@ obyekt kelishigi, sanaladigan otlar); `manba/tashqi/uz-*` — oʻzbek oʻquvchil
 | Q3 | A2-01…A2-38 | Hozir darssiz — faqat qoidalar qoʻshiladi (misollar va testlar keyingi bosqich, B10) |
 | Q4 | Kod | Qoidalar alohida fayllarda (`english/rules/`), dars fayllarida faqat `rules:` qatori almashadi; qoida matni bir necha xatboshi boʻla oladi (`\n`); faqat qoidasi bor bekatda «Misollarga» tugmasi chiqmaydi va «Dars qurilmoqda» qismi qoladi; tekshiruvchiga A2 shakllari (will, have to, must, should) bekatlari bilan |
 
+### T — A2 bekatlariga misollar, testlar va mashqlar (2026-12-01, foydalanuvchi: «davom et keyingi qadamlarni»)
+
+A2-01…A2-38 da hozir faqat qoidalar bor (§4 Q3). Har bekatga A1 dagi bilan bir xil tuzilma qoʻshiladi: «Misollar» (3–4 guruh,
+~10 gap), test (8 savol, 3 variant, oʻzbekcha izoh), tarjima 4, xatoni tuzatish 4, soʻz tartibi 3, gapirish 3. Takrorlash bekatlari
+(A2-R1…R8) aralash testni oʻzi yigʻadi (`reviewLesson`).
+
+Mezon: `docs/daraja-mezoni.md` (A2 — 10 soʻzgacha, faqat shu va oldingi bekatlar grammatikasi), §2.3 test qoidalari (bitta toʻgʻri
+javob, notoʻgʻri variantlar — oʻzbek oʻquvchilarining haqiqiy xatolari, §2.5), A2 Key lugʻati. Test turlari test kitoblaridan
+(Headway Pre-Intermediate Test Booklet: shaklni tanlash, savol soʻzi, javobga savol tuzish) — savollar oʻzimizniki, kitobdan
+koʻchirilmaydi. A1 testlari oʻzgarmaydi.
+
+| # | Nima |
+|---|---|
+| T1 | A2-01…A2-10 (`english/a2-g1.ts`) |
+| T2 | A2-11…A2-20 (`english/a2-g2.ts`) |
+| T3 | A2-21…A2-30 (`english/a2-g3.ts`) |
+| T4 | A2-31…A2-38 (`english/a2-g4.ts`); `rules/index.ts` dagi vaqtinchalik «faqat qoida» darslari olib tashlanadi |
+
 ## 5. Bajarish tartibi
 
 **B0 — Reja**
@@ -493,7 +511,8 @@ obyekt kelishigi, sanaladigan otlar); `manba/tashqi/uz-*` — oʻzbek oʻquvchil
 
 **B10 — Qoidalar va testlarni kitoblar asosida qayta koʻrib chiqish** (foydalanuvchining keyingi bosqichi)
 - [ ] A1 darslarini kitoblar mundarijasi va `docs/daraja-mezoni.md` bilan solishtirish (avval §4 ga roʻyxat)
-- [ ] A2 / B1 bekatlariga darslar (hozir faqat A2-15, A2-17, A2-18 da eski dars havolasi)
+- [~] A2 bekatlariga misollar, testlar, mashqlar (§4 T): T1 ✓ · T2 · T3 · T4
+- [ ] B1 bekatlariga qoidalar va darslar
 
 **B11 — A1 va A2 qoidalari kitoblar asosida (§4 Q)**
 - [+] Q4 kod · Q1 A1 qoidalari (39 bekat, 136 qoida) · Q2 jadval (60 feʼl) · Q3 A2 qoidalari (38 bekat, 96 qoida); tekshiruvlar; commit + push
