@@ -619,7 +619,10 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 - [+] N3 xarita sahifasida karta; A1-30, A1-31, A2-15, A2-16, A2-18, B1-02, B1-06 bekatlarida havola; commit + push
 
 **B16 — Tematik mavzular (§4 W)**
-- [ ] W1 · W2; commit + push
+- [+] W1 tuzilish: `data/xarita_themes.json` oʻzgarmadi; har mavzu uchun daftar `src/content/themes/english.ts` da, sahifada
+      hafta kartasi ostida 5 ta ochiladigan qism (JS’siz ishlaydi); tekshiruvchi `checkThemes` (yodlash gaplari takrorlanmaydi)
+- [+] W2 4 hafta: 64 soʻz (tarjima + misol), 4 oʻqish matni (+ savol-javob), 4 dialog (+ 20 ibora), 40 yodlash gapi,
+      4 yozma ish (topshiriq, namuna, tarjima, iboralar, tekshiruv roʻyxati); daraja — A2 (Q4 dagi taklif boʻyicha); commit + push
 
 **B17 — Yakuniy tekshiruv (§4 Z)**
 - [ ] Z1 · Z2
@@ -643,6 +646,7 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
   3-hafta (A1-34): *Are you a student? What is your favourite subject? What are you going to do next year?*;
   4-hafta (A1-14, A1-35): *What do you like doing in your free time? Can you play the guitar? Where do you go with your friends?*
   Hozirgi savollar A2 sifatida qoladi. Resurslar — mazmun egasidan.
+  2026-12-01 (B16): mavzu daftarlari A2 darajasida yozildi; JSON dagi soʻz va savollar oʻzgarmadi — qaror hali foydalanuvchida.
 - [?] **Q5. Mahalliy, commit qilinmagan ish** (GitHub’da yoʻq): `PlatformStrip` (bekat lavhasida oldingi ← shu → keyingi bekat) va
   profil formasidagi daraja tanlovi xarita liniyalaridan (`src/map/route.ts`, `ProfileForm`, `ProfileView`, `LoginView`,
   `level-check/page.tsx`, `uz.ts` da 6 qator). Bu eski rejadagi D4 va «profil darajasi» bandlari. Koʻrib chiqib — push yoki tashlash.
@@ -733,3 +737,5 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 - **2026-12-01** — B15: notoʻgʻri feʼllar sahifasi. Guruhlar avtomatik (cut–cut–cut, buy–bought–bought, come–came–come,
   go–went–gone); test variantlari: toʻgʻri shakl, -ed xatosi va shu feʼlning boshqa shakli (ikki xil yoziladigan *learnt / learned*
   variant boʻlib chiqmaydi). Hech narsa saqlanmaydi.
+- **2026-12-01** — B16: tematik mavzular toʻldirildi — har haftaga lugʻat, oʻqish matni, suhbat, yodlash uchun gaplar va yozma
+  ish namunasi. `data/xarita_themes.json` ga tegilmadi (mazmun egasi qarori, Q4). Brauzerda 1280 / 380 px tekshirildi.

@@ -1,4 +1,5 @@
 import type { ReadingText } from "../reading/types.ts";
+import type { ThemeWork } from "../themes/english.ts";
 import type { IrregularVerb, VerbSentence } from "../verbs/english.ts";
 import type { StationLesson } from "./types.ts";
 
@@ -333,5 +334,56 @@ export function checkVerbs(verbs: IrregularVerb[], sentences: VerbSentence[]): L
     if (!x.en.endsWith(`(${x.verb})`)) err(x.verb, at, "the sentence must end with the verb in brackets");
     if (OKINA.test(x.uz)) err(x.verb, at, `oʻ / gʻ must use ʻ (U+02BB): "${x.uz}"`);
   });
+  return issues;
+}
+
+/**
+ * The workbooks of the thematic topics (plan §4 W): every theme of the plan has one, the parts are full, Uzbek letters are
+ * right, and a sentence to learn by heart is new — not a sentence of the theme's reading, dialogue, writing or examples,
+ * and not one of another theme.
+ */
+export function checkThemes(work: Record<string, ThemeWork>, themeIds: string[]): LessonIssue[] {
+  const issues: LessonIssue[] = [];
+  const err = (lesson: string, at: string, message: string) => issues.push({ severity: "error", lesson, at, message });
+  const warn = (lesson: string, at: string, message: string) => issues.push({ severity: "warning", lesson, at, message });
+  const uzBad = /[oOgG]['‘’`´](?=[a-zA-Zʻ])(?!(clock|s|t|ll|re|ve|d|m)\b)/;
+  const sentences = (text: string) => text.split(/(?<=[.!?])\s+|\n/).map((x) => x.trim()).filter((x) => words(x).length >= 3);
+  const learnt = new Map<string, string>();
+  for (const id of themeIds) if (!work[id]) warn(id, "theme", "no workbook for this theme yet");
+  for (const [id, wk] of Object.entries(work)) {
+    if (!themeIds.includes(id)) err(id, "id", "no theme with this id in data/xarita_themes.json");
+    if (wk.words.length < 12) warn(id, "words", `${wk.words.length} words (12–20 expected)`);
+    if (wk.memorize.length !== 10) warn(id, "memorize", `${wk.memorize.length} sentences (10 expected)`);
+    if (wk.reading.questions.length < 3) warn(id, "reading", "fewer than 3 questions");
+    const uz: [string, string][] = [
+      ["reading title", wk.reading.title],
+      ["dialogue title", wk.dialogue.title],
+      ["writing task", wk.writing.task],
+      ["writing sample uz", wk.writing.sample.uz],
+      ...wk.words.map((x, i): [string, string] => [`word ${i + 1}`, x.uz]),
+      ...wk.reading.paragraphs.map((x, i): [string, string] => [`reading ${i + 1} uz`, x.uz]),
+      ...wk.reading.glossary.map((x, i): [string, string] => [`glossary ${i + 1}`, x.uz]),
+      ...wk.dialogue.lines.map((x, i): [string, string] => [`dialogue ${i + 1} uz`, x.uz]),
+      ...wk.dialogue.phrases.map((x, i): [string, string] => [`phrase ${i + 1} uz`, x.uz]),
+      ...wk.memorize.map((x, i): [string, string] => [`memorize ${i + 1} uz`, x.uz]),
+      ...wk.writing.checklist.map((x, i): [string, string] => [`checklist ${i + 1}`, x]),
+    ];
+    for (const [at, s] of uz) if (uzBad.test(s)) err(id, at, `oʻ / gʻ must use ʻ (U+02BB): "${s.slice(0, 70)}"`);
+    const others: [string, string][] = [
+      ...wk.words.map((x, i): [string, string] => [`word ${i + 1} example`, x.example]),
+      ...wk.reading.paragraphs.flatMap((x, i) => sentences(x.en).map((s): [string, string] => [`reading ${i + 1}`, s])),
+      ...wk.dialogue.lines.map((x, i): [string, string] => [`dialogue ${i + 1}`, x.en]),
+      ...sentences(wk.writing.sample.en).map((s): [string, string] => ["writing", s]),
+    ];
+    wk.memorize.forEach((m, i) => {
+      const at = `memorize ${i + 1}`;
+      const same = others.find(([, o]) => overlap(words(m.en), words(o)) >= REPEAT_SHARE);
+      if (same) warn(id, at, `repeats ${same[0]}: "${m.en}" ~ "${same[1]}"`);
+      const key = words(m.en).join(" ");
+      const before = learnt.get(key);
+      if (before) warn(id, at, `the same sentence as ${before}`);
+      else learnt.set(key, `${id} ${at}`);
+    });
+  }
   return issues;
 }

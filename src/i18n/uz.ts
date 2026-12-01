@@ -800,6 +800,27 @@ export const uz = {
     resourcePending: "kutilmoqda",
     resourcesCount: (n: number) => `${n} ta manba`,
     list: "Mavzular roʻyxati",
+    /** The workbook of a theme (plan docs/reja.md §4 W). */
+    work: {
+      label: "Mavzu daftari",
+      words: "Lugʻat",
+      wordsHint: (n: number) => `${n} ta soʻz — tarjimasi va misol gap bilan`,
+      reading: "Oʻqish matni",
+      glossary: "Yangi soʻzlar",
+      questions: "Matn boʻyicha savollar",
+      answer: "Javob",
+      dialogue: "Suhbat",
+      phrases: "Suhbat uchun iboralar",
+      memorize: "Yodlash uchun gaplar",
+      memorizeHint: "Har kuni 2–3 tasini ovoz chiqarib takrorlang: avval inglizchasini oʻqing, keyin tarjimasini koʻrib, oʻzingiz aytib koʻring.",
+      writing: "Yozma ish",
+      task: "Topshiriq",
+      sample: "Namuna",
+      sampleUz: "Namunaning tarjimasi",
+      usefulPhrases: "Foydali iboralar",
+      checklist: "Topshirishdan oldin tekshiring",
+      translation: "Tarjimasi",
+    },
   },
 
   /** Graded reading texts of the map (plan docs/reja.md §4 R). */

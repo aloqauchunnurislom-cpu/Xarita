@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ThemeResources } from "@/components/themes/ThemeResources";
+import { ThemeWorkbook } from "@/components/themes/ThemeWorkbook";
+import { themeWork } from "@/content/themes";
 import { t } from "@/i18n";
 import { lineColor, softLine } from "@/lib/lines";
 import { mapHref } from "@/map/links";
@@ -145,6 +147,8 @@ export default async function ThemesPage({ params }: { params: Promise<Params> }
                     </ol>
                   </section>
                 </div>
+
+                <ThemeWorkbook work={themeWork(subject, theme.id)} lang={lang} line={LINE} />
 
                 <ThemeResources id={theme.id} resources={theme.resources} planned={theme.planned} line={LINE} />
               </div>

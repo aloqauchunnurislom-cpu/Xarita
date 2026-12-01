@@ -6,7 +6,8 @@
  */
 import { readFileSync } from "node:fs";
 import { english } from "../src/content/lessons/english/index.ts";
-import { checkLessons, checkReading, checkVerbs } from "../src/content/lessons/check.ts";
+import { checkLessons, checkReading, checkThemes, checkVerbs } from "../src/content/lessons/check.ts";
+import { englishThemeWork } from "../src/content/themes/english.ts";
 import { irregularVerbs, verbSentences } from "../src/content/verbs/english.ts";
 import { englishReading } from "../src/content/reading/english.ts";
 
@@ -50,4 +51,13 @@ console.log(`\nsrc/content/verbs/english.ts: ${irregularVerbs.length} verbs · $
 for (const i of verbIssues) console.log(`  ${i.severity.toUpperCase().padEnd(8)} ${i.lesson.padEnd(12)} ${i.at.padEnd(8)} ${i.message}`);
 console.log(`  → ${verbIssues.length} error`);
 errors += verbIssues.length;
+
+// thematic topics (plan §4 W)
+const themes = JSON.parse(readFileSync("data/xarita_themes.json", "utf8")) as { themes: { id: string }[] };
+const themeIssues = checkThemes(englishThemeWork, themes.themes.map((th) => th.id));
+console.log(`\nsrc/content/themes/english.ts: ${Object.keys(englishThemeWork).length} theme workbooks`);
+for (const i of themeIssues) console.log(`  ${i.severity.toUpperCase().padEnd(8)} ${i.lesson.padEnd(18)} ${i.at.padEnd(20)} ${i.message}`);
+const themeErrors = themeIssues.filter((i) => i.severity === "error").length;
+console.log(`  → ${themeErrors} error · ${themeIssues.length - themeErrors} warning`);
+errors += themeErrors;
 process.exitCode = errors > 0 ? 1 : 0;
