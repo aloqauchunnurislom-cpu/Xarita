@@ -18,7 +18,7 @@ export const g3: Record<string, StationLesson> = {
         title: "Qayerda ishlatiladi",
         titleEn: "weather, time, day, distance",
         text: "Ob-havo: It is hot / sunny / windy. Vaqt: It is six o'clock. It is late. Kun: It is Monday. Masofa: It is far. It is near.",
-        examples: [ex("[It is] hot in July.", "Iyulda issiq."), ex("[It is] seven o'clock.", "Soat yetti."), ex("[It is] Friday today.", "Bugun juma."), ex("[It is] far.", "Uzoq.")],
+        examples: [ex("[It is] hot today.", "Bugun issiq."), ex("[It is] seven o'clock.", "Soat yetti."), ex("[It is] Friday today.", "Bugun juma."), ex("[It is] far.", "Uzoq.")],
       },
       {
         title: "Savol",
@@ -27,7 +27,7 @@ export const g3: Record<string, StationLesson> = {
       },
     ],
     examples: [
-      group("w", "Ob-havo", [ex("[It is] sunny today.", "Bugun quyoshli."), ex("[It is] windy in Tashkent.", "Toshkentda shamol."), ex("[Is it] cold? — No, it isn't.", "Sovuqmi? — Yoʻq.")]),
+      group("w", "Ob-havo", [ex("[It is] sunny today.", "Bugun quyoshli."), ex("[It is] windy in Tashkent.", "Toshkentda havo shamolli."), ex("[Is it] cold? — No, it isn't.", "Sovuqmi? — Yoʻq.")]),
       group("t", "Vaqt va kun", [ex("[It is] eight o'clock.", "Soat sakkiz."), ex("[It is] late.", "Kech boʻldi."), ex("[It is] Sunday.", "Bugun yakshanba.")]),
       group("d", "Masofa", [ex("[It is] far.", "Uzoq."), ex("[It is] not far. It is near.", "Uzoq emas. Yaqin.")]),
     ],
@@ -42,7 +42,7 @@ export const g3: Record<string, StationLesson> = {
       q("___ late.", "Kech boʻldi.", ["There is", "It is", "Is"], 1, "Vaqt haqida: It is late."),
     ],
     practice: {
-      translate: [tr("Bugun sovuq.", "It is cold today.", "Today it is cold."), tr("Soat besh.", "It is five o'clock."), tr("Bugun dushanba.", "It is Monday today.", "Today is Monday."), tr("Issiqmi?", "Is it hot?")],
+      translate: [tr("Bugun sovuq.", "It is cold today.", "Today it is cold."), tr("Soat besh.", "It is five o'clock.", "It is 5 o'clock.", "It is five."), tr("Bugun dushanba.", "It is Monday today.", "Today is Monday."), tr("Issiqmi?", "Is it hot?")],
       fix: [
         fix("Is cold today.", "It is cold today.", "Ega kerak: it."),
         fix("There is hot.", "It is hot.", "Ob-havoda it."),
@@ -60,7 +60,7 @@ export const g3: Record<string, StationLesson> = {
 
   // ── A1-12 Have / Have got
   "A1-12": lesson({
-    intro: "have got — «… bor (menda)». Oʻzbekchada «Mening mashinam bor», inglizchada I have got a car.",
+    intro: "have / have got — «… bor». Oʻzbekchada «Mening mashinam bor», inglizchada I have a car yoki I have got a car.",
     rules: [
       {
         title: "Menda bor",
@@ -88,6 +88,12 @@ export const g3: Record<string, StationLesson> = {
         text: "[Have] you [got] a pen? — Yes, I have. / No, I haven't. [Has] she [got] a car? — Yes, she has.",
         warn: "✗ Yes, I have got. → ✓ Yes, I [have].",
       },
+      {
+        title: "have — got siz",
+        titleEn: "I have a car. = I have got a car.",
+        text: "Tasdiq gapda got siz ham aytiladi, maʼnosi bir xil: I [have] a car. She [has] a cat. have bilan savol va inkor (Do you have…? I don't have…) A1-21 va A1-22 bekatlarida keladi.",
+        examples: [ex("I [have] a brother.", "Mening akam bor."), ex("Malika [has] a cat.", "Malikaning mushugi bor.")],
+      },
     ],
     examples: [
       group("pos", "Bor", [ex("I [have got] a new phone.", "Mening yangi telefonim bor."), ex("Malika [has got] two sisters.", "Malikaning ikkita singlisi bor."), ex("We [have got] a big house.", "Bizning katta uyimiz bor.")]),
@@ -102,10 +108,15 @@ export const g3: Record<string, StationLesson> = {
       q("Has he got a bike? — Yes, he ___.", "Ha.", ["has", "has got", "have"], 0, "Qisqa javob: Yes, he has."),
       q("Qaysi gap toʻgʻri?", "Uning mushugi bor.", ["She have got a cat.", "She has got a cat.", "She is got a cat."], 1, "she bilan has got."),
       q("My brother ___ a computer.", "Akamning kompyuteri yoʻq.", ["haven't got", "hasn't got", "isn't got"], 1, "he bilan hasn't got."),
-      q("___ they got a big house?", "Ularning katta uyi bormi?", ["Have", "Has", "Are"], 0, "they bilan Have."),
+      q("Malika ___ a cat.", "Malikaning mushugi bor.", ["have", "has", "is"], 1, "she bilan has (has got ham toʻgʻri)."),
     ],
     practice: {
-      translate: [tr("Mening yangi telefonim bor.", "I have got a new phone.", "I've got a new phone."), tr("Malikaning ikkita akasi bor.", "Malika has got two brothers."), tr("Bizning mashinamiz yoʻq.", "We haven't got a car.", "We have not got a car."), tr("Ruchkangiz bormi?", "Have you got a pen?")],
+      translate: [
+        tr("Mening yangi telefonim bor.", "I have got a new phone.", "I've got a new phone.", "I have a new phone."),
+        tr("Malikaning ikkita akasi bor.", "Malika has got two brothers.", "Malika has two brothers."),
+        tr("Bizning mashinamiz yoʻq.", "We haven't got a car.", "We have not got a car.", "We don't have a car."),
+        tr("Ruchkangiz bormi?", "Have you got a pen?", "Do you have a pen?"),
+      ],
       fix: [
         fix("She have got a cat.", "She has got a cat.", "she bilan has."),
         fix("I has got a pen.", "I have got a pen.", "I bilan have."),
@@ -114,7 +125,7 @@ export const g3: Record<string, StationLesson> = {
       ],
       order: [order("I have got a new phone."), order("She has got two brothers."), order("Have you got a pen?")],
       speaking: [
-        speak("Have you got a brother or a sister?", "Aka-ukangiz yoki opa-singlingiz bormi?", "Yes, I have got one brother. / No, I haven't."),
+        speak("Have you got a brother?", "Akangiz yoki ukangiz bormi?", "Yes, I have. I have got two brothers. / No, I haven't."),
         speak("Have you got a car?", "Mashinangiz bormi?", "Yes, I have. / No, I haven't."),
         speak("Has your friend got a cat?", "Doʻstingizning mushugi bormi?", "Yes, he has. / No, she hasn't."),
       ],
@@ -169,9 +180,9 @@ export const g3: Record<string, StationLesson> = {
       ],
       order: [order("Open the door, please."), order("Don't run!"), order("Let's go home.")],
       speaking: [
-        speak("What does your teacher say in class? (3 buyruq)", "Oʻqituvchi darsda nima deydi?", "Open your books. Sit down. Don't talk."),
-        speak("Your friend is bored. What do you say?", "Doʻstingiz zerikdi. Nima deysiz?", "Let's go to the park! / Let's play football!"),
-        speak("A guest is at the door. What do you say?", "Eshikda mehmon. Nima deysiz?", "Come in, please. Sit down."),
+        speak("You are the teacher. Say three things to the class.", "Siz oʻqituvchisiz. Sinfga uchta buyruq ayting.", "Open your books. Sit down. Don't talk."),
+        speak("Your friend is bored. Say a sentence with Let's.", "Doʻstingiz zerikdi. Let's bilan taklif ayting.", "Let's go to the park! / Let's play football!"),
+        speak("A guest is at the door. Say two things.", "Eshikda mehmon. Unga ikki gap ayting.", "Come in, please. Sit down."),
       ],
     },
   }),
@@ -225,7 +236,7 @@ export const g3: Record<string, StationLesson> = {
       speaking: [
         speak("Can you swim?", "Suza olasizmi?", "Yes, I can. / No, I can't."),
         speak("Can you cook plov?", "Palov pishira olasizmi?", "Yes, I can. / No, I can't. My mother can."),
-        speak("What can you do well?", "Nimani yaxshi qila olasiz?", "I can … well."),
+        speak("Can you play football?", "Futbol oʻynay olasizmi?", "Yes, I can. / No, I can't. I can play chess."),
       ],
     },
   }),
@@ -248,8 +259,8 @@ export const g3: Record<string, StationLesson> = {
           rows: [
             ["an apple, two apples", "water"],
             ["a cup, three cups", "tea"],
-            ["a coin, five coins", "money"],
-            ["a loaf of bread", "bread"],
+            ["a dollar, ten dollars", "money"],
+            ["an egg, two eggs", "bread"],
           ],
           enCols: [0, 1],
         },
@@ -288,7 +299,7 @@ export const g3: Record<string, StationLesson> = {
       speaking: [
         speak("Is the tea hot?", "Choy issiqmi?", "Yes, it is. / No, it is cold."),
         speak("Is there bread at home?", "Uyda non bormi?", "Yes, there is. / No, there isn't."),
-        speak("How many cups are on your table?", "Stolingizda nechta finjon bor?", "There are two cups on my table."),
+        speak("Is there milk in your fridge?", "Muzlatgichingizda sut bormi?", "Yes, there is. / No, there isn't."),
       ],
     },
   }),

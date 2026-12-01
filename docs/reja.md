@@ -415,7 +415,7 @@ I'd like a cup of tea, please.»
 - [+] D01-1…D01-3, D02-1…D02-5, D03-1, D03-2, D04-1, D04-2, D05-1, D05-2, D07-1, D08-1…D08-5, D09-1…D09-3; commit + push
 
 **B3 — Darslar A1-11…A1-20**
-- [ ] D11-1…D11-3, D12-1…D12-5, D13-1…D13-3, D14-1, D15-1, D15-2, D16-1…D16-3, D17-1, D17-2, D18-1…D18-3, D19-1…D19-3,
+- [+] D11-1…D11-3, D12-1…D12-5, D13-1…D13-3, D14-1, D15-1, D15-2, D16-1…D16-3, D17-1, D17-2, D18-1…D18-3, D19-1…D19-3,
       D20-1, D20-2; commit + push
 
 **B4 — Darslar A1-21…A1-35**
@@ -480,3 +480,4 @@ I'd like a cup of tea, please.»
 - **2026-12-01** — B1: K1 (qoida matni `Marked` bilan), K2 (bir nechta boʻshliq), K3 (`'s got` → has got, 6 holat sinaldi),
   K4 (kitob havolalari yashirildi); `tsc` va `eslint` — 0 xato.
 - **2026-12-01** — B2: A1-01…A1-10 — 23 ta oʻzgarish (D01…D09) §4 boʻyicha; `tsc` 0 xato.
+- **2026-12-01** — B3: A1-11…A1-20 — 29 ta oʻzgarish (D11…D20); A1-12 ga «have — got siz» qoidasi qoʻshildi; `tsc` 0 xato.

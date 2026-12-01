@@ -27,6 +27,7 @@ export const g4: Record<string, StationLesson> = {
         title: "Taklif va iltimosda — some",
         titleEn: "Can I have some water?",
         text: "Iltimos va takliflarda savol boʻlsa ham some: Can I have [some] tea? Bu — «bera olasizmi» degan iltimos.",
+        tip: "Muloyim iltimos — tayyor ibora: [I'd like] some water, please. (I'd like = I would like — «… istardim»)",
       },
     ],
     examples: [
@@ -44,7 +45,7 @@ export const g4: Record<string, StationLesson> = {
       q("Are there ___ children in the park?", "Parkda bolalar bormi?", ["any", "some", "a"], 0, "Savol: any."),
     ],
     practice: {
-      translate: [tr("Muzlatgichda bir nechta tuxum bor.", "There are some eggs in the fridge."), tr("Umuman sut yoʻq.", "There isn't any milk.", "There is not any milk."), tr("Noningiz bormi?", "Have you got any bread?"), tr("Biroz suv bera olasizmi?", "Can I have some water?")],
+      translate: [tr("Muzlatgichda bir nechta tuxum bor.", "There are some eggs in the fridge."), tr("Umuman sut yoʻq.", "There isn't any milk.", "There is not any milk.", "There is no milk."), tr("Noningiz bormi?", "Have you got any bread?"), tr("Biroz suv bera olasizmi?", "Can I have some water?")],
       fix: [
         fix("There isn't some milk.", "There isn't any milk.", "Inkor: any."),
         fix("There are any apples on the table.", "There are some apples on the table.", "Tasdiq: some."),
@@ -53,7 +54,7 @@ export const g4: Record<string, StationLesson> = {
       ],
       order: [order("There are some apples."), order("There isn't any milk."), order("Have you got any bread?")],
       speaking: [
-        speak("Have you got any brothers or sisters?", "Aka-uka, opa-singillaringiz bormi?", "Yes, I have got some sisters. / No, I haven't got any."),
+        speak("Have you got any sisters?", "Opa-singillaringiz bormi?", "Yes, I have got two sisters. / No, I haven't got any sisters."),
         speak("Is there any bread at home?", "Uyda non bormi?", "Yes, there is some bread. / No, there isn't any."),
         speak("Are there any parks near your house?", "Uyingiz yaqinida park bormi?", "Yes, there are some parks. / No, there aren't any."),
       ],
@@ -75,6 +76,7 @@ export const g4: Record<string, StationLesson> = {
         titleEn: "much water, How much…?",
         text: "Sanalmaydigan otlar bilan: [much] water, [much] money. Asosan inkor va savolda: I haven't got [much] money. [How much] water is there?",
         warn: "✗ How much apples? → ✓ [How many] apples? (apple sanaladi)",
+        tip: "Narx soʻrash: [How much] is it? — It is ten dollars.",
       },
       {
         title: "a lot of — ikkalasi bilan",
@@ -107,7 +109,7 @@ export const g4: Record<string, StationLesson> = {
       q("I have got ___ friends.", "Doʻstlarim koʻp.", ["a lot of", "much", "many of"], 0, "Tasdiq: a lot of."),
     ],
     practice: {
-      translate: [tr("Nechta akangiz bor?", "How many brothers have you got?"), tr("Qancha pulingiz bor?", "How much money have you got?"), tr("Parkda odam koʻp.", "There are a lot of people in the park."), tr("Sut koʻp emas.", "There isn't much milk.", "There is not much milk.")],
+      translate: [tr("Nechta akangiz bor?", "How many brothers have you got?", "How many brothers do you have?"), tr("Qancha pulingiz bor?", "How much money have you got?"), tr("Parkda odam koʻp.", "There are a lot of people in the park."), tr("Sut koʻp emas.", "There isn't much milk.", "There is not much milk.")],
       fix: [
         fix("How much apples are there?", "How many apples are there?", "Sanaladigan: many."),
         fix("How many water is there?", "How much water is there?", "Sanalmaydigan: much."),
@@ -144,6 +146,7 @@ export const g4: Record<string, StationLesson> = {
         title: "Asosiy feʼllar",
         titleEn: "work, live, like, go, eat, drink…",
         text: "Eng koʻp kerak boʻladiganlari: work (ishlamoq), live (yashamoq), like (yoqtirmoq), go (bormoq), eat (yemoq), drink (ichmoq), read (oʻqimoq), speak (gapirmoq), get up (turmoq).",
+        warn: "✗ I tea drink. → ✓ I [drink] tea. Oʻzbekchada feʼl oxirida, inglizchada egadan keyin darhol: kim + nima qiladi + nimani.",
       },
     ],
     examples: [
@@ -161,7 +164,7 @@ export const g4: Record<string, StationLesson> = {
       q("Qaysi gapda xato bor?", undefined, ["We like music.", "They are work here.", "I read every day."], 1, "are ortiqcha: They work here."),
     ],
     practice: {
-      translate: [tr("Men Toshkentda yashayman.", "I live in Tashkent."), tr("Biz har kuni maktabga boramiz.", "We go to school every day."), tr("Ular kasalxonada ishlashadi.", "They work in a hospital."), tr("Men olmani yaxshi koʻraman.", "I like apples.")],
+      translate: [tr("Men Toshkentda yashayman.", "I live in Tashkent."), tr("Biz har kuni maktabga boramiz.", "We go to school every day."), tr("Ular kasalxonada ishlashadi.", "They work in a hospital."), tr("Men olmani yaxshi koʻraman.", "I like apples.", "I love apples.")],
       fix: [
         fix("I am work in a bank.", "I work in a bank.", "am ortiqcha."),
         fix("We are live in Tashkent.", "We live in Tashkent.", "are ortiqcha."),
@@ -172,7 +175,7 @@ export const g4: Record<string, StationLesson> = {
       speaking: [
         speak("Say where you live.", "Qayerda yashashingizni ayting.", "I live in …"),
         speak("Say what you drink in the morning.", "Ertalab nima ichishingizni ayting.", "I drink tea in the morning."),
-        speak("Tell about your day: 3 sentences with I.", "Kuningiz haqida 3 gap ayting.", "I get up at seven. I eat breakfast. I go to work."),
+        speak("Talk about your day: 3 sentences with I.", "Kuningiz haqida 3 gap ayting.", "I get up at seven. I eat breakfast. I go to work."),
       ],
     },
   }),
@@ -191,18 +194,20 @@ export const g4: Record<string, StationLesson> = {
       {
         title: "-es, -ies, has",
         titleEn: "goes, watches, studies, has",
-        text: "-s, -sh, -ch, -x, -o bilan tugasa — -es: go → [goes], watch → [watches]. Undosh + y — -ies: study → [studies]. have → [has].",
+        text: "-s, -sh, -ch, -x, -o bilan tugasa — -es: go → [goes], do → [does], watch → [watches]. Undosh + y — -ies: study → [studies]. have → [has].",
         table: {
           head: ["I / you / we / they", "he / she / it"],
           rows: [
             ["work", "works"],
             ["go", "goes"],
+            ["do", "does"],
             ["watch", "watches"],
             ["study", "studies"],
             ["have", "has"],
           ],
           enCols: [0, 1],
         },
+        tip: "-s uch xil oʻqiladi: works /s/, lives /z/, watches /ɪz/.",
       },
     ],
     examples: [
@@ -231,7 +236,7 @@ export const g4: Record<string, StationLesson> = {
       speaking: [
         speak("Say where your mother works.", "Onangiz qayerda ishlashini ayting.", "My mother works in …"),
         speak("Say what your friend likes.", "Doʻstingiz nimani yoqtirishini ayting.", "My friend likes …"),
-        speak("Tell about one person: 3 sentences.", "Bitta odam haqida 3 gap.", "My brother lives in Tashkent. He works in a bank. He likes football."),
+        speak("Talk about one person: 3 sentences.", "Bitta odam haqida 3 gap.", "My brother lives in Tashkent. He works in a bank. He likes football."),
       ],
     },
   }),
@@ -255,6 +260,7 @@ export const g4: Record<string, StationLesson> = {
           ],
           enCols: [0],
         },
+        warn: "✗ I never don't eat meat. → ✓ I [never] eat meat. never oʻzi inkor — feʼl tasdiq shaklida qoladi.",
       },
       {
         title: "Feʼldan oldin",
@@ -262,6 +268,7 @@ export const g4: Record<string, StationLesson> = {
         text: "Oddiy feʼldan oldin turadi: I [always] get up at seven. She [often] reads.",
         formula: formula("Ega", "key:always / usually / often…", "feʼl"),
         warn: "✗ I get up always at seven. → ✓ I [always] get up at seven.",
+        tip: "sometimes gap boshida ham kela oladi: [Sometimes] I walk to work.",
       },
       {
         title: "to be dan keyin",
