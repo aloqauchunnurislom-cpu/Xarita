@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { LessonSlot } from "@/components/graph/LessonSlot";
 import { StationLessonView } from "@/components/lesson/StationLessonView";
 import { StationExtras } from "@/components/reading/StationExtras";
-import { reviewLesson, stationLesson } from "@/content/lessons";
+import { reviewLesson, reviewQuiz, stationLesson } from "@/content/lessons";
 import { MarkStation } from "@/components/graph/MarkStation";
 import { MemberGate } from "@/components/user/MemberGate";
 import { getSubject } from "@/content";
@@ -79,7 +79,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
           const l = home && stationLesson(subjectId, home.id);
           // a station with rules only (no test yet) gives a review nothing to mix
           return l && l.quiz.length > 0 ? [l] : [];
-        }))
+        }), reviewQuiz(subjectId, node.id))
       : undefined);
   // the next station in learning order (file order), for "keyingi bekat" after the test
   const order = graph.levels.flatMap((l) => l.nodeIds);

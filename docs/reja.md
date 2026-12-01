@@ -624,6 +624,11 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 - [+] W2 4 hafta: 64 soʻz (tarjima + misol), 4 oʻqish matni (+ savol-javob), 4 dialog (+ 20 ibora), 40 yodlash gapi,
       4 yozma ish (topshiriq, namuna, tarjima, iboralar, tekshiruv roʻyxati); daraja — A2 (Q4 dagi taklif boʻyicha); commit + push
 
+**B18 — Takrorlash bekatlariga oʻz testi** (§7 dagi band; foydalanuvchi: «takrorlanmaslik … loyihaning qiymati aynan ular bilan»)
+- [ ] 21 ta takrorlash bekati (A1-R1…R7, A2-R1…R8, B1-R1…R6) hozir bekatlarning test savollarini aynan qaytaradi. Har biriga
+      oʻz aralash testi: qamragan har bekatdan 2 ta yangi savol (10–12 ta), shu bekatlar grammatikasi doirasida; bekatlardagi
+      biror gapni takrorlamaydi (tekshiruvchi). Mashq boʻlimlari bekatlardan olinishda davom etadi. A1 · A2 · B1; har biridan keyin push
+
 **B17 — Yakuniy tekshiruv (§4 Z)**
 - [+] Z1 yangi tekshiruv roʻyxati — §9
 - [+] Z2 bittalab tekshirish: B1 testlari (Z2-1) · A1 / A2 mashqlari (Z2-2) · oʻqish matnlari (Z2-3) · feʼllar (Z2-4) ·

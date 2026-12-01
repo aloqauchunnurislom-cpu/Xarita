@@ -400,3 +400,62 @@ export function checkThemes(work: Record<string, ThemeWork>, themeIds: string[])
   }
   return issues;
 }
+
+/**
+ * Own tests of review stations (plan B18): every item is well formed, uses only the grammar up to the last station the
+ * review covers, and is not a sentence of the covered stations (rules, examples, test, practice) or of another review.
+ */
+export function checkReviews(
+  reviews: Record<string, StationLesson["quiz"]>,
+  lessons: Record<string, StationLesson>,
+  covers: Record<string, string[]>,
+  order: string[],
+): LessonIssue[] {
+  const issues: LessonIssue[] = [];
+  const seenAll = new Map<string, string>();
+  for (const [id, quiz] of Object.entries(reviews)) {
+    const err = (at: string, message: string) => issues.push({ severity: "error", lesson: id, at, message });
+    const warn = (at: string, message: string) => issues.push({ severity: "warning", lesson: id, at, message });
+    const stations = covers[id];
+    if (!stations) {
+      err("id", "no review station with this id on the map");
+      continue;
+    }
+    const here = Math.max(...stations.map((s) => order.indexOf(s)));
+    const theirs: [string, string][] = [];
+    for (const st of stations) {
+      const l = lessons[st];
+      if (!l) continue;
+      l.rules.forEach((r) => r.examples?.forEach((e) => theirs.push([st, e.en])));
+      l.examples.forEach((g) => g.items.forEach((e) => theirs.push([st, e.en])));
+      l.quiz.forEach((q) => theirs.push([st, quizSentence(q)]));
+      const p = l.practice ?? {};
+      p.translate?.forEach((t) => theirs.push([st, t.en[0]]));
+      p.fix?.forEach((f) => theirs.push([st, f.right[0]]));
+      p.order?.forEach((o) => theirs.push([st, o.answer]));
+    }
+    quiz.forEach((q, i) => {
+      const at = `q ${i + 1}`;
+      if (q.answer < 0 || q.answer >= q.options.length) err(at, `answer ${q.answer} is not an option`);
+      if (new Set(q.options.map(norm)).size !== q.options.length) err(at, `two options are the same: ${q.options.join(" | ")}`);
+      if (!q.explain.trim()) err(at, "no explanation");
+      const gaps = q.prompt.split("___").length - 1;
+      if (gaps > 1) for (const o of q.options) if (o.split(" / ").length !== gaps) err(at, `${gaps} gaps but option "${o}" has ${o.split(" / ").length} part(s)`);
+      for (const s of [q.uz ?? "", q.explain]) if (OKINA.test(s)) err(at, `oʻ / gʻ must use ʻ (U+02BB): "${s}"`);
+      const s = quizSentence(q);
+      const w = words(s);
+      const same = theirs.find(([, o]) => overlap(w, words(o)) >= REPEAT_SHARE);
+      if (same) warn(at, `repeats a sentence of ${same[0]}: "${s}" ~ "${same[1]}"`);
+      const key = w.join(" ");
+      const before = seenAll.get(key);
+      if (before) warn(at, `the same sentence as ${before}`);
+      else seenAll.set(key, `${id} ${at}`);
+      for (const raw of [q.prompt, ...q.options])
+        for (const rule of LEVEL_RULES) {
+          const from = rule.from === null ? Infinity : order.indexOf(rule.from);
+          if ((from === -1 ? Infinity : from) > here && rule.re.test(raw.replace(/\[|\]/g, ""))) warn(at, `${rule.what} after the review's stations: "${raw}"`);
+        }
+    });
+  }
+  return issues;
+}

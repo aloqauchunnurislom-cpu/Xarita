@@ -6,13 +6,14 @@
  */
 import { readFileSync } from "node:fs";
 import { english } from "../src/content/lessons/english/index.ts";
-import { checkLessons, checkReading, checkThemes, checkVerbs } from "../src/content/lessons/check.ts";
+import { checkLessons, checkReading, checkReviews, checkThemes, checkVerbs } from "../src/content/lessons/check.ts";
+import { englishReviews } from "../src/content/lessons/english/reviews.ts";
 import { englishThemeWork } from "../src/content/themes/english.ts";
 import { irregularVerbs, verbSentences } from "../src/content/verbs/english.ts";
 import { englishReading } from "../src/content/reading/english.ts";
 
 interface MapFile {
-  levels: { id: string; title: string; nodes: { id: string; type: string }[] }[];
+  levels: { id: string; title: string; nodes: { id: string; type: string; anchor?: number[]; satellites?: number[]; covers?: number[] }[] }[];
 }
 
 const map = JSON.parse(readFileSync("data/xarita_topics.json", "utf8")) as MapFile;
@@ -28,6 +29,19 @@ for (const severity of ["error", "warning"] as const)
   for (const i of issues.filter((x) => x.severity === severity)) console.log(`  ${severity.toUpperCase().padEnd(8)} ${i.lesson.padEnd(6)} ${i.at.padEnd(22)} ${i.message}`);
 let errors = issues.filter((i) => i.severity === "error").length;
 console.log(`  → ${errors} error · ${issues.length - errors} warning`);
+
+// own tests of review stations (plan B18): the stations a review covers = the modules that teach its topics
+const homeOf = (topic: number) => nodes.find((n) => n.type === "module" && [...(n.anchor ?? []), ...(n.satellites ?? [])].includes(topic))?.id;
+const covers = Object.fromEntries(
+  nodes.filter((n) => n.type === "review").map((n) => [n.id, [...new Set((n.covers ?? []).map(homeOf).filter((x): x is string => Boolean(x)))]]),
+);
+const reviewIssues = checkReviews(englishReviews, english, covers, order);
+console.log(`\nsrc/content/lessons/english/reviews.ts: ${Object.keys(englishReviews).length} / ${Object.keys(covers).length} reviews have their own test`);
+for (const severity of ["error", "warning"] as const)
+  for (const i of reviewIssues.filter((x) => x.severity === severity)) console.log(`  ${severity.toUpperCase().padEnd(8)} ${i.lesson.padEnd(6)} ${i.at.padEnd(8)} ${i.message}`);
+const reviewErrors = reviewIssues.filter((i) => i.severity === "error").length;
+console.log(`  → ${reviewErrors} error · ${reviewIssues.length - reviewErrors} warning`);
+errors += reviewErrors;
 
 // reading texts (plan §4 R): the level of a station is the CEFR name at the start of its line title ("A1 · 1-qism")
 const titles = JSON.parse(readFileSync("data/xarita_titles.uz.json", "utf8")) as Record<string, unknown>;
