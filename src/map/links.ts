@@ -17,4 +17,7 @@ export const themesHref = (subjectId: string) => `/xarita/${subjectId}/mavzular`
 export const readingHref = (subjectId: string) => `/xarita/${subjectId}/oqish`;
 export const readingTextHref = (subjectId: string, id: string) => `/xarita/${subjectId}/oqish/${id}`;
 
+/** Irregular verbs: table and practice (plan §4 N). */
+export const verbsHref = (subjectId: string) => `/xarita/${subjectId}/feellar`;
+
 export const nodeHref = (subjectId: string, nodeId: string) => `/xarita/${subjectId}/${encodeURIComponent(nodeId)}`;

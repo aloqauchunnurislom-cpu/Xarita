@@ -6,7 +6,8 @@
  */
 import { readFileSync } from "node:fs";
 import { english } from "../src/content/lessons/english/index.ts";
-import { checkLessons, checkReading } from "../src/content/lessons/check.ts";
+import { checkLessons, checkReading, checkVerbs } from "../src/content/lessons/check.ts";
+import { irregularVerbs, verbSentences } from "../src/content/verbs/english.ts";
 import { englishReading } from "../src/content/reading/english.ts";
 
 interface MapFile {
@@ -42,4 +43,11 @@ for (const severity of ["error", "warning"] as const)
 const readingErrors = readingIssues.filter((i) => i.severity === "error").length;
 console.log(`  → ${readingErrors} error · ${readingIssues.length - readingErrors} warning`);
 errors += readingErrors;
+
+// irregular verbs (plan §4 N)
+const verbIssues = checkVerbs(irregularVerbs, verbSentences);
+console.log(`\nsrc/content/verbs/english.ts: ${irregularVerbs.length} verbs · ${verbSentences.length} sentences`);
+for (const i of verbIssues) console.log(`  ${i.severity.toUpperCase().padEnd(8)} ${i.lesson.padEnd(12)} ${i.at.padEnd(8)} ${i.message}`);
+console.log(`  → ${verbIssues.length} error`);
+errors += verbIssues.length;
 process.exitCode = errors > 0 ? 1 : 0;

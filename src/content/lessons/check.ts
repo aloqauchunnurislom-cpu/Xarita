@@ -1,4 +1,5 @@
 import type { ReadingText } from "../reading/types.ts";
+import type { IrregularVerb, VerbSentence } from "../verbs/english.ts";
 import type { StationLesson } from "./types.ts";
 
 /**
@@ -307,5 +308,30 @@ export function checkReading(texts: ReadingText[], order: string[], levelOf: (no
     if (r.paragraphs.length !== r.paragraphs.filter((p) => p.uz.trim()).length) err("matn", "a paragraph without a translation");
     if (r.questions.length < 4) warn("savollar", `${r.questions.length} questions (4–6 expected)`);
   }
+  return issues;
+}
+
+/** The irregular verbs page (plan §4 N): one row per verb, forms written as words, every sentence about a listed verb. */
+export function checkVerbs(verbs: IrregularVerb[], sentences: VerbSentence[]): LessonIssue[] {
+  const issues: LessonIssue[] = [];
+  const err = (lesson: string, at: string, message: string) => issues.push({ severity: "error", lesson, at, message });
+  const seen = new Set<string>();
+  const forms = (x: string) => x.split(" / ").map((f) => f.trim());
+  for (const v of verbs) {
+    if (seen.has(v.v1)) err(v.v1, "v1", "the same verb twice");
+    seen.add(v.v1);
+    for (const f of [v.v1, ...forms(v.v2), ...forms(v.v3)]) if (!/^[a-z]+$/.test(f)) err(v.v1, "forms", `"${f}" is not a single lower-case word`);
+    if (OKINA.test(v.uz)) err(v.v1, "uz", `oʻ / gʻ must use ʻ (U+02BB): "${v.uz}"`);
+  }
+  sentences.forEach((x, i) => {
+    const at = `gap ${i + 1}`;
+    const verb = verbs.find((v) => v.v1 === x.verb);
+    if (!verb) return err(x.verb, at, "the verb is not in the list");
+    if ((x.en.match(/___/g) ?? []).length !== 1) err(x.verb, at, "exactly one ___ gap expected");
+    const right = [...forms(verb.v2), ...forms(verb.v3)];
+    if (!x.answer.every((a) => right.includes(a))) err(x.verb, at, `answer ${x.answer.join(" / ")} is not V2 / V3 of ${verb.v1}`);
+    if (!x.en.endsWith(`(${x.verb})`)) err(x.verb, at, "the sentence must end with the verb in brackets");
+    if (OKINA.test(x.uz)) err(x.verb, at, `oʻ / gʻ must use ʻ (U+02BB): "${x.uz}"`);
+  });
   return issues;
 }

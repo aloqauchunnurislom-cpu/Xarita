@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonSlot } from "@/components/graph/LessonSlot";
 import { StationLessonView } from "@/components/lesson/StationLessonView";
-import { ReadAfter } from "@/components/reading/ReadAfter";
+import { StationExtras } from "@/components/reading/StationExtras";
 import { reviewLesson, stationLesson } from "@/content/lessons";
 import { MarkStation } from "@/components/graph/MarkStation";
 import { MemberGate } from "@/components/user/MemberGate";
@@ -154,7 +154,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
               <StationLessonView lesson={stationLessonData} levelIndex={node.levelIndex} nav={nav} />
             </div>
           )}
-          <ReadAfter subjectId={subjectId} nodeId={node.id} levelIndex={node.levelIndex} lang={graph.contentLang} />
+          <StationExtras subjectId={subjectId} nodeId={node.id} levelIndex={node.levelIndex} lang={graph.contentLang} />
           {node.type === "module" ? (
             <>
               <section aria-labelledby="anchor-title">

@@ -613,7 +613,10 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 - [+] R3 17 matn: A1 · 1-qism 4, A1 · 2-qism 4, A2 5, B1 4 (79…203 soʻz, 85 savol); brauzerda 1280 / 380 px tekshirildi; commit + push
 
 **B15 — Notoʻgʻri feʼllar (§4 N)**
-- [ ] N1 · N2 · N3; commit + push
+- [+] N1 120 feʼl (A1 35, A2 45, B1 40) + 36 gap (`src/content/verbs/`), tekshiruvchi `checkVerbs`
+- [+] N2 `/xarita/english/feellar` (aʼzolar uchun): jadval (qidiruv, daraja, 4 guruh), kartochkalar, test (V2 / V3, notoʻgʻri
+      variant — *goed* kabi xato), yozish, gapda; brauzerda 1280 / 380 px bosib tekshirildi
+- [+] N3 xarita sahifasida karta; A1-30, A1-31, A2-15, A2-16, A2-18, B1-02, B1-06 bekatlarida havola; commit + push
 
 **B16 — Tematik mavzular (§4 W)**
 - [ ] W1 · W2; commit + push
@@ -727,3 +730,6 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 - **2026-12-01** — B14: oʻqish matnlari. Har matn bekatga bogʻlangan (`after`), tekshiruvchi uning gaplarini shu bekat grammatikasi
   bilan solishtiradi (17 matn · 0 / 0). Faktlar tekshirildi (Ichan-qalʼa — YuNESKO 1990, Registon madrasalari XV va XVII asr,
   Issiqkoʻl, shivit oshi). `uz.ts` va bekat sahifasidagi foydalanuvchining commit qilinmagan qatorlari commit’ga kirmadi (Q5).
+- **2026-12-01** — B15: notoʻgʻri feʼllar sahifasi. Guruhlar avtomatik (cut–cut–cut, buy–bought–bought, come–came–come,
+  go–went–gone); test variantlari: toʻgʻri shakl, -ed xatosi va shu feʼlning boshqa shakli (ikki xil yoziladigan *learnt / learned*
+  variant boʻlib chiqmaydi). Hech narsa saqlanmaydi.
