@@ -12,8 +12,6 @@ manbalar bor. Har bir manbaning shartlari sayt egasida; matnni loyihaga koʻchir
   Grammatika qoidalari va misollar, bepul.
 - Oxford Learner's Dictionaries — Grammar: https://www.oxfordlearnersdictionaries.com/grammar/
   Qisqa qoidalar va misollar.
-- Purdue OWL — English Grammar: https://owl.purdue.edu/owl/English_as_a_Second_Language/
-  Chet tili sifatida ingliz tili boʻyicha yozma qoʻllanma.
 
 ## Sotib olish yoki kutubxonadan olish (mualliflik huquqi)
 
@@ -26,3 +24,9 @@ manbalar bor. Har bir manbaning shartlari sayt egasida; matnni loyihaga koʻchir
 
 Sotib olingan yoki kutubxonadagi kitob boʻlsa, uning qoidalarini oʻz soʻzlarimiz bilan yozib, manba sifatida izohda koʻrsatamiz.
 Matnni nusxalab olmaymiz, faqat mavzu va bekat tartibini bu manbalarga tayanib tuzamiz.
+
+## Tekshiruv uchun yuklangan manbalar (2026-12-01)
+
+CEFR Companion Volume, Core Inventory, ALTE test qoʻllanmasi, test savoli yozish qoidalari, Cambridge A2 Key va soʻz
+roʻyxatlari, oʻzbek oʻquvchilari xatolari boʻyicha maqolalar — roʻyxat, havolalar va xulosalar `docs/reja.md` §2 da;
+nusxalar `manba/tashqi/` da (git’ga kirmaydi). Purdue OWL havolasi ishlamay qolgani uchun olib tashlandi.

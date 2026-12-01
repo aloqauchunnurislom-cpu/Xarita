@@ -423,7 +423,7 @@ I'd like a cup of tea, please.»
       commit + push
 
 **B5 — Boshqa sahifalar**
-- [ ] L1…L3, H1, E1, X1; commit + push
+- [+] L1…L3, H1, E1, X1; commit + push
 
 **B6 — Darslar tekshiruvchisi**
 - [ ] K5 `npm run validate:lessons` — 0 xato; ogohlantirishlar koʻrib chiqildi; `CLAUDE.md` ga buyruq; commit + push
@@ -482,3 +482,5 @@ I'd like a cup of tea, please.»
 - **2026-12-01** — B2: A1-01…A1-10 — 23 ta oʻzgarish (D01…D09) §4 boʻyicha; `tsc` 0 xato.
 - **2026-12-01** — B3: A1-11…A1-20 — 29 ta oʻzgarish (D11…D20); A1-12 ga «have — got siz» qoidasi qoʻshildi; `tsc` 0 xato.
 - **2026-12-01** — B4: A1-21…A1-35 — 17 ta oʻzgarish (D21…D35); `tsc` 0 xato.
+- **2026-12-01** — B5: darajani aniqlash (3 gap), bosh sahifa eʼloni, eski xaritada 54 ta feʼl, manbalar hujjati (Purdue olib
+  tashlandi). `uz.ts` dagi foydalanuvchining commit qilinmagan 6 qatori commit’ga kirmadi (§6 Q5).
