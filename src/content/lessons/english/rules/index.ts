@@ -7,6 +7,7 @@ import { a1Rules5 } from "./a1-5.ts";
 import { a2Rules1 } from "./a2-1.ts";
 import { a2Rules2 } from "./a2-2.ts";
 import { a2Rules3 } from "./a2-3.ts";
+import { b1Rules1 } from "./b1-1.ts";
 
 /**
  * The rules of every station, rewritten on 2026-12-01 from the coursebooks (plan docs/reja.md §4 Q). They live apart from
@@ -14,6 +15,9 @@ import { a2Rules3 } from "./a2-3.ts";
  * its rules with rulesOf() (and, for A2, its intro with introOf()).
  */
 const a2 = { ...a2Rules1, ...a2Rules2, ...a2Rules3 };
+/** B1 (plan §4 U): written the same way, from the B1 grammar books. */
+const b1 = { ...b1Rules1 };
+const withIntro = { ...a2, ...b1 };
 
 export const rulesByStation: Record<string, LessonRule[]> = {
   ...a1Rules1,
@@ -21,7 +25,7 @@ export const rulesByStation: Record<string, LessonRule[]> = {
   ...a1Rules3,
   ...a1Rules4,
   ...a1Rules5,
-  ...Object.fromEntries(Object.entries(a2).map(([id, r]) => [id, r.rules])),
+  ...Object.fromEntries(Object.entries(withIntro).map(([id, r]) => [id, r.rules])),
 };
 
 export function rulesOf(stationId: string): LessonRule[] {
@@ -30,9 +34,9 @@ export function rulesOf(stationId: string): LessonRule[] {
   return rules;
 }
 
-/** The one-line intro of an A2 station (written together with its rules). */
+/** The one-line intro of an A2 or B1 station (written together with its rules). */
 export function introOf(stationId: string): string {
-  const r = a2[stationId as keyof typeof a2];
+  const r = withIntro[stationId as keyof typeof withIntro];
   if (!r) throw new Error(`No intro written for station ${stationId}`);
   return r.intro;
 }

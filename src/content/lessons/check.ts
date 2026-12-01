@@ -62,7 +62,30 @@ export const LEVEL_RULES: LevelRule[] = [
   { from: "A2-26", what: "should (A2-26)", re: /\b(should|shouldn't)\b/i },
   // case-sensitive: the month May is not the verb
   { from: "A2-28", what: "may / might (A2-28)", re: /\b(might|mightn't)\b|\bmay\b/ },
-  { from: "A2-32", what: "used to (A2-32)", re: /\bused to\b/i },
+  { from: "A2-32", what: "used to (A2-32)", re: /\b(?<!(am|is|are|was|were|be|been|'m|'s|'re|get|gets|got|getting)\s+)used to\b/i },
+  // B1 (plan docs/reja.md §4 U0)
+  { from: "B1-02", what: "Past Perfect had + V3 (B1-02)", re: /\b(had|hadn't)\s+(not\s+|never\s+|already\s+|just\s+)?(been|seen|done|gone|eaten|left|finished|started|arrived|met|lost|forgotten|bought|made|taken|written|heard|told|closed|cooked|visited|studied|stopped|broken|missed|planned|booked|spent|read|found|given)\b/i },
+  { from: "B1-04", what: "Present Perfect Continuous (B1-04)", re: new RegExp(`\\b(have|has|'ve|haven't|hasn't)\\s+(not\\s+)?been\\s+(?!(?:${ING_WORDS})\\b)\\w+ing\\b|\\b(he|she|it)'s been\\s+(?!(?:${ING_WORDS})\\b)\\w+ing\\b`, "i") },
+  { from: "B1-06", what: "passive be + V3 (B1-06)", re: /\b(is|are|was|were|isn't|aren't|wasn't|weren't)\s+(not\s+)?(made|built|written|sold|grown|spoken|stolen|invented|painted|cleaned|given|taken|used|found|sent|eaten|played|produced|opened|delivered|repaired|discovered|designed|translated|shown|watched|visited|known|told|asked|invited|kept|paid|held|caught|killed|damaged|destroyed|cancelled|closed|checked|marked|served|cooked|washed)\b(?!\s+(of|with|about|in|on)\b(?!\s+\d))/i },
+  { from: "B1-07", what: "passive with will / have / modal (B1-07)", re: /\b(will|can|must|should|might|may|could|has|have|had)\s+(not\s+)?been?\s+(made|built|written|sold|stolen|invented|painted|cleaned|given|taken|found|sent|delivered|repaired|opened|finished|done|invited|told|asked|paid|cancelled|closed|checked|served|translated|shown)\b|\b(is|are|was|were)\s+being\s+\w+(ed|en|t)\b/i },
+  { from: "B1-09", what: "Future Continuous (B1-09)", re: new RegExp(`\\b(will|won't|'ll)\\s+(not\\s+)?be\\s+(?!(?:${ING_WORDS})\\b)\\w+ing\\b`, "i") },
+  { from: "B1-10", what: "Second Conditional (B1-10)", re: /\bif\b[^.?!]*\b(were|had|knew|lived|could|didn't|weren't|wasn't|won|spoke|was)\b[^.?!]*\b(would|'d|wouldn't)\b|\b(would|'d|wouldn't)\s+(?!like\b)\w+[^.?!]*\bif\b[^.?!]*\b(were|had|knew|lived|didn't|weren't|won|spoke|was|could)\b|\bif I were\b/i },
+  { from: "B1-12", what: "want / ask / tell someone to (B1-12)", re: /\b(want|wants|wanted|asked|asks|ask|tell|tells|told|would like|'d like|expect|expected|invite|invited|remind|reminded)\s+(me|him|her|us|them|you|my \w+|his \w+|her \w+)\s+(not\s+)?to\s+(?!(the|a|an|school|work|bed|my|your|his|her|our|their)\b)/i },
+  { from: "B1-13", what: "be allowed to / needn't (B1-13)", re: /\b(allowed to|needn't|don't need to|doesn't need to|didn't need to|ought to)\b/i },
+  { from: "B1-14", what: "must be / can't be — deduction (B1-14)", re: /\b(must|can't|cannot)\s+be\s+(?!(careful|quiet|late|on time|here|there|ready|back)\b)/i },
+  { from: "B1-15", what: "modal + have + V3 (B1-15)", re: /\b(should|could|might|must|may|would|can't|couldn't|shouldn't|wouldn't|mightn't|'d)\s+(not\s+)?(have|'ve)\s+(been|done|gone|seen|told|taken|left|known|bought|got|made|eaten|come|said|won|lost|forgotten|\w+ed)\b/i },
+  { from: "B1-16", what: "be / get used to (B1-16)", re: /\b(am|is|are|was|were|be|been|'m|'s|'re|get|gets|got|getting|isn't|aren't|wasn't|weren't)\s+(not\s+)?used to\b/i },
+  { from: "B1-17", what: "indirect question (B1-17)", re: /\b(do you know|can you tell me|could you tell me|I wonder|I'm not sure|have you any idea|do you have any idea)\s+(where|what|when|who|why|how|if|whether|which)\b/i },
+  { from: "B1-18", what: "question tag (B1-18)", re: /,\s*(isn't|aren't|don't|doesn't|didn't|wasn't|weren't|won't|can't|haven't|hasn't|shouldn't|couldn't|wouldn't|is|are|do|does|did|was|were|will|can|have|has|should|would|shall)\s+(it|he|she|they|you|we|I|there)\s*\?/i },
+  { from: "B1-19", what: "so do I / neither / both / either (B1-19)", re: /\b(So|Neither|Nor)\s+(do|does|did|am|is|are|was|were|have|has|can|will|would|could)\s+(I|you|he|she|we|they|it)\b|\b(both|either|neither)\b/i },
+  { from: "B1-20", what: "whose in a relative clause (B1-20)", re: /\b\w+,?\s+whose\s+\w+\s+(is|are|was|were|has|have|lives|works|\w+ed)\b/i },
+  { from: "B1-21", what: "although / however / in spite of (B1-21)", re: /\b(although|even though|though|however|in spite of|despite)\b/i },
+  { from: "B1-22", what: "such a / so … that (B1-22)", re: /\bsuch\s+(a|an)\b|\bsuch\s+\w+\s+\w+\s+that\b|\bso\s+\w+\s+that\b/i },
+  { from: "B1-23", what: "reported statement (B1-23)", re: /\b(said|told \w+|explained|promised)\s+(that\s+)?(he|she|they|I|we|it|you)\s+(was|were|had|would|could|didn't|wasn't|weren't|'d)\b/i },
+  { from: "B1-24", what: "reported question / order (B1-24)", re: /\b(asked|wanted to know|wondered)\s+(me|him|her|us|them)?\s*(if|whether|where|what|when|why|how|who)\b|\b(told|ordered|asked|advised|warned)\s+(me|him|her|us|them)\s+not\s+to\b/i },
+  { from: "B1-28", what: "wish (B1-28)", re: /\b(I|you|he|she|we|they)\s+wish(es)?\b/i },
+  { from: "B1-29", what: "Third Conditional (B1-29)", re: /\bif\b[^.?!]*\bhad\b[^.?!]*\b(would|'d|could|might|wouldn't|couldn't)\s+have\b|\b(would|'d|wouldn't)\s+have\s+\w+[^.?!]*\bif\b[^.?!]*\bhad\b/i },
+  { from: "B1-30", what: "have something done (B1-30)", re: /\b(have|has|had|get|got|gets|having|getting|'ve|'s)\s+(my|his|her|their|our|your|the|a|its)\s+(\w+\s+)?(cut|done|repaired|fixed|cleaned|painted|checked|delivered|washed|built|tested|serviced|stolen|taken|dyed|made|changed|printed|installed)\b/i },
 ];
 
 const OKINA = /[oOgG]['‘’`´](?=[a-zA-Zʻ])/;

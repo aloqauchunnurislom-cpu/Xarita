@@ -10,7 +10,8 @@ Bittasidan oʻtmasa — gap almashtiriladi.
    student, doctor), joylar (home, school, Tashkent), oddiy sifatlar (big, small, happy, tired, hungry, cold, new, old),
    ranglar, raqamlar, narsalar (book, bag, pen, phone, car). Ismlar — Aziz, Malika, Ali… Qiyin soʻz
    (programmer, engineer, laptop, office, results, playground…) — yoʻq.
-4. **Uzunlik** — A1: 3–6 soʻz, bitta gap. A2: 10 soʻzgacha.
+4. **Uzunlik** — A1: 3–6 soʻz, bitta gap. A2: 10 soʻzgacha. B1: 12 soʻzgacha (soʻz tartibi mashqi — 9 soʻzgacha);
+   B1 da soʻzlar — A2 Key / B1 Preliminary roʻyxatlari darajasida.
 5. **Tarjima** — oʻzbekcha qanday aytilsa shunday, qisqa.
 
 ## 1.1 "To be" bekati uchun aniq roʻyxat

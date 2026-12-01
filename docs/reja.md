@@ -463,6 +463,25 @@ koʻchirilmaydi. A1 testlari oʻzgarmaydi.
 | T3 | A2-21…A2-30 (`english/a2-g3.ts`) |
 | T4 | A2-31…A2-38 (`english/a2-g4.ts`); `rules/index.ts` dagi vaqtinchalik «faqat qoida» darslari olib tashlanadi |
 
+### U — B1 bekatlariga qoidalar va darslar (2026-12-01, foydalanuvchi: «rejadagi qolgan ishlarni davom ettir»)
+
+B1-01…B1-30 da hozir dars yoʻq («Dars qurilmoqda»). Har bekatga A2 dagi bilan bir xil tuzilma: qoidalar (§4 Q uslubida — nima
+uchun kerak, oʻzbek tili bilan qiyos, formula / jadval, misollar, ✗ → ✓, eslab qolish yoʻli), «Misollar» (2–4 guruh), test (8 savol,
+3 variant, oʻzbekcha izoh), tarjima 4, xatoni tuzatish 4, soʻz tartibi 3, gapirish 3. Takrorlash bekatlari (B1-R1…R6) aralash testni
+oʻzi yigʻadi (`reviewLesson`).
+
+Manbalar: *Destination B1* (grammatika unitlari — asosiy), *English Grammar in Use*, Headway Intermediate / Pre-Intermediate
+(mundarija), Round-Up 4 — mazmun olinadi, matn koʻchirilmaydi, saytda kitob nomi koʻrsatilmaydi. Mezon: `docs/daraja-mezoni.md` —
+B1 uchun yangi qator: **12 soʻzgacha** (soʻz tartibi mashqi — 9 soʻzgacha), faqat shu va oldingi bekatlar grammatikasi, A2 Key / B1
+Preliminary lugʻati.
+
+| # | Nima |
+|---|---|
+| U0 | Kod: `rules/b1-*.ts`, `english/b1-g*.ts` (`introOf` B1 ni ham oʻqiydi); tekshiruvchiga B1 shakllari bekatlari bilan (Past Perfect, Present Perfect Continuous, passiv, Future Continuous, Second / Third Conditional, modal + have + V3, be / get used to, savol qoʻshimchalari, so / neither do I, although / however, *such a*, oʻzlashtirma gap, *wish*, *have something done*); `docs/daraja-mezoni.md` ga B1 qatori |
+| U1 | B1-01…B1-10 (`rules/b1-1.ts`, `english/b1-g1.ts`) |
+| U2 | B1-11…B1-20 (`rules/b1-2.ts`, `english/b1-g2.ts`) |
+| U3 | B1-21…B1-30 (`rules/b1-3.ts`, `english/b1-g3.ts`) |
+
 ## 5. Bajarish tartibi
 
 **B0 — Reja**
@@ -510,9 +529,16 @@ koʻchirilmaydi. A1 testlari oʻzgarmaydi.
 - [+] M1…M8; `tsc`, `eslint`, `validate:map` 0/0/0, `validate:lessons` 0/0; dev’da yangi bekat sahifalari va yoʻnaltirish; commit + push
 
 **B10 — Qoidalar va testlarni kitoblar asosida qayta koʻrib chiqish** (foydalanuvchining keyingi bosqichi)
-- [ ] A1 darslarini kitoblar mundarijasi va `docs/daraja-mezoni.md` bilan solishtirish (avval §4 ga roʻyxat)
+- [+] A1 darslarini kitoblar mundarijasi va `docs/daraja-mezoni.md` bilan solishtirish — B2…B7 (darslar mezon boʻyicha,
+      tekshiruvchi 0/0) va B11 (qoidalar kitoblardan qayta yozildi) da bajarilgan
 - [+] A2 bekatlariga misollar, testlar, mashqlar (§4 T): T1 ✓ · T2 ✓ · T3 ✓ · T4 ✓
-- [ ] B1 bekatlariga qoidalar va darslar
+- [~] B1 bekatlariga qoidalar va darslar (§4 U):
+  - [+] U0 kod: tekshiruvchida B1 shakllari (25 qoida); A2-32 q1 dagi B1 varianti *was used to* → *used*; `daraja-mezoni.md` da
+        B1 qatori; `introOf` B1 ni oʻqiydi (`rules/b1-1.ts` hozircha boʻsh); tarjima tekshiruvi *'s* = is / has, *'d* = had / would
+        (*She's seen*, *I'd gone*, *I'd buy* qabul qilinadi — 14 holat sinaldi)
+  - [ ] U1 B1-01…B1-10 — qoidalar (`rules/b1-1.ts`) va darslar (`english/b1-g1.ts`) — **keyingi ish shu yerdan**
+  - [ ] U2 B1-11…B1-20
+  - [ ] U3 B1-21…B1-30
 
 **B11 — A1 va A2 qoidalari kitoblar asosida (§4 Q)**
 - [+] Q4 kod · Q1 A1 qoidalari (39 bekat, 136 qoida) · Q2 jadval (60 feʼl) · Q3 A2 qoidalari (38 bekat, 96 qoida); tekshiruvlar; commit + push
@@ -602,3 +628,5 @@ koʻchirilmaydi. A1 testlari oʻzgarmaydi.
   toʻgʻri?»), notoʻgʻri variantlar — oʻzbek oʻquvchilarining xatolari. Tekshiruvchi: 77 dars · 619 savol · 0 xato, 0 ogohlantirish
   (A2-24 da keyingi bekatning *must* i variantlardan olib tashlandi). A2 takrorlash bekatlari aralash testni oʻzi yigʻadi —
   brauzerda A2-01, A2-R1, A2-R8, A2-38 tekshirildi (380px, xato yoʻq). A1 testlari oʻzgarmadi.
+- **2026-12-01** — B10 ning A1 bandi `[+]` (B2…B7 va B11 da bajarilgan edi). B1 uchun §4 U yozildi; U0 (kod) bajarildi.
+  **Qolgan ish:** U1, U2, U3 (B1 qoidalari va darslari); §6 Q3, Q4, Q5; §7.

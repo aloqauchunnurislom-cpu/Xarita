@@ -86,15 +86,23 @@ export function TestHub({ quiz, practice, c, onRules, nav }: { quiz: QuizQuestio
 const CONTRACTIONS: [RegExp, string][] = [
   // 's before got is has, not is: She's got a cat, Malika's got two brothers (A1-12 teaches 's got)
   [/\b(\w+)'s got\b/g, "$1 has got"],
+  // "is been" is never English: She's been waiting = has been (B1-04)
+  [/\b(he|she|it|that|what|where|who|there|here|how)'s been\b/g, "$1 has been"],
   [/\bi'm\b/g, "i am"],
-  [/\b(he|she|it|that|what|where|who|there)'s\b/g, "$1 is"],
   [/\b(you|we|they)'re\b/g, "$1 are"],
-  [/\b(i|you|we|they)'ve\b/g, "$1 have"],
-  [/\b(i|you|he|she|it|we|they)'ll\b/g, "$1 will"],
+  [/\b(i|you|we|they|who|there)'ve\b/g, "$1 have"],
+  [/\b(i|you|he|she|it|we|they|there|that|who)'ll\b/g, "$1 will"],
   [/\bcan't\b/g, "cannot"],
   [/\bcan not\b/g, "cannot"],
   [/\bwon't\b/g, "will not"],
+  [/\bshan't\b/g, "shall not"],
   [/\b(\w+)n't\b/g, "$1 not"],
+];
+
+/** Contractions with two readings: he's = he is / he has (She's seen it. It's made here.), I'd = I had / I would. */
+const AMBIGUOUS: [RegExp, string[]][] = [
+  [/\b(he|she|it|that|what|where|who|there|here|how)'s\b/, ["is", "has"]],
+  [/\b(i|you|he|she|it|we|they|who|there|that)'d\b/, ["had", "would"]],
 ];
 
 /** Compare answers loosely: case, punctuation, spaces and contractions (isn't = is not) don't matter. */
@@ -105,6 +113,21 @@ export function normalize(s: string): string {
     .replace(/[^a-z0-9' ]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/** Every full reading of a sentence: one per meaning of each ambiguous contraction (a handful at most). */
+function readings(s: string): string[] {
+  let out = [normalize(s)];
+  for (const [re, words] of AMBIGUOUS)
+    for (let guard = 0; guard < 4 && out.some((x) => re.test(x)); guard++)
+      out = out.flatMap((x) => (re.test(x) ? words.map((w) => x.replace(re, `$1 ${w}`)) : [x]));
+  return out;
+}
+
+/** True when two sentences can be read the same way (She's seen it = She has seen it; I'd gone = I had gone). */
+export function sameAnswer(a: string, b: string): boolean {
+  const ra = readings(a);
+  return readings(b).some((x) => ra.includes(x));
 }
 
 const card = "rounded-xl border border-rule bg-paper px-3 py-3 sm:px-4";
@@ -118,7 +141,7 @@ function TypeCard({ n, prompt, answers, explain, c }: { n: number; prompt: React
   const shown = answers.filter((a) => !a.startsWith("~"));
   const check = () => {
     if (!value.trim()) return;
-    setState(answers.some((a) => normalize(a) === normalize(value)) ? "ok" : "bad");
+    setState(answers.some((a) => sameAnswer(a, value)) ? "ok" : "bad");
   };
   return (
     <li className={card}>

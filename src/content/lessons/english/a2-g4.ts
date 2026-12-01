@@ -54,7 +54,7 @@ export const a2g4: Record<string, StationLesson> = {
       group("now", "Oʻtmish va hozir", [ex("I [used to] play football. Now I play tennis.", "Ilgari futbol oʻynar edim. Endi tennis oʻynayman."), ex("We usually [go] to the sea in summer.", "Yozda odatda dengizga boramiz.")]),
     ],
     quiz: [
-      q("I ___ live in Bukhara. Now I live in Tashkent.", "Ilgari Buxoroda yashar edim. Endi Toshkentda yashayman.", ["used to", "use to", "was used to"], 0, "Oʻtmishdagi holat — used to."),
+      q("I ___ live in Bukhara. Now I live in Tashkent.", "Ilgari Buxoroda yashar edim. Endi Toshkentda yashayman.", ["used to", "use to", "used"], 0, "Oʻtmishdagi holat — used to (to tushib qolmaydi)."),
       q("She didn't ___ like coffee.", "U ilgari qahvani yoqtirmas edi.", ["use to", "used to", "using to"], 0, "didn't bilan — use to (d siz)."),
       q("___ you use to play football?", "Ilgari futbol oʻynarmidingiz?", ["Did", "Do", "Were"], 0, "Savol — Did you use to…?"),
       q("There ___ to be a park here.", "Bu yerda ilgari bogʻ bor edi.", ["used", "use", "was"], 0, "There used to be…"),
