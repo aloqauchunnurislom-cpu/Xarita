@@ -48,7 +48,7 @@ export const g5: Record<string, StationLesson> = {
       group("does", "Does", [ex("[Does] Malika go to school? — Yes, she does.", "Malika maktabga boradimi? — Ha."), ex("[Does] your father work on Sunday? — No, he doesn't.", "Dadangiz yakshanba kuni ishlaydimi? — Yoʻq.")]),
     ],
     quiz: [
-      q("___ you speak English?", "Inglizcha gapirasizmi?", ["Are", "Does", "Do"], 2, "you bilan Do."),
+      q("___ you play the piano?", "Pianino chalasizmi?", ["Are", "Does", "Do"], 2, "you bilan Do."),
       q("___ Malika go to school?", "Malika maktabga boradimi?", ["Do", "Does", "Is"], 1, "she bilan Does."),
       q("Does she ___ here?", "U shu yerda ishlaydimi?", ["works", "work", "working"], 1, "Does + oddiy feʼl."),
       q("Do you like tea? — Yes, I ___.", "Ha.", ["like", "do", "am"], 1, "Yes, I do."),
@@ -79,18 +79,18 @@ export const g5: Record<string, StationLesson> = {
     intro: "Where, what, when, who, how… — savol soʻzi gap boshida, keyin do / does yoki am / is / are.",
     rules: rulesOf("A1-23"),
     examples: [
-      group("do", "do / does bilan", [ex("[Where] do you live?", "Qayerda yashaysiz?"), ex("[What] does your father do?", "Dadangiz nima ish qiladi?"), ex("[When] do you get up?", "Qachon turasiz?")]),
-      group("be", "to be bilan", [ex("[What] is your name?", "Ismingiz nima?"), ex("[How old] are you?", "Necha yoshdasiz?"), ex("[Where] is the bank?", "Bank qayerda?")]),
+      group("do", "do / does bilan", [ex("[Where] do you buy bread?", "Nonni qayerdan olasiz?"), ex("[What] does your sister study?", "Singlingiz nimani oʻqiydi?"), ex("[When] do you go to bed?", "Qachon yotasiz?")]),
+      group("be", "to be bilan", [ex("[What] is your phone number?", "Telefon raqamingiz qanday?"), ex("[How old] is your grandmother?", "Buvingiz necha yoshda?"), ex("[Where] are my keys?", "Kalitlarim qayerda?")]),
     ],
     quiz: [
-      q("Qaysi savol toʻgʻri?", "Qayerda yashaysiz?", ["Where you live?", "Where do you live?", "Where you do live?"], 1, "Savol soʻzi + do + ega + feʼl."),
+      q("Qaysi savol toʻgʻri?", "Nima xohlaysiz?", ["What you want?", "What do you want?", "What you do want?"], 1, "Savol soʻzi + do + ega + feʼl."),
       q("___ old are you?", "Necha yoshdasiz?", ["What", "How", "Who"], 1, "Yosh: How old."),
-      q("What ___ your father do?", "Dadangiz nima ish qiladi?", ["do", "does", "is"], 1, "father = he: does."),
+      q("What ___ your mother cook on Sunday?", "Onangiz yakshanba kuni nima pishiradi?", ["do", "does", "is"], 1, "mother = she: does."),
       q("___ is your name?", "Ismingiz nima?", ["What", "Where", "Who"], 0, "Nima: what."),
       q("Where ___ the bank?", "Bank qayerda?", ["does", "is", "do"], 1, "to be: is."),
       q("___ do you get up?", "Qachon turasiz?", ["When", "Who", "What"], 0, "Qachon: when."),
       q("Qaysi savol toʻgʻri?", "U nima ish qiladi?", ["What does she do?", "What she does?", "What do she do?"], 0, "does + ega + do."),
-      q("___ is that man?", "Anavi odam kim?", ["What", "Who", "Where"], 1, "Kim: who."),
+      q("___ is your English teacher?", "Ingliz tili oʻqituvchingiz kim?", ["What", "Who", "Where"], 1, "Kim: who."),
     ],
     practice: {
       translate: [tr("Qayerda ishlaysiz?", "Where do you work?"), tr("Akangiz nima ichadi?", "What does your brother drink?"), tr("Dars qachon boshlanadi?", "When does the lesson start?", "When does the lesson begin?", "What time does the lesson start?"), tr("Qaysi tilda gapirasiz?", "What language do you speak?", "Which language do you speak?")],
@@ -114,7 +114,7 @@ export const g5: Record<string, StationLesson> = {
     intro: "me, him, her, us, them — feʼldan keyin keladigan olmoshlar («meni, unga»).",
     rules: rulesOf("A1-24"),
     examples: [
-      group("v", "Feʼldan keyin", [ex("I know [him].", "Men uni bilaman."), ex("Please call [me].", "Iltimos, menga qoʻngʻiroq qiling."), ex("We help [them].", "Biz ularga yordam beramiz.")]),
+      group("v", "Feʼldan keyin", [ex("I know [him].", "Men uni bilaman."), ex("Please help [me].", "Iltimos, menga yordam bering."), ex("We help [them].", "Biz ularga yordam beramiz.")]),
       group("p", "Predlogdan keyin", [ex("This gift is for [her].", "Bu sovgʻa u uchun."), ex("Come with [us].", "Biz bilan yuring."), ex("Look at [it]!", "Unga qarang!")]),
     ],
     quiz: [
@@ -150,16 +150,16 @@ export const g5: Record<string, StationLesson> = {
     rules: rulesOf("A1-25"),
     examples: [
       group("and", "and", [ex("I have got a cat [and] a dog.", "Mening mushugim va itim bor."), ex("Aziz [and] Malika are students.", "Aziz va Malika talaba.")]),
-      group("but", "but", [ex("My house is small, [but] it is nice.", "Uyim kichik, lekin yoqimli."), ex("He can swim, [but] he can't drive.", "U suza oladi, lekin mashina hayday olmaydi.")]),
+      group("but", "but", [ex("My house is small, [but] it is nice.", "Uyim kichik, lekin yoqimli."), ex("She can sing, [but] she can't dance.", "U qoʻshiq ayta oladi, lekin raqsga tusha olmaydi.")]),
       group("or", "or", [ex("Do you want tea [or] coffee?", "Choy xohlaysizmi yoki qahva?"), ex("Is it hot [or] cold?", "Issiqmi yoki sovuq?")]),
     ],
     quiz: [
-      q("I have got a brother ___ a sister.", "Akam va singlim bor.", ["but", "and", "or"], 1, "Qoʻshish: and."),
+      q("I like tea ___ cake.", "Choy va tortni yaxshi koʻraman.", ["but", "and", "or"], 1, "Qoʻshish: and."),
       q("I like apples, ___ I don't like bananas.", "Olmani yaxshi koʻraman, lekin bananni yoqtirmayman.", ["but", "or", "and"], 0, "Qarama-qarshi: but."),
       q("Tea ___ coffee?", "Choymi yoki qahva?", ["and", "but", "or"], 2, "Tanlov: or."),
       q("Aziz ___ Malika are friends.", "Aziz va Malika doʻst.", ["or", "and", "but"], 1, "and."),
       q("He is rich, ___ he isn't happy.", "U boy, lekin baxtli emas.", ["and", "or", "but"], 2, "Qarama-qarshi: but."),
-      q("Is your bag black ___ red?", "Sumkangiz qorami yoki qizil?", ["or", "and", "but"], 0, "Tanlov: or."),
+      q("Is the film long ___ short?", "Film uzunmi yoki qisqa?", ["or", "and", "but"], 0, "Tanlov: or."),
       q("I don't drink tea ___ coffee.", "Men choy ham, qahva ham ichmayman.", ["and", "or", "but"], 1, "Inkorda or."),
       q("Qaysi gap toʻgʻri?", "U suza oladi, lekin hayday olmaydi.", ["He can swim and he can't drive.", "He can swim, but he can't drive.", "He can swim or he can't drive."], 1, "Qarama-qarshi: but."),
     ],

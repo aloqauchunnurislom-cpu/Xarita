@@ -10,13 +10,13 @@ export const a2g2: Record<string, StationLesson> = {
     rules: rulesOf("A2-11"),
     examples: [
       group("decide", "Shu daqiqadagi qaror", [ex("It's cold. I['ll close] the window.", "Sovuq. Derazani yopaman."), ex("I['ll have] the chicken, please.", "Tovuq goʻshtini olaman."), ex("The phone is ringing. I['ll answer] it.", "Telefon jiringlayapti. Men olaman.")]),
-      group("offer", "Taklif va vaʼda", [ex("I['ll help] you.", "Sizga yordam beraman."), ex("I [won't tell] anybody.", "Hech kimga aytmayman."), ex("I['ll call] you tomorrow.", "Ertaga sizga qoʻngʻiroq qilaman.")]),
-      group("future", "Kelajak haqida", [ex("It [will be] sunny tomorrow.", "Ertaga quyoshli boʻladi."), ex("I think you['ll like] this film.", "Menimcha, bu film sizga yoqadi."), ex("[Will] you [be] at home tonight?", "Bugun kechqurun uyda boʻlasizmi?")]),
+      group("offer", "Taklif va vaʼda", [ex("I['ll wash] the dishes.", "Idishlarni men yuvaman."), ex("I [won't tell] anybody.", "Hech kimga aytmayman."), ex("I['ll call] you tomorrow.", "Ertaga sizga qoʻngʻiroq qilaman.")]),
+      group("future", "Kelajak haqida", [ex("It [will be] sunny tomorrow.", "Ertaga quyoshli boʻladi."), ex("I think you['ll like] this film.", "Menimcha, bu film sizga yoqadi."), ex("[Will] she [be] at the party?", "U bazmda boʻladimi?")]),
     ],
     quiz: [
       q("The phone is ringing. I ___ it.", "Telefon jiringlayapti. Men olaman.", ["'ll answer", "answer", "am answer"], 0, "Shu daqiqadagi qaror: 'll answer."),
       q("I ___ late, I promise.", "Kechikmayman, vaʼda beraman.", ["won't be", "don't be", "will not to be"], 0, "Vaʼda, inkor: won't + sodda feʼl."),
-      q("___ you be at home tonight?", "Bugun kechqurun uyda boʻlasizmi?", ["Will", "Do", "Are"], 0, "Kelajak haqida savol: Will you…?"),
+      q("___ you help me tomorrow?", "Ertaga menga yordam berasizmi?", ["Will", "Do", "Are"], 0, "Kelajak haqida savol: Will you…?"),
       q("She ___ twenty next year.", "U kelasi yil yigirmaga kiradi.", ["will be", "will is", "is be"], 0, "will + sodda feʼl: will be."),
       q("I think it ___ tomorrow.", "Menimcha, ertaga yomgʻir yogʻadi.", ["will rain", "rains will", "will rains"], 0, "I think + will + sodda feʼl."),
       q("Your bag is heavy. I ___ it.", "Sumkangiz ogʻir. Men koʻtaraman.", ["carry", "'ll carry", "'m carry"], 1, "Yordam taklifi: I'll carry."),
@@ -62,7 +62,7 @@ export const a2g2: Record<string, StationLesson> = {
       q("What ___ do this weekend? — I'm going to paint my room.", "Dam olish kunlari nima qilmoqchisiz?", ["are you going to", "will you going", "do you going to"], 0, "Reja haqida savol: are you going to."),
       q("The phone is ringing! — I ___ it!", "Telefon jiringlayapti! — Men olaman!", ["'ll get", "am going to get", "get"], 0, "Shu zahoti qaror: I'll get it."),
       q("She ___ going to study medicine.", "U tibbiyotni oʻqimoqchi.", ["is", "will", "does"], 0, "she + is going to."),
-      q("Qaysi gap toʻgʻri?", "Ehtiyot boʻling! Yiqilasiz.", ["Be careful! You're going to fall.", "Be careful! You going to fall.", "Be careful! You will to fall."], 0, "Belgi bor: You're going to fall."),
+      q("Qaysi gap toʻgʻri?", "Ehtiyot boʻling! Devorga urilasiz.", ["Look out! You're going to hit the wall.", "Look out! You going to hit the wall.", "Look out! You will to hit the wall."], 0, "Belgi bor (devorga juda yaqin): You're going to hit the wall."),
     ],
     practice: {
       translate: [
@@ -98,7 +98,7 @@ export const a2g2: Record<string, StationLesson> = {
       q("I ___ the doctor at ten tomorrow.", "Ertaga soat oʻnda shifokor qabuliga boraman (yozilganman).", ["'m seeing", "see", "saw"], 0, "Kelishilgan uchrashuv: Present Continuous."),
       q("The train ___ at 8.15.", "Poyezd 8:15 da joʻnaydi (jadval).", ["leaves", "is leave", "leave"], 0, "Jadval: Present Simple, -s bilan."),
       q("What ___ this evening?", "Bugun kechqurun nima qilyapsiz?", ["are you doing", "do you doing", "you are doing"], 0, "Reja haqida savol: are you doing."),
-      q("What time ___ the film start?", "Film soat nechada boshlanadi?", ["does", "is", "do"], 0, "Jadval savoli: does … start."),
+      q("What time ___ the museum close?", "Muzey soat nechada yopiladi?", ["does", "is", "do"], 0, "Jadval boʻyicha: What time does … close?"),
       q("They ___ for dinner on Sunday.", "Ular yakshanba kuni kechki ovqatga kelishyapti.", ["are coming", "comes", "is coming"], 0, "they + are coming."),
       q("My classes ___ at nine every day.", "Darslarim har kuni toʻqqizda boshlanadi.", ["start", "are start", "starts"], 0, "Jadval, koʻplik: start."),
       q("We ___ to Samarkand next week.", "Kelasi hafta Samarqandga ketyapmiz.", ["'re going", "goes", "is going"], 0, "we + are going."),
@@ -131,7 +131,7 @@ export const a2g2: Record<string, StationLesson> = {
     intro: introOf("A2-14"),
     rules: rulesOf("A2-14"),
     examples: [
-      group("daily", "Kundalik", [ex("I [get up] at seven.", "Yettida turaman."), ex("Please [sit down].", "Iltimos, oʻtiring."), ex("[Turn off] the TV, please.", "Televizorni oʻchiring, iltimos.")]),
+      group("daily", "Kundalik", [ex("I [get up] at seven.", "Yettida turaman."), ex("Please [come in].", "Iltimos, kiring."), ex("[Turn off] the TV, please.", "Televizorni oʻchiring, iltimos.")]),
       group("clothes", "Kiyim", [ex("[Put on] your coat. It's cold.", "Paltongizni kiying. Sovuq."), ex("[Take off] your shoes, please.", "Tuflingizni yeching, iltimos.")]),
       group("look", "look for / look after / come back", [ex("I'm [looking for] my keys.", "Kalitlarimni qidiryapman."), ex("She [looks after] her little brother.", "U ukasiga qaraydi."), ex("[Come back] soon!", "Tez qaytib keling!")]),
       group("it", "it / them — oʻrtada", [ex("The TV is on. [Turn it off].", "Televizor yoniq. Uni oʻchiring."), ex("Here are your shoes. [Put them on].", "Mana tuflingiz. Kiying.")]),
@@ -174,14 +174,14 @@ export const a2g2: Record<string, StationLesson> = {
     rules: rulesOf("A2-15"),
     examples: [
       group("exp", "Hayotiy tajriba", [ex("I['ve been] to Samarkand.", "Men Samarqandda boʻlganman."), ex("She['s seen] this film three times.", "U bu filmni uch marta koʻrgan."), ex("We['ve visited] Bukhara twice.", "Biz Buxoroda ikki marta boʻlganmiz.")]),
-      group("ever", "ever / never", [ex("[Have] you [ever been] to London?", "Hech Londonda boʻlganmisiz?"), ex("I['ve never eaten] sushi.", "Men hech qachon sushi yemaganman."), ex("[Has] he [ever ridden] a horse?", "U hech ot minganmi?")]),
+      group("ever", "ever / never", [ex("[Have] you [ever tried] green tea?", "Hech koʻk choy ichib koʻrganmisiz?"), ex("I['ve never eaten] sushi.", "Men hech qachon sushi yemaganman."), ex("[Has] he [ever ridden] a horse?", "U hech ot minganmi?")]),
       group("short", "Qisqa javob", [ex("Have you ever flown? — Yes, I [have].", "Hech samolyotda uchganmisiz? — Ha."), ex("Has she been to Paris? — No, she [hasn't].", "U Parijda boʻlganmi? — Yoʻq.")]),
       group("gone", "been yoki gone", [ex("Aziz [has been] to Moscow. He's at home now.", "Aziz Moskvada boʻlgan. Hozir uyda."), ex("Aziz [has gone] to Moscow. He isn't here.", "Aziz Moskvaga ketgan. U bu yerda yoʻq.")]),
     ],
     quiz: [
       q("___ you ever been to London?", "Hech Londonda boʻlganmisiz?", ["Have", "Did", "Are"], 0, "Present Perfect savoli: Have you ever…?"),
       q("I have never ___ sushi.", "Men hech qachon sushi yemaganman.", ["eat", "ate", "eaten"], 2, "have + V3: eaten."),
-      q("She ___ seen this film three times.", "U bu filmni uch marta koʻrgan.", ["has", "have", "is"], 0, "she bilan has."),
+      q("My uncle ___ visited Japan twice.", "Amakim Yaponiyada ikki marta boʻlgan.", ["has", "have", "is"], 0, "my uncle = he: has + V3."),
       q("Have you ever ___ a horse?", "Hech ot minganmisiz?", ["ridden", "rode", "ride"], 0, "ride — rode — ridden: V3."),
       q("Has he ever been to Japan? — No, he ___.", "Yoʻq.", ["hasn't", "didn't", "isn't"], 0, "Qisqa javob: No, he hasn't."),
       q("I've ___ been to Paris.", "Men hech qachon Parijda boʻlmaganman.", ["never", "ever", "not ever"], 0, "Hech qachon — never."),
@@ -216,8 +216,8 @@ export const a2g2: Record<string, StationLesson> = {
     rules: rulesOf("A2-16"),
     examples: [
       group("result", "Natija hozir koʻrinib turibdi", [ex("I['ve lost] my keys.", "Kalitlarimni yoʻqotib qoʻydim."), ex("Aziz [has broken] his arm.", "Aziz qoʻlini sindirib oldi."), ex("Look! It['s stopped] raining.", "Qarang! Yomgʻir toʻxtadi.")]),
-      group("just", "just / already", [ex("I['ve just had] lunch.", "Hozirgina tushlik qildim."), ex("She['s already finished] her homework.", "U uy vazifasini allaqachon tugatdi."), ex("The bus [has just left].", "Avtobus hozirgina joʻnab ketdi.")]),
-      group("yet", "yet — inkor va savolda", [ex("I [haven't read] it [yet].", "Uni hali oʻqimadim."), ex("[Have] you [done] your homework [yet]?", "Uy vazifangizni qildingizmi?"), ex("He [hasn't called yet].", "U hali qoʻngʻiroq qilmadi.")]),
+      group("just", "just / already", [ex("I['ve just had] lunch.", "Hozirgina tushlik qildim."), ex("She['s already finished] her homework.", "U uy vazifasini allaqachon tugatdi."), ex("The rain [has just stopped].", "Yomgʻir hozirgina toʻxtadi.")]),
+      group("yet", "yet — inkor va savolda", [ex("We [haven't eaten] [yet].", "Biz hali ovqatlanmadik."), ex("[Have] you [done] your homework [yet]?", "Uy vazifangizni qildingizmi?"), ex("He [hasn't called yet].", "U hali qoʻngʻiroq qilmadi.")]),
     ],
     quiz: [
       q("I'm not hungry. I've ___ had lunch.", "Och emasman. Hozirgina tushlik qildim.", ["just", "yet", "ever"], 0, "Hozirgina — just."),

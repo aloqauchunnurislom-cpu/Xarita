@@ -13,7 +13,7 @@ export const g4: Record<string, StationLesson> = {
     rules: rulesOf("A1-16"),
     examples: [
       group("some", "some", [ex("There are [some] books on the table.", "Stolda bir nechta kitob bor."), ex("I have got [some] friends in Bukhara.", "Buxoroda bir nechta doʻstim bor."), ex("Can I have [some] water?", "Biroz suv bera olasizmi?")]),
-      group("any", "any", [ex("There aren't [any] shops here.", "Bu yerda hech qanday doʻkon yoʻq."), ex("I haven't got [any] money.", "Menda umuman pul yoʻq."), ex("Have you got [any] bread?", "Noningiz bormi?")]),
+      group("any", "any", [ex("There aren't [any] trees here.", "Bu yerda daraxt yoʻq."), ex("I haven't got [any] money.", "Menda umuman pul yoʻq."), ex("Have you got [any] coffee?", "Qahvangiz bormi?")]),
     ],
     quiz: [
       q("There are ___ apples in my bag.", "Sumkamda bir nechta olma bor.", ["any", "some", "a"], 1, "Tasdiq: some."),
@@ -47,12 +47,12 @@ export const g4: Record<string, StationLesson> = {
     intro: "many — koʻp (sanaladigan), much — koʻp (sanalmaydigan), a lot of — ikkalasi bilan.",
     rules: rulesOf("A1-17"),
     examples: [
-      group("many", "many", [ex("[How many] brothers have you got?", "Nechta akangiz bor?"), ex("There aren't [many] shops in my street.", "Koʻchamda doʻkon koʻp emas.")]),
-      group("much", "much", [ex("[How much] money have you got?", "Qancha pulingiz bor?"), ex("There isn't [much] milk.", "Sut koʻp emas.")]),
-      group("lot", "a lot of", [ex("There are [a lot of] people in the park.", "Parkda odam koʻp."), ex("I have got [a lot of] friends.", "Doʻstlarim koʻp."), ex("There is [a lot of] snow.", "Qor koʻp.")]),
+      group("many", "many", [ex("[How many] pens have you got?", "Nechta ruchkangiz bor?"), ex("There aren't [many] shops in my street.", "Koʻchamda doʻkon koʻp emas.")]),
+      group("much", "much", [ex("[How much] sugar is there?", "Qancha shakar bor?"), ex("There isn't [much] water.", "Suv koʻp emas.")]),
+      group("lot", "a lot of", [ex("We have got [a lot of] books.", "Kitoblarimiz koʻp."), ex("My grandmother has got [a lot of] flowers.", "Buvimning gullari koʻp."), ex("There is [a lot of] snow.", "Qor koʻp.")]),
     ],
     quiz: [
-      q("How ___ brothers have you got?", "Nechta akangiz bor?", ["much", "many", "lot"], 1, "Sanaladigan: many."),
+      q("How ___ children have they got?", "Ularning nechta farzandi bor?", ["much", "many", "lot"], 1, "Sanaladigan: many."),
       q("How ___ money have you got?", "Qancha pulingiz bor?", ["many", "much", "lot of"], 1, "Sanalmaydigan: much."),
       q("There are ___ people in the park.", "Parkda odam koʻp.", ["a lot of", "much", "any"], 0, "Tasdiq: a lot of."),
       q("There isn't ___ milk.", "Sut koʻp emas.", ["many", "much", "a lot"], 1, "Sanalmaydigan, inkor: much."),
@@ -83,14 +83,14 @@ export const g4: Record<string, StationLesson> = {
     intro: "Present Simple — doim, odatda yoki muntazam boʻladigan ishlar: I work, we live, they play.",
     rules: rulesOf("A1-18"),
     examples: [
-      group("i", "I / you", [ex("I [get up] at seven.", "Yettida turaman."), ex("I [like] apples.", "Men olmani yaxshi koʻraman."), ex("You [speak] English well.", "Siz inglizchani yaxshi gapirasiz.")]),
-      group("we", "we / they", [ex("We [go] to school every day.", "Biz har kuni maktabga boramiz."), ex("They [work] in a hospital.", "Ular kasalxonada ishlashadi."), ex("My parents [live] in Bukhara.", "Ota-onam Buxoroda yashaydi.")]),
+      group("i", "I / you", [ex("I [get up] at seven.", "Yettida turaman."), ex("I [like] apples.", "Men olmani yaxshi koʻraman."), ex("You [cook] very well.", "Siz juda yaxshi ovqat pishirasiz.")]),
+      group("we", "we / they", [ex("We [go] to school every day.", "Biz har kuni maktabga boramiz."), ex("They [work] in a hospital.", "Ular kasalxonada ishlashadi."), ex("My parents [live] in a village.", "Ota-onam qishloqda yashaydi.")]),
     ],
     quiz: [
       q("I ___ in Tashkent.", "Men Toshkentda yashayman.", ["live", "am live", "living"], 0, "Feʼlning oʻzi."),
       q("We ___ tea every morning.", "Biz har ertalab choy ichamiz.", ["are drink", "drink", "drinks"], 1, "we bilan feʼlning oʻzi."),
       q("They ___ football on Sunday.", "Ular yakshanba kuni futbol oʻynashadi.", ["play", "plays", "are play"], 0, "they bilan feʼlning oʻzi."),
-      q("Qaysi gap toʻgʻri?", "Men bankda ishlayman.", ["I am work in a bank.", "I work in a bank.", "I working in a bank."], 1, "am kerak emas."),
+      q("Qaysi gap toʻgʻri?", "Kechasi oʻqiymiz.", ["We are study at night.", "We study at night.", "We studying at night."], 1, "am kerak emas."),
       q("My parents ___ in Bukhara.", "Ota-onam Buxoroda yashaydi.", ["live", "lives", "are live"], 0, "parents = they: live."),
       q("You ___ English well.", "Siz inglizchani yaxshi gapirasiz.", ["speaks", "speak", "are speak"], 1, "you bilan feʼlning oʻzi."),
       q("I go to school ___.", "Har kuni maktabga boraman.", ["every day", "now", "yesterday"], 0, "Odat: every day."),
@@ -119,7 +119,7 @@ export const g4: Record<string, StationLesson> = {
     rules: rulesOf("A1-19"),
     examples: [
       group("s", "-s", [ex("My mother [works] in a school.", "Onam maktabda ishlaydi."), ex("Aziz [lives] in Bukhara.", "Aziz Buxoroda yashaydi."), ex("She [likes] music.", "U musiqani yoqtiradi.")]),
-      group("es", "-es / -ies / has", [ex("He [goes] to work by bus.", "U ishga avtobusda boradi."), ex("My brother [watches] TV every evening.", "Akam har kech televizor koʻradi."), ex("She [studies] English.", "U ingliz tilini oʻrganadi."), ex("Malika [has] a cat.", "Malikaning mushugi bor.")]),
+      group("es", "-es / -ies / has", [ex("Aziz [goes] to bed at ten.", "Aziz soat oʻnda yotadi."), ex("My mother [watches] the news.", "Onam yangiliklarni koʻradi."), ex("She [studies] English.", "U ingliz tilini oʻrganadi."), ex("Malika [has] a cat.", "Malikaning mushugi bor.")]),
     ],
     quiz: [
       q("She ___ in a hospital.", "U kasalxonada ishlaydi.", ["work", "works", "working"], 1, "she bilan -s."),
@@ -153,7 +153,7 @@ export const g4: Record<string, StationLesson> = {
     intro: "always, usually, often, sometimes, never — «qanchalik tez-tez?» Ularning gapdagi oʻrni muhim.",
     rules: rulesOf("A1-20"),
     examples: [
-      group("v", "Feʼldan oldin", [ex("I [usually] drink tea.", "Odatda choy ichaman."), ex("He [often] goes to the park.", "U tez-tez parkka boradi."), ex("We [never] eat meat.", "Biz hech qachon goʻsht yemaymiz.")]),
+      group("v", "Feʼldan oldin", [ex("I [usually] have lunch at one.", "Odatda soat birda tushlik qilaman."), ex("He [often] goes to the park.", "U tez-tez parkka boradi."), ex("We [never] eat meat.", "Biz hech qachon goʻsht yemaymiz.")]),
       group("be", "be dan keyin", [ex("She is [always] happy.", "U doim xursand."), ex("They are [sometimes] late.", "Ular baʼzan kechikishadi."), ex("I am [never] tired in the morning.", "Ertalab hech qachon charchamayman.")]),
     ],
     quiz: [

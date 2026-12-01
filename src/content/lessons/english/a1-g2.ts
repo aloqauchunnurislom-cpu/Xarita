@@ -9,13 +9,13 @@ export const g2: Record<string, StationLesson> = {
     intro: "this — bu (yaqinda), that — anavi (uzoqda). Koʻplikda: these, those.",
     rules: rulesOf("A1-06"),
     examples: [
-      group("near", "Yaqinda", [ex("[This] is my pen.", "Bu mening ruchkam."), ex("[These] apples are sweet.", "Bu olmalar shirin."), ex("[This] is my sister.", "Bu mening singlim.")]),
+      group("near", "Yaqinda", [ex("[This] is my pen.", "Bu mening ruchkam."), ex("[These] grapes are sweet.", "Bu uzumlar shirin."), ex("[This] is my sister.", "Bu mening singlim.")]),
       group("far", "Uzoqda", [ex("[That] house is big.", "Anavi uy katta."), ex("[Those] children are my students.", "Anavi bolalar — mening oʻquvchilarim."), ex("Is [that] your car?", "Anavi sizning mashinangizmi?")]),
     ],
     quiz: [
       q("___ is my brother. (yonimda)", "Bu mening akam.", ["This", "These", "Those"], 0, "Bitta, yaqin: this."),
-      q("___ books are new. (qoʻlimda)", "Bu kitoblar yangi.", ["This", "These", "That"], 1, "Koʻplik, yaqin: these."),
-      q("___ car is red. (uzoqda)", "Anavi mashina qizil.", ["Those", "This", "That"], 2, "Bitta, uzoq: that."),
+      q("___ pencils are blue. (qoʻlimda)", "Bu qalamlar koʻk.", ["This", "These", "That"], 1, "Koʻplik, yaqin: these."),
+      q("___ tree is very tall. (uzoqda)", "Anavi daraxt juda baland.", ["Those", "This", "That"], 2, "Bitta, uzoq: that."),
       q("___ houses are big. (uzoqda)", "Anavi uylar katta.", ["That", "Those", "These"], 1, "Koʻplik, uzoq: those."),
       q("These ___ my friends.", "Bular mening doʻstlarim.", ["is", "am", "are"], 2, "these bilan are."),
       q("That ___ my school.", "Anavi mening maktabim.", ["is", "are", "am"], 0, "that bilan is."),
@@ -45,12 +45,12 @@ export const g2: Record<string, StationLesson> = {
     rules: rulesOf("A1-07"),
     examples: [
       group("one", "Bitta odam", [ex("[Aziz's] phone is new.", "Azizning telefoni yangi."), ex("This is [Malika's] pen.", "Bu Malikaning ruchkasi."), ex("My [sister's] name is Laylo.", "Singlimning ismi Laylo.")]),
-      group("many", "Koʻplik", [ex("My [parents'] house is old.", "Ota-onamning uyi eski."), ex("The [teachers'] room is big.", "Oʻqituvchilar xonasi katta."), ex("The [children's] room is small.", "Bolalar xonasi kichik.")]),
+      group("many", "Koʻplik", [ex("My [parents'] garden is big.", "Ota-onamning bogʻi katta."), ex("The [teachers'] room is big.", "Oʻqituvchilar xonasi katta."), ex("The [children's] room is small.", "Bolalar xonasi kichik.")]),
     ],
     quiz: [
       q("This is ___ bag.", "Bu Malikaning sumkasi.", ["Malika", "Malika's", "Malikas"], 1, "Egalik: ’s."),
       q("Qaysi gap toʻgʻri?", "Bu Alining mashinasi.", ["This is Ali car.", "This is Ali's car.", "This is car Ali's."], 1, "ism + ’s + narsa."),
-      q("My ___ name is Aziz.", "Akamning ismi Aziz.", ["brother's", "brothers", "brother"], 0, "Bitta aka: brother's."),
+      q("My ___ car is very fast.", "Akamning mashinasi juda tez.", ["brother's", "brothers", "brother"], 0, "Bitta akaning mashinasi: brother's."),
       q("The ___ room is big.", "Bolalarning xonasi katta.", ["childrens'", "children's", "childs'"], 1, "children + ’s."),
       q("My ___ house is old.", "Ota-onamning uyi eski.", ["parent's", "parents'", "parents"], 1, "Koʻplik -s + '."),
       q("___ cat is white.", "Dilshodning mushugi oq.", ["Dilshod's", "Dilshods", "Dilshod"], 0, "ism + ’s."),
@@ -80,7 +80,7 @@ export const g2: Record<string, StationLesson> = {
     rules: rulesOf("A1-08"),
     examples: [
       group("m", "mine / yours", [ex("This pen is [mine].", "Bu ruchka meniki."), ex("Is this bag [yours]?", "Bu sumka siznikimi?"), ex("The car is [ours].", "Mashina bizniki.")]),
-      group("h", "his / hers / theirs", [ex("The phone is [his].", "Telefon uniki (erkak)."), ex("The red bag is [hers].", "Qizil sumka uniki (ayol)."), ex("The house is [theirs].", "Uy ularniki.")]),
+      group("h", "his / hers / theirs", [ex("The bike is [his].", "Velosiped uniki (erkak)."), ex("The red bag is [hers].", "Qizil sumka uniki (ayol)."), ex("The house is [theirs].", "Uy ularniki.")]),
     ],
     quiz: [
       q("This book is ___.", "Bu kitob meniki.", ["my", "mine", "I"], 1, "Ot yoʻq: mine."),
@@ -150,15 +150,15 @@ export const g2: Record<string, StationLesson> = {
     intro: "in, on, under, next to, behind — narsa qayerda? Oʻzbekchada qoʻshimcha («stol-da») yoki keyin keladigan soʻz («stol ustida»), inglizchada — oldinda.",
     rules: rulesOf("A1-10"),
     examples: [
-      group("in", "in / on / under", [ex("The milk is [in] the fridge.", "Sut muzlatgichda."), ex("My phone is [on] the bed.", "Telefonim karavot ustida."), ex("The shoes are [under] the chair.", "Tuflilar stul ostida.")]),
+      group("in", "in / on / under", [ex("The keys are [in] my bag.", "Kalitlar sumkamda."), ex("My phone is [on] the bed.", "Telefonim karavot ustida."), ex("The shoes are [under] the chair.", "Tuflilar stul ostida.")]),
       group("next", "next to / behind / between", [ex("The bank is [next to] the shop.", "Bank doʻkonning yonida."), ex("The park is [behind] our school.", "Park maktabimiz orqasida."), ex("The cafe is [between] the bank and the shop.", "Kafe bank bilan doʻkon orasida.")]),
-      group("at", "at", [ex("My father is [at] work.", "Dadam ishda."), ex("The children are [at] school.", "Bolalar maktabda."), ex("We are [at] home.", "Biz uydamiz.")]),
+      group("at", "at", [ex("My sister is [at] school.", "Singlim maktabda."), ex("The children are [at] school.", "Bolalar maktabda."), ex("We are [at] home.", "Biz uydamiz.")]),
     ],
     quiz: [
       q("The keys are ___ the table.", "Kalitlar stol ustida.", ["on", "at", "in"], 0, "Ustida: on."),
-      q("The cat is ___ the bed.", "Mushuk karavot ostida.", ["under", "between", "on"], 0, "Ostida: under."),
+      q("The dog is ___ the car.", "It mashina tagida.", ["under", "between", "on"], 0, "Ostida: under."),
       q("The milk is ___ the fridge.", "Sut muzlatgichda.", ["on", "in", "at"], 1, "Ichida: in."),
-      q("My father is ___ work.", "Dadam ishda.", ["on", "in", "at"], 2, "at work."),
+      q("Is your brother ___ work now?", "Akangiz hozir ishdami?", ["on", "in", "at"], 2, "at work."),
       q("The bank is ___ the shop and the school.", "Bank doʻkon bilan maktab orasida.", ["next to", "behind", "between"], 2, "Ikki narsa orasida: between."),
       q("The park is ___ the house.", "Park uyning orqasida.", ["behind", "in front of", "under"], 0, "Orqasida: behind."),
       q("Qaysi gap toʻgʻri?", "Men uydaman.", ["I am in home.", "I am at home.", "I am on home."], 1, "at home."),

@@ -9,18 +9,18 @@ export const a2g4: Record<string, StationLesson> = {
     intro: introOf("A2-31"),
     rules: rulesOf("A2-31"),
     examples: [
-      group("when", "when / as soon as", [ex("I'll call you [when] I [get] home.", "Uyga yetganimda sizga qoʻngʻiroq qilaman."), ex("I'll phone you [as soon as] I [arrive].", "Yetib borishim bilanoq sizga qoʻngʻiroq qilaman."), ex("[When] she [comes], we'll start.", "U kelganda boshlaymiz.")]),
-      group("until", "until / before / after", [ex("Wait here [until] I [come] back.", "Men qaytib kelgunimcha shu yerda kuting."), ex("[Before] you [go], close the window.", "Ketishdan oldin derazani yoping."), ex("[After] I [finish] work, I'll go to the gym.", "Ishni tugatgach, sport zaliga boraman.")]),
+      group("when", "when / as soon as", [ex("We'll eat [when] Dad [comes] home.", "Dadam kelganda ovqatlanamiz."), ex("I'll pay [as soon as] I [get] my salary.", "Maoshimni olishim bilanoq toʻlayman."), ex("[When] she [comes], we'll start.", "U kelganda boshlaymiz.")]),
+      group("until", "until / before / after", [ex("Don't start [until] everybody [is] here.", "Hamma kelmaguncha boshlamang."), ex("[Before] you [go], close the window.", "Ketishdan oldin derazani yoping."), ex("[After] I [finish] work, I'll go to the gym.", "Ishni tugatgach, sport zaliga boraman.")]),
     ],
     quiz: [
       q("I'll call you when I ___ home.", "Uyga yetganimda qoʻngʻiroq qilaman.", ["get", "will get", "got"], 0, "when dan keyin Present Simple."),
-      q("Wait here ___ I come back.", "Men qaytib kelgunimcha shu yerda kuting.", ["until", "as soon as", "before"], 0, "…gunicha — until."),
+      q("Stay in bed ___ you feel better.", "Oʻzingizni yaxshi his qilmaguningizcha yotib turing.", ["until", "as soon as", "before"], 0, "…gunicha — until."),
       q("As soon as she ___, we'll have dinner.", "U kelishi bilanoq kechki ovqatni yeymiz.", ["arrives", "will arrive", "arrive"], 0, "as soon as + Present Simple, she bilan -s."),
       q("___ you go to bed, brush your teeth.", "Yotishdan oldin tishingizni yuving.", ["Before", "After", "Until"], 0, "…dan oldin — before."),
       q("I'll go to the gym after I ___ work.", "Ishni tugatgach, sport zaliga boraman.", ["finish", "will finish", "finished"], 0, "after dan keyin Present Simple."),
       q("When I see Aziz, I ___ him.", "Azizni koʻrganimda unga aytaman.", ["'ll tell", "tell will", "told"], 0, "Natija qismida will."),
       q("We'll stay here ___ the rain stops.", "Yomgʻir toʻxtaguncha shu yerda qolamiz.", ["until", "when", "after"], 0, "…guncha — until."),
-      q("Qaysi gap toʻgʻri?", "Yetib borishim bilanoq qoʻngʻiroq qilaman.", ["I'll phone you as soon as I arrive.", "I'll phone you as soon as I will arrive.", "I phone you as soon as I'll arrive."], 0, "as soon as dan keyin will yoʻq."),
+      q("Qaysi gap toʻgʻri?", "Qoʻnishim bilanoq sizga xabar yuboraman.", ["I'll send you a message as soon as I land.", "I'll send you a message as soon as I will land.", "I send you a message as soon as I'll land."], 0, "as soon as dan keyin will yoʻq."),
     ],
     practice: {
       translate: [
@@ -90,8 +90,8 @@ export const a2g4: Record<string, StationLesson> = {
     intro: introOf("A2-33"),
     rules: rulesOf("A2-33"),
     examples: [
-      group("who", "who — odam", [ex("That's the man [who] lives next door.", "Bu qoʻshnimizda yashaydigan odam."), ex("I have a friend [who] speaks French.", "Fransuzcha gapiradigan doʻstim bor."), ex("The woman [who] works here is very kind.", "Bu yerda ishlaydigan ayol juda mehribon.")]),
-      group("which", "which / that — narsa", [ex("This is the phone [which] I bought yesterday.", "Bu men kecha olgan telefon."), ex("I like films [that] make me laugh.", "Meni kuldiradigan filmlarni yoqtiraman."), ex("Where is the book [that] was on the table?", "Stol ustidagi kitob qayerda?")]),
+      group("who", "who — odam", [ex("That's the girl [who] won the race.", "Bu poygada gʻolib chiqqan qiz."), ex("I have a friend [who] speaks French.", "Fransuzcha gapiradigan doʻstim bor."), ex("The woman [who] works here is very kind.", "Bu yerda ishlaydigan ayol juda mehribon.")]),
+      group("which", "which / that — narsa", [ex("This is the phone [which] I bought yesterday.", "Bu men kecha olgan telefon."), ex("I like films [that] make me laugh.", "Meni kuldiradigan filmlarni yoqtiraman."), ex("I need a bag [that] has two pockets.", "Menga ikki choʻntakli sumka kerak.")]),
       group("where", "where — joy", [ex("This is the school [where] I studied.", "Bu men oʻqigan maktab."), ex("That's the café [where] we met.", "Bu biz tanishgan kafe.")]),
     ],
     quiz: [
@@ -173,7 +173,7 @@ export const a2g4: Record<string, StationLesson> = {
     examples: [
       group("at", "good at / bad at", [ex("She's [good at] maths.", "U matematikani yaxshi biladi."), ex("I'm [bad at] singing.", "Qoʻshiq aytishga noʻnoqman."), ex("He's very [good at] football.", "U futbolni juda yaxshi oʻynaydi.")]),
       group("in", "interested in / afraid of / proud of", [ex("I'm [interested in] history.", "Tarixga qiziqaman."), ex("My sister is [afraid of] dogs.", "Singlim itlardan qoʻrqadi."), ex("We're [proud of] you.", "Siz bilan faxrlanamiz.")]),
-      group("other", "Boshqalari", [ex("Are you [angry with] me?", "Mendan jahlingiz chiqdimi?"), ex("This city is [different from] my town.", "Bu shahar mening shahrimdan farq qiladi."), ex("The room was [full of] people.", "Xona odamga toʻla edi.")]),
+      group("other", "Boshqalari", [ex("Is she [angry with] her brother?", "U akasidan jahli chiqdimi?"), ex("This city is [different from] my town.", "Bu shahar mening shahrimdan farq qiladi."), ex("The room was [full of] people.", "Xona odamga toʻla edi.")]),
     ],
     quiz: [
       q("She's very good ___ maths.", "U matematikani juda yaxshi biladi.", ["at", "in", "on"], 0, "good at."),
@@ -213,9 +213,9 @@ export const a2g4: Record<string, StationLesson> = {
     rules: rulesOf("A2-36"),
     examples: [
       group("to", "listen to / talk to / belong to", [ex("I [listen to] music every day.", "Har kuni musiqa tinglayman."), ex("Can I [talk to] you?", "Siz bilan gaplashsam boʻladimi?"), ex("This bag [belongs to] me.", "Bu sumka meniki.")]),
-      group("for", "wait for / look for / ask for", [ex("I'm [waiting for] the bus.", "Avtobus kutyapman."), ex("She's [looking for] her keys.", "U kalitlarini qidiryapti."), ex("He [asked for] some water.", "U biroz suv soʻradi.")]),
+      group("for", "wait for / look for / ask for", [ex("They're [waiting for] a taxi.", "Ular taksi kutyapti."), ex("I'm [looking for] a cheap hotel.", "Arzon mehmonxona qidiryapman."), ex("He [asked for] some water.", "U biroz suv soʻradi.")]),
       group("at", "look at / think about / depend on", [ex("[Look at] this photo!", "Bu suratga qarang!"), ex("I'm [thinking about] my exam.", "Imtihonim haqida oʻylayapman."), ex("It [depends on] the weather.", "Bu ob-havoga bogʻliq.")]),
-      group("none", "Predlogsiz", [ex("[Call] me tomorrow.", "Ertaga menga qoʻngʻiroq qiling."), ex("I [phoned] my mother.", "Onamga qoʻngʻiroq qildim.")]),
+      group("none", "Predlogsiz", [ex("[Phone] your grandmother tonight.", "Bugun kechqurun buvingizga qoʻngʻiroq qiling."), ex("I [phoned] my mother.", "Onamga qoʻngʻiroq qildim.")]),
     ],
     quiz: [
       q("I'm waiting ___ the bus.", "Avtobus kutyapman.", ["for", "to", "—"], 0, "wait for."),
@@ -254,14 +254,14 @@ export const a2g4: Record<string, StationLesson> = {
     intro: introOf("A2-37"),
     rules: rulesOf("A2-37"),
     examples: [
-      group("ref", "Harakat oʻziga qaytadi", [ex("I cut [myself].", "Oʻzimni kesib oldim."), ex("She looked at [herself] in the mirror.", "U oynada oʻziga qaradi."), ex("Be careful! Don't hurt [yourself].", "Ehtiyot boʻling! Oʻzingizga zarar yetkazmang.")]),
-      group("emph", "Oʻzim qildim", [ex("I made this cake [myself].", "Bu tortni oʻzim pishirdim."), ex("They built the house [themselves].", "Ular uyni oʻzlari qurishdi."), ex("Do it [yourself]!", "Oʻzingiz qiling!")]),
-      group("by", "by myself / Help yourself!", [ex("I live [by myself].", "Men yolgʻiz yashayman."), ex("Enjoy [yourselves]!", "Maza qilinglar!"), ex("Help [yourself]!", "Oling, tortinmang!")]),
+      group("ref", "Harakat oʻziga qaytadi", [ex("I cut [myself].", "Oʻzimni kesib oldim."), ex("She looked at [herself] in the mirror.", "U oynada oʻziga qaradi."), ex("Don't cut [yourself]! The knife is sharp.", "Kesib olmang! Pichoq oʻtkir.")]),
+      group("emph", "Oʻzim qildim", [ex("I made this cake [myself].", "Bu tortni oʻzim pishirdim."), ex("The children made the cake [themselves].", "Bolalar tortni oʻzlari tayyorlashdi."), ex("Do it [yourself]!", "Oʻzingiz qiling!")]),
+      group("by", "by myself / Help yourself!", [ex("I live [by myself].", "Men yolgʻiz yashayman."), ex("Help [yourselves] to some fruit!", "Mevadan olinglar!"), ex("Help [yourself]!", "Oling, tortinmang!")]),
     ],
     quiz: [
       q("I cut ___ with a knife.", "Pichoq bilan oʻzimni kesib oldim.", ["myself", "me", "my"], 0, "I → myself."),
       q("She made this dress ___.", "Bu koʻylakni u oʻzi tikdi.", ["herself", "her", "hers"], 0, "she → herself."),
-      q("They built the house ___.", "Ular uyni oʻzlari qurishdi.", ["themselves", "theirselves", "themself"], 0, "they → themselves."),
+      q("The students cleaned the classroom ___.", "Talabalar sinfni oʻzlari tozalashdi.", ["themselves", "theirselves", "themself"], 0, "the students = they → themselves."),
       q("He lives by ___.", "U yolgʻiz yashaydi.", ["himself", "hisself", "him"], 0, "he → himself."),
       q("Enjoy ___! (koʻpchilikka)", "Maza qilinglar!", ["yourselves", "yourself", "you"], 0, "Koʻpchilikka — yourselves."),
       q("Be careful! Don't hurt ___.", "Ehtiyot boʻling! Oʻzingizga zarar yetkazmang.", ["yourself", "you", "your"], 0, "you (bitta) → yourself."),
@@ -296,12 +296,12 @@ export const a2g4: Record<string, StationLesson> = {
     rules: rulesOf("A2-38"),
     examples: [
       group("ba", "before / after + ot", [ex("Wash your hands [before] lunch.", "Tushlikdan oldin qoʻlingizni yuving."), ex("Let's meet [after] work.", "Ishdan keyin uchrashaylik."), ex("I always read [before] bed.", "Yotishdan oldin doim kitob oʻqiyman.")]),
-      group("dur", "during / while / for", [ex("I fell asleep [during] the film.", "Film paytida uxlab qoldim."), ex("He called [while] I was cooking.", "Men ovqat pishirayotganimda u qoʻngʻiroq qildi."), ex("We played tennis [for] two hours.", "Ikki soat tennis oʻynadik.")]),
-      group("ing", "before / after + -ing, until", [ex("[Before going] to bed, I read a book.", "Yotishdan oldin kitob oʻqidim."), ex("[After finishing] work, she went home.", "Ishni tugatgach, u uyga ketdi."), ex("I worked [until] six.", "Oltigacha ishladim.")]),
+      group("dur", "during / while / for", [ex("It rained [during] the night.", "Kechasi yomgʻir yogʻdi."), ex("He called [while] I was cooking.", "Men ovqat pishirayotganimda u qoʻngʻiroq qildi."), ex("We played tennis [for] two hours.", "Ikki soat tennis oʻynadik.")]),
+      group("ing", "before / after + -ing, until", [ex("[Before leaving], check the windows.", "Ketishdan oldin derazalarni tekshiring."), ex("[After finishing] work, she went home.", "Ishni tugatgach, u uyga ketdi."), ex("I worked [until] six.", "Oltigacha ishladim.")]),
     ],
     quiz: [
       q("Wash your hands ___ dinner.", "Kechki ovqatdan oldin qoʻlingizni yuving.", ["before", "during", "until"], 0, "…dan oldin — before."),
-      q("I fell asleep ___ the film.", "Film paytida uxlab qoldim.", ["during", "while", "for"], 0, "Ot bilan — during."),
+      q("My phone rang ___ the meeting.", "Yigʻilish paytida telefonim jiringladi.", ["during", "while", "for"], 0, "Ot (the meeting) bilan — during."),
       q("We played chess ___ two hours.", "Ikki soat shaxmat oʻynadik.", ["for", "during", "while"], 0, "Davomiylik — for."),
       q("She called ___ I was having a shower.", "Men dush qabul qilayotganimda u qoʻngʻiroq qildi.", ["while", "during", "for"], 0, "Gap bilan — while."),
       q("After ___ lunch, we went for a walk.", "Tushlikdan keyin sayrga chiqdik.", ["having", "to have", "have"], 0, "after + -ing."),

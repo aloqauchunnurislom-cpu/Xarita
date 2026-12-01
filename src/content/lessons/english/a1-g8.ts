@@ -14,7 +14,7 @@ export const g8: Record<string, StationLesson> = {
     rules: rulesOf("A1-37"),
     examples: [
       group("want", "Soʻrash", [ex("I['d like] a sandwich, please.", "Bitta sendvich istardim."), ex("We['d like] a big pizza.", "Biz bitta katta pitsa istardik."), ex("My son['d like] an ice cream.", "Oʻgʻlim muzqaymoq istardi.")]),
-      group("offer", "Taklif", [ex("[Would you like] a cup of tea?", "Bir piyola choy ichasizmi?"), ex("[Would you like] a glass of water?", "Bir stakan suv ichasizmi?"), ex("What [would you like]?", "Nima istaysiz?")]),
+      group("offer", "Taklif", [ex("[Would you like] a cup of tea?", "Bir piyola choy ichasizmi?"), ex("[Would you like] a glass of water?", "Bir stakan suv ichasizmi?"), ex("What [would] your friend [like]?", "Doʻstingiz nima istaydi?")]),
       group("answer", "Javob", [ex("Yes, please.", "Ha, iltimos."), ex("No, thank you.", "Yoʻq, rahmat."), ex("I['d like] a coffee, please.", "Bitta qahva, iltimos.")]),
     ],
     quiz: [
@@ -49,15 +49,15 @@ export const g8: Record<string, StationLesson> = {
     intro: "Can you…? — «… qilib bera olasizmi?», Can I have…? — «… bera olasizmi?». Iltimos qilishning eng oddiy yoʻli.",
     rules: rulesOf("A1-36"),
     examples: [
-      group("you", "Can you…?", [ex("[Can you] help me, please?", "Menga yordam bera olasizmi?"), ex("[Can you] open the window, please?", "Derazani ochib bera olasizmi?"), ex("[Can you] say it again, please?", "Yana bir marta ayta olasizmi?")]),
-      group("have", "Can I have…?", [ex("[Can I have] the menu, please?", "Menyuni bera olasizmi?"), ex("[Can I have] a cup of tea, please?", "Bir piyola choy bera olasizmi?"), ex("[Can I have] your phone number?", "Telefon raqamingizni bera olasizmi?")]),
+      group("you", "Can you…?", [ex("[Can you] help me with this box, please?", "Bu qutini koʻtarishga yordam bera olasizmi?"), ex("[Can you] open the window, please?", "Derazani ochib bera olasizmi?"), ex("[Can you] spell your name, please?", "Ismingizni harfma-harf ayta olasizmi?")]),
+      group("have", "Can I have…?", [ex("[Can I have] a spoon, please?", "Qoshiq bera olasizmi?"), ex("[Can I have] a cup of tea, please?", "Bir piyola choy bera olasizmi?"), ex("[Can I have] your phone number?", "Telefon raqamingizni bera olasizmi?")]),
       group("ans", "Javoblar", [ex("Sure.", "Albatta."), ex("Yes, here you are.", "Ha, mana."), ex("Sorry, I [can't]. I'm busy.", "Kechirasiz, qila olmayman. Bandman.")]),
     ],
     quiz: [
-      q("___ you help me, please?", "Menga yordam bera olasizmi?", ["Can", "Do", "Are"], 0, "Iltimos: Can you…?"),
-      q("Can I ___ the menu, please?", "Menyuni bera olasizmi?", ["have", "has", "having"], 0, "Can I have…?"),
+      q("___ you call a doctor, please?", "Shifokor chaqira olasizmi?", ["Can", "Do", "Are"], 0, "Iltimos: Can you…?"),
+      q("Can I ___ a cup of coffee, please?", "Bir piyola qahva bera olasizmi?", ["have", "has", "having"], 0, "Can I have…?"),
       q("Can you open the door, please? — ___", "Albatta.", ["Sure.", "Yes, I open.", "Yes, I do."], 0, "Iltimosga javob: Sure. / Of course."),
-      q("Qaysi gap toʻgʻri?", "Yana bir marta ayta olasizmi?", ["You can say it again?", "Can you say it again, please?", "Can you to say it again?"], 1, "Can you + feʼl…, please?"),
+      q("Qaysi gap toʻgʻri?", "Derazani yopa olasizmi?", ["You can close the window?", "Can you close the window, please?", "Can you to close the window?"], 1, "Can you + feʼl…, please?"),
       q("Can I have a glass of water? — Yes, ___.", "Ha, mana.", ["here you are", "you are here", "I have"], 0, "Narsani berganda: Here you are."),
       q("Can you help ___, please?", "Bizga yordam bera olasizmi?", ["we", "us", "our"], 1, "help + me / us / him…"),
       q("Can you call me tomorrow? — Sorry, I ___. I'm busy.", "Kechirasiz, qila olmayman.", ["can't", "don't", "am not"], 0, "Rad etish: Sorry, I can't."),
@@ -121,9 +121,9 @@ export const g8: Record<string, StationLesson> = {
     intro: "Yoʻl soʻrash va koʻrsatish: Go straight on. Turn left. It's on the right.",
     rules: rulesOf("A1-39"),
     examples: [
-      group("ask", "Soʻrash", [ex("Excuse me, [where is] the hospital?", "Kechirasiz, kasalxona qayerda?"), ex("[How can I get to] the museum?", "Muzeyga qanday borsam boʻladi?"), ex("[Is there] a bank near here?", "Shu yaqinda bank bormi?")]),
+      group("ask", "Soʻrash", [ex("Excuse me, [where is] the hospital?", "Kechirasiz, kasalxona qayerda?"), ex("[How can I get to] the airport?", "Aeroportga qanday borsam boʻladi?"), ex("[Is there] a bank near here?", "Shu yaqinda bank bormi?")]),
       group("go", "Yoʻl koʻrsatish", [ex("[Go straight on] and [turn right].", "Toʻgʻriga yuring va oʻngga buriling."), ex("[Take the second street] on the left.", "Chapdagi ikkinchi koʻchaga kiring."), ex("[Go past] the park and [go across] the bridge.", "Bogʻning yonidan oʻting va koʻprikdan oʻting.")]),
-      group("where", "Joyi", [ex("It's [on the right].", "Oʻng tomonda."), ex("The bank is [opposite] the school.", "Bank maktabning roʻparasida."), ex("It's five minutes from here.", "Bu yerdan besh daqiqa.")]),
+      group("where", "Joyi", [ex("It's [on the right].", "Oʻng tomonda."), ex("The cinema is [opposite] the park.", "Kinoteatr parkning roʻparasida."), ex("It's five minutes from here.", "Bu yerdan besh daqiqa.")]),
     ],
     quiz: [
       q("Excuse me, ___ is the station?", "Kechirasiz, vokzal qayerda?", ["where", "what", "who"], 0, "Joy haqida: Where is…?"),

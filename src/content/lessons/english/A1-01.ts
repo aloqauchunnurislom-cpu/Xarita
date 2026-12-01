@@ -14,7 +14,7 @@ const lesson: StationLesson = {
       id: "positive",
       title: "Tasdiq",
       items: [
-        { en: "I [am] a student.", uz: "Men talabaman." },
+        { en: "I [am] from Fergana.", uz: "Men Fargʻonadanman." },
         { en: "He [is] a doctor.", uz: "U shifokor." },
         { en: "Malika [is] happy.", uz: "Malika xursand." },
         { en: "We [are] from Samarkand.", uz: "Biz Samarqanddanmiz." },
@@ -40,7 +40,7 @@ const lesson: StationLesson = {
         { en: "[Are] you tired? — Yes, I [am].", uz: "Charchadingizmi? — Ha." },
         { en: "[Is] he a teacher? — No, he [isn't].", uz: "U oʻqituvchimi? — Yoʻq." },
         { en: "[Is] she a doctor? — Yes, she [is].", uz: "U shifokormi? — Ha." },
-        { en: "[Are] they at school? — No, they [aren't].", uz: "Ular maktabdami? — Yoʻq." },
+        { en: "[Are] Aziz and Ali tired? — No, they [aren't].", uz: "Aziz va Ali charchadimi? — Yoʻq." },
         { en: "[Is] the book new? — Yes, it [is].", uz: "Kitob yangimi? — Ha." },
       ],
     },

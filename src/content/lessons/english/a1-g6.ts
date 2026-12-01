@@ -45,17 +45,17 @@ export const g6: Record<string, StationLesson> = {
     rules: rulesOf("A1-27"),
     examples: [
       group("at", "at", [ex("The lesson starts [at] nine.", "Dars toʻqqizda boshlanadi."), ex("I sleep [at] eleven.", "Oʻn birda uxlayman.")]),
-      group("on", "on", [ex("I play football [on] Sunday.", "Yakshanba kuni futbol oʻynayman."), ex("My birthday is [on] 3 March.", "Tugʻilgan kunim 3-martda.")]),
-      group("in", "in", [ex("It is hot [in] July.", "Iyulda issiq."), ex("I drink tea [in] the morning.", "Ertalab choy ichaman."), ex("It snows [in] winter.", "Qishda qor yogʻadi.")]),
+      group("on", "on", [ex("I have English [on] Tuesday.", "Seshanba kuni ingliz tili darsim bor."), ex("My birthday is [on] 3 March.", "Tugʻilgan kunim 3-martda.")]),
+      group("in", "in", [ex("It is hot [in] July.", "Iyulda issiq."), ex("I read [in] the evening.", "Kechqurun kitob oʻqiyman."), ex("We swim [in] summer.", "Yozda suzamiz.")]),
     ],
     quiz: [
       q("The lesson starts ___ 9 o'clock.", "Dars soat toʻqqizda boshlanadi.", ["in", "on", "at"], 2, "Soat: at."),
       q("I play football ___ Sunday.", "Yakshanba kuni futbol oʻynayman.", ["on", "in", "at"], 0, "Kun: on."),
       q("It's very hot here ___ July.", "Bu yerda iyulda juda issiq.", ["at", "in", "on"], 1, "Oy: in."),
       q("I drink tea ___ the morning.", "Ertalab choy ichaman.", ["in", "at", "on"], 0, "Kun qismi: in the morning."),
-      q("My birthday is ___ 5 May.", "Tugʻilgan kunim 5-mayda.", ["in", "at", "on"], 2, "Sana: on."),
+      q("The party is ___ 20 June.", "Bazm 20-iyunda.", ["in", "at", "on"], 2, "Sana: on."),
       q("It snows ___ winter.", "Qishda qor yogʻadi.", ["on", "in", "at"], 1, "Fasl: in."),
-      q("I sleep ___ night.", "Kechasi uxlayman.", ["at", "in", "on"], 0, "at night."),
+      q("The streets are quiet ___ night.", "Kechasi koʻchalar jim.", ["at", "in", "on"], 0, "at night."),
       q("Qaysi gapda xato bor?", undefined, ["I get up at 7.", "We have English in Monday.", "It is cold in winter."], 1, "Kun: on Monday."),
     ],
     practice: {
@@ -80,13 +80,13 @@ export const g6: Record<string, StationLesson> = {
     intro: "Hozir boʻlayotgan ish: I am reading now. Oʻzbekchadagi «-yapman».",
     rules: rulesOf("A1-28"),
     examples: [
-      group("pos", "Hozir", [ex("I [am reading] a book now.", "Hozir kitob oʻqiyapman."), ex("Look! It [is raining].", "Qarang! Yomgʻir yogʻyapti."), ex("The children [are playing] in the park.", "Bolalar parkda oʻynashyapti.")]),
+      group("pos", "Hozir", [ex("I [am writing] a message now.", "Hozir xabar yozyapman."), ex("Look! It [is raining].", "Qarang! Yomgʻir yogʻyapti."), ex("The children [are playing] in the park.", "Bolalar parkda oʻynashyapti.")]),
       group("neg", "Inkor", [ex("He [isn't sleeping]. He is reading.", "U uxlamayapti. Kitob oʻqiyapti."), ex("We [aren't watching] TV.", "Biz televizor koʻrmayapmiz.")]),
       group("q", "Savol", [ex("[Are] you [listening]? — Yes, I am.", "Tinglayapsizmi? — Ha."), ex("What [are] you [doing]?", "Nima qilyapsiz?")]),
     ],
     quiz: [
       q("Look! The baby ___.", "Qarang! Chaqaloq uxlayapti.", ["sleeps", "is sleeping", "sleeping"], 1, "Hozir: is + -ing."),
-      q("I ___ a book now.", "Hozir kitob oʻqiyapman.", ["am reading", "reading", "read"], 0, "am + -ing."),
+      q("I ___ the newspaper now.", "Hozir gazeta oʻqiyapman.", ["am reading", "reading", "read"], 0, "am + -ing."),
       q("They ___ football right now.", "Ular hozir futbol oʻynashyapti.", ["is playing", "are playing", "playing"], 1, "they bilan are."),
       q("She is ___ a letter.", "U xat yozyapti.", ["writeing", "writting", "writing"], 2, "-e tushadi."),
       q("The children are ___ in the park.", "Bolalar parkda yugurishyapti.", ["runing", "running", "runs"], 1, "n ikkilanadi."),
@@ -116,7 +116,7 @@ export const g6: Record<string, StationLesson> = {
     intro: "am / is → was, are → were. Oʻtgan zamondagi to be: «edim, edi».",
     rules: rulesOf("A1-29"),
     examples: [
-      group("pos", "was / were", [ex("I [was] at home yesterday.", "Kecha uyda edim."), ex("They [were] in Bukhara last week.", "Ular oʻtgan hafta Buxoroda edi."), ex("It [was] cold yesterday.", "Kecha sovuq edi.")]),
+      group("pos", "was / were", [ex("I [was] ill yesterday.", "Kecha kasal edim."), ex("They [were] at the cinema last night.", "Ular kecha kechqurun kinoda edi."), ex("It [was] cold yesterday.", "Kecha sovuq edi.")]),
       group("neg", "Inkor", [ex("She [wasn't] at school.", "U maktabda emasdi."), ex("We [weren't] tired.", "Biz charchamagan edik.")]),
       group("q", "Savol", [ex("[Were] you at work yesterday? — Yes, I was.", "Kecha ishda edingizmi? — Ha."), ex("[Was] the film good? — No, it wasn't.", "Film yaxshimidi? — Yoʻq.")]),
     ],
@@ -153,7 +153,7 @@ export const g6: Record<string, StationLesson> = {
     rules: rulesOf("A1-30"),
     examples: [
       group("ed", "-ed", [ex("We [played] football yesterday.", "Kecha futbol oʻynadik."), ex("He [worked] late last night.", "U kecha kech ishladi."), ex("I [called] my mother.", "Onamga qoʻngʻiroq qildim.")]),
-      group("irr", "Notoʻgʻri", [ex("We [went] to Samarkand last summer.", "Oʻtgan yoz Samarqandga bordik."), ex("She [bought] a new dress.", "U yangi koʻylak sotib oldi."), ex("I [saw] Aziz yesterday.", "Kecha Azizni koʻrdim.")]),
+      group("irr", "Notoʻgʻri", [ex("We [went] to the sea last summer.", "Oʻtgan yoz dengizga bordik."), ex("She [bought] a new dress.", "U yangi koʻylak sotib oldi."), ex("I [saw] Aziz yesterday.", "Kecha Azizni koʻrdim.")]),
     ],
     quiz: [
       q("I ___ football yesterday.", "Kecha futbol oʻynadim.", ["play", "played", "plaied"], 1, "-ed."),

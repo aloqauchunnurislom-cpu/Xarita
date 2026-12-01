@@ -10,7 +10,7 @@ export const g3: Record<string, StationLesson> = {
     rules: rulesOf("A1-11"),
     examples: [
       group("w", "Ob-havo", [ex("[It is] sunny today.", "Bugun quyoshli."), ex("[It is] windy in Tashkent.", "Toshkentda havo shamolli."), ex("[Is it] cold? — No, it isn't.", "Sovuqmi? — Yoʻq.")]),
-      group("t", "Vaqt va kun", [ex("[It is] eight o'clock.", "Soat sakkiz."), ex("[It is] late.", "Kech boʻldi."), ex("[It is] Sunday.", "Bugun yakshanba.")]),
+      group("t", "Vaqt va kun", [ex("[It is] eight o'clock.", "Soat sakkiz."), ex("[It is] early.", "Hali erta."), ex("[It is] Sunday.", "Bugun yakshanba.")]),
       group("d", "Masofa", [ex("[It is] far.", "Uzoq."), ex("[It is] not far. It is near.", "Uzoq emas. Yaqin.")]),
     ],
     quiz: [
@@ -45,7 +45,7 @@ export const g3: Record<string, StationLesson> = {
     intro: "have / have got — «… bor». Oʻzbekchada «Mening mashinam bor», inglizchada I have a car yoki I have got a car.",
     rules: rulesOf("A1-12"),
     examples: [
-      group("pos", "Bor", [ex("I [have got] a new phone.", "Mening yangi telefonim bor."), ex("Malika [has got] two sisters.", "Malikaning ikkita singlisi bor."), ex("We [have got] a big house.", "Bizning katta uyimiz bor.")]),
+      group("pos", "Bor", [ex("I [have got] a big family.", "Mening katta oilam bor."), ex("Malika [has got] a red bike.", "Malikaning qizil velosipedi bor."), ex("We [have got] a big house.", "Bizning katta uyimiz bor.")]),
       group("neg", "Yoʻq", [ex("I [haven't got] a car.", "Mening mashinam yoʻq."), ex("He [hasn't got] a cat.", "Uning mushugi yoʻq.")]),
       group("q", "Savol", [ex("[Have] you [got] a pen? — Yes, I have.", "Ruchkangiz bormi? — Ha."), ex("[Has] Aziz [got] a bike? — No, he hasn't.", "Azizning velosipedi bormi? — Yoʻq.")]),
     ],
@@ -81,9 +81,9 @@ export const g3: Record<string, StationLesson> = {
     intro: "Buyruq va iltimos: Sit down. Open the door. Don't run. Taklif: Let's go!",
     rules: rulesOf("A1-13"),
     examples: [
-      group("do", "Buyruq", [ex("[Open] your books.", "Kitoblaringizni oching."), ex("[Sit] down, please.", "Oʻtiring, iltimos."), ex("[Be] quiet, please.", "Iltimos, jim boʻling.")]),
+      group("do", "Buyruq", [ex("[Open] your books.", "Kitoblaringizni oching."), ex("[Stand] up, please.", "Turing, iltimos."), ex("[Be] careful!", "Ehtiyot boʻling!")]),
       group("dont", "Don't", [ex("[Don't] run!", "Yugurmang!"), ex("[Don't] be late.", "Kechikmang."), ex("[Don't] open the door.", "Eshikni ochmang.")]),
-      group("lets", "Let's", [ex("[Let's] go to the park.", "Keling, parkka boraylik."), ex("[Let's] play football.", "Keling, futbol oʻynaylik."), ex("[Let's] go home.", "Keling, uyga ketaylik.")]),
+      group("lets", "Let's", [ex("[Let's] go to the zoo.", "Keling, hayvonot bogʻiga boraylik."), ex("[Let's] watch a film.", "Keling, film koʻraylik."), ex("[Let's] go home.", "Keling, uyga ketaylik.")]),
     ],
     quiz: [
       q("___ the door, please.", "Eshikni oching, iltimos.", ["Open", "Opens", "To open"], 0, "Buyruq — feʼlning oʻzi."),
@@ -93,7 +93,7 @@ export const g3: Record<string, StationLesson> = {
       q("___ late, please.", "Iltimos, kechikmang.", ["Not be", "Don't be", "No be"], 1, "Don't + be."),
       q("Let's ___ football.", "Keling, futbol oʻynaylik.", ["play", "plays", "to play"], 0, "Let's + feʼl."),
       q("Qaysi gapda xato bor?", undefined, ["Close your book.", "Don't touch it.", "Not open the window."], 2, "Taqiq: Don't open."),
-      q("___ quiet, please.", "Iltimos, jim boʻling.", ["Are", "Be", "Is"], 1, "Buyruqda be."),
+      q("___ nice to your sister.", "Singlingizga mehribon boʻling.", ["Are", "Be", "Is"], 1, "Buyruqda be."),
     ],
     practice: {
       translate: [tr("Derazani yoping.", "Close the window.", "Close the window, please.", "Please close the window."), tr("Darsda gaplashmang.", "Don't talk in class.", "Don't talk in the lesson."), tr("Choy ichaylik.", "Let's drink tea.", "Let's have tea."), tr("Shu yerda kuting.", "Wait here.", "Wait here, please.", "Please wait here.")],
@@ -153,8 +153,8 @@ export const g3: Record<string, StationLesson> = {
     intro: "Baʼzi narsalarni sanab boʻladi (an apple, two apples), baʼzilarini — yoʻq (water, bread, money).",
     rules: rulesOf("A1-15"),
     examples: [
-      group("c", "Sanaladigan", [ex("There is [an] egg on the table.", "Stolda tuxum bor."), ex("There are three [apples] in the bag.", "Sumkada uchta olma bor."), ex("I have got two [cups].", "Menda ikkita finjon bor.")]),
-      group("u", "Sanalmaydigan", [ex("The water [is] cold.", "Suv sovuq."), ex("The bread [is] fresh.", "Non yangi."), ex("The money [is] in my bag.", "Pul sumkamda.")]),
+      group("c", "Sanaladigan", [ex("There is [an] egg on the table.", "Stolda tuxum bor."), ex("There are two [bananas] on the plate.", "Likopchada ikkita banan bor."), ex("I have got two [cups].", "Menda ikkita finjon bor.")]),
+      group("u", "Sanalmaydigan", [ex("The water [is] cold.", "Suv sovuq."), ex("The rice [is] hot.", "Guruch issiq."), ex("The money [is] in my bag.", "Pul sumkamda.")]),
       group("m", "Oʻlchov", [ex("[a cup of] tea", "bir finjon choy"), ex("two [bottles of] water", "ikki shisha suv"), ex("[a kilo of] rice", "bir kilo guruch")]),
     ],
     quiz: [

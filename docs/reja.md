@@ -598,7 +598,8 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 - [+] V0 tekshiruvchi: shu darsdagi gap bilan ≥ 80 % umumiy soʻz yoki boshqa bekatdagi aynan shu mashq gapi — ogohlantirish
 - [+] V1 A1 mashqlari (A1-01…A1-13 · A1-14…A1-26 · A1-27…A1-39): 39 bekat · 429 yangi gap; A1 da 0 ogohlantirish
 - [+] V2 A2 mashqlari (A2-01…A2-38): 38 bekat · 418 yangi gap; butun tekshiruv 0 xato · 0 ogohlantirish (oldin 707 takror)
-- [ ] V3 testdagi takrorlar; `validate:lessons` 0 / 0; commit + push
+- [+] V3 testdagi takrorlar: 130 savol «Misollar» / qoida gapini aynan takrorlar edi → 105 ta misol va 25 ta test gapi almashtirildi;
+      tekshiruvchi buni ham ushlaydi; `validate:lessons` 0 / 0; commit + push
 
 **B13 — B1 darslari (§4 U1–U3)** — B10 dagi U1…U3 shu yerda bajariladi (yangi gaplar, V qoidasi bilan)
 
@@ -711,3 +712,6 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
   hisoblanmaydi. A1: 0 xato · 0 ogohlantirish.
 - **2026-12-01** — B12 V2: A2 ning 38 bekatida mashqlar yangi gaplar bilan qayta yozildi (har bekatga 4 tarjima, 4 xato, 3 tartib).
   Tekshiruvchi: 77 dars · 0 xato · 0 ogohlantirish. Testlarning 130 / 619 tasi «Misollar» gapining aynan oʻzi — V3.
+- **2026-12-01** — B12 V3: test gapi oʻquvchi hozirgina koʻrgan misolning aynan oʻzi boʻlmasin — 130 holat tuzatildi (A1 70, A2 60):
+  «Misollar» dagi gap yangisiga almashtirildi yoki test savoli yangi gapga oʻtkazildi (variantlar va izoh mos). Tekshiruvchiga qoida qoʻshildi.
+  **B12 tugadi.**

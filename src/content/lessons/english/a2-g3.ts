@@ -9,9 +9,9 @@ export const a2g3: Record<string, StationLesson> = {
     intro: introOf("A2-21"),
     rules: rulesOf("A2-21"),
     examples: [
-      group("too", "too + sifat", [ex("This coffee is [too hot].", "Bu qahva juda issiq."), ex("These shoes are [too small] for me.", "Bu tufli menga juda kichik."), ex("It's [too cold] to swim.", "Suzish uchun juda sovuq.")]),
+      group("too", "too + sifat", [ex("This coffee is [too hot].", "Bu qahva juda issiq."), ex("This jacket is [too small] for him.", "Bu kurtka unga juda kichik."), ex("It's [too late] to call him.", "Unga qoʻngʻiroq qilish uchun juda kech.")]),
       group("much", "too much / too many", [ex("There is [too much] sugar in my tea.", "Choyimda shakar juda koʻp."), ex("There are [too many] cars in the city.", "Shaharda mashina haddan tashqari koʻp.")]),
-      group("enough", "enough", [ex("He isn't [old enough] to drive.", "U mashina haydash uchun hali yosh."), ex("We haven't got [enough] chairs.", "Stullarimiz yetmaydi."), ex("Is the room [big enough] for six people?", "Xona olti kishiga yetarlicha kattami?")]),
+      group("enough", "enough", [ex("She isn't [tall enough] to play basketball.", "U basketbol oʻynash uchun yetarlicha baland emas."), ex("We haven't got [enough] chairs.", "Stullarimiz yetmaydi."), ex("Is the room [big enough] for six people?", "Xona olti kishiga yetarlicha kattami?")]),
     ],
     quiz: [
       q("I can't drink this tea. It's ___ hot.", "Bu choyni icholmayman. Juda issiq.", ["too", "very", "enough"], 0, "Ichib boʻlmaydi — too."),
@@ -21,7 +21,7 @@ export const a2g3: Record<string, StationLesson> = {
       q("There's too ___ salt in the soup.", "Shoʻrvada tuz juda koʻp.", ["much", "many", "enough"], 0, "salt — sanalmaydigan: too much."),
       q("This bag isn't ___.", "Bu sumka yetarlicha katta emas.", ["big enough", "enough big", "too big enough"], 0, "sifat + enough."),
       q("It's too cold ___ swim.", "Suzish uchun juda sovuq.", ["to", "for", "that"], 0, "too + sifat + to + feʼl."),
-      q("Qaysi gap toʻgʻri?", "Bu tufli menga juda kichik.", ["These shoes are too small for me.", "These shoes are too much small for me.", "These shoes are small enough for me."], 0, "too + sifat + for me."),
+      q("Qaysi gap toʻgʻri?", "Bu shoʻrvani yeb boʻlmaydi — juda shoʻr.", ["This soup is too salty to eat.", "This soup is too much salty to eat.", "This soup is salty enough to eat."], 0, "too + sifat + to + feʼl: too salty to eat."),
     ],
     practice: {
       translate: [
@@ -103,7 +103,7 @@ export const a2g3: Record<string, StationLesson> = {
       q("We were very ___ about the trip.", "Sayohat haqida juda hayajonlangan edik.", ["excited", "exciting", "excite"], 0, "Odamlar his qiladi — excited."),
       q("The film was ___. I couldn't sleep.", "Film qoʻrqinchli edi. Uxlay olmadim.", ["frightening", "frightened", "fright"], 0, "Film (sabab) — frightening."),
       q("I was ___ when I saw him.", "Uni koʻrib hayron boʻldim.", ["surprised", "surprising", "surprise"], 0, "Mening tuygʻum — surprised."),
-      q("Qaysi gap toʻgʻri?", "Men tarixga qiziqaman.", ["I'm interested in history.", "I'm interesting in history.", "I'm interest in history."], 0, "interested in."),
+      q("Qaysi gap toʻgʻri?", "Singlim sanʼatga qiziqadi.", ["My sister is interested in art.", "My sister is interesting in art.", "My sister is interest in art."], 0, "interested in."),
     ],
     practice: {
       translate: [
@@ -134,7 +134,7 @@ export const a2g3: Record<string, StationLesson> = {
     examples: [
       group("have", "have to / has to", [ex("I [have to] get up at six.", "Oltida turishim kerak."), ex("She [has to] wear a uniform.", "U forma kiyishi kerak."), ex("Doctors [have to] work at night.", "Shifokorlar kechasi ham ishlashi kerak.")]),
       group("dont", "don't have to / savol", [ex("You [don't have to] come.", "Kelishingiz shart emas."), ex("He [doesn't have to] work on Sunday.", "U yakshanba kuni ishlashi shart emas."), ex("[Do] you [have to] study today?", "Bugun oʻqishingiz kerakmi?")]),
-      group("had", "had to / have got to", [ex("Yesterday I [had to] wait for an hour.", "Kecha bir soat kutishimga toʻgʻri keldi."), ex("We [didn't have to] pay.", "Pul toʻlashimiz shart boʻlmadi."), ex("Look at the time! I['ve got to] go.", "Vaqtni qarang! Ketishim kerak.")]),
+      group("had", "had to / have got to", [ex("Yesterday I [had to] wait for an hour.", "Kecha bir soat kutishimga toʻgʻri keldi."), ex("They [didn't have to] wait.", "Ular kutishlari shart boʻlmadi."), ex("Look at the time! I['ve got to] go.", "Vaqtni qarang! Ketishim kerak.")]),
     ],
     quiz: [
       q("I ___ get up at six every day.", "Har kuni oltida turishim kerak.", ["have to", "has to", "having to"], 0, "I bilan have to."),
@@ -174,7 +174,7 @@ export const a2g3: Record<string, StationLesson> = {
     rules: rulesOf("A2-25"),
     examples: [
       group("must", "must", [ex("I [must] call my mother.", "Onamga qoʻngʻiroq qilishim kerak."), ex("You [must] see this film. It's great!", "Bu filmni albatta koʻring. Ajoyib!"), ex("We [must] go now.", "Endi ketishimiz kerak.")]),
-      group("mustnt", "mustn't — taqiq", [ex("You [mustn't] smoke here.", "Bu yerda chekish mumkin emas."), ex("You [mustn't] be late for the exam.", "Imtihonga kechikmasligingiz kerak."), ex("Children [mustn't] play with fire.", "Bolalar olov bilan oʻynamasligi kerak.")]),
+      group("mustnt", "mustn't — taqiq", [ex("You [mustn't] smoke here.", "Bu yerda chekish mumkin emas."), ex("You [mustn't] park here.", "Bu yerda mashina qoʻyish mumkin emas."), ex("Children [mustn't] play with fire.", "Bolalar olov bilan oʻynamasligi kerak.")]),
       group("compare", "mustn't ≠ don't have to", [ex("You [mustn't] tell anyone. It's a secret.", "Hech kimga aytmang. Bu sir."), ex("You [don't have to] come. It's OK.", "Kelishingiz shart emas. Hechqisi yoʻq.")]),
     ],
     quiz: [
@@ -214,7 +214,7 @@ export const a2g3: Record<string, StationLesson> = {
     intro: introOf("A2-26"),
     rules: rulesOf("A2-26"),
     examples: [
-      group("adv", "Maslahat", [ex("You [should] see a doctor.", "Shifokorga borishingiz kerak."), ex("You [should] sleep more.", "Koʻproq uxlashingiz kerak."), ex("We [should] go now. It's late.", "Endi ketganimiz maʼqul. Kech boʻldi.")]),
+      group("adv", "Maslahat", [ex("You [should] take a break.", "Biroz dam olishingiz kerak."), ex("You [should] sleep more.", "Koʻproq uxlashingiz kerak."), ex("We [should] go now. It's late.", "Endi ketganimiz maʼqul. Kech boʻldi.")]),
       group("neg", "shouldn't", [ex("You [shouldn't] drink coffee at night.", "Kechasi qahva ichmaganingiz maʼqul."), ex("He [shouldn't] work so much.", "U bunchalik koʻp ishlamasligi kerak.")]),
       group("ask", "Maslahat soʻrash va fikr", [ex("[Should] I buy this phone?", "Shu telefonni olaymi?"), ex("Do you think I [should] call him?", "Unga qoʻngʻiroq qilishim kerak deb oʻylaysizmi?"), ex("I think you [should] try.", "Menimcha, urinib koʻrishingiz kerak.")]),
     ],
@@ -303,7 +303,7 @@ export const a2g3: Record<string, StationLesson> = {
     quiz: [
       q("Take an umbrella. It ___ rain.", "Soyabon oling. Yomgʻir yogʻishi mumkin.", ["might", "must", "is"], 0, "Ehtimol — might."),
       q("I ___ go to the party. I'm not sure.", "Balki ziyofatga borarman. Aniq emas.", ["might", "will", "going"], 0, "Aniq emas — might."),
-      q("She might ___ at home now.", "U hozir uyda boʻlishi mumkin.", ["be", "is", "to be"], 0, "might + sodda feʼl: be."),
+      q("The keys might ___ in the car.", "Kalitlar mashinada boʻlishi mumkin.", ["be", "is", "to be"], 0, "might + sodda feʼl: be."),
       q("I might ___ come tomorrow. I'm very busy.", "Ertaga kelmasligim mumkin. Juda bandman.", ["not", "don't", "no"], 0, "Inkor — might not."),
       q("___ I come in? — Yes, of course.", "Kirsam maylimi? — Ha, albatta.", ["May", "Do", "Will"], 0, "Rasmiy ruxsat — May I…?"),
       q("Do you think he'll win? — He ___. I don't know.", "U yutadi deb oʻylaysizmi? — Balki. Bilmayman.", ["might", "might win to", "mights"], 0, "Qisqa javob: He might."),
@@ -337,9 +337,9 @@ export const a2g3: Record<string, StationLesson> = {
     intro: introOf("A2-29"),
     rules: rulesOf("A2-29"),
     examples: [
-      group("to", "to + feʼl — maqsad", [ex("I went to the shop [to buy] bread.", "Non olgani doʻkonga bordim."), ex("She is saving money [to buy] a car.", "U mashina olish uchun pul yigʻyapti."), ex("We came here [to learn] English.", "Biz bu yerga ingliz tilini oʻrgangani keldik.")]),
+      group("to", "to + feʼl — maqsad", [ex("She went to the bank [to change] money.", "U pul almashtirish uchun bankka bordi."), ex("She is saving money [to buy] a car.", "U mashina olish uchun pul yigʻyapti."), ex("We came here [to learn] English.", "Biz bu yerga ingliz tilini oʻrgangani keldik.")]),
       group("why", "Why? — To…", [ex("Why did you call? — [To ask] about the party.", "Nega qoʻngʻiroq qildingiz? — Ziyofat haqida soʻragani."), ex("Why are you going to Tashkent? — [To see] my sister.", "Nega Toshkentga ketyapsiz? — Opamni koʻrgani.")]),
-      group("for", "for + ot", [ex("I went to the shop [for] bread.", "Non uchun doʻkonga bordim."), ex("Let's go out [for] a walk.", "Sayr qilgani chiqaylik.")]),
+      group("for", "for + ot", [ex("I went to the shop [for] bread.", "Non uchun doʻkonga bordim."), ex("We stopped [for] lunch.", "Tushlik uchun toʻxtadik.")]),
     ],
     quiz: [
       q("I went to the bank ___ some money.", "Pul olish uchun bankka bordim.", ["to get", "for get", "for to get"], 0, "Maqsad — to + feʼl."),
@@ -379,13 +379,13 @@ export const a2g3: Record<string, StationLesson> = {
     rules: rulesOf("A2-30"),
     examples: [
       group("if", "If + Present Simple, will", [ex("[If] it [rains], I['ll stay] at home.", "Yomgʻir yogʻsa, uyda qolaman."), ex("[If] you [study], you['ll pass].", "Oʻqisangiz, oʻtasiz."), ex("[If] we [don't hurry], we['ll be] late.", "Shoshilmasak, kechikamiz.")]),
-      group("end", "Shart gap oxirida", [ex("I['ll call] you [if] I [have] time.", "Vaqtim boʻlsa, sizga qoʻngʻiroq qilaman."), ex("She['ll be] sad [if] you [don't come].", "Kelmasangiz, u xafa boʻladi.")]),
+      group("end", "Shart gap oxirida", [ex("I['ll come] [if] I [finish] early.", "Ishni erta tugatsam, kelaman."), ex("She['ll be] sad [if] you [don't come].", "Kelmasangiz, u xafa boʻladi.")]),
       group("zero", "Umumiy haqiqat", [ex("[If] you [heat] ice, it [melts].", "Muzni isitsangiz, eriydi."), ex("[If] I [drink] coffee at night, I [can't] sleep.", "Kechasi qahva ichsam, uxlay olmayman.")]),
     ],
     quiz: [
       q("If it ___ tomorrow, we'll stay at home.", "Ertaga yomgʻir yogʻsa, uyda qolamiz.", ["rains", "will rain", "rain"], 0, "if dan keyin Present Simple: rains."),
       q("If you study hard, you ___ the exam.", "Qattiq oʻqisangiz, imtihondan oʻtasiz.", ["'ll pass", "pass will", "passed"], 0, "Natija — will + feʼl."),
-      q("I'll call you if I ___ time.", "Vaqtim boʻlsa, qoʻngʻiroq qilaman.", ["have", "will have", "had"], 0, "if dan keyin will yoʻq."),
+      q("We'll go to the beach if the weather ___ nice.", "Havo yaxshi boʻlsa, plyajga boramiz.", ["is", "will be", "was"], 0, "if dan keyin Present Simple: is."),
       q("If we don't hurry, we ___ late.", "Shoshilmasak, kechikamiz.", ["'ll be", "are being", "be"], 0, "Natija — will be."),
       q("What will you do if you ___ the job?", "Ishga olinmasangiz, nima qilasiz?", ["don't get", "won't get", "not get"], 0, "if + Present Simple inkori."),
       q("If you heat water to 100°C, it ___.", "Suvni 100° gacha qizdirsangiz, qaynaydi.", ["boils", "will boils", "boil"], 0, "Umumiy haqiqat — Present Simple: boils."),

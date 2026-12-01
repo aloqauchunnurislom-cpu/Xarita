@@ -10,14 +10,14 @@ export const g7: Record<string, StationLesson> = {
     rules: rulesOf("A1-31"),
     examples: [
       group("neg", "Inkor", [ex("I [didn't go] to school yesterday.", "Kecha maktabga bormadim."), ex("She [didn't like] the film.", "Unga film yoqmadi."), ex("We [didn't eat] meat.", "Biz goʻsht yemadik.")]),
-      group("q", "Savol", [ex("[Did] you call your mother? — Yes, I did.", "Onangizga qoʻngʻiroq qildingizmi? — Ha."), ex("Where [did] you go last summer?", "Oʻtgan yoz qayerga bordingiz?"), ex("What [did] she buy?", "U nima sotib oldi?")]),
+      group("q", "Savol", [ex("[Did] you call your mother? — Yes, I did.", "Onangizga qoʻngʻiroq qildingizmi? — Ha."), ex("Where [did] you buy this bag?", "Bu sumkani qayerdan oldingiz?"), ex("What [did] he say?", "U nima dedi?")]),
     ],
     quiz: [
       q("I didn't ___ the film.", "Men filmni koʻrmadim.", ["saw", "see", "seen"], 1, "didn't + oddiy shakl."),
       q("___ you call your mother yesterday?", "Kecha onangizga qoʻngʻiroq qildingizmi?", ["Do", "Were", "Did"], 2, "Savol: Did."),
       q("Did they come? — No, they ___.", "Yoʻq.", ["don't", "didn't", "weren't"], 1, "No, they didn't."),
       q("She didn't ___ to work.", "U ishga bormadi.", ["went", "go", "goes"], 1, "didn't + go."),
-      q("Where ___ you go last summer?", "Oʻtgan yoz qayerga bordingiz?", ["did", "were", "do"], 0, "Oʻtgan zamon savoli: did."),
+      q("Where ___ you have lunch yesterday?", "Kecha qayerda tushlik qildingiz?", ["did", "were", "do"], 0, "Oʻtgan zamon savoli: did."),
       q("___ you tired yesterday?", "Kecha charchadingizmi?", ["Did", "Were", "Was"], 1, "to be: Were you…?"),
       q("Qaysi gap toʻgʻri?", "U nima sotib oldi?", ["What did she buy?", "What did she bought?", "What she bought?"], 0, "did + oddiy feʼl."),
       q("Qaysi gapda xato bor?", undefined, ["I didn't eat breakfast.", "Did you saw Aziz?", "We didn't go out."], 1, "Did you see."),
@@ -45,14 +45,14 @@ export const g7: Record<string, StationLesson> = {
     rules: rulesOf("A1-32"),
     examples: [
       group("er", "-er", [ex("Tashkent is [bigger than] Samarkand.", "Toshkent Samarqanddan katta."), ex("Today is [hotter than] yesterday.", "Bugun kechagidan issiq.")]),
-      group("more", "more", [ex("This phone is [more expensive than] that one.", "Bu telefon anavisidan qimmatroq."), ex("Russian is [more difficult than] English for me.", "Men uchun rus tili ingliz tilidan qiyinroq.")]),
-      group("irr", "better / worse", [ex("Today is [better than] yesterday.", "Bugun kechagidan yaxshiroq."), ex("The weather is [worse] today.", "Bugun havo yomonroq.")]),
+      group("more", "more", [ex("This dress is [more expensive than] that one.", "Bu koʻylak anavisidan qimmatroq."), ex("Russian is [more difficult than] English for me.", "Men uchun rus tili ingliz tilidan qiyinroq.")]),
+      group("irr", "better / worse", [ex("Your English is [better than] mine.", "Ingliz tilingiz menikidan yaxshiroq."), ex("My cold is [worse] today.", "Bugun shamollashim yomonroq.")]),
     ],
     quiz: [
       q("My brother is ___ than me.", "Akam mendan baland.", ["tall", "taller", "more tall"], 1, "Qisqa sifat + -er."),
       q("This phone is ___ than that one.", "Bu telefon qimmatroq.", ["more expensive", "expensiver", "most expensive"], 0, "Uzun sifat: more."),
       q("Today is ___ than yesterday.", "Bugun kechagidan yaxshiroq.", ["gooder", "better", "more good"], 1, "good → better."),
-      q("Tashkent is ___ than Bukhara.", "Toshkent Buxorodan katta.", ["biger", "bigger", "more big"], 1, "big → bigger."),
+      q("Our garden is ___ than theirs.", "Bizning bogʻimiz ularnikidan kattaroq.", ["biger", "bigger", "more big"], 1, "big → bigger."),
       q("English is ___ than Russian for me.", "Men uchun ingliz tili osonroq.", ["easyer", "easier", "more easy"], 1, "y → ier."),
       q("She is older ___ her sister.", "U singlisidan katta.", ["than", "that", "then"], 0, "Solishtirish: than."),
       q("The weather is ___ today.", "Bugun havo yomonroq.", ["badder", "worse", "more bad"], 1, "bad → worse."),
@@ -80,8 +80,8 @@ export const g7: Record<string, StationLesson> = {
     intro: "«eng …» — the tallest, the biggest, the most beautiful.",
     rules: rulesOf("A1-33"),
     examples: [
-      group("est", "-est", [ex("This is [the cheapest] cafe here.", "Bu yerdagi eng arzon kafe."), ex("July is [the hottest] month.", "Iyul — eng issiq oy.")]),
-      group("most", "the most / the best", [ex("Samarkand is [the most beautiful] city.", "Samarqand — eng chiroyli shahar."), ex("She is [the best] student in our group.", "U guruhimizdagi eng yaxshi talaba."), ex("It was [the worst] day.", "Bu eng yomon kun edi.")]),
+      group("est", "-est", [ex("This is [the cheapest] cafe here.", "Bu yerdagi eng arzon kafe."), ex("This is [the cheapest] shop.", "Bu eng arzon doʻkon.")]),
+      group("most", "the most / the best", [ex("Khiva is [the most interesting] city.", "Xiva — eng qiziqarli shahar."), ex("She is [the best] student in our group.", "U guruhimizdagi eng yaxshi talaba."), ex("It was [the worst] day.", "Bu eng yomon kun edi.")]),
     ],
     quiz: [
       q("Tashkent is ___ city in Uzbekistan.", "Toshkent — eng katta shahar.", ["the bigger", "the most big", "the biggest"], 2, "Qisqa sifat: the -est."),
@@ -115,7 +115,7 @@ export const g7: Record<string, StationLesson> = {
     intro: "be going to — «…-moqchiman». Oldindan qilingan reja va niyat.",
     rules: rulesOf("A1-34"),
     examples: [
-      group("plan", "Reja", [ex("We [are going to] visit Khiva next summer.", "Kelasi yoz Xivaga bormoqchimiz."), ex("I [am going to] learn English.", "Ingliz tilini oʻrganmoqchiman."), ex("They [are going to] buy a new house.", "Ular yangi uy olmoqchi.")]),
+      group("plan", "Reja", [ex("We [are going to] travel to Fergana in May.", "Mayda Fargʻonaga sayohat qilmoqchimiz."), ex("I [am going to] learn English.", "Ingliz tilini oʻrganmoqchiman."), ex("They [are going to] buy a new house.", "Ular yangi uy olmoqchi.")]),
       group("sign", "Belgi", [ex("Look! It [is going to] rain.", "Qarang! Yomgʻir yogʻadi."), ex("Be careful! You [are going to] fall.", "Ehtiyot boʻling! Yiqilasiz.")]),
       group("q", "Savol / inkor", [ex("What [are] you [going to] do tonight?", "Bugun kechqurun nima qilmoqchisiz?"), ex("I [am not going to] watch TV.", "Televizor koʻrmoqchi emasman.")]),
     ],
@@ -151,7 +151,7 @@ export const g7: Record<string, StationLesson> = {
     intro: "I like reading. — «… -ishni yaxshi koʻraman». like, love, hate dan keyin feʼl -ing oladi.",
     rules: rulesOf("A1-35"),
     examples: [
-      group("like", "like / love", [ex("I [like reading] books.", "Kitob oʻqishni yoqtiraman."), ex("My mother [loves cooking].", "Onam ovqat pishirishni juda yaxshi koʻradi."), ex("We [like playing] football.", "Futbol oʻynashni yoqtiramiz.")]),
+      group("like", "like / love", [ex("I [like walking] in the rain.", "Yomgʻirda yurishni yoqtiraman."), ex("My mother [loves cooking].", "Onam ovqat pishirishni juda yaxshi koʻradi."), ex("We [like playing] football.", "Futbol oʻynashni yoqtiramiz.")]),
       group("hate", "hate / don't like", [ex("I [hate getting up] early.", "Erta turishni umuman yoqtirmayman."), ex("He [doesn't like swimming].", "U suzishni yoqtirmaydi.")]),
       group("q", "Savol", [ex("Do you [like dancing]? — Yes, I do.", "Raqsga tushishni yoqtirasizmi? — Ha."), ex("What do you [like doing] on Sunday?", "Yakshanba kuni nima qilishni yoqtirasiz?")]),
     ],

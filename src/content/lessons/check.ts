@@ -201,7 +201,14 @@ export function checkLessons(lessons: Record<string, StationLesson>, order: stri
       r.switcher?.options.forEach((o, j) => shown.push([`qoida ${i + 1} tanlov ${j + 1}`, o.en]));
     });
     l.examples.forEach((g) => g.items.forEach((e, j) => shown.push([`misollar ${g.id} ${j + 1}`, e.en])));
-    l.quiz.forEach((q, i) => shown.push([`q ${i + 1}`, quizSentence(q)]));
+    // a test item must not be a sentence the learner has just read in the rules or examples (plan §4 V3)
+    const read = new Map(shown.map(([at, s]) => [words(s).join(" "), at]));
+    l.quiz.forEach((q, i) => {
+      const s = quizSentence(q);
+      const same = read.get(words(s).join(" "));
+      if (same) warn(`q ${i + 1}`, `the test sentence is ${same}: "${s}"`);
+      shown.push([`q ${i + 1}`, s]);
+    });
     const practice: [string, string][] = [];
     p.translate?.forEach((t, i) => practice.push([`tr ${i + 1}`, t.en[0]]));
     p.fix?.forEach((f, i) => practice.push([`fix ${i + 1}`, f.right[0]]));

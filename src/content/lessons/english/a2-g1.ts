@@ -103,11 +103,11 @@ export const a2g1: Record<string, StationLesson> = {
       group("scene", "Manzara", [ex("The sun [was shining].", "Quyosh charaqlab turardi."), ex("Birds [were singing] in the trees.", "Daraxtlarda qushlar sayrayotgan edi."), ex("People [were walking] in the street.", "Koʻchada odamlar yurgan edi.")]),
     ],
     quiz: [
-      q("At eight o'clock I ___ TV.", "Soat sakkizda televizor koʻrayotgan edim.", ["watched", "was watching", "were watching"], 1, "Oʻtmishdagi lahza: was watching."),
+      q("At midnight I ___ a film.", "Yarim tunda film koʻrayotgan edim.", ["watched", "was watching", "were watching"], 1, "Oʻtmishdagi lahza: was watching."),
       q("They ___ dinner at seven.", "Ular soat yettida kechki ovqat qilayotgan edi.", ["was having", "were having", "are having"], 1, "they bilan were."),
       q("What ___ at ten last night?", "Kecha soat oʻnda nima qilayotgan edingiz?", ["were you doing", "did you doing", "was you doing"], 0, "Savol: were you doing."),
       q("I ___ sleeping. I was reading.", "Uxlayotganim yoʻq edi. Kitob oʻqiyotgan edim.", ["didn't", "wasn't", "weren't"], 1, "I bilan wasn't."),
-      q("It ___ all morning.", "Ertalab bilan yomgʻir yogʻayotgan edi.", ["was raining", "raining", "were raining"], 0, "it bilan was raining."),
+      q("It ___ heavily at six o'clock.", "Soat oltida kuchli yomgʻir yogʻayotgan edi.", ["was raining", "raining", "were raining"], 0, "it bilan was raining."),
       q("___ you working at five? — Yes, I was.", "Soat beshda ishlayotgan edingizmi?", ["Did", "Were", "Was"], 1, "you bilan Were."),
       q("We ___ in the park at three.", "Soat uchda bogʻda yurgan edik.", ["was walking", "were walking", "are walking"], 1, "we bilan were walking."),
       q("Qaysi gap toʻgʻri?", "U kitob oʻqiyotgan edi.", ["She was reading a book.", "She reading a book.", "She were reading a book."], 0, "was + -ing; was tushib qolmaydi."),
@@ -220,13 +220,13 @@ export const a2g1: Record<string, StationLesson> = {
     intro: introOf("A2-06"),
     rules: rulesOf("A2-06"),
     examples: [
-      group("few", "a few + sanaladigan", [ex("I've got [a few] friends here.", "Bu yerda bir nechta doʻstim bor."), ex("Wait [a few] minutes, please.", "Iltimos, bir necha daqiqa kuting."), ex("There are [a few] apples in the bag.", "Sumkada bir nechta olma bor.")]),
-      group("little", "a little + sanalmaydigan", [ex("Can I have [a little] milk?", "Biroz sut bera olasizmi?"), ex("I speak [a little] English.", "Biroz inglizcha gapiraman."), ex("We have [a little] time.", "Bir oz vaqtimiz bor.")]),
+      group("few", "a few + sanaladigan", [ex("I've got [a few] friends here.", "Bu yerda bir nechta doʻstim bor."), ex("I bought [a few] postcards.", "Bir nechta otkritka sotib oldim."), ex("There are [a few] apples in the bag.", "Sumkada bir nechta olma bor.")]),
+      group("little", "a little + sanalmaydigan", [ex("Can I have [a little] milk?", "Biroz sut bera olasizmi?"), ex("She knows [a little] French.", "U biroz fransuzcha biladi."), ex("We have [a little] time.", "Bir oz vaqtimiz bor.")]),
       group("neg", "few / little — deyarli yoʻq", [ex("There were [few] people at the party.", "Ziyofatda odam deyarli yoʻq edi."), ex("There is [little] water in the bottle.", "Shishada suv deyarli yoʻq.")]),
     ],
     quiz: [
       q("There are ___ eggs in the fridge.", "Muzlatgichda bir nechta tuxum bor.", ["a few", "a little", "much"], 0, "eggs — sanaladigan: a few."),
-      q("Can I have ___ sugar, please?", "Biroz shakar bera olasizmi?", ["a few", "a little", "many"], 1, "sugar — sanalmaydigan: a little."),
+      q("Put ___ salt in the soup.", "Shoʻrvaga ozgina tuz soling.", ["a few", "a little", "many"], 1, "salt — sanalmaydi: a little."),
       q("I speak ___ English.", "Men biroz inglizcha gapiraman.", ["a few", "a little", "few"], 1, "English — sanalmaydigan: a little."),
       q("Wait ___ minutes, please.", "Bir necha daqiqa kuting.", ["a little", "a few", "much"], 1, "minutes — sanaladigan: a few."),
       q("He is sad. He has ___ friends.", "U xafa. Uning doʻsti deyarli yoʻq.", ["a few", "few", "a little"], 1, "Deyarli yoʻq — few (a siz)."),
@@ -262,15 +262,15 @@ export const a2g1: Record<string, StationLesson> = {
     rules: rulesOf("A2-07"),
     examples: [
       group("some", "some-", [ex("[Somebody] is at the door.", "Eshik oldida kimdir bor."), ex("I want [something] to drink.", "Biror narsa ichgim kelyapti."), ex("Let's go [somewhere] nice.", "Biror yaxshi joyga boraylik.")]),
-      group("any", "any-", [ex("Is there [anybody] here?", "Bu yerda biror kishi bormi?"), ex("I didn't buy [anything].", "Hech narsa sotib olmadim."), ex("Did you go [anywhere] last weekend?", "Oʻtgan dam olish kunlari biror joyga bordingizmi?")]),
-      group("no", "no- / every-", [ex("[Nobody] called.", "Hech kim qoʻngʻiroq qilmadi."), ex("There is [nothing] in the fridge.", "Muzlatgichda hech narsa yoʻq."), ex("[Everybody] is happy.", "Hamma xursand."), ex("I looked [everywhere].", "Hamma joyni qidirdim.")]),
+      group("any", "any-", [ex("Is there [anybody] here?", "Bu yerda biror kishi bormi?"), ex("She didn't eat [anything].", "U hech narsa yemadi."), ex("Did you go [anywhere] last weekend?", "Oʻtgan dam olish kunlari biror joyga bordingizmi?")]),
+      group("no", "no- / every-", [ex("[Nobody] called.", "Hech kim qoʻngʻiroq qilmadi."), ex("There is [nothing] in the fridge.", "Muzlatgichda hech narsa yoʻq."), ex("[Everybody] knows Aziz.", "Hamma Azizni taniydi."), ex("I looked [everywhere].", "Hamma joyni qidirdim.")]),
     ],
     quiz: [
       q("There is ___ at the door.", "Eshik oldida kimdir bor.", ["somebody", "anybody", "nobody"], 0, "Tasdiq gap: somebody."),
       q("I didn't see ___.", "Hech kimni koʻrmadim.", ["somebody", "anybody", "nobody"], 1, "Inkor gap (didn't): anybody."),
-      q("I'm hungry. I want ___ to eat.", "Qornim och. Biror narsa yegim kelyapti.", ["something", "anything", "nothing"], 0, "Tasdiq gap: something."),
+      q("I'm bored. I want ___ to read.", "Zerikdim. Oʻqishga biror narsa xohlayman.", ["something", "anything", "nothing"], 0, "Tasdiq gap: something."),
       q("___ came to the party. It was terrible.", "Ziyofatga hech kim kelmadi. Dahshat edi.", ["Nobody", "Anybody", "Somebody"], 0, "Feʼl tasdiqda, maʼno inkor: Nobody."),
-      q("Did you go ___ at the weekend?", "Dam olish kunlari biror joyga bordingizmi?", ["anywhere", "nowhere", "everywhere"], 0, "Savol: anywhere."),
+      q("Did you see ___ at the station?", "Vokzalda biror kishini koʻrdingizmi?", ["anybody", "nobody", "everybody"], 0, "Savolda «biror kishi» — anybody."),
       q("___ is here. We can start.", "Hamma shu yerda. Boshlashimiz mumkin.", ["Everybody", "Anybody", "Nobody"], 0, "Hamma — everybody."),
       q("Everybody ___ happy.", "Hamma xursand.", ["is", "are", "am"], 0, "everybody — birlik: is."),
       q("Qaysi gap toʻgʻri?", "Men hech narsa olmadim.", ["I didn't buy anything.", "I didn't buy nothing.", "I didn't buy something."], 0, "Bitta inkor: didn't + anything."),
@@ -304,7 +304,7 @@ export const a2g1: Record<string, StationLesson> = {
     examples: [
       group("athe", "a → the", [ex("I bought [a] jacket. [The] jacket was cheap.", "Kurtka oldim. Kurtka arzon edi."), ex("There's [a] new café near us. [The] food is good.", "Yaqinimizda yangi kafe bor. Ovqati yaxshi.")]),
       group("the", "the", [ex("Where is [the] station?", "Vokzal qayerda?"), ex("[The] sun is very hot today.", "Bugun quyosh juda issiq."), ex("She plays [the] guitar.", "U gitara chaladi.")]),
-      group("zero", "Artiklsiz", [ex("I like [music].", "Musiqani yoqtiraman."), ex("We go to school by [bus].", "Maktabga avtobusda boramiz."), ex("I had lunch at [home].", "Uyda tushlik qildim."), ex("She speaks [English].", "U inglizcha gapiradi.")]),
+      group("zero", "Artiklsiz", [ex("[Children] love sweets.", "Bolalar shirinlikni yaxshi koʻradi."), ex("We go to school by [bus].", "Maktabga avtobusda boramiz."), ex("I had lunch at [home].", "Uyda tushlik qildim."), ex("She speaks [English].", "U inglizcha gapiradi.")]),
     ],
     quiz: [
       q("My sister is ___ engineer.", "Opam muhandis.", ["a", "an", "the"], 1, "Kasb, unli tovush: an engineer."),
@@ -345,11 +345,11 @@ export const a2g1: Record<string, StationLesson> = {
     examples: [
       group("want", "want / need / hope", [ex("I [want to] learn English.", "Ingliz tilini oʻrganmoqchiman."), ex("You [need to] rest.", "Dam olishingiz kerak."), ex("We [hope to] see you soon.", "Sizni tez orada koʻrishga umid qilamiz.")]),
       group("decide", "decide / plan / learn", [ex("She [decided to] study medicine.", "U tibbiyotni oʻqishga qaror qildi."), ex("They['re planning to] travel.", "Ular sayohat qilishni rejalashtiryapti."), ex("I [learned to] swim at six.", "Olti yoshimda suzishni oʻrgandim.")]),
-      group("would", "would like to", [ex("I['d like to] see the menu.", "Menyuni koʻrmoqchi edim."), ex("[Would you like to] come with us?", "Biz bilan borishni istaysizmi?")]),
+      group("would", "would like to", [ex("I['d like to] see the menu.", "Menyuni koʻrmoqchi edim."), ex("[Would you like to] see my photos?", "Suratlarimni koʻrishni istaysizmi?")]),
     ],
     quiz: [
       q("I want ___ a new phone.", "Yangi telefon olmoqchiman.", ["buy", "to buy", "buying"], 1, "want + to + feʼl."),
-      q("We decided ___ at home.", "Uyda qolishga qaror qildik.", ["to stay", "stay", "staying"], 0, "decide + to."),
+      q("They decided ___ a new car.", "Ular yangi mashina olishga qaror qilishdi.", ["to buy", "buy", "buying"], 0, "decide + to + feʼl."),
       q("Would you like ___ with us?", "Biz bilan borishni istaysizmi?", ["come", "to come", "coming"], 1, "would like + to."),
       q("She hopes ___ a doctor.", "U shifokor boʻlishga umid qiladi.", ["to be", "be", "being"], 0, "hope + to."),
       q("You need ___ more water.", "Koʻproq suv ichishingiz kerak.", ["drink", "to drink", "drinking"], 1, "need + to."),
@@ -385,8 +385,8 @@ export const a2g1: Record<string, StationLesson> = {
     rules: rulesOf("A2-10"),
     examples: [
       group("enjoy", "enjoy / finish / stop", [ex("I [enjoy cooking].", "Ovqat pishirishdan zavqlanaman."), ex("She [finished reading] the book.", "U kitobni oʻqib tugatdi."), ex("[Stop talking], please.", "Iltimos, gapirishni bas qiling.")]),
-      group("mind", "don't mind / spend time", [ex("I [don't mind waiting].", "Kutishga qarshi emasman."), ex("We [spend] a lot of time [playing] games.", "Oʻyin oʻynab koʻp vaqt oʻtkazamiz.")]),
-      group("prep", "Predlogdan keyin", [ex("She's good at [swimming].", "U yaxshi suzadi."), ex("Thank you for [helping] me.", "Yordam berganingiz uchun rahmat."), ex("I'm thinking of [buying] a bike.", "Velosiped olishni oʻylayapman.")]),
+      group("mind", "don't mind / spend time", [ex("She [doesn't mind cooking].", "U ovqat pishirishga qarshi emas."), ex("We [spend] a lot of time [playing] games.", "Oʻyin oʻynab koʻp vaqt oʻtkazamiz.")]),
+      group("prep", "Predlogdan keyin", [ex("She's good at [swimming].", "U yaxshi suzadi."), ex("Thank you for [calling].", "Qoʻngʻiroq qilganingiz uchun rahmat."), ex("I'm thinking of [buying] a bike.", "Velosiped olishni oʻylayapman.")]),
     ],
     quiz: [
       q("I enjoy ___ books.", "Kitob oʻqishdan zavqlanaman.", ["to read", "reading", "read"], 1, "enjoy + -ing."),
