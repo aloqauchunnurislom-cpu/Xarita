@@ -57,7 +57,7 @@ export const a2g2: Record<string, StationLesson> = {
     quiz: [
       q("I bought tickets. We ___ see a film tonight.", "Chipta oldim. Bugun kechqurun film koʻrmoqchimiz.", ["are going to", "will", "going"], 0, "Oldindan reja: are going to."),
       q("There's no bread. — OK, I ___ some.", "Non yoʻq. — Xoʻp, men olib kelaman.", ["'ll buy", "'m going to buy", "buy"], 0, "Shu daqiqadagi qaror: I'll."),
-      q("Look at those clouds! It ___ rain.", "Bu bulutlarga qarang! Yomgʻir yogʻadi.", ["is going to", "goes to", "is go to"], 0, "Koʻrinib turgan belgi: is going to."),
+      q("Look at that dark sky! It ___ snow.", "Anavi qora osmonga qarang! Qor yogʻadi.", ["is going to", "goes to", "is go to"], 0, "Koʻz oldidagi belgi (qora osmon) — is going to."),
       q("I think you ___ like this book.", "Menimcha, bu kitob sizga yoqadi.", ["will", "are going", "are"], 0, "Fikr: I think + will."),
       q("What ___ do this weekend? — I'm going to paint my room.", "Dam olish kunlari nima qilmoqchisiz?", ["are you going to", "will you going", "do you going to"], 0, "Reja haqida savol: are you going to."),
       q("The phone is ringing! — I ___ it!", "Telefon jiringlayapti! — Men olaman!", ["'ll get", "am going to get", "get"], 0, "Shu zahoti qaror: I'll get it."),
@@ -81,7 +81,7 @@ export const a2g2: Record<string, StationLesson> = {
       speaking: [
         speak("What are you going to do tonight?", "Bugun kechqurun nima qilmoqchisiz?", "I'm going to … ."),
         speak("Your friend is hungry. What do you say?", "Doʻstingiz och. Nima deysiz?", "I'll cook something for you!"),
-        speak("What are you going to do next summer?", "Kelasi yozda nima qilmoqchisiz?", "I'm going to … ."),
+        speak("What are you going to do after this lesson?", "Shu darsdan keyin nima qilmoqchisiz?", "I'm going to … . Then I think I'll … ."),
       ],
     },
   }),

@@ -625,7 +625,9 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
       4 yozma ish (topshiriq, namuna, tarjima, iboralar, tekshiruv roʻyxati); daraja — A2 (Q4 dagi taklif boʻyicha); commit + push
 
 **B17 — Yakuniy tekshiruv (§4 Z)**
-- [ ] Z1 · Z2
+- [+] Z1 yangi tekshiruv roʻyxati — §9
+- [ ] Z2 bittalab tekshirish: B1 testlari (Z2-1) · A1 / A2 mashqlari (Z2-2) · oʻqish matnlari (Z2-3) · feʼllar (Z2-4) ·
+      mavzular (Z2-5) · kod va sahifalar (Z2-6); topilganlar §9.1 ga, tuzatilgach push
 
 ---
 
@@ -676,6 +678,34 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
       S-CHUNK, S-VOCAB) — foydalanuvchi soʻrasa; kitoblarda Headway Beginner 1–6 lugʻat / Everyday English.
 
 ---
+
+## 9. Yakuniy tekshiruv roʻyxati (B17, 2026-12-01)
+
+Har bir boʻlim shu savollar bilan, boshidan bittalab oʻqiladi:
+
+1. **Test savoli** — faqat bitta variant toʻgʻri (boshqa variant ham grammatik va maʼnoviy toʻgʻri boʻlib qolmaydimi:
+   *will / going to*, *can / could*, *the / —*); oʻzbekcha izoh maʼnoni aniq belgilaydi; izoh javobni toʻgʻri tushuntiradi.
+2. **Tarjima** — oʻzbekcha gapning boshqa tabiiy tarjimalari ham qabul qilinadi (qisqartmalar avtomatik); javob darajadan oshmaydi.
+3. **Xatoni tuzatish** — notoʻgʻri gapda bitta, haqiqiy xato; toʻgʻri javoblar roʻyxati toʻliq.
+4. **Soʻz tartibi** — gapning yagona toʻgʻri tartibi bor (bosh harf va oxirgi tinish belgisi joyni belgilaydi).
+5. **Takror yoʻq** — tekshiruvchi 0 / 0; bir xil savol boshqa bekatda aynan qaytmaydi.
+6. **Qoida ↔ test** — testdagi har izoh qoidada tushuntirilgan.
+7. **Oʻqish** — faktlar toʻgʻri, har savolning javobi matnda va yagona, tarjima toʻliq.
+8. **Feʼllar** — shakl va maʼno toʻgʻri, test variantlarida ikkinchi toʻgʻri shakl yoʻq.
+9. **Mavzular** — gaplar tabiiy, tarjima aniq, yodlash gaplari boshqa qismlarni takrorlamaydi.
+10. **Kod** — `tsc`, `lint`, `validate:*`; 380 / 1280 px, JS’siz (details), klaviatura (`aria-pressed`, `label`), reduced motion.
+
+### 9.1 Topilganlar
+
+| # | Joy | Muammo | Holat |
+|---|---|---|---|
+| Z-1 | B1-05 q 2 | *has tidied all afternoon* ham toʻgʻri boʻlib qolishi mumkin edi | gap «…still hasn't finished» bilan — faqat Continuous [+] |
+| Z-2 | B1-13 q 1 | *You can't bring food* ham maʼnoli | variant *don't need* (to siz — notoʻgʻri) [+] |
+| Z-3 | B1-15 q 7 | *must have got lost* ham toʻgʻri boʻlishi mumkin edi | «— or maybe his phone is dead» — faqat *might have* [+] |
+| Z-4 | B1-23 q 1, 3, 6, 7, 8 | hali ham rost boʻlgan gapda *is / will / can / tomorrow* ham qabul qilinadi | oʻtgan vaqt koʻrsatildi yoki variant almashtirildi [+] |
+| Z-5 | B1-26 order 3 | *Put on your shoes and go* ham toʻgʻri tartib | *Put your coat on, please.* (vergul joyni belgilaydi) [+] |
+| Z-6 | 6 ta test gapi, 7 ta gapirish savoli | boshqa bekatdagisini aynan takrorlaydi (A1-01 ↔ A1-03, A1-04; A1-17 ↔ A2-06; A1-36 ↔ A2-08; A1-34 ↔ A2-12; …) | yangi gaplar; tekshiruvchi bekatlararo takrorni ham ushlaydi [+] |
+| Z-7 | Feʼllar testi | *hanged, lighted, shined, broadcasted* ham ishlatiladi — «notoʻgʻri» variant boʻlib chiqishi mumkin edi | bunday feʼllarda -ed varianti berilmaydi [+] |
 
 ## 8. Jurnal
 
@@ -739,3 +769,5 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
   variant boʻlib chiqmaydi). Hech narsa saqlanmaydi.
 - **2026-12-01** — B16: tematik mavzular toʻldirildi — har haftaga lugʻat, oʻqish matni, suhbat, yodlash uchun gaplar va yozma
   ish namunasi. `data/xarita_themes.json` ga tegilmadi (mazmun egasi qarori, Q4). Brauzerda 1280 / 380 px tekshirildi.
+- **2026-12-01** — B17 Z2-1: B1 ning 240 test savoli bittalab oʻqildi; ikkinchi toʻgʻri javob xavfi boʻlgan 9 savol, bitta soʻz
+  tartibi mashqi, bekatlararo 13 takror va feʼllar testidagi -ed varianti tuzatildi (§9.1 Z-1…Z-7).

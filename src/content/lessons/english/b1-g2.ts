@@ -96,7 +96,7 @@ export const b1g2: Record<string, StationLesson> = {
       group("adv", "Maslahat", [ex("You [ought to] drink more water.", "Koʻproq suv ichishingiz kerak."), ex("You [shouldn't] carry so much money.", "Bunchalik koʻp pul olib yurmasligingiz kerak.")]),
     ],
     quiz: [
-      q("You ___ bring food. There's a café there.", "Ovqat olib kelishingiz shart emas. U yerda kafe bor.", ["needn't", "mustn't", "can't"], 0, "Shart emas — needn't."),
+      q("You ___ bring food. There's a café there.", "Ovqat olib kelishingiz shart emas. U yerda kafe bor.", ["needn't", "mustn't", "don't need"], 0, "Shart emas — needn't (yoki don't need to — to bilan). mustn't — taqiq."),
       q("Are we ___ to use calculators in the exam?", "Imtihonda kalkulyatordan foydalanishga ruxsat bormi?", ["allowed", "allow", "allowing"], 0, "be allowed to."),
       q("Yesterday I ___ get up at five.", "Kecha soat beshda turishimga toʻgʻri keldi.", ["had to", "must", "have to"], 0, "Oʻtmishdagi majburiyat: had to."),
       q("You ___ smoke in the hospital. It's forbidden.", "Kasalxonada chekish mumkin emas. Bu taqiqlangan.", ["mustn't", "needn't", "don't have to"], 0, "Taqiq — mustn't."),
@@ -184,7 +184,7 @@ export const b1g2: Record<string, StationLesson> = {
       q("She ___ seen us — she didn't say hello.", "U bizni koʻrgan boʻlishi mumkin emas — salom bermadi.", ["can't have", "must have", "should have"], 0, "«…gan boʻlishi mumkin emas» — can't have."),
       q("Why did you take a taxi? You ___ the bus.", "Nega taksi oldingiz? Avtobusda kelsangiz ham boʻlardi.", ["could have taken", "could take", "must have taken"], 0, "Imkon bor edi, foydalanilmadi: could have + V3."),
       q("Qaysi gap toʻgʻri?", "Unga aytishim kerak edi.", ["I should have told her.", "I should told her.", "I should have tell her."], 0, "should have + V3 (told)."),
-      q("He's very late. He ___ got lost.", "U juda kechikyapti. Adashib qolgan boʻlishi mumkin.", ["might have", "must have", "should have"], 0, "Ehtimol (aniq emas): might have."),
+      q("He's very late. He ___ got lost — or maybe his phone is dead.", "U juda kechikyapti. Adashib qolgan boʻlishi mumkin — yoki telefoni oʻchib qolgandir.", ["might have", "must have", "should have"], 0, "Ikki taxmin bor, aniq emas — might have."),
       q("She must ___ left early. Her coat isn't here.", "U erta ketgan boʻlsa kerak. Paltosi bu yerda yoʻq.", ["have", "has", "had"], 0, "Modal + have (has emas) + V3."),
     ],
     practice: {

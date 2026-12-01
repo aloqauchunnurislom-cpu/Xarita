@@ -185,7 +185,7 @@ export const b1g1: Record<string, StationLesson> = {
     ],
     quiz: [
       q("I ___ three emails this morning.", "Bugun ertalab uchta elektron xat yozdim.", ["have written", "have been writing", "am writing"], 0, "Son bor — natija: have written."),
-      q("She ___ all afternoon, and she's tired now.", "U tushdan keyin bilan uy yigʻishtirdi, endi charchagan.", ["has been tidying", "has tidied", "tidies"], 0, "all afternoon — jarayon: has been tidying."),
+      q("She ___ the house all afternoon, and she still hasn't finished.", "U tushdan beri uy yigʻishtiryapti va hali tugatmadi.", ["has been tidying", "has tidied", "tidies"], 0, "Ish hali tugamagan, jarayon — has been tidying."),
       q("How many cups of coffee ___ today?", "Bugun necha piyola qahva ichdingiz?", ["have you drunk", "have you been drinking", "are you drinking"], 0, "How many — natija: have you drunk."),
       q("How long ___ for the bus?", "Avtobusni qancha vaqtdan beri kutyapsiz?", ["have you been waiting", "have you waited", "did you wait"], 0, "How long + jarayon: have you been waiting."),
       q("I ___ my homework. Can I go out now?", "Uy vazifamni qilib boʻldim. Endi koʻchaga chiqsam boʻladimi?", ["have done", "have been doing", "am doing"], 0, "Ish tugadi — natija: have done."),
@@ -332,7 +332,7 @@ export const b1g1: Record<string, StationLesson> = {
       ],
       order: [order("Are you going to apply for the job?"), order("The bus leaves in ten minutes."), order("I may not have time tomorrow.")],
       speaking: [
-        speak("What are you doing this weekend?", "Shu dam olish kunlari nima qilyapsiz?", "On Saturday I'm … . I might … on Sunday."),
+        speak("What are your plans for the next holiday?", "Keyingi bayramga qanday rejalaringiz bor?", "I'm going to … . I might also … ."),
         speak("What are you going to do next year?", "Kelasi yili nima qilmoqchisiz?", "I'm going to … . I may also … ."),
         speak("What do you think the world will be like in fifty years?", "Sizningcha, ellik yildan keyin dunyo qanday boʻladi?", "I think people will … . Cars might … ."),
       ],

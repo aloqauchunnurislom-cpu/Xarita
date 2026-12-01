@@ -128,6 +128,9 @@ export function checkLessons(lessons: Record<string, StationLesson>, order: stri
   const pos = (id: string | null) => (id === null ? Infinity : order.indexOf(id) === -1 ? Infinity : order.indexOf(id));
   /** practice sentences of every lesson so far: normalised text → "lesson at" */
   const practiceSeen = new Map<string, string>();
+  /** test sentences and speaking questions of every lesson so far (a station must not repeat another one's) */
+  const quizSeen = new Map<string, string>();
+  const speakSeen = new Map<string, string>();
 
   for (const [id, l] of Object.entries(lessons)) {
     const err = (at: string, message: string) => issues.push({ severity: "error", lesson: id, at, message });
@@ -218,12 +221,22 @@ export function checkLessons(lessons: Record<string, StationLesson>, order: stri
       const s = quizSentence(q);
       const same = read.get(words(s).join(" "));
       if (same) warn(`q ${i + 1}`, `the test sentence is ${same}: "${s}"`);
+      const key = words(s).join(" ");
+      const elsewhere = quizSeen.get(key);
+      if (elsewhere && !elsewhere.startsWith(`${id} `)) warn(`q ${i + 1}`, `the same test sentence as ${elsewhere}: "${s}"`);
+      else quizSeen.set(key, `${id} q ${i + 1}`);
       shown.push([`q ${i + 1}`, s]);
     });
     const practice: [string, string][] = [];
     p.translate?.forEach((t, i) => practice.push([`tr ${i + 1}`, t.en[0]]));
     p.fix?.forEach((f, i) => practice.push([`fix ${i + 1}`, f.right[0]]));
     p.order?.forEach((o, i) => practice.push([`order ${i + 1}`, o.answer]));
+    p.speaking?.forEach((sp, i) => {
+      const key = words(sp.q).join(" ");
+      const elsewhere = speakSeen.get(key);
+      if (elsewhere) warn(`sp ${i + 1}`, `the same speaking question as ${elsewhere}: "${sp.q}"`);
+      else speakSeen.set(key, `${id} sp ${i + 1}`);
+    });
     practice.forEach(([at, s], k) => {
       if (!s) return;
       const w = words(s);

@@ -73,7 +73,7 @@ export const g1: Record<string, StationLesson> = {
       ],
       order: [order("Aziz is a very good pupil."), order("Is Malika an actress?"), order("He is a good cook.")],
       speaking: [
-        speak("Are you a student?", "Siz talabamisiz?", "Yes, I am a student. / No, I am a teacher."),
+        speak("Are you an artist?", "Siz rassommisiz?", "No, I am not. I am a student. / Yes, I am an artist."),
         speak("Are you a driver?", "Siz haydovchimisiz?", "No, I am not. I am a student. / Yes, I am a driver."),
         speak("Is Tashkent a big city?", "Toshkent katta shaharmi?", "Yes, it is a very big city."),
       ],

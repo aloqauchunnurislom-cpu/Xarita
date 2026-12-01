@@ -230,8 +230,8 @@ export const a2g1: Record<string, StationLesson> = {
       q("I speak ___ English.", "Men biroz inglizcha gapiraman.", ["a few", "a little", "few"], 1, "English — sanalmaydigan: a little."),
       q("Wait ___ minutes, please.", "Bir necha daqiqa kuting.", ["a little", "a few", "much"], 1, "minutes — sanaladigan: a few."),
       q("He is sad. He has ___ friends.", "U xafa. Uning doʻsti deyarli yoʻq.", ["a few", "few", "a little"], 1, "Deyarli yoʻq — few (a siz)."),
-      q("How ___ money have you got?", "Qancha pulingiz bor?", ["many", "much", "few"], 1, "money — sanalmaydigan: How much."),
-      q("There isn't ___ milk.", "Sut koʻp emas.", ["many", "much", "a few"], 1, "milk — sanalmaydigan, inkor: much."),
+      q("How ___ luggage have you got?", "Qancha yukingiz bor?", ["many", "much", "few"], 1, "luggage — sanalmaydi: how much."),
+      q("There isn't ___ traffic on Sundays.", "Yakshanba kunlari tirbandlik koʻp boʻlmaydi.", ["many", "much", "a few"], 1, "traffic — sanalmaydi, inkor gap: much."),
       q("Qaysi gap toʻgʻri?", "Bir oz suv bor.", ["There is a little water.", "There is a few water.", "There are a little water."], 0, "water — a little, is."),
     ],
     practice: {

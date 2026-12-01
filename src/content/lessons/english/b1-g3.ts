@@ -97,14 +97,14 @@ export const b1g3: Record<string, StationLesson> = {
       group("words", "Olmosh va vaqt", [ex("\"I'll see you tomorrow.\" → He [said] he [would] see me [the next day].", "«Ertaga koʻrishamiz.» → U ertasi kuni koʻrishishimizni aytdi."), ex("\"I can't come today.\" → She [said] she [couldn't] come [that day].", "«Bugun kela olmayman.» → U oʻsha kuni kela olmasligini aytdi.")]),
     ],
     quiz: [
-      q("\"I'm tired.\" → He said he ___ tired.", "«Charchadim.» → U charchaganini aytdi.", ["was", "is", "has been"], 0, "am → was."),
+      q("\"I'm tired,\" he said after the match. → He said he ___ tired.", "«Charchadim.» → U charchaganini aytdi.", ["was", "were", "has been"], 0, "am → was (he bilan was)."),
       q("She ___ me that she was leaving.", "U menga ketayotganini aytdi.", ["told", "said", "spoke"], 0, "Kimga aytilgani bor (me) — told."),
-      q("\"I will help you.\" → He said he ___ help me.", "«Sizga yordam beraman.» → U menga yordam berishini aytdi.", ["would", "will", "can"], 0, "will → would."),
+      q("\"I will help you.\" → He said he ___ help me.", "«Sizga yordam beraman.» → U menga yordam berishini aytdi.", ["would", "was", "will be"], 0, "will → would; undan keyin feʼlning oʻzi (help)."),
       q("\"I lost my wallet.\" → She said she ___ her wallet.", "«Hamyonimni yoʻqotdim.» → U hamyonini yoʻqotganini aytdi.", ["had lost", "has lost", "loses"], 0, "Past Simple → Past Perfect."),
       q("Qaysi gap toʻgʻri?", "U menga band ekanini aytdi.", ["He told me he was busy.", "He said me he was busy.", "He told he was busy."], 0, "tell + kimga; say dan keyin kimga yoʻq."),
-      q("\"I can drive.\" → She said she ___ drive.", "«Mashina hayday olaman.» → U mashina hayday olishini aytdi.", ["could", "can", "would can"], 0, "can → could."),
-      q("\"We're watching a film.\" → They said they ___ a film.", "«Film koʻryapmiz.» → Ular film koʻrayotganlarini aytishdi.", ["were watching", "are watching", "watched"], 0, "are watching → were watching."),
-      q("\"I'll call you tomorrow.\" → He said he would call me ___.", "«Ertaga qoʻngʻiroq qilaman.» → U ertasi kuni qoʻngʻiroq qilishini aytdi.", ["the next day", "tomorrow", "yesterday"], 0, "tomorrow → the next day."),
+      q("\"I can drive.\" → She said she ___ drive.", "«Mashina hayday olaman.» → U mashina hayday olishini aytdi.", ["could", "was able", "would can"], 0, "can → could (was able — to siz boʻlmaydi)."),
+      q("\"We're watching a film,\" they told me yesterday. → They said they ___ a film.", "«Film koʻryapmiz», — deyishdi ular kecha. → Ular film koʻrayotganlarini aytishdi.", ["were watching", "are watching", "watched"], 0, "are watching → were watching."),
+      q("\"I'll call you tomorrow,\" he said last Monday. → He said he would call me ___.", "«Ertaga qoʻngʻiroq qilaman», — dedi u oʻtgan dushanba. → U ertasi kuni qoʻngʻiroq qilishini aytdi.", ["the next day", "tomorrow", "yesterday"], 0, "Gap oʻtgan dushanba aytilgan: tomorrow → the next day."),
     ],
     practice: {
       translate: [
@@ -242,10 +242,10 @@ export const b1g3: Record<string, StationLesson> = {
         fix("I'm looking forward to hear from you.", "I'm looking forward to hearing from you.", "look forward to + -ing."),
         fix("Turn on it, please. It's dark.", "Turn it on, please. It's dark.", "Olmosh — oʻrtada: turn it on."),
       ],
-      order: [order("Could you fill in this form?"), order("I don't get on with him."), order("Put your shoes on and go.")],
+      order: [order("Could you fill in this form?"), order("I don't get on with him."), order("Put your coat on, please.")],
       speaking: [
         speak("What are you looking forward to?", "Nimani intiqib kutyapsiz?", "I'm looking forward to … because … ."),
-        speak("Who looks after you when you are ill?", "Kasal boʻlganingizda sizga kim qaraydi?", "My … looks after me. She … ."),
+        speak("What do you often put off?", "Koʻpincha nimani keyinga qoldirasiz?", "I often put off … . I should … ."),
         speak("Do you get on well with your family? Talk about one person.", "Oilangiz bilan yaxshi chiqishasizmi? Bir kishi haqida gapiring.", "I get on very well with my … . We … together."),
       ],
     },

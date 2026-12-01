@@ -33,7 +33,7 @@ export const g3: Record<string, StationLesson> = {
       ],
       order: [order("It is very windy today."), order("Is it eleven o'clock?"), order("It is not far from here.")],
       speaking: [
-        speak("Is it cold today?", "Bugun sovuqmi?", "Yes, it is. / No, it isn't. It is warm."),
+        speak("Is it sunny today?", "Bugun havo quyoshlimi?", "Yes, it is. / No, it isn't. It is cloudy."),
         speak("What time is it now?", "Hozir soat nechchi?", "It is … o'clock."),
         speak("What day is it today?", "Bugun qaysi kun?", "It is …"),
       ],

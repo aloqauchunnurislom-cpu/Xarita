@@ -200,9 +200,9 @@ export const a2g4: Record<string, StationLesson> = {
       ],
       order: [order("Is your sister good at cooking?"), order("I'm tired of this weather."), order("The streets were full of tourists.")],
       speaking: [
-        speak("What are you good at?", "Nimani yaxshi qila olasiz?", "I'm good at … . I'm bad at … ."),
+        speak("What are you bad at?", "Qaysi ishga unchalik usta emassiz?", "I'm bad at … , but I'm good at … ."),
         speak("What are you afraid of?", "Nimadan qoʻrqasiz?", "I'm afraid of … ."),
-        speak("What are you interested in?", "Nimaga qiziqasiz?", "I'm interested in … ."),
+        speak("Who are you proud of? Why?", "Kim bilan faxrlanasiz? Nega?", "I'm proud of my … because … ."),
       ],
     },
   }),

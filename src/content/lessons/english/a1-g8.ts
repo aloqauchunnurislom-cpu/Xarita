@@ -57,7 +57,7 @@ export const g8: Record<string, StationLesson> = {
       q("___ you call a doctor, please?", "Shifokor chaqira olasizmi?", ["Can", "Do", "Are"], 0, "Iltimos: Can you…?"),
       q("Can I ___ a cup of coffee, please?", "Bir piyola qahva bera olasizmi?", ["have", "has", "having"], 0, "Can I have…?"),
       q("Can you open the door, please? — ___", "Albatta.", ["Sure.", "Yes, I open.", "Yes, I do."], 0, "Iltimosga javob: Sure. / Of course."),
-      q("Qaysi gap toʻgʻri?", "Derazani yopa olasizmi?", ["You can close the window?", "Can you close the window, please?", "Can you to close the window?"], 1, "Can you + feʼl…, please?"),
+      q("Qaysi gap toʻgʻri?", "Televizorni oʻchira olasizmi?", ["You can turn off the TV?", "Can you turn off the TV, please?", "Can you to turn off the TV?"], 1, "Can you + feʼl…, please?"),
       q("Can I have a glass of water? — Yes, ___.", "Ha, mana.", ["here you are", "you are here", "I have"], 0, "Narsani berganda: Here you are."),
       q("Can you help ___, please?", "Bizga yordam bera olasizmi?", ["we", "us", "our"], 1, "help + me / us / him…"),
       q("Can you call me tomorrow? — Sorry, I ___. I'm busy.", "Kechirasiz, qila olmayman.", ["can't", "don't", "am not"], 0, "Rad etish: Sorry, I can't."),

@@ -42,11 +42,14 @@ const accepts = (typed: string, right: string) => {
   return forms(right).includes(x) || x === norm(right);
 };
 
+/** Verbs whose -ed form is also used (hanged, lighted, shined, broadcasted…): it must not be offered as a "wrong" option. */
+const ED_ALSO_RIGHT = new Set(["hang", "light", "shine", "broadcast", "bet", "quit", "wake", "dream", "burn", "learn", "smell", "spell", "spill"]);
+
 /** Three options for "V2?" / "V3?": the right form, the -ed mistake and another form of the same verb. */
 function optionsFor(v: IrregularVerb, ask: "v2" | "v3"): string[] {
   const right = ask === "v2" ? v.v2 : v.v3;
   const ok = forms(right);
-  const candidates = [regular(v.v1), ask === "v2" ? v.v3 : v.v2, v.v1, `${v.v1}en`, `${forms(v.v2)[0]}ed`];
+  const candidates = [...(ED_ALSO_RIGHT.has(v.v1) ? [] : [regular(v.v1)]), ask === "v2" ? v.v3 : v.v2, v.v1, `${v.v1}en`, `${forms(v.v2)[0]}s`];
   const wrong: string[] = [];
   for (const c of candidates) {
     const f = forms(c)[0];
