@@ -204,7 +204,7 @@ Mezon raqamlari — `docs/daraja-mezoni.md`.
 |---|---|---|---|---|
 | D01-1 | qoida 2, jadval, `I` qatori | `I · am not · — · men … emasman` | `I · am not · I'm not · men … emasman` | «—» «qisqasi yoʻq» deb oʻqiladi; *I'm not* — yagona qisqartma (*amn't* yoʻq) |
 | D01-2 | qoida 1, maslahat | «Bitta odam yoki narsa (Ali, the book) → is. Bir nechta … → are.» | «Oʻzbekcha «u» inglizchada uchta: he (Ali), she (Malika), it (narsa, hayvon). Bitta odam yoki narsa → is, bir nechta (Ali and Malika, the books) → are.» | L1: «u» jinssiz (§2.5) |
-| D01-3 | q 11 | `It ___ cold today.` (am/is/are — 6-marta) | `Malika is a doctor. ___ is very kind.` · «Malika shifokor. U juda mehribon.» · He / **She** / It | he/she xatosi tekshirilmagan edi |
+| D01-3 | q 10 | `It ___ cold today.` (am/is/are — 6-marta) | `Malika is a doctor. ___ is very kind.` · «Malika shifokor. U juda mehribon.» · He / **She** / It | he/she xatosi tekshirilmagan edi |
 
 **A1-02 · koʻplik**
 
@@ -412,7 +412,7 @@ I'd like a cup of tea, please.»
 - [+] `tsc`, `lint`; commit + push
 
 **B2 — Darslar A1-01…A1-10**
-- [ ] D01-1…D01-3, D02-1…D02-5, D03-1, D03-2, D04-1, D04-2, D05-1, D05-2, D07-1, D08-1…D08-5, D09-1…D09-3; commit + push
+- [+] D01-1…D01-3, D02-1…D02-5, D03-1, D03-2, D04-1, D04-2, D05-1, D05-2, D07-1, D08-1…D08-5, D09-1…D09-3; commit + push
 
 **B3 — Darslar A1-11…A1-20**
 - [ ] D11-1…D11-3, D12-1…D12-5, D13-1…D13-3, D14-1, D15-1, D15-2, D16-1…D16-3, D17-1, D17-2, D18-1…D18-3, D19-1…D19-3,
@@ -479,3 +479,4 @@ I'd like a cup of tea, please.»
   hujjatga birlashtirildi.
 - **2026-12-01** — B1: K1 (qoida matni `Marked` bilan), K2 (bir nechta boʻshliq), K3 (`'s got` → has got, 6 holat sinaldi),
   K4 (kitob havolalari yashirildi); `tsc` va `eslint` — 0 xato.
+- **2026-12-01** — B2: A1-01…A1-10 — 23 ta oʻzgarish (D01…D09) §4 boʻyicha; `tsc` 0 xato.

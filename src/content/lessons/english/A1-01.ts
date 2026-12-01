@@ -32,7 +32,7 @@ const lesson: StationLesson = {
         { en: "The book [is] new.", uz: "Kitob yangi." },
       ],
       warn: "✗ I student. → ✓ I [am] a student. Oʻzbekchada alohida feʼl yoʻq, inglizchada am / is / are tushib qolmaydi.",
-      tip: "Bitta odam yoki narsa (Ali, the book) → is. Bir nechta (Ali and Malika, the books) → are.",
+      tip: "Oʻzbekcha «u» inglizchada uchta: he (Ali), she (Malika), it (narsa, hayvon). Bitta odam yoki narsa → is, bir nechta (Ali and Malika, the books) → are.",
     },
     {
       title: "Inkor: not",
@@ -42,7 +42,7 @@ const lesson: StationLesson = {
       table: {
         head: ["Ega", "Inkor", "Qisqasi", "Oʻzbekcha"],
         rows: [
-          ["I", "am not", "—", "men … emasman"],
+          ["I", "am not", "I'm not", "men … emasman"],
           ["he / she / it", "is not", "isn't", "u … emas"],
           ["you / we / they", "are not", "aren't", "siz / biz / ular … emas"],
         ],
@@ -134,7 +134,13 @@ const lesson: StationLesson = {
     },
     { prompt: "___ you a student?", uz: "Siz talabamisiz?", options: ["Am", "Is", "Are"], answer: 2, explain: "You bilan are; savolda u oldinga chiqadi." },
     { prompt: "Is Malika at home? — Yes, she ___.", uz: "Malika uydami? — Ha.", options: ["is", "are", "am"], answer: 0, explain: "She bilan is: Yes, she is." },
-    { prompt: "It ___ cold today.", uz: "Bugun sovuq.", options: ["am", "is", "are"], answer: 1, explain: "It bilan is." },
+    {
+      prompt: "Malika is a doctor. ___ is very kind.",
+      uz: "Malika shifokor. U juda mehribon.",
+      options: ["He", "She", "It"],
+      answer: 1,
+      explain: "Malika — ayol: she. Oʻzbekcha «u» inglizchada he / she / it boʻladi.",
+    },
     { prompt: "Are they at school? — No, they ___.", uz: "Ular maktabdami? — Yoʻq.", options: ["isn't", "aren't", "am not"], answer: 1, explain: "They bilan are → aren't." },
   ],
   practice: {

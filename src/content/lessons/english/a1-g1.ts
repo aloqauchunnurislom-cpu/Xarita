@@ -21,20 +21,21 @@ export const g1: Record<string, StationLesson> = {
       {
         title: "-es va -ies",
         titleEn: "boxes, cities",
-        text: "Soʻz -s, -sh, -ch, -x bilan tugasa, -es qoʻshiladi: bus → buses, box → boxes, watch → watches. Undosh + y bilan tugasa, y → ies: city → cities, baby → babies.",
+        text: "Soʻz -s, -sh, -ch, -x bilan tugasa, -es qoʻshiladi: bus → buses, box → boxes, watch → watches. Undosh + y bilan tugasa, y → ies: city → cities, baby → babies. Unli + y — faqat -s: boy → boys, day → days.",
         examples: [ex("two [buses]", "ikkita avtobus"), ex("three [boxes]", "uchta quti"), ex("big [cities]", "katta shaharlar")],
         tip: "Tovushga quloq soling: box-es, bus-es — oxirida qoʻshimcha boʻgʻin eshitiladi.",
       },
       {
         title: "Notoʻgʻri koʻplik",
         titleEn: "men, women, children",
-        text: "Baʼzi soʻzlar -s olmaydi, ularni yodlash kerak: man → men, woman → women, child → children, foot → feet, tooth → teeth.",
+        text: "Baʼzi soʻzlar -s olmaydi, ularni yodlash kerak: man → men, woman → women, child → children, person → people, foot → feet, tooth → teeth.",
         table: {
           head: ["Birlik", "Koʻplik", "Oʻzbekcha"],
           rows: [
             ["man", "men", "erkak — erkaklar"],
             ["woman", "women", "ayol — ayollar"],
             ["child", "children", "bola — bolalar"],
+            ["person", "people", "odam — odamlar"],
             ["foot", "feet", "oyoq — oyoqlar"],
             ["tooth", "teeth", "tish — tishlar"],
           ],
@@ -66,7 +67,7 @@ export const g1: Record<string, StationLesson> = {
       q("Qaysi gap toʻgʻri?", "Ikkita erkak shu yerda.", ["Two man are here.", "Two mans are here.", "Two men are here."], 2, "man → men."),
     ],
     practice: {
-      translate: [tr("ikkita mushuk", "two cats"), tr("uchta avtobus", "three buses"), tr("Bolalar uyda.", "The children are at home."), tr("Kitoblar yangi.", "The books are new.")],
+      translate: [tr("ikkita mushuk", "two cats"), tr("uchta avtobus", "three buses"), tr("Bolalar uyda.", "The children are at home.", "Children are at home."), tr("Kitoblar yangi.", "The books are new.")],
       fix: [
         fix("two book", "two books", "Raqamdan keyin -s."),
         fix("three childs", "three children", "child → children."),
@@ -75,8 +76,8 @@ export const g1: Record<string, StationLesson> = {
       ],
       order: [order("The children are at school."), order("The books are new."), order("The women are teachers.")],
       speaking: [
-        speak("Are the shops big in your city?", "Shahringizda doʻkonlar kattami?", "Yes, they are. / No, they are not."),
-        speak("Are your teeth white?", "Tishlaringiz oqmi?", "Yes, they are."),
+        speak("Are the shops big in Tashkent?", "Toshkentda doʻkonlar kattami?", "Yes, they are. / No, they are not."),
+        speak("Are the buses in Tashkent new?", "Toshkentdagi avtobuslar yangimi?", "Yes, they are new. / No, they are old."),
         speak("Are the children at school now?", "Bolalar hozir maktabdami?", "Yes, they are. / No, they are at home."),
       ],
     },
@@ -129,7 +130,7 @@ export const g1: Record<string, StationLesson> = {
       q("It is ___ old car.", "Bu eski mashina.", ["a", "an", "—"], 1, "old unli tovush bilan: an."),
       q("They are ___ doctors.", "Ular shifokor.", ["a", "an", "—"], 2, "Koʻplikda a yoʻq."),
       q("Qaysi gap toʻgʻri?", "U haydovchi.", ["He is driver.", "He is a driver.", "He is an driver."], 1, "Kasb oldidan a."),
-      q("It is ___ hour.", "Bu bir soat.", ["a", "an", "—"], 1, "hour dagi h oʻqilmaydi: an."),
+      q("I am ___ hour late.", "Men bir soatga kechikdim.", ["a", "an", "—"], 1, "hour dagi h oʻqilmaydi: an hour."),
     ],
     practice: {
       translate: [tr("U shifokor.", "She is a doctor.", "He is a doctor."), tr("Bu olma.", "It is an apple."), tr("Men talabaman.", "I am a student."), tr("Ular oʻqituvchi.", "They are teachers.")],
@@ -142,7 +143,7 @@ export const g1: Record<string, StationLesson> = {
       order: [order("She is a teacher."), order("It is an apple."), order("I am a student.")],
       speaking: [
         speak("Are you a student?", "Siz talabamisiz?", "Yes, I am a student. / No, I am a teacher."),
-        speak("Is your mother a doctor?", "Onangiz shifokormi?", "No, she is not. She is a teacher."),
+        speak("Are you a driver?", "Siz haydovchimisiz?", "No, I am not. I am a student. / Yes, I am a driver."),
         speak("Is Tashkent a big city?", "Toshkent katta shaharmi?", "Yes, it is a very big city."),
       ],
     },
@@ -168,7 +169,7 @@ export const g1: Record<string, StationLesson> = {
       {
         title: "Artiklsiz",
         titleEn: "no article",
-        text: "Shahar, mamlakat va odam ismlari oldidan artikl yoʻq: Tashkent is big. Aziz is here. Umuman gapirganda koʻplik ham artiklsiz: Cats are nice.",
+        text: "Shahar, mamlakat va odam ismlari oldidan artikl yoʻq: Tashkent is big. Aziz is here. Umuman gapirganda koʻplik ham artiklsiz: Cats are nice. Tayyor iboralarda ham artikl yoʻq: at home, at school, at work.",
         warn: "✗ The Tashkent is big. → ✓ Tashkent is big.",
       },
     ],
@@ -198,7 +199,7 @@ export const g1: Record<string, StationLesson> = {
       order: [order("The door is open."), order("The sun is hot."), order("Tashkent is a big city.")],
       speaking: [
         speak("Is the sun hot today?", "Bugun quyosh issiqmi?", "Yes, it is. / No, it is not."),
-        speak("Is your city old?", "Shahringiz qadimiymi?", "Yes, it is. Samarkand is very old."),
+        speak("Is Bukhara old?", "Buxoro qadimiymi?", "Yes, it is. Bukhara is very old."),
         speak("Is the teacher here?", "Oʻqituvchi shu yerdami?", "Yes, the teacher is here. / No, the teacher is not here."),
       ],
     },
@@ -240,6 +241,7 @@ export const g1: Record<string, StationLesson> = {
         titleEn: "my book — my books",
         text: "Egalik soʻzi koʻplikda oʻzgarmaydi va undan keyin a / the qoʻyilmaydi: my books, our children.",
         warn: "✗ my the book / ✗ the my book → ✓ [my] book.",
+        tip: "its (uning) va it's (= it is) — boshqa-boshqa soʻz: The house is old. [Its] door is red.",
       },
     ],
     examples: [
@@ -255,7 +257,7 @@ export const g1: Record<string, StationLesson> = {
       q("They are at home. ___ house is big.", "Ularning uyi katta.", ["Their", "They", "Our"], 0, "they → their."),
       q("The house is old. ___ door is red.", "Uning eshigi qizil.", ["Its", "His", "Her"], 0, "Narsa: its."),
       q("Qaysi gap toʻgʻri?", "Bu mening sumkam.", ["It is my bag.", "It is the my bag.", "It is I bag."], 0, "my + ot, artiklsiz."),
-      q("___ children are at school.", "Bolalarimiz maktabda.", ["Ours", "Our", "We"], 1, "Otdan oldin our."),
+      q("___ children are at school.", "Bolalarimiz maktabda.", ["My", "Our", "Their"], 1, "Bolalarimiz = our children."),
     ],
     practice: {
       translate: [tr("Mening ismim Malika.", "My name is Malika."), tr("Uning (erkak) mashinasi yangi.", "His car is new."), tr("Uning (ayol) sumkasi qizil.", "Her bag is red."), tr("Bizning uyimiz katta.", "Our house is big.")],

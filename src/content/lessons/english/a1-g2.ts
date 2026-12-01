@@ -118,7 +118,7 @@ export const g2: Record<string, StationLesson> = {
       speaking: [
         speak("What is your mother's name?", "Onangizning ismi nima?", "My mother's name is …"),
         speak("Is your brother's car new?", "Akangizning mashinasi yangimi?", "Yes, it is. / No, it is old."),
-        speak("What is your best friend's name?", "Eng yaqin doʻstingizning ismi nima?", "My best friend's name is …"),
+        speak("What is your friend's name?", "Doʻstingizning ismi nima?", "My friend's name is …"),
       ],
     },
   }),
@@ -157,12 +157,12 @@ export const g2: Record<string, StationLesson> = {
       group("h", "his / hers / theirs", [ex("The phone is [his].", "Telefon uniki (erkak)."), ex("The red bag is [hers].", "Qizil sumka uniki (ayol)."), ex("The house is [theirs].", "Uy ularniki.")]),
     ],
     quiz: [
-      q("This book is ___.", "Bu kitob meniki.", ["my", "mine", "me"], 1, "Ot yoʻq: mine."),
+      q("This book is ___.", "Bu kitob meniki.", ["my", "mine", "I"], 1, "Ot yoʻq: mine."),
       q("Is this pen ___?", "Bu ruchka siznikimi?", ["your", "yours", "your's"], 1, "Otsiz: yours."),
-      q("This is ___ car.", "Bu mening mashinam.", ["mine", "my", "me"], 1, "Ot bor: my."),
+      q("This is ___ car.", "Bu mening mashinam.", ["mine", "my", "I"], 1, "Ot bor: my."),
       q("The bag is ___. (Malika)", "Sumka uniki.", ["her", "hers", "her's"], 1, "Ayol, otsiz: hers."),
-      q("The house is ___. (biz)", "Uy bizniki.", ["our", "ours", "us"], 1, "Otsiz: ours."),
-      q("The phone is ___. (Ali)", "Telefon uniki.", ["his", "him", "he"], 0, "Erkak: his (oʻzgarmaydi)."),
+      q("The house is ___. (biz)", "Uy bizniki.", ["our", "ours", "we"], 1, "Otsiz: ours."),
+      q("The phone is ___. (Ali)", "Telefon uniki.", ["his", "hers", "he"], 0, "Ali — erkak: his (otsiz ham his)."),
       q("Qaysi gap toʻgʻri?", "Bu kitob ularniki.", ["The book is their.", "The book is theirs.", "The book is their's."], 1, "Otsiz: theirs."),
       q("Qaysi gapda xato bor?", undefined, ["This pen is mine.", "Is this yours?", "This is mine bag."], 2, "Ot bor: my bag."),
     ],
@@ -178,7 +178,7 @@ export const g2: Record<string, StationLesson> = {
       speaking: [
         speak("Is this phone yours?", "Bu telefon siznikimi?", "Yes, it is mine. / No, it is not mine."),
         speak("Is the red car yours?", "Qizil mashina siznikimi?", "No, it is not mine. It is my brother's."),
-        speak("Is your house big or small?", "Uyingiz kattami yoki kichik?", "My house is small. It is very nice."),
+        speak("Is the black bag yours?", "Qora sumka siznikimi?", "No, it is not mine. It is Malika's."),
       ],
     },
   }),
@@ -194,6 +194,7 @@ export const g2: Record<string, StationLesson> = {
         formula: formula("key:There is / There are", "nima?", "slot:qayerda?"),
         examples: [ex("[There is] a cat in the room.", "Xonada mushuk bor."), ex("[There are] two pens on the table.", "Stolda ikkita ruchka bor.")],
         warn: "✗ Is a book on the table. → ✓ [There is] a book on the table.",
+        tip: "Ogʻzaki nutqda: There is → There's. [There's] a cat in the room.",
       },
       {
         title: "Yoʻq va savol",
@@ -218,7 +219,7 @@ export const g2: Record<string, StationLesson> = {
       q("There ___ a shop in my street.", "Koʻchamda doʻkon bor.", ["are", "is", "am"], 1, "Bitta: is."),
     ],
     practice: {
-      translate: [tr("Xonada mushuk bor.", "There is a cat in the room."), tr("Stolda ikkita ruchka bor.", "There are two pens on the table."), tr("Bu yerda bank yoʻq.", "There isn't a bank here.", "There is not a bank here."), tr("Yaqinda park bormi?", "Is there a park near here?")],
+      translate: [tr("Xonada mushuk bor.", "There is a cat in the room."), tr("Stolda ikkita ruchka bor.", "There are two pens on the table."), tr("Bu yerda bank yoʻq.", "There isn't a bank here.", "There is not a bank here.", "There is no bank here."), tr("Yaqinda park bormi?", "Is there a park near here?")],
       fix: [
         fix("Is a book on the table.", "There is a book on the table.", "there is kerak."),
         fix("There is two cats.", "There are two cats.", "Koʻplik: there are."),
@@ -228,7 +229,7 @@ export const g2: Record<string, StationLesson> = {
       order: [order("There is a cat in the room."), order("There are two pens."), order("Is there a bank here?")],
       speaking: [
         speak("Is there a park near your house?", "Uyingiz yaqinida park bormi?", "Yes, there is. / No, there isn't."),
-        speak("How many rooms are there in your house?", "Uyingizda nechta xona bor?", "There are … rooms in my house."),
+        speak("Is there a shop in your street?", "Koʻchangizda doʻkon bormi?", "Yes, there is a shop in my street. / No, there isn't."),
         speak("Is there a cat in your house?", "Uyingizda mushuk bormi?", "No, there isn't. / Yes, there is."),
       ],
     },
