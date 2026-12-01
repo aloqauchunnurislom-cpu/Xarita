@@ -511,7 +511,7 @@ koʻchirilmaydi. A1 testlari oʻzgarmaydi.
 
 **B10 — Qoidalar va testlarni kitoblar asosida qayta koʻrib chiqish** (foydalanuvchining keyingi bosqichi)
 - [ ] A1 darslarini kitoblar mundarijasi va `docs/daraja-mezoni.md` bilan solishtirish (avval §4 ga roʻyxat)
-- [~] A2 bekatlariga misollar, testlar, mashqlar (§4 T): T1 ✓ · T2 ✓ · T3 · T4
+- [~] A2 bekatlariga misollar, testlar, mashqlar (§4 T): T1 ✓ · T2 ✓ · T3 ✓ · T4
 - [ ] B1 bekatlariga qoidalar va darslar
 
 **B11 — A1 va A2 qoidalari kitoblar asosida (§4 Q)**
