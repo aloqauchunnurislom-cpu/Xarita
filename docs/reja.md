@@ -583,7 +583,7 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 - [+] A1 darslarini kitoblar mundarijasi va `docs/daraja-mezoni.md` bilan solishtirish — B2…B7 (darslar mezon boʻyicha,
       tekshiruvchi 0/0) va B11 (qoidalar kitoblardan qayta yozildi) da bajarilgan
 - [+] A2 bekatlariga misollar, testlar, mashqlar (§4 T): T1 ✓ · T2 ✓ · T3 ✓ · T4 ✓
-- [~] B1 bekatlariga qoidalar va darslar (§4 U):
+- [+] B1 bekatlariga qoidalar va darslar (§4 U) — B13 da bajarildi:
   - [+] U0 kod: tekshiruvchida B1 shakllari (25 qoida); A2-32 q1 dagi B1 varianti *was used to* → *used*; `daraja-mezoni.md` da
         B1 qatori; `introOf` B1 ni oʻqiydi (`rules/b1-1.ts` hozircha boʻsh); tarjima tekshiruvi *'s* = is / has, *'d* = had / would
         (*She's seen*, *I'd gone*, *I'd buy* qabul qilinadi — 14 holat sinaldi)
@@ -604,7 +604,7 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
       tekshiruvchi qoida matnidagi oʻzbek harflarini ham tekshiradi; passiv *must be done* — taxmin (B1-14) deb hisoblanmaydi
 - [+] U2 B1-11…B1-20: 22 qoida (`rules/b1-2.ts`), darslar (`english/b1-g2.ts`); B1-24 tekshiruvi *told him not to* ni
       B1-12 ga qoldiradi (u yerda oʻrgatiladi)
-- [ ] U3 B1-21…B1-30; commit + push
+- [+] U3 B1-21…B1-30: 21 qoida (`rules/b1-3.ts`), darslar (`english/b1-g3.ts`). Jami: 107 dars · 296 qoida · 859 test savoli · 0 / 0
 
 **B14 — Oʻqish matnlari (§4 R)**
 - [ ] R1 · R2 · R3; commit + push
@@ -718,3 +718,6 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 - **2026-12-01** — B12 V3: test gapi oʻquvchi hozirgina koʻrgan misolning aynan oʻzi boʻlmasin — 130 holat tuzatildi (A1 70, A2 60):
   «Misollar» dagi gap yangisiga almashtirildi yoki test savoli yangi gapga oʻtkazildi (variantlar va izoh mos). Tekshiruvchiga qoida qoʻshildi.
   **B12 tugadi.**
+- **2026-12-01** — B13: B1-01…B1-30 — 66 qoida (oʻzbekcha qiyos, formula / jadval, ✗ → ✓, eslab qolish yoʻli), 240 test savoli,
+  120 tarjima, 120 xato, 90 tartib, 90 gapirish; hammasi yangi gaplar (V qoidasi). Tekshiruvchi: B1-24 *told him not to* ni
+  B1-12 ga, passiv *must be done* ni B1-07 ga qoldiradi; qoida matnidagi oʻzbek harflari ham tekshiriladi. **B13 tugadi.**
