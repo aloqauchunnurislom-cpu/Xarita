@@ -66,7 +66,7 @@ export const LEVEL_RULES: LevelRule[] = [
   // B1 (plan docs/reja.md §4 U0)
   { from: "B1-02", what: "Past Perfect had + V3 (B1-02)", re: /\b(had|hadn't)\s+(not\s+|never\s+|already\s+|just\s+)?(been|seen|done|gone|eaten|left|finished|started|arrived|met|lost|forgotten|bought|made|taken|written|heard|told|closed|cooked|visited|studied|stopped|broken|missed|planned|booked|spent|read|found|given)\b/i },
   { from: "B1-04", what: "Present Perfect Continuous (B1-04)", re: new RegExp(`\\b(have|has|'ve|haven't|hasn't)\\s+(not\\s+)?been\\s+(?!(?:${ING_WORDS})\\b)\\w+ing\\b|\\b(he|she|it)'s been\\s+(?!(?:${ING_WORDS})\\b)\\w+ing\\b`, "i") },
-  { from: "B1-06", what: "passive be + V3 (B1-06)", re: /\b(is|are|was|were|isn't|aren't|wasn't|weren't)\s+(not\s+)?(made|built|written|sold|grown|spoken|stolen|invented|painted|cleaned|given|taken|used|found|sent|eaten|played|produced|opened|delivered|repaired|discovered|designed|translated|shown|watched|visited|known|told|asked|invited|kept|paid|held|caught|killed|damaged|destroyed|cancelled|closed|checked|marked|served|cooked|washed)\b(?!\s+(of|with|about|in|on)\b(?!\s+\d))/i },
+  { from: "B1-06", what: "passive be + V3 (B1-06)", re: /\b(is|are|was|were|isn't|aren't|wasn't|weren't)\s+(not\s+)?(made|built|written|sold|grown|spoken|stolen|invented|painted|cleaned|given|taken|used|found|sent|eaten|played|produced|opened|delivered|repaired|discovered|designed|translated|shown|watched|visited|known|told|asked|invited|kept|paid|held|caught|killed|damaged|destroyed|cancelled|checked|marked|served|cooked|washed)\b(?!\s+(of|with|about|in|on)\b(?!\s+\d))/i },
   { from: "B1-07", what: "passive with will / have / modal (B1-07)", re: /\b(will|can|must|should|might|may|could|has|have|had)\s+(not\s+)?been?\s+(made|built|written|sold|stolen|invented|painted|cleaned|given|taken|found|sent|delivered|repaired|opened|finished|done|invited|told|asked|paid|cancelled|closed|checked|served|translated|shown)\b|\b(is|are|was|were)\s+being\s+\w+(ed|en|t)\b/i },
   { from: "B1-09", what: "Future Continuous (B1-09)", re: new RegExp(`\\b(will|won't|'ll)\\s+(not\\s+)?be\\s+(?!(?:${ING_WORDS})\\b)\\w+ing\\b`, "i") },
   { from: "B1-10", what: "Second Conditional (B1-10)", re: /\bif\b[^.?!]*\b(were|had|knew|lived|could|didn't|weren't|wasn't|won|spoke|was)\b[^.?!]*\b(would|'d|wouldn't)\b|\b(would|'d|wouldn't)\s+(?!like\b)\w+[^.?!]*\bif\b[^.?!]*\b(were|had|knew|lived|didn't|weren't|won|spoke|was|could)\b|\bif I were\b/i },
@@ -100,10 +100,31 @@ const norm = (s: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
+/** Words of a sentence for the repetition check: no [ ] marks, (notes), punctuation or case. */
+const words = (s: string) => norm(s.replace(/\[|\]/g, "")).split(" ").filter(Boolean);
+/** Share of common words, 0–1 (1 = the same words). */
+function overlap(a: string[], b: string[]): number {
+  const B = new Set(b);
+  const A = new Set(a);
+  let n = 0;
+  for (const w of A) if (B.has(w)) n++;
+  return n / Math.max(A.size, B.size, 1);
+}
+/** A test item as the sentence the learner ends up with: the gaps filled with the right option (or the right option itself). */
+const quizSentence = (q: StationLesson["quiz"][number]) => {
+  const parts = (q.options[q.answer] ?? "").split(" / ");
+  let i = 0;
+  return q.prompt.includes("___") ? q.prompt.replace(/___/g, () => parts[i++] ?? "") : (q.options[q.answer] ?? "");
+};
+/** At or above this share of common words a practice sentence counts as "the same sentence again" (plan §4 V0). */
+export const REPEAT_SHARE = 0.8;
+
 /** All lessons; `order` = module node ids in learning order (file order of the map). */
 export function checkLessons(lessons: Record<string, StationLesson>, order: string[], reviews: string[] = []): LessonIssue[] {
   const issues: LessonIssue[] = [];
   const pos = (id: string | null) => (id === null ? Infinity : order.indexOf(id) === -1 ? Infinity : order.indexOf(id));
+  /** practice sentences of every lesson so far: normalised text → "lesson at" */
+  const practiceSeen = new Map<string, string>();
 
   for (const [id, l] of Object.entries(lessons)) {
     const err = (at: string, message: string) => issues.push({ severity: "error", lesson: id, at, message });
@@ -171,6 +192,31 @@ export function checkLessons(lessons: Record<string, StationLesson>, order: stri
       if (OKINA.test(s)) err(at, `oʻ / gʻ must use ʻ (U+02BB): "${s}"`);
       else if (ASCII_TUTUQ.test(s)) warn(at, `apostrophe inside a word — tutuq is ʼ (U+02BC)? "${s}"`);
     }
+
+    // repetition (plan §4 V): a practice sentence must be new — not a sentence of the rules, examples, test or another
+    // practice item of this lesson, and not the practice sentence of another station
+    const shown: [string, string][] = [];
+    l.rules.forEach((r, i) => {
+      r.examples?.forEach((e, j) => shown.push([`qoida ${i + 1} misol ${j + 1}`, e.en]));
+      r.switcher?.options.forEach((o, j) => shown.push([`qoida ${i + 1} tanlov ${j + 1}`, o.en]));
+    });
+    l.examples.forEach((g) => g.items.forEach((e, j) => shown.push([`misollar ${g.id} ${j + 1}`, e.en])));
+    l.quiz.forEach((q, i) => shown.push([`q ${i + 1}`, quizSentence(q)]));
+    const practice: [string, string][] = [];
+    p.translate?.forEach((t, i) => practice.push([`tr ${i + 1}`, t.en[0]]));
+    p.fix?.forEach((f, i) => practice.push([`fix ${i + 1}`, f.right[0]]));
+    p.order?.forEach((o, i) => practice.push([`order ${i + 1}`, o.answer]));
+    practice.forEach(([at, s], k) => {
+      if (!s) return;
+      const w = words(s);
+      const others = [...shown, ...practice.slice(0, k)];
+      const same = others.find(([, o]) => overlap(w, words(o)) >= REPEAT_SHARE);
+      if (same) warn(at, `repeats ${same[0]}: "${s}" ~ "${same[1]}"`);
+      const key = w.join(" ");
+      const before = practiceSeen.get(key);
+      if (before && !before.startsWith(`${id} `)) warn(at, `the same practice sentence as ${before}: "${s}"`);
+      else practiceSeen.set(key, `${id} ${at}`);
+    });
 
     // level guard: English sentences a learner reads or writes on this station
     const here = pos(id);

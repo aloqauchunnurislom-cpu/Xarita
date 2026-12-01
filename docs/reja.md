@@ -482,6 +482,57 @@ Preliminary lugʻati.
 | U2 | B1-11…B1-20 (`rules/b1-2.ts`, `english/b1-g2.ts`) |
 | U3 | B1-21…B1-30 (`rules/b1-3.ts`, `english/b1-g3.ts`) |
 
+### V — mashqlar takrorlanmasin (2026-12-01, foydalanuvchi: «mashqlarning barchasi bir xil shablonda… gap tuzatish ham tuzish
+ham tarjima ham barchasi bir xil gaplarda boʻlib qolgan, ularni tuzat… takrorlanmaslik, savollar va qoidalarga ahamiyat ber —
+loyihaning qiymati aynan ular bilan»)
+
+Oʻlchov (77 dars, 849 mashq gapi — tarjima, xatoni tuzatish, soʻz tartibi): **477 tasi** shu darsdagi qoida misoli, «Misollar»,
+test gapi yoki boshqa mashqning **aynan oʻzi**, yana **267 tasi** deyarli bir xil (soʻzlarining ≥ 60 % i umumiy); faqat 105 tasi
+yangi. Oʻquvchi tarjimaga oʻtganda javobni bir daqiqa oldin koʻrgan boʻladi — mashq oʻz vazifasini bajarmaydi.
+
+Qoida: bekatning har bir mashq gapi **yangi** — shu darsda (qoidalar, «Misollar», test, boshqa mashqlar) va boshqa bekatlarning
+mashqlarida uchramaydi; grammatikasi oʻsha (mezon 1-band), lekin vaziyat, ega, soʻzlar boshqa (oila → shahar → ish → bozor…).
+Tarjima — oʻzbekcha tabiiy gap; xatoni tuzatish — oʻzbek oʻquvchisining haqiqiy xatosi (testdagi notoʻgʻri variant takrorlanmaydi);
+soʻz tartibi — gapning tartibi oʻzbekchadan farq qiladigan joyi (savol, inkor, ravish, predlog).
+
+| # | Nima |
+|---|---|
+| V0 | Tekshiruvchi (`check.ts`): mashq gapi shu darsdagi boshqa gapning aynan oʻzi yoki deyarli oʻzi (soʻzlarining ≥ 80 % i) boʻlsa — **ogohlantirish**; boshqa bekat mashqida aynan shu gap boʻlsa — ogohlantirish. Natija 0 ga tushiriladi |
+| V1 | A1-01…A1-39: tarjima, xatoni tuzatish, soʻz tartibi — yangi gaplar (gapirish savollari oʻz joyida) |
+| V2 | A2-01…A2-38: xuddi shunday |
+| V3 | Test savoli «Misollar» gapining aynan oʻzi boʻlsa — yangi gap (test oʻquvchi koʻrmagan gapda tekshiradi) |
+
+### R — oʻqish matnlari (Reading) (2026-12-01, foydalanuvchi: «reading qismlarini qoʻshishni boshla, xarita atrofiga…»)
+
+| # | Nima |
+|---|---|
+| R1 | Maʼlumot: `src/content/reading/` — matn: sarlavha (oʻzbekcha + inglizcha), liniya, «qaysi bekatdan keyin» (`after`: shu bekatgacha grammatika), 60–220 soʻzli matn, lugʻat (8–12 soʻz), har gap tarjimasi, 5–6 savol (toʻgʻri / notoʻgʻri, test, javob matndan) |
+| R2 | Sahifalar: `/xarita/<subject>/oqish` (roʻyxat, liniyalar boʻyicha) va `/xarita/<subject>/oqish/<id>` (matn · lugʻat · tarjima ochiladi · savollar). Xarita sarlavhasida havola, bekat sahifasida «Shu bekatdan keyin oʻqing» |
+| R3 | Matnlar: A1 · 1-qism 4 ta, A1 · 2-qism 4 ta, A2 5 ta, B1 4 ta — har biri `after` bekati grammatikasidan oshmaydi (tekshiruvchi) |
+
+### N — notoʻgʻri feʼllar (2026-12-01, foydalanuvchi: «irregular verbsni qoʻshish va unga oid quizlar…»)
+
+| # | Nima |
+|---|---|
+| N1 | Maʼlumot: ~120 feʼl (V1 · V2 · V3 · maʼno · daraja A1 / A2 / B1 · guruh: AAA *cut*, ABB *buy*, ABC *go*, ABA *come*) |
+| N2 | Sahifa `/xarita/<subject>/feellar`: jadval (qidiruv, daraja va guruh boʻyicha), kartochkalar (V1 → V2 · V3), test (V2 / V3 ni tanlash), yozish mashqi, «gapda» mashqi; natija faqat brauzerda |
+| N3 | A1-30, A2-15 (Present Perfect) bekatlari va xarita sarlavhasidan havola |
+
+### W — tematik mavzularni toʻldirish (2026-12-01, foydalanuvchi: «tematik mavzular uchun lugʻatlar, reading matnlar, conversation
+uchun gaplar, yodlash uchun gaplar, writing namunalar»)
+
+| # | Nima |
+|---|---|
+| W1 | `data/xarita_themes.json` tuzilishi va sahifasi koʻrib chiqiladi; har hafta: lugʻat (soʻz · tarjima · misol), oʻqish matni, suhbat (dialog + savollar), yodlash uchun 8–10 gap, yozma ish namunasi (+ topshiriq) |
+| W2 | 4 hafta mazmuni (Q4 dagi daraja masalasi: A1 asos + A2 qoʻshimcha) |
+
+### Z — yakuniy tekshiruv (foydalanuvchi: «barcha ish tugasa yangi reja tuz va boshidan har bir qismini 0 dan bittalab tekshir»)
+
+| # | Nima |
+|---|---|
+| Z1 | Yangi tekshiruv roʻyxati (§9): har dars — qoida ↔ test izohlari, bitta toʻgʻri javob, takror yoʻq, daraja; oʻqish, feʼllar, mavzular |
+| Z2 | Bittalab tekshirish, topilganlar tuzatiladi; `tsc`, `lint`, `validate:*`; push |
+
 ## 5. Bajarish tartibi
 
 **B0 — Reja**
@@ -543,6 +594,26 @@ Preliminary lugʻati.
 **B11 — A1 va A2 qoidalari kitoblar asosida (§4 Q)**
 - [+] Q4 kod · Q1 A1 qoidalari (39 bekat, 136 qoida) · Q2 jadval (60 feʼl) · Q3 A2 qoidalari (38 bekat, 96 qoida); tekshiruvlar; commit + push
 
+**B12 — Mashqlar takrorlanmasin (§4 V)** — 2026-12-01 kechasi, foydalanuvchi uxlayapti: hammasi tasdiqsiz, har blokdan keyin push
+- [+] V0 tekshiruvchi: shu darsdagi gap bilan ≥ 80 % umumiy soʻz yoki boshqa bekatdagi aynan shu mashq gapi — ogohlantirish
+- [+] V1 A1 mashqlari (A1-01…A1-13 · A1-14…A1-26 · A1-27…A1-39): 39 bekat · 429 yangi gap; A1 da 0 ogohlantirish
+- [ ] V2 A2 mashqlari (A2-01…A2-19 · A2-20…A2-38)
+- [ ] V3 testdagi takrorlar; `validate:lessons` 0 / 0; commit + push
+
+**B13 — B1 darslari (§4 U1–U3)** — B10 dagi U1…U3 shu yerda bajariladi (yangi gaplar, V qoidasi bilan)
+
+**B14 — Oʻqish matnlari (§4 R)**
+- [ ] R1 · R2 · R3; commit + push
+
+**B15 — Notoʻgʻri feʼllar (§4 N)**
+- [ ] N1 · N2 · N3; commit + push
+
+**B16 — Tematik mavzular (§4 W)**
+- [ ] W1 · W2; commit + push
+
+**B17 — Yakuniy tekshiruv (§4 Z)**
+- [ ] Z1 · Z2
+
 ---
 
 ## 6. Foydalanuvchi qarori kerak (`data/xarita_topics.json` yoki mazmun egasi)
@@ -565,6 +636,10 @@ Preliminary lugʻati.
 - [?] **Q5. Mahalliy, commit qilinmagan ish** (GitHub’da yoʻq): `PlatformStrip` (bekat lavhasida oldingi ← shu → keyingi bekat) va
   profil formasidagi daraja tanlovi xarita liniyalaridan (`src/map/route.ts`, `ProfileForm`, `ProfileView`, `LoginView`,
   `level-check/page.tsx`, `uz.ts` da 6 qator). Bu eski rejadagi D4 va «profil darajasi» bandlari. Koʻrib chiqib — push yoki tashlash.
+- [?] **Q7** (2026-12-01): foydalanuvchi «a1-a2-b1-b2 mavzularini … koʻrib chiq» dedi, lekin xaritada **B2 liniyasi yoʻq**
+  (`data/xarita_topics.json`: A1 · 1, A1 · 2, A2, B1). B2 liniyasini qoʻshish — xarita maʼlumotini oʻzgartirish, shuning uchun
+  soʻraladi. Taklif: `manba/mavzular-tartibi.md` kabi kitoblar (Headway Upper-Intermediate, *Destination B2*, *English Grammar in
+  Use*) boʻyicha ~25 bekat roʻyxati tuziladi, tasdiqdan keyin xaritaga kiritiladi.
 - [+] **Q6** (2026-12-01): A2 va B1 qayta qurildi (§4 M3, M4). Eski matn: **A2 va B1 liniyalarini** `manba/mavzular-tartibi.md` boʻyicha A1 kabi qayta qurish — foydalanuvchi A1 ni koʻrib chiqqach.
 
 ---
@@ -630,3 +705,7 @@ Preliminary lugʻati.
   brauzerda A2-01, A2-R1, A2-R8, A2-38 tekshirildi (380px, xato yoʻq). A1 testlari oʻzgarmadi.
 - **2026-12-01** — B10 ning A1 bandi `[+]` (B2…B7 va B11 da bajarilgan edi). B1 uchun §4 U yozildi; U0 (kod) bajarildi.
   **Qolgan ish:** U1, U2, U3 (B1 qoidalari va darslari); §6 Q3, Q4, Q5; §7.
+- **2026-12-01** — B12 V0, V1: tekshiruvchi takrorni oʻlchaydi (oldin 849 mashq gapining 477 tasi aynan takror edi). A1 ning
+  39 bekatida tarjima, xatoni tuzatish, soʻz tartibi yangi gaplar bilan qayta yozildi: yangi vaziyat va soʻzlar (bozor, oshxona,
+  poyezd, sport…), xatolar — oʻzbek oʻquvchilariniki va testdagi variantlardan boshqa. `closed` sifat sifatida passiv deb
+  hisoblanmaydi. A1: 0 xato · 0 ogohlantirish.

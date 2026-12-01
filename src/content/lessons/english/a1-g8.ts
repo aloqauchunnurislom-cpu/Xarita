@@ -28,19 +28,14 @@ export const g8: Record<string, StationLesson> = {
       q("Qaysi gapda xato bor?", undefined, ["We'd like a pizza.", "He'd like a tea.", "They'd likes a cake."], 2, "would like oʻzgarmaydi: They'd like."),
     ],
     practice: {
-      translate: [
-        tr("Bir piyola choy istardim.", "I'd like a cup of tea.", "I would like a cup of tea.", "I'd like a cup of tea, please.", "I would like a cup of tea, please."),
-        tr("Olma olasizmi?", "Would you like an apple?"),
-        tr("Nima istaysiz?", "What would you like?"),
-        tr("U bitta sendvich istardi.", "She'd like a sandwich.", "He'd like a sandwich.", "She would like a sandwich.", "He would like a sandwich."),
-      ],
+      translate: [tr("Men bir kosa shoʻrva istardim.", "I'd like a bowl of soup, please.", "I'd like a bowl of soup.", "I would like a bowl of soup."), tr("Shakar istaysizmi?", "Would you like sugar?", "~Would you like some sugar?"), tr("Ular katta xona istaydi.", "They'd like a big room.", "They would like a big room."), tr("Bolalar muzqaymoq istaydi.", "The children would like ice cream.", "The children would like an ice cream.")],
       fix: [
-        fix("I'd likes a tea.", "I'd like a tea.", "would like -s olmaydi."),
-        fix("Do you like a cup of coffee? — Yes, please.", "Would you like a cup of coffee? — Yes, please.", "Taklif: Would you like…?"),
-        fix("She would like a apple.", "She would like an apple.", "apple unli bilan boshlanadi: an apple."),
-        fix("What you would like?", "What would you like?", "Savolda would egadan oldin."),
+        fix("We like two burgers, please.", "We'd like two burgers, please.", "Buyurtma: We'd like (= we would like)."),
+        fix("Do you like a sandwich? (taklif)", "Would you like a sandwich?", "Taklif: Would you like…?"),
+        fix("She would likes a juice.", ["She would like a juice.", "She'd like a juice."], "would dan keyin like (-s siz)."),
+        fix("Id like a cola.", "I'd like a cola.", "I'd = I would — apostrof bilan."),
       ],
-      order: [order("I'd like a cup of tea."), order("Would you like an apple?"), order("What would you like?")],
+      order: [order("Would your son like an apple?"), order("My father would like a new car."), order("What would you like for dinner?")],
       speaking: [
         speak("Would you like a cup of tea?", "Bir piyola choy ichasizmi?", "Yes, please. / No, thank you."),
         speak("What would you like?", "Kafeda: nima istaysiz?", "I'd like a … and a …, please."),
@@ -69,19 +64,14 @@ export const g8: Record<string, StationLesson> = {
       q("Qaysi iltimos muloyim?", "Doʻkonda", ["Give me a bag.", "Can I have a bag, please?", "I have a bag."], 1, "Can I have…, please?"),
     ],
     practice: {
-      translate: [
-        tr("Menga yordam bera olasizmi?", "Can you help me?", "Can you help me, please?", "Can you please help me?"),
-        tr("Menyuni bera olasizmi?", "Can I have the menu?", "Can I have the menu, please?"),
-        tr("Derazani ochib bera olasizmi?", "Can you open the window?", "Can you open the window, please?"),
-        tr("Kechirasiz, qila olmayman.", "Sorry, I can't.", "I'm sorry, I can't."),
-      ],
+      translate: [tr("Sekinroq gapira olasizmi?", "Can you speak slowly, please?", "Can you speak slowly?", "~Can you speak more slowly, please?"), tr("Ikkita chipta bera olasizmi?", "Can I have two tickets, please?", "Can I have two tickets?"), tr("Menga yoʻlni koʻrsata olasizmi?", "Can you show me the way, please?", "Can you show me the way?"), tr("Bizni suratga ola olasizmi?", "Can you take a photo of us, please?", "Can you take a photo of us?")],
       fix: [
-        fix("You can help me, please?", "Can you help me, please?", "Savolda can egadan oldin."),
-        fix("Can I has a cup of tea?", "Can I have a cup of tea?", "can + have (has emas)."),
-        fix("Can you to open the door?", "Can you open the door?", "can dan keyin to yoʻq."),
-        fix("Can you help I?", "Can you help me?", "Feʼldan keyin: me."),
+        fix("Can you give I the salt?", ["Can you give me the salt, please?", "Can you give me the salt?"], "Feʼldan keyin — me."),
+        fix("You can call a taxi for us?", "Can you call a taxi for us?", "Iltimos — savol: Can you…?"),
+        fix("Can I to pay by card?", "Can I pay by card?", "can dan keyin to yoʻq."),
+        fix("Can you writing it here?", ["Can you write it here, please?", "Can you write it here?"], "can dan keyin feʼl oʻzgarmaydi."),
       ],
-      order: [order("Can you help me, please?"), order("Can I have the menu?"), order("Can you say it again?")],
+      order: [order("Can you carry my bag, please?"), order("Can you wait for me, please?"), order("Can I use your phone?")],
       speaking: [
         speak("You are in a café. Ask for a cup of tea.", "Kafedasiz. Bir piyola choy soʻrang.", "Can I have a cup of tea, please?"),
         speak("Your teacher speaks fast. What can you say?", "Oʻqituvchi tez gapiryapti. Nima deysiz?", "Can you say it again, please?"),
@@ -110,19 +100,14 @@ export const g8: Record<string, StationLesson> = {
       q("Qaysi gapda xato bor?", undefined, ["I couldn't find my bag.", "We could see the sea.", "They could played football."], 2, "could + oddiy feʼl: could play."),
     ],
     practice: {
-      translate: [
-        tr("Besh yoshimda suza olardim.", "I could swim when I was five.", "When I was five, I could swim."),
-        tr("Uxlay olmadim.", "I couldn't sleep.", "I could not sleep."),
-        tr("U kela olmadi. Kasal edi.", "He couldn't come. He was ill.", "She couldn't come. She was ill.", "He could not come. He was ill.", "She could not come. She was ill."),
-        tr("Bolaligingizda suza olarmidingiz?", "Could you swim when you were a child?"),
-      ],
+      translate: [tr("Bobom yaxshi rasm chiza olardi.", "My grandfather could draw well."), tr("Kecha sizga qoʻngʻiroq qila olmadim.", "I couldn't call you yesterday.", "I could not call you yesterday."), tr("Biz chipta sotib ola olmadik.", "We couldn't buy tickets.", "We couldn't buy the tickets."), tr("U (ayol) javobni topa oldimi?", "Could she find the answer?")],
       fix: [
-        fix("I could to swim.", "I could swim.", "could dan keyin to yoʻq."),
-        fix("She could played the piano.", "She could play the piano.", "could + oddiy feʼl."),
-        fix("When I was five, I can read.", "When I was five, I could read.", "Oʻtmish: could."),
-        fix("I didn't could sleep.", "I couldn't sleep.", "Inkor: couldn't."),
+        fix("I can't come yesterday.", "I couldn't come yesterday.", "Oʻtmish: couldn't."),
+        fix("He could to read at five.", "He could read at five.", "could dan keyin to yoʻq."),
+        fix("She couldn't opened the door.", "She couldn't open the door.", "could dan keyin feʼl oʻzgarmaydi."),
+        fix("When I was a child, I can run fast.", "When I was a child, I could run fast.", "Oʻtmish (bolaligimda): could."),
       ],
-      order: [order("I could swim when I was five."), order("She couldn't come."), order("Could you read at six?")],
+      order: [order("Could you hear the music?"), order("Nobody could answer the question."), order("My sister couldn't walk then.")],
       speaking: [
         speak("Could you swim when you were a child?", "Bolaligingizda suza olarmidingiz?", "Yes, I could. / No, I couldn't. I can swim now."),
         speak("What could you do when you were six?", "Olti yoshingizda nima qila olardingiz?", "I could read and I could ride a bike."),
@@ -151,19 +136,14 @@ export const g8: Record<string, StationLesson> = {
       q("___ there a pharmacy near here?", "Shu yaqinda dorixona bormi?", ["Is", "Are", "Do"], 0, "Is there a…?"),
     ],
     practice: {
-      translate: [
-        tr("Kechirasiz, bank qayerda?", "Excuse me, where is the bank?", "Excuse me, where's the bank?"),
-        tr("Chapga buriling.", "Turn left."),
-        tr("Toʻgʻriga yuring.", "Go straight on.", "Go straight ahead.", "Go straight."),
-        tr("Kafe oʻng tomonda.", "The café is on the right.", "The cafe is on the right.", "It's on the right."),
-      ],
+      translate: [tr("Kechirasiz, pochta qayerda?", "Excuse me, where is the post office?"), tr("Svetoforda chapga buriling.", "Turn left at the traffic lights.", "Turn left at the lights."), tr("Muzey parkning yonida.", "The museum is next to the park."), tr("Bu yerdan uzoqmi?", "Is it far from here?")],
       fix: [
-        fix("Go to left.", "Turn left.", "Burilish: turn left."),
-        fix("The shop is in the right.", "The shop is on the right.", "on the right."),
-        fix("Excuse me, where the station is?", "Excuse me, where is the station?", "Savol: Where is the…?"),
-        fix("How can I go the park?", "How can I get to the park?", "How can I get to…?"),
+        fix("Turn to the right at the bank.", "Turn right at the bank.", "Turn right — to the siz."),
+        fix("The pharmacy is in the corner.", "The pharmacy is on the corner.", "Koʻcha burchagida — on the corner."),
+        fix("Go across of the bridge.", "Go across the bridge.", "across — of siz."),
+        fix("Walk past to the cinema.", "Walk past the cinema.", "past — to siz."),
       ],
-      order: [order("Go straight on and turn left."), order("The bank is on the right."), order("Where is the bus stop?")],
+      order: [order("Cross the road at the lights."), order("The hotel is behind the station."), order("Walk to the end of the road.")],
       speaking: [
         speak("Excuse me, where is the nearest shop?", "Kechirasiz, eng yaqin doʻkon qayerda?", "Go straight on and turn right. It's on the left."),
         speak("How can I get to your school from the bus stop?", "Bekatdan maktabingizga qanday borsa boʻladi?", "Go past the …, take the first street on the …"),

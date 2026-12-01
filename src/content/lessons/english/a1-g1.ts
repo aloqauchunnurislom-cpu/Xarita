@@ -28,14 +28,14 @@ export const g1: Record<string, StationLesson> = {
       q("Qaysi gap toʻgʻri?", "Ikkita erkak shu yerda.", ["Two man are here.", "Two mans are here.", "Two men are here."], 2, "man → men."),
     ],
     practice: {
-      translate: [tr("ikkita mushuk", "two cats"), tr("uchta avtobus", "three buses"), tr("Bolalar uyda.", "The children are at home.", "Children are at home."), tr("Kitoblar yangi.", "The books are new.")],
+      translate: [tr("uchta qiz", "three girls"), tr("toʻrtta qoʻl soati", "four watches"), tr("Erkaklar baland boʻyli.", "The men are tall.", "Men are tall."), tr("Doʻkonlar yopiq.", "The shops are closed.", "Shops are closed.")],
       fix: [
-        fix("two book", "two books", "Raqamdan keyin -s."),
-        fix("three childs", "three children", "child → children."),
-        fix("The cars is new.", "The cars are new.", "Koʻplik bilan are."),
-        fix("two boxs", "two boxes", "x bilan tugasa -es."),
+        fix("three child", "three children", "child — notoʻgʻri koʻplik: children."),
+        fix("two foots", "two feet", "foot → feet (-s qoʻshilmaydi)."),
+        fix("The dogs is small.", "The dogs are small.", "Koʻplik bilan are."),
+        fix("five familys", "five families", "Undosh + y → -ies: families."),
       ],
-      order: [order("The children are at school."), order("The books are new."), order("The women are teachers.")],
+      order: [order("The boys are not tired."), order("Are the apples red?"), order("The women are from Khiva.")],
       speaking: [
         speak("Are the shops big in Tashkent?", "Toshkentda doʻkonlar kattami?", "Yes, they are. / No, they are not."),
         speak("Are the buses in Tashkent new?", "Toshkentdagi avtobuslar yangimi?", "Yes, they are new. / No, they are old."),
@@ -64,14 +64,14 @@ export const g1: Record<string, StationLesson> = {
       q("I am ___ hour late.", "Men bir soatga kechikdim.", ["a", "an", "—"], 1, "hour dagi h oʻqilmaydi: an hour."),
     ],
     practice: {
-      translate: [tr("U shifokor.", "She is a doctor.", "He is a doctor."), tr("Bu olma.", "It is an apple."), tr("Men talabaman.", "I am a student."), tr("Ular oʻqituvchi.", "They are teachers.")],
+      translate: [tr("Bu apelsin.", "It is an orange."), tr("Bu qiziq kitob.", "It is an interesting book."), tr("Men hamshiraman.", "I am a nurse."), tr("Ular dehqonlar.", "They are farmers.")],
       fix: [
-        fix("She is teacher.", "She is a teacher.", "Kasb oldidan a."),
-        fix("It is a apple.", "It is an apple.", "Unli tovush: an."),
-        fix("They are a students.", "They are students.", "Koʻplikda a yoʻq."),
-        fix("It is an book.", "It is a book.", "Undosh tovush: a."),
+        fix("It is a ice cream.", "It is an ice cream.", "ice — unli tovush bilan boshlanadi: an."),
+        fix("He is actor.", "He is an actor.", "Kasb oldida artikl: an actor (a — unli tovush oldida an)."),
+        fix("We are a pupils.", "We are pupils.", "Koʻplik oldida a / an boʻlmaydi."),
+        fix("She is a old woman.", "She is an old woman.", "Artikl keyingi soʻzga qaraydi: old — unli tovush, demak an."),
       ],
-      order: [order("She is a teacher."), order("It is an apple."), order("I am a student.")],
+      order: [order("Aziz is a very good pupil."), order("Is Malika an actress?"), order("He is a good cook.")],
       speaking: [
         speak("Are you a student?", "Siz talabamisiz?", "Yes, I am a student. / No, I am a teacher."),
         speak("Are you a driver?", "Siz haydovchimisiz?", "No, I am not. I am a student. / Yes, I am a driver."),
@@ -100,14 +100,14 @@ export const g1: Record<string, StationLesson> = {
       q("Qaysi gapda xato bor?", undefined, ["The door is open.", "The Bukhara is old.", "The sun is hot."], 1, "Shahar nomi oldidan the yoʻq."),
     ],
     practice: {
-      translate: [tr("Quyosh issiq.", "The sun is hot."), tr("Eshik ochiq.", "The door is open."), tr("Samarqand qadimiy.", "Samarkand is old."), tr("Bu mushuk. Mushuk oq.", "It is a cat. The cat is white.")],
+      translate: [tr("Bu it. It katta.", "It is a dog. The dog is big."), tr("Derazalar ochiq.", "The windows are open."), tr("Gullar chiroyli.", "Flowers are beautiful."), tr("Xiva — qadimiy shahar.", "Khiva is an old city.")],
       fix: [
-        fix("Sun is hot.", "The sun is hot.", "Yagona narsa: the."),
-        fix("The Tashkent is big.", "Tashkent is big.", "Shahar nomida artikl yoʻq."),
-        fix("It is a book. A book is new.", "It is a book. The book is new.", "Ikkinchi marta: the."),
-        fix("The Aziz is here.", "Aziz is here.", "Ism oldidan artikl yoʻq."),
+        fix("Sky is grey today.", "The sky is grey today.", "Osmon bitta — the sky."),
+        fix("Aziz is at the work.", "Aziz is at work.", "Tayyor ibora: at work (the yoʻq)."),
+        fix("It is a phone. A phone is new.", "It is a phone. The phone is new.", "Ikkinchi marta aytilganda — the."),
+        fix("Is the Laylo here?", "Is Laylo here?", "Ism oldida artikl yoʻq."),
       ],
-      order: [order("The door is open."), order("The sun is hot."), order("Tashkent is a big city.")],
+      order: [order("The window is not open."), order("Is the shop open today?"), order("The bus is not here.")],
       speaking: [
         speak("Is the sun hot today?", "Bugun quyosh issiqmi?", "Yes, it is. / No, it is not."),
         speak("Is Bukhara old?", "Buxoro qadimiymi?", "Yes, it is. Bukhara is very old."),
@@ -136,14 +136,14 @@ export const g1: Record<string, StationLesson> = {
       q("___ children are at school.", "Bolalarimiz maktabda.", ["My", "Our", "Their"], 1, "Bolalarimiz = our children."),
     ],
     practice: {
-      translate: [tr("Mening ismim Malika.", "My name is Malika."), tr("Uning (erkak) mashinasi yangi.", "His car is new."), tr("Uning (ayol) sumkasi qizil.", "Her bag is red."), tr("Bizning uyimiz katta.", "Our house is big.")],
+      translate: [tr("Uning (ayol) ukasi uyda.", "Her brother is at home."), tr("Sizning mashinangiz qayerda?", "Where is your car?"), tr("Ularning qizi shifokor.", "Their daughter is a doctor."), tr("Bu it. Uning ismi Reks.", "It is a dog. Its name is Rex.")],
       fix: [
-        fix("I name is Aziz.", "My name is Aziz.", "Otdan oldin my."),
-        fix("Malika and his mother are here.", "Malika and her mother are here.", "Ayol: her."),
-        fix("They house is old.", "Their house is old.", "they → their."),
-        fix("It is the my book.", "It is my book.", "my dan oldin the yoʻq."),
+        fix("She is my sister. His name is Laylo.", "She is my sister. Her name is Laylo.", "Ayol haqida — her."),
+        fix("Ali and Malika are here. They car is new.", "Ali and Malika are here. Their car is new.", "«Ularning» — their (they emas)."),
+        fix("The car is old. It's doors are blue.", "The car is old. Its doors are blue.", "«Uning» (narsa) — its; it's = it is."),
+        fix("Is you bag black?", "Is your bag black?", "«Sizning» — your (you emas)."),
       ],
-      order: [order("My name is Aziz."), order("Her bag is red."), order("Our teacher is kind.")],
+      order: [order("Is your sister a nurse?"), order("Our house is not big."), order("Their children are at home.")],
       speaking: [
         speak("What is your name?", "Ismingiz nima?", "My name is …"),
         speak("Is your house big?", "Uyingiz kattami?", "Yes, my house is big. / No, it is small."),
