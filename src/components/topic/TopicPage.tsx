@@ -203,7 +203,7 @@ export function TopicPage({ subjectId, level, levelIndex, topic, position, total
                       )}
                     </h3>
                     {st.note && <p className="mt-1.5 leading-relaxed text-ink-2">{st.note}</p>}
-                    {st.source && <p className="mt-2 text-xs text-ink-3">{st.source}</p>}
+                    {/* `source` (book / unit / page, unverified) stays in the data for the editor only — never shown (plan K4) */}
                   </div>
                 </li>
               ))}

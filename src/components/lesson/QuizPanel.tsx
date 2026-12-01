@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import type { QuizQuestion } from "@/content/lessons/types";
 import { t } from "@/i18n";
 import type { LineColor } from "@/lib/lines";
@@ -141,23 +141,32 @@ export function QuizPanel({ quiz: source, c, onRules, nav }: { quiz: QuizQuestio
   );
 }
 
-/** The prompt with its gap: an empty slot until answered, then the right word in it. */
+/**
+ * The prompt with its gaps: empty slots until answered, then the right words in them. A prompt may have several gaps;
+ * its answer then names one word per gap, split by " / " ("I ___ coffee. My sister ___ tea." ← "drink / drinks").
+ */
 function Gap({ text, fill, c }: { text: string; fill: string | null; c: LineColor }) {
-  const [a, b] = text.split("___");
-  if (b === undefined) return <span>{text}</span>;
+  const parts = text.split("___");
+  if (parts.length === 1) return <span>{text}</span>;
+  const gaps = parts.length - 1;
+  const words = fill === null ? [] : gaps > 1 && fill.split(" / ").length === gaps ? fill.split(" / ") : [fill];
   return (
     <span lang="en">
-      {a}
-      {fill ? (
-        <span key="f" className="lesson-swap inline-block">
-          <Marked text={`[${fill}]`} c={c} />
-        </span>
-      ) : (
-        <span className="inline-block min-w-[3.5rem] border-b-[3px] border-dashed align-baseline" style={{ borderColor: c.base }} aria-label="___">
-          &nbsp;
-        </span>
-      )}
-      {b}
+      {parts.map((part, i) => (
+        <Fragment key={i}>
+          {part}
+          {i < gaps &&
+            (fill !== null ? (
+              <span className="lesson-swap inline-block">
+                <Marked text={`[${words[i] ?? "…"}]`} c={c} />
+              </span>
+            ) : (
+              <span className="inline-block min-w-[3.5rem] border-b-[3px] border-dashed align-baseline" style={{ borderColor: c.base }} aria-label="___">
+                &nbsp;
+              </span>
+            ))}
+        </Fragment>
+      ))}
     </span>
   );
 }

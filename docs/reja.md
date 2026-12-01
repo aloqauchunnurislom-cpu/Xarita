@@ -405,11 +405,11 @@ I'd like a cup of tea, please.»
 - [+] Eski rejalar oʻchirildi; X2, X3; xotira yangilandi; commit + push
 
 **B1 — Kod (saytda koʻrinadigan xatolar)**
-- [ ] K1 qoida matnidagi belgilar
-- [ ] K2 bir nechta boʻshliq
-- [ ] K3 `'s got`
-- [ ] K4 kitob havolalari
-- [ ] `tsc`, `lint`; commit + push
+- [+] K1 qoida matnidagi belgilar
+- [+] K2 bir nechta boʻshliq
+- [+] K3 `'s got`
+- [+] K4 kitob havolalari
+- [+] `tsc`, `lint`; commit + push
 
 **B2 — Darslar A1-01…A1-10**
 - [ ] D01-1…D01-3, D02-1…D02-5, D03-1, D03-2, D04-1, D04-2, D05-1, D05-2, D07-1, D08-1…D08-5, D09-1…D09-3; commit + push
@@ -477,3 +477,5 @@ I'd like a cup of tea, please.»
   35 dars, 7 takrorlash, eski xarita, mavzular, darajani aniqlash, bosh sahifa koʻrib chiqildi; 80 ta oʻzgarish §4 ga yozildi
   (67 — darslarda, 5 — kodda, 8 — boshqa sahifa va hujjatlarda); 6 savol foydalanuvchiga (§6). Oldingi ikki reja shu
   hujjatga birlashtirildi.
+- **2026-12-01** — B1: K1 (qoida matni `Marked` bilan), K2 (bir nechta boʻshliq), K3 (`'s got` → has got, 6 holat sinaldi),
+  K4 (kitob havolalari yashirildi); `tsc` va `eslint` — 0 xato.

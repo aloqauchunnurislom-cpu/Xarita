@@ -61,7 +61,10 @@ export function RulesPanel({ rules, c, onDone }: { rules: LessonRule[]; c: LineC
             </span>
           )}
         </h3>
-        <p className="mt-2 leading-relaxed text-ink-2">{rule.text}</p>
+        {/* the rule text marks its English key words with [ ] like the examples (plan K1) */}
+        <p className="mt-2 leading-relaxed text-ink-2">
+          <Marked text={rule.text} c={c} />
+        </p>
 
         {rule.formula && (
           <div className="mt-4">

@@ -84,6 +84,8 @@ export function TestHub({ quiz, practice, c, onRules, nav }: { quiz: QuizQuestio
 }
 
 const CONTRACTIONS: [RegExp, string][] = [
+  // 's before got is has, not is: She's got a cat, Malika's got two brothers (A1-12 teaches 's got)
+  [/\b(\w+)'s got\b/g, "$1 has got"],
   [/\bi'm\b/g, "i am"],
   [/\b(he|she|it|that|what|where|who|there)'s\b/g, "$1 is"],
   [/\b(you|we|they)'re\b/g, "$1 are"],
