@@ -628,7 +628,7 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 - [+] 21 ta takrorlash bekati (A1-R1…R7, A2-R1…R8, B1-R1…R6) hozir bekatlarning test savollarini aynan qaytaradi. Har biriga
       oʻz aralash testi: qamragan har bekatdan 2 ta yangi savol (10–12 ta), shu bekatlar grammatikasi doirasida; bekatlardagi
       biror gapni takrorlamaydi (tekshiruvchi). Mashq boʻlimlari bekatlardan olinishda davom etadi. A1 · A2 · B1; har biridan keyin push
-      → bajarildi: `english/reviews.ts` — 21 test, 222 savol; `checkReviews` (bekat gaplariga ≥ 80 % oʻxshashlik, keyingi
+      → bajarildi: `english/reviews.ts` — 21 test, 216 savol; `checkReviews` (bekat gaplariga ≥ 80 % oʻxshashlik, keyingi
       grammatika); brauzerda A1-R1 va B1-R6 da yangi savollar chiqishi koʻrildi
 
 **B17 — Yakuniy tekshiruv (§4 Z)**
@@ -785,5 +785,5 @@ Har bir boʻlim shu savollar bilan, boshidan bittalab oʻqiladi:
 - **2026-12-01** — B17 Z2-3…Z2-6: oʻqish savollari, feʼl shakllari, mavzu daftarlari qayta oʻqildi; sahifalar 380 / 1280 px,
   qorongʻi rejim, reduced motion va klaviatura bilan tekshirildi (xato yoʻq). `CLAUDE.md` yangi papkalar bilan yangilandi.
   **B12…B17 tugadi.** Ochiq: §6 Q3, Q4 (mavzular darajasi), Q5 (foydalanuvchining commit qilinmagan ishi), Q7 (B2 liniyasi); §7.
-- **2026-12-01** — B18: takrorlash bekatlari oʻz aralash testini oldi (21 bekat, 222 yangi savol). Tekshiruvchi 22 ta oʻxshash yoki
+- **2026-12-01** — B18: takrorlash bekatlari oʻz aralash testini oldi (21 bekat, 216 yangi savol). Tekshiruvchi 22 ta oʻxshash yoki
   keyingi grammatikali savolni topdi — hammasi almashtirildi. Mashq boʻlimlari hali ham bekatlardan olinadi (§7).
