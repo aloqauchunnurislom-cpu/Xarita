@@ -12,6 +12,7 @@ import { a2g1 } from "./a2-g1.ts";
 import { a2g2 } from "./a2-g2.ts";
 import { a2g3 } from "./a2-g3.ts";
 import { a2g4 } from "./a2-g4.ts";
+import { b1g1 } from "./b1-g1.ts";
 
 /**
  * Every English station lesson, keyed by graph node id. One list for the site (../index.ts) and for
@@ -22,4 +23,5 @@ export const english: Record<string, StationLesson> = {
   "A1-01": toBe,
   ...g1, ...g2, ...g3, ...g4, ...g5, ...g6, ...g7, ...g8,
   ...a2g1, ...a2g2, ...a2g3, ...a2g4,
+  ...b1g1,
 };

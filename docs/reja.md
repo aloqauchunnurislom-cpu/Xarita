@@ -587,9 +587,7 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
   - [+] U0 kod: tekshiruvchida B1 shakllari (25 qoida); A2-32 q1 dagi B1 varianti *was used to* → *used*; `daraja-mezoni.md` da
         B1 qatori; `introOf` B1 ni oʻqiydi (`rules/b1-1.ts` hozircha boʻsh); tarjima tekshiruvi *'s* = is / has, *'d* = had / would
         (*She's seen*, *I'd gone*, *I'd buy* qabul qilinadi — 14 holat sinaldi)
-  - [ ] U1 B1-01…B1-10 — qoidalar (`rules/b1-1.ts`) va darslar (`english/b1-g1.ts`) — **keyingi ish shu yerdan**
-  - [ ] U2 B1-11…B1-20
-  - [ ] U3 B1-21…B1-30
+  - U1…U3 → B13
 
 **B11 — A1 va A2 qoidalari kitoblar asosida (§4 Q)**
 - [+] Q4 kod · Q1 A1 qoidalari (39 bekat, 136 qoida) · Q2 jadval (60 feʼl) · Q3 A2 qoidalari (38 bekat, 96 qoida); tekshiruvlar; commit + push
@@ -602,6 +600,10 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
       tekshiruvchi buni ham ushlaydi; `validate:lessons` 0 / 0; commit + push
 
 **B13 — B1 darslari (§4 U1–U3)** — B10 dagi U1…U3 shu yerda bajariladi (yangi gaplar, V qoidasi bilan)
+- [+] U1 B1-01…B1-10: 23 qoida (`rules/b1-1.ts`), darslar (`english/b1-g1.ts`): 80 test savoli, 40 tarjima, 40 xato, 30 tartib, 30 gapirish;
+      tekshiruvchi qoida matnidagi oʻzbek harflarini ham tekshiradi; passiv *must be done* — taxmin (B1-14) deb hisoblanmaydi
+- [ ] U2 B1-11…B1-20
+- [ ] U3 B1-21…B1-30; commit + push
 
 **B14 — Oʻqish matnlari (§4 R)**
 - [ ] R1 · R2 · R3; commit + push

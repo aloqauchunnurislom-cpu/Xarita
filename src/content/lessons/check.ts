@@ -72,7 +72,7 @@ export const LEVEL_RULES: LevelRule[] = [
   { from: "B1-10", what: "Second Conditional (B1-10)", re: /\bif\b[^.?!]*\b(were|had|knew|lived|could|didn't|weren't|wasn't|won|spoke|was)\b[^.?!]*\b(would|'d|wouldn't)\b|\b(would|'d|wouldn't)\s+(?!like\b)\w+[^.?!]*\bif\b[^.?!]*\b(were|had|knew|lived|didn't|weren't|won|spoke|was|could)\b|\bif I were\b/i },
   { from: "B1-12", what: "want / ask / tell someone to (B1-12)", re: /\b(want|wants|wanted|asked|asks|ask|tell|tells|told|would like|'d like|expect|expected|invite|invited|remind|reminded)\s+(me|him|her|us|them|you|my \w+|his \w+|her \w+)\s+(not\s+)?to\s+(?!(the|a|an|school|work|bed|my|your|his|her|our|their)\b)/i },
   { from: "B1-13", what: "be allowed to / needn't (B1-13)", re: /\b(allowed to|needn't|don't need to|doesn't need to|didn't need to|ought to)\b/i },
-  { from: "B1-14", what: "must be / can't be — deduction (B1-14)", re: /\b(must|can't|cannot)\s+be\s+(?!(careful|quiet|late|on time|here|there|ready|back)\b)/i },
+  { from: "B1-14", what: "must be / can't be — deduction (B1-14)", re: /\b(must|can't|cannot)\s+be\s+(?!(careful|quiet|late|on time|here|there|ready|back|done|made|built|sold|used|taken|seen|eaten|left|kept|paid|told|found|sent|put|written|finished|cleaned|checked|returned|recycled|repaired|signed|turned|switched|closed|opened|given|shown|answered|washed|cooked|delivered|completed|handed|filled|booked|protected|stored|worn|brought|parked|touched|moved|planted)\b)/i },
   { from: "B1-15", what: "modal + have + V3 (B1-15)", re: /\b(should|could|might|must|may|would|can't|couldn't|shouldn't|wouldn't|mightn't|'d)\s+(not\s+)?(have|'ve)\s+(been|done|gone|seen|told|taken|left|known|bought|got|made|eaten|come|said|won|lost|forgotten|\w+ed)\b/i },
   { from: "B1-16", what: "be / get used to (B1-16)", re: /\b(am|is|are|was|were|be|been|'m|'s|'re|get|gets|got|getting|isn't|aren't|wasn't|weren't)\s+(not\s+)?used to\b/i },
   { from: "B1-17", what: "indirect question (B1-17)", re: /\b(do you know|can you tell me|could you tell me|I wonder|I'm not sure|have you any idea|do you have any idea)\s+(where|what|when|who|why|how|if|whether|which)\b/i },
@@ -188,6 +188,14 @@ export function checkLessons(lessons: Record<string, StationLesson>, order: stri
     });
     p.translate?.forEach((t, i) => uz.push([`tr ${i + 1} uz`, t.uz]));
     p.speaking?.forEach((s, i) => s.uz && uz.push([`sp ${i + 1} uz`, s.uz]));
+    // rule texts mix Uzbek and English: only the Uzbek letters are checked (o'clock is English)
+    l.rules.forEach((r, i) =>
+      [r.text, r.warn ?? "", r.tip ?? ""].forEach((s, k) => {
+        const at = `qoida ${i + 1} ${["text", "warn", "tip"][k]}`;
+        if (/[oOgG]['‘’`´](?=[a-zA-Zʻ])(?!(clock|s|t|ll|re|ve|d|m)\b)/.test(s)) err(at, `oʻ / gʻ must use ʻ (U+02BB): "${s.slice(0, 80)}…"`);
+        else if (/\b(ba|ma|ta|sa|e|qa|va|mas|jur|sur|san|qat|mo)['‘’`´](?=[a-zʻ])/.test(s)) warn(at, `tutuq is ʼ (U+02BC)? "${s.slice(0, 80)}…"`);
+      }),
+    );
     for (const [at, s] of uz) {
       if (OKINA.test(s)) err(at, `oʻ / gʻ must use ʻ (U+02BB): "${s}"`);
       else if (ASCII_TUTUQ.test(s)) warn(at, `apostrophe inside a word — tutuq is ʼ (U+02BC)? "${s}"`);
