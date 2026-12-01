@@ -44,7 +44,13 @@ src/
       xarita/[subject]/     GRAPH MAP (2026-11-25): open to everyone, driven by data/<subject>_topics.json; [node]/ = one
                             station's page. THE MAIN MAP: every "Xarita" link uses mainMapHref (map/links.ts)
                             mavzular/ = "Tematik mavzular" (2026-11-29): weekly themes, vocabulary → speaking → Q&A,
-                            data/xarita_themes.json (draft, sources later) via src/map/themes.ts; linked from the map header
+                            data/xarita_themes.json (draft, sources later) via src/map/themes.ts; linked from the map header;
+                            each week has a workbook (words, reading, dialogue, sentences to learn, model writing) from
+                            src/content/themes (2026-12-01)
+                            oqish/ = graded reading texts (2026-12-01): list public, oqish/[text] members only; data in
+                            src/content/reading, each text tied to the station after which it can be read (`after`)
+                            feellar/ = irregular verbs (2026-12-01, members only): table + cards, test, typing, gap sentences;
+                            data in src/content/verbs. Both are linked from the map page (MapExtras) and from station pages
     (admin)/admin/          ADMIN PANEL (user request 2026-11-24), own frame (AdminShell), noindex, not linked, LOCKED (middleware):
                             dashboard, content/ (subject JSON editor), site/ (home texts), users/ (stats, survey,
                             learners), bot/ (broadcast, send log). Local editors → /api/admin/* (dev only);
@@ -99,6 +105,8 @@ src/
     validate.ts             structural content checks; run when the registry loads (unique ids, ≤4 major topics,
                             3 prompt kinds, https, enums) + parseSubject() strict shape check for untrusted JSON
     templates.ts            prompt templates (draftPrompts, tensePrompts) for new topics
+    lessons/                station lessons + check.ts (the checker of lessons, reading, verbs and theme workbooks)
+    reading/ verbs/ themes/ reading texts, irregular verbs, theme workbooks (2026-12-01); plain .ts data, server-side only
     subjects/english.json   English map DATA (edited in /admin/content or by hand); english.ts only imports it.
                             The pre-JSON TypeScript original: manba/english-ts-zaxira-2026-11-24.txt.
                             English map data: A1–A2 = 4 tenses (one week each) + irregular verbs + 4-tense review,
@@ -213,6 +221,8 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   Old L0–L3 marks are migrated by migrateMapProgress (src/map/progress.ts), old URLs redirect (next.config.ts).
   Station lessons: src/content/lessons (rules · examples · tests + practice; A1-01…A1-35 written 2026-11-30 in english/a1-g1…g7, A1-36…39 in a1-g8;
   RULES of A1 + A2 rewritten 2026-12-01 from the books in english/rules/ (lesson files take them with rulesOf()); A2 lessons in english/a2-g1…g4,
+  B1 rules in english/rules/b1-1…3 and lessons in english/b1-g1…g3 (2026-12-01: every A1, A2 and B1 station has a full lesson);
+  practice and test sentences never repeat a sentence of the lesson or another station's (checker, plan §4 V),
   helpers in build.ts, one list in english/index.ts (new lesson files go there; imports carry `.ts` for the validator);
   reviews get a mixed test built by reviewLesson()), after the test "Oʻrgandim — keyingi bekatga"
   (NextStation) marks the station and opens the next one in file order. Level rules in docs/daraja-mezoni.md,
@@ -229,7 +239,7 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - React Flow must not pan, zoom or trap scrolling; `layoutMap(view, width)` fits the map to the page. After changing label
   fonts or sizes keep `SIZES` in layout.ts in step and re-check overlaps at 360–1920px. File order = learning order.
 - No English hard-coding: subject facts (title, contentLang, files) live in `src/map/registry.ts`.
-- Not here yet: AI prompts on stations, checkpoint tests, login, bot (A1 stations have lessons + tests since 2026-11-30).
+- Not here yet: AI prompts on stations, checkpoint tests, login, bot, a B2 line (plan §6 Q7). Every A1–B1 station has a lesson.
   Never show book/unit references.
 
 ## The plan (ONE plan)

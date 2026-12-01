@@ -626,7 +626,7 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 
 **B17 — Yakuniy tekshiruv (§4 Z)**
 - [+] Z1 yangi tekshiruv roʻyxati — §9
-- [ ] Z2 bittalab tekshirish: B1 testlari (Z2-1) · A1 / A2 mashqlari (Z2-2) · oʻqish matnlari (Z2-3) · feʼllar (Z2-4) ·
+- [+] Z2 bittalab tekshirish: B1 testlari (Z2-1) · A1 / A2 mashqlari (Z2-2) · oʻqish matnlari (Z2-3) · feʼllar (Z2-4) ·
       mavzular (Z2-5) · kod va sahifalar (Z2-6); topilganlar §9.1 ga, tuzatilgach push
 
 ---
@@ -775,3 +775,6 @@ Har bir boʻlim shu savollar bilan, boshidan bittalab oʻqiladi:
   tartibi mashqi, bekatlararo 13 takror va feʼllar testidagi -ed varianti tuzatildi (§9.1 Z-1…Z-7).
 - **2026-12-01** — B17 Z2-2: A1, A2, B1 ning 428 ta tarjima mashqi qabul qilinadigan javoblari bilan oʻqildi; 15 tasiga tabiiy
   muqobil qoʻshildi, tekshiruv tenglashtirgichi (mum / mother, centre / center…) yozildi (§9.1 Z-8, Z-9).
+- **2026-12-01** — B17 Z2-3…Z2-6: oʻqish savollari, feʼl shakllari, mavzu daftarlari qayta oʻqildi; sahifalar 380 / 1280 px,
+  qorongʻi rejim, reduced motion va klaviatura bilan tekshirildi (xato yoʻq). `CLAUDE.md` yangi papkalar bilan yangilandi.
+  **B12…B17 tugadi.** Ochiq: §6 Q3, Q4 (mavzular darajasi), Q5 (foydalanuvchining commit qilinmagan ishi), Q7 (B2 liniyasi); §7.
