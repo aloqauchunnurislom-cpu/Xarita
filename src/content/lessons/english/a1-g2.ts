@@ -1,5 +1,5 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build";
-import type { StationLesson } from "../types";
+import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import type { StationLesson } from "../types.ts";
 
 /** A1 stations 06–10 (group 2). Before them: to be, plurals, a / an, the, my / your … */
 export const g2: Record<string, StationLesson> = {

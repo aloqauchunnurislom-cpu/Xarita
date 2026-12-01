@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "validate:map": "tsc -p scripts && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON node_modules/.cache/xarita-scripts/scripts/validate-map.js"
+    "validate:map": "tsc -p scripts && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON node_modules/.cache/xarita-scripts/scripts/validate-map.js",
+    "validate:lessons": "tsc -p scripts && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON node_modules/.cache/xarita-scripts/scripts/validate-lessons.js"
   },
   "dependencies": {
     "@xyflow/react": "12.12.1",

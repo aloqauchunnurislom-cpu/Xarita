@@ -1,5 +1,5 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build";
-import type { StationLesson } from "../types";
+import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import type { StationLesson } from "../types.ts";
 
 /** A1 stations 26–30 (group 6). Before them: to be, nouns, possessives, there is, have got, can, Present Simple (all forms), and / but / or. */
 export const g6: Record<string, StationLesson> = {
@@ -299,7 +299,7 @@ export const g6: Record<string, StationLesson> = {
       ],
       order: [order("I played football yesterday."), order("We went to Samarkand."), order("She bought a new dress.")],
       speaking: [
-        speak("Say three things you did yesterday.", "Kecha qilgan uchta ishingizni ayting.", "I got up at seven. I went to work. I watched a film."),
+        speak("Talk about yesterday: 3 sentences.", "Kecha qilgan uchta ishingizni ayting.", "I got up at seven. I went to work. I watched a film."),
         speak("Say where you went last summer.", "Oʻtgan yoz qayerga borganingizni ayting.", "I went to …"),
         speak("Say what you ate for breakfast.", "Nonushtaga nima yeganingizni ayting.", "I ate eggs and bread."),
       ],

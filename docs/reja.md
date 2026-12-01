@@ -195,6 +195,7 @@ Mezon raqamlari — `docs/daraja-mezoni.md`.
 | K3 | `src/components/lesson/PracticePanels.tsx` (`normalize`) | `X's got` → `X has got` (`'s` → `is` qoidasidan oldin) |
 | K4 | `src/components/topic/TopicPage.tsx` | kichik mavzudagi `source` (kitob havolasi) koʻrsatilmaydi; maʼlumot admin uchun qoladi |
 | K5 | `scripts/validate-lessons.ts`, `package.json`, `src/content/lessons/english/index.ts` | yangi `npm run validate:lessons`: javob indeksi, bir xil variant, boʻshliq ↔ javob boʻlaklari, `[ ]` juftligi, tartib = javob, fix ≠ wrong, oʻzbek imlosi, dars id ↔ xaritadagi modul, keyingi bekat grammatikasi (ogohlantirish) |
+| K6 | `PracticePanels.tsx`, `lessons/types.ts`, `lessons/check.ts` | `~` bilan boshlangan javob **qabul qilinadi, lekin koʻrsatilmaydi** (masalan A1-12 da *We don't have a car.* — toʻgʻri, lekin *don't* hali oʻrgatilmagan); tekshiruvchi `fix` dagi atay notoʻgʻri gapni darajaga tekshirmaydi (B6 natijasi) |
 
 ### D — bekat darslari
 
@@ -381,6 +382,18 @@ bad → [worse].» (eski matn *easier* ni oʻzi rad etar edi).
 **A1-35** — D35-1, qoida 1, maslahat (yangi): «I like to swim ham toʻgʻri (ayniqsa Amerikada). I'd like esa boshqa: «… istardim» —
 I'd like a cup of tea, please.»
 
+**B6 da tekshiruvchi topgan qoʻshimcha bandlar** (`npm run validate:lessons` ogohlantirishlari)
+
+| ID | Joy | Hozir | Yangi | Sabab |
+|---|---|---|---|---|
+| D05-3 | A1-05 q 1, variantlar | I / My / Me | I / **My** / Your; izoh «Mening ismim — my name.» | *me* — A1-24 da |
+| D12-6 | A1-12 tr 3, tr 4 (D12-5 javoblari) | *We don't have a car.*, *Do you have a pen?* koʻrinadi | `~` bilan — qabul qilinadi, koʻrsatilmaydi (K6) | *don't / do* — A1-21, A1-22 da |
+| D17-3 | A1-17 tr 1 (D17-2 javobi) | *How many brothers do you have?* koʻrinadi | `~` bilan (K6) | *do* savoli — A1-22 da |
+| D20-3 | A1-20 sp 1 | `Say what you always do in the morning.` | `Talk about your morning. Use always.` (oʻzbekchasi oʻsha) | *what you … do* — A1-23 dan keyin |
+| D21-2 | A1-21 sp 3 | `Say what you don't do on Sunday.` | `Talk about your Sunday: two sentences with don't.` (oʻzbekchasi oʻsha) | savol soʻzi + do — A1-23 da |
+| D25-2 | A1-25 tr 2 | ikki javob faqat vergul bilan farqlanadi | vergulsizi olib tashlanadi | tekshiruv tinish belgisiga qaramaydi — takror |
+| D30-2 | A1-30 sp 1 | `Say three things you did yesterday.` | `Talk about yesterday: 3 sentences.` (oʻzbekchasi oʻsha) | *did* — A1-31 da |
+
 ### L, H, E, X — boshqa sahifalar va hujjatlar
 
 | ID | Joy | Hozir | Yangi | Sabab |
@@ -426,7 +439,8 @@ I'd like a cup of tea, please.»
 - [+] L1…L3, H1, E1, X1; commit + push
 
 **B6 — Darslar tekshiruvchisi**
-- [ ] K5 `npm run validate:lessons` — 0 xato; ogohlantirishlar koʻrib chiqildi; `CLAUDE.md` ga buyruq; commit + push
+- [+] K5 `npm run validate:lessons` — 0 xato; ogohlantirishlar koʻrib chiqildi; `CLAUDE.md` ga buyruq; commit + push
+- [+] K6, D05-3, D12-6, D17-3, D20-3, D21-2, D25-2, D30-2 (tekshiruvchi topganlari); qayta tekshiruv — 0 ogohlantirish
 
 **B7 — Yakun**
 - [ ] `tsc`, `lint`, `validate:map`, `validate:lessons`; dev server boʻlsa — A1-01, A1-12, A1-19, A1-R4 sahifalari; jonli sayt
@@ -484,3 +498,6 @@ I'd like a cup of tea, please.»
 - **2026-12-01** — B4: A1-21…A1-35 — 17 ta oʻzgarish (D21…D35); `tsc` 0 xato.
 - **2026-12-01** — B5: darajani aniqlash (3 gap), bosh sahifa eʼloni, eski xaritada 54 ta feʼl, manbalar hujjati (Purdue olib
   tashlandi). `uz.ts` dagi foydalanuvchining commit qilinmagan 6 qatori commit’ga kirmadi (§6 Q5).
+- **2026-12-01** — B6: `npm run validate:lessons` (K5): birinchi ishga tushirishda 0 xato, 9 ogohlantirish → 7 ta yangi band
+  (K6 «~» javoblar, D05-3, D12-6, D17-3, D20-3, D21-2, D25-2, D30-2) §4 ga yozilib bajarildi → 0 xato, 0 ogohlantirish.
+  Ataylab buzilgan namunada hamma 12 turdagi xato ushlandi. `tsc`, `eslint`, `validate:map` — toza.

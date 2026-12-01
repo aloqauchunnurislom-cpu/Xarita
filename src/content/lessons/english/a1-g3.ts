@@ -1,5 +1,5 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build";
-import type { StationLesson } from "../types";
+import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import type { StationLesson } from "../types.ts";
 
 /** A1 stations 11–15 (group 3). Before them: to be, nouns, articles, possessives, this / that, there is, in / on / at. */
 export const g3: Record<string, StationLesson> = {
@@ -114,8 +114,8 @@ export const g3: Record<string, StationLesson> = {
       translate: [
         tr("Mening yangi telefonim bor.", "I have got a new phone.", "I've got a new phone.", "I have a new phone."),
         tr("Malikaning ikkita akasi bor.", "Malika has got two brothers.", "Malika has two brothers."),
-        tr("Bizning mashinamiz yoʻq.", "We haven't got a car.", "We have not got a car.", "We don't have a car."),
-        tr("Ruchkangiz bormi?", "Have you got a pen?", "Do you have a pen?"),
+        tr("Bizning mashinamiz yoʻq.", "We haven't got a car.", "We have not got a car.", "~We don't have a car."),
+        tr("Ruchkangiz bormi?", "Have you got a pen?", "~Do you have a pen?"),
       ],
       fix: [
         fix("She have got a cat.", "She has got a cat.", "she bilan has."),

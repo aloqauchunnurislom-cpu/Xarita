@@ -1,5 +1,5 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build";
-import type { StationLesson } from "../types";
+import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import type { StationLesson } from "../types.ts";
 
 /**
  * A1 stations 16–20 (group 4). Before them: to be, nouns, articles, possessives, this / that, there is, prepositions
@@ -109,7 +109,7 @@ export const g4: Record<string, StationLesson> = {
       q("I have got ___ friends.", "Doʻstlarim koʻp.", ["a lot of", "much", "many of"], 0, "Tasdiq: a lot of."),
     ],
     practice: {
-      translate: [tr("Nechta akangiz bor?", "How many brothers have you got?", "How many brothers do you have?"), tr("Qancha pulingiz bor?", "How much money have you got?"), tr("Parkda odam koʻp.", "There are a lot of people in the park."), tr("Sut koʻp emas.", "There isn't much milk.", "There is not much milk.")],
+      translate: [tr("Nechta akangiz bor?", "How many brothers have you got?", "~How many brothers do you have?"), tr("Qancha pulingiz bor?", "How much money have you got?"), tr("Parkda odam koʻp.", "There are a lot of people in the park."), tr("Sut koʻp emas.", "There isn't much milk.", "There is not much milk.")],
       fix: [
         fix("How much apples are there?", "How many apples are there?", "Sanaladigan: many."),
         fix("How many water is there?", "How much water is there?", "Sanalmaydigan: much."),
@@ -301,7 +301,7 @@ export const g4: Record<string, StationLesson> = {
       ],
       order: [order("I always get up at seven."), order("She is always happy."), order("We never eat meat.")],
       speaking: [
-        speak("Say what you always do in the morning.", "Ertalab doim nima qilishingizni ayting.", "I always drink tea in the morning."),
+        speak("Talk about your morning. Use always.", "Ertalab doim nima qilishingizni ayting.", "I always drink tea in the morning."),
         speak("Say what you never eat.", "Nimani hech qachon yemasligingizni ayting.", "I never eat …"),
         speak("Are you often late?", "Tez-tez kechikasizmi?", "No, I am never late. / Yes, I am sometimes late."),
       ],

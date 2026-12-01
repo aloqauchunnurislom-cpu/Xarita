@@ -28,6 +28,9 @@ new subjects are added by adding data only.
 - `npm run build` / `npm start` — production build / serve
 - `npm run lint`
 - `npm run validate:map` — checks `data/*_topics.json` (errors / warnings / info) and their Uzbek titles
+- `npm run validate:lessons` — checks the station lessons (`src/content/lessons/check.ts`): broken test items, `[ ]` marks,
+  Uzbek letters, lesson id ↔ map module (errors) and English that uses a later station's grammar (warnings). Keep it at 0 / 0;
+  a translation answer starting with `~` is accepted but not shown (a correct form not taught yet)
 
 ## Folder structure
 ```
@@ -207,7 +210,8 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   (lines L0 = 1–15, L1 = 16–35) with a review A1-R1…R7 after every 5; A2/B1 still the old modules (they wait for the same
   rebuild). Old L0/L1 marks are migrated by migrateMapProgress (src/map/progress.ts), old URLs redirect (next.config.ts).
   Station lessons: src/content/lessons (rules · examples · tests + practice; A1-01…A1-35 written 2026-11-30 in english/a1-g1…g7,
-  helpers in build.ts; reviews get a mixed test built by reviewLesson()), after the test "Oʻrgandim — keyingi bekatga"
+  helpers in build.ts, one list in english/index.ts (new lesson files go there; imports carry `.ts` for the validator);
+  reviews get a mixed test built by reviewLesson()), after the test "Oʻrgandim — keyingi bekatga"
   (NextStation) marks the station and opens the next one in file order. Level rules in docs/daraja-mezoni.md,
   the reviewed collection of rules and tests in manba/testlar-toplam.md.
 - Drawing (redesign 2026-11-30, user: "chiroyli, ekranga sig'adigan, biroz animatsiyali"): each line is ONE track through its

@@ -1,5 +1,5 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build";
-import type { StationLesson } from "../types";
+import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import type { StationLesson } from "../types.ts";
 
 /**
  * A1 stations 02–05 (group 1). Every sentence uses only the grammar of its station and the stations before it
@@ -250,7 +250,7 @@ export const g1: Record<string, StationLesson> = {
       group("ot", "our / their", [ex("[Our] school is big.", "Maktabimiz katta."), ex("[Their] house is old.", "Ularning uyi eski."), ex("[Our] children are at school.", "Bolalarimiz maktabda.")]),
     ],
     quiz: [
-      q("___ name is Aziz.", "Mening ismim Aziz.", ["I", "My", "Me"], 1, "Otdan oldin my."),
+      q("___ name is Aziz.", "Mening ismim Aziz.", ["I", "My", "Your"], 1, "Mening ismim — my name."),
       q("Malika is here. ___ bag is red.", "Uning sumkasi qizil.", ["His", "Her", "She"], 1, "Malika — ayol: her."),
       q("Ali is here. ___ car is new.", "Uning mashinasi yangi.", ["His", "Her", "He"], 0, "Ali — erkak: his."),
       q("We are students. ___ teacher is kind.", "Oʻqituvchimiz mehribon.", ["We", "Our", "Their"], 1, "we → our."),

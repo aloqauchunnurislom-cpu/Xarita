@@ -1,4 +1,4 @@
-import type { StationLesson } from "../types";
+import type { StationLesson } from "../types.ts";
 
 /**
  * 1.1 To be + pronouns & possessives (A1) — the first station, so every sentence uses ONLY: am / is / are (+ not,

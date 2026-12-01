@@ -1,5 +1,5 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build";
-import type { StationLesson } from "../types";
+import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import type { StationLesson } from "../types.ts";
 
 /** A1 stations 31–35 (group 7). Before them: all of A1 up to Past Simple affirmative. */
 export const g7: Record<string, StationLesson> = {

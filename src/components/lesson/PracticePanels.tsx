@@ -114,6 +114,8 @@ const num = "tabular mr-2 text-sm font-bold text-ink-3";
 function TypeCard({ n, prompt, answers, explain, c }: { n: number; prompt: React.ReactNode; answers: string[]; explain?: string; c: LineColor }) {
   const [value, setValue] = useState("");
   const [state, setState] = useState<"idle" | "ok" | "bad" | "shown">("idle");
+  // "~answer" is accepted but not shown (a correct form from a later station); normalize() drops the "~"
+  const shown = answers.filter((a) => !a.startsWith("~"));
   const check = () => {
     if (!value.trim()) return;
     setState(answers.some((a) => normalize(a) === normalize(value)) ? "ok" : "bad");
@@ -165,9 +167,9 @@ function TypeCard({ n, prompt, answers, explain, c }: { n: number; prompt: React
           <p className="lesson-row mt-2 text-sm text-ink-2">
             {t.lesson.rightIs}{" "}
             <strong className="text-ink">
-              <Marked text={`[${answers[0]}]`} c={c} lang="en" />
+              <Marked text={`[${shown[0]}]`} c={c} lang="en" />
             </strong>
-            {answers.length > 1 && <span lang="en" className="text-ink-3"> / {answers.slice(1).join(" / ")}</span>}
+            {shown.length > 1 && <span lang="en" className="text-ink-3"> / {shown.slice(1).join(" / ")}</span>}
             {explain && <span className="block text-ink-3">{explain}</span>}
           </p>
         )}

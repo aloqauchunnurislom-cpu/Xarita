@@ -1,5 +1,5 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build";
-import type { StationLesson } from "../types";
+import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import type { StationLesson } from "../types.ts";
 
 /** A1 stations 21–25 (group 5). Before them: everything up to Present Simple affirmative, -s and frequency adverbs. */
 export const g5: Record<string, StationLesson> = {
@@ -53,7 +53,7 @@ export const g5: Record<string, StationLesson> = {
       speaking: [
         speak("Say two things you don't like.", "Yoqtirmaydigan ikki narsangizni ayting.", "I don't like coffee. I don't like cold weather."),
         speak("Say what your friend doesn't eat.", "Doʻstingiz nimani yemasligini ayting.", "My friend doesn't eat …"),
-        speak("Say what you don't do on Sunday.", "Yakshanba kuni nima qilmasligingizni ayting.", "I don't work on Sunday."),
+        speak("Talk about your Sunday: two sentences with don't.", "Yakshanba kuni nima qilmasligingizni ayting.", "I don't work on Sunday."),
       ],
     },
   }),
@@ -273,7 +273,7 @@ export const g5: Record<string, StationLesson> = {
       q("Qaysi gap toʻgʻri?", "U suza oladi, lekin hayday olmaydi.", ["He can swim and he can't drive.", "He can swim, but he can't drive.", "He can swim or he can't drive."], 1, "Qarama-qarshi: but."),
     ],
     practice: {
-      translate: [tr("Mening akam va singlim bor.", "I have got a brother and a sister.", "I have a brother and a sister."), tr("Choyni yaxshi koʻraman, lekin qahvani yoqtirmayman.", "I like tea, but I don't like coffee.", "I like tea but I don't like coffee."), tr("Choymi yoki qahva?", "Tea or coffee?"), tr("Aziz va Malika talaba.", "Aziz and Malika are students.")],
+      translate: [tr("Mening akam va singlim bor.", "I have got a brother and a sister.", "I have a brother and a sister."), tr("Choyni yaxshi koʻraman, lekin qahvani yoqtirmayman.", "I like tea, but I don't like coffee."), tr("Choymi yoki qahva?", "Tea or coffee?"), tr("Aziz va Malika talaba.", "Aziz and Malika are students.")],
       fix: [
         fix("I like tea, and I don't like coffee.", "I like tea, but I don't like coffee.", "Qarama-qarshi: but."),
         fix("Tea and coffee? (tanlov)", "Tea or coffee?", "Tanlov: or."),

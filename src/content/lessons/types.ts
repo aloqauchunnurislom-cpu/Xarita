@@ -61,9 +61,12 @@ export interface QuizQuestion {
 
 /** More ways to test yourself beside the multiple-choice quiz (all optional). */
 export interface LessonPractice {
-  /** Uzbek → English; `en` = every accepted answer (contractions are accepted automatically) */
+  /**
+   * Uzbek → English; `en` = every accepted answer (contractions are accepted automatically). An answer starting with
+   * `~` is accepted but never shown — a correct form the learner may know, though the station has not taught it yet.
+   */
   translate?: { uz: string; en: string[] }[];
-  /** a wrong sentence to correct */
+  /** a wrong sentence to correct; `right` as `en` above (`~` = accepted, not shown) */
   fix?: { wrong: string; right: string[]; explain: string }[];
   /** words to put in order; `answer` = the sentence */
   order?: { words: string[]; answer: string }[];

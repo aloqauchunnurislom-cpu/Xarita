@@ -12,5 +12,5 @@
     "rootDir": "..",
     "outDir": "../node_modules/.cache/xarita-scripts"
   },
-  "files": ["validate-map.ts"]
+  "files": ["validate-map.ts", "validate-lessons.ts"]
 }

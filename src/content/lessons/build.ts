@@ -1,4 +1,4 @@
-import type { ExampleGroup, FormulaPart, LessonExample, LessonPractice, LessonRule, QuizQuestion, StationLesson } from "./types";
+import type { ExampleGroup, FormulaPart, LessonExample, LessonPractice, LessonRule, QuizQuestion, StationLesson } from "./types.ts";
 
 /**
  * Short helpers for writing lesson data by hand (the files in ./english). They only build the plain objects of
