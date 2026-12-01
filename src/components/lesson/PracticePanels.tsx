@@ -106,13 +106,28 @@ const AMBIGUOUS: [RegExp, string[]][] = [
 ];
 
 /** Compare answers loosely: case, punctuation, spaces and contractions (isn't = is not) don't matter. */
+/**
+ * Words that mean the same thing in a typed answer (plan §9, Z2-2): family words, British / American spelling and
+ * film / movie. Both sides of a comparison are normalised, so either spelling is right.
+ */
+const SAME_WORD: Record<string, string> = {
+  mum: "mother", mom: "mother", dad: "father", movie: "film", movies: "films",
+  center: "centre", color: "colour", colors: "colours", favorite: "favourite", gray: "grey", theater: "theatre",
+  traveling: "travelling", traveled: "travelled", kilometers: "kilometres", kilometer: "kilometre", meters: "metres",
+  apologize: "apologise", apologized: "apologised", realize: "realise", practice: "practise", neighbor: "neighbour",
+  neighbors: "neighbours", program: "programme", ok: "okay",
+};
+
 export function normalize(s: string): string {
   let x = s.toLowerCase().replace(/[’‘`]/g, "'");
   for (const [re, to] of CONTRACTIONS) x = x.replace(re, to);
   return x
     .replace(/[^a-z0-9' ]+/g, " ")
     .replace(/\s+/g, " ")
-    .trim();
+    .trim()
+    .split(" ")
+    .map((w) => SAME_WORD[w] ?? w)
+    .join(" ");
 }
 
 /** Every full reading of a sentence: one per meaning of each ambiguous contraction (a handful at most). */

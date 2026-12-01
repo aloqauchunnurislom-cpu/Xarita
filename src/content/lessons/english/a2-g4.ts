@@ -189,7 +189,7 @@ export const a2g4: Record<string, StationLesson> = {
       translate: [
         tr("U (ayol) oʻgʻlidan juda faxrlanadi.", "She is very proud of her son.", "She's very proud of her son."),
         tr("Ilonlardan qoʻrqasizmi?", "Are you afraid of snakes?"),
-        tr("Men sizdan xafa emasman.", "I'm not angry with you.", "I am not angry with you."),
+        tr("Men sizdan xafa emasman.", "I'm not angry with you.", "I am not angry with you.", "I'm not upset with you."),
         tr("Shisha suvga toʻla.", "The bottle is full of water."),
       ],
       fix: [
@@ -271,7 +271,7 @@ export const a2g4: Record<string, StationLesson> = {
     practice: {
       translate: [
         tr("Buni oʻzim pishirdim.", "I cooked it myself.", "I made it myself."),
-        tr("Bayramda maza qildik.", "We enjoyed ourselves at the party.", "We enjoyed ourselves at the holiday."),
+        tr("Bayramda maza qildik.", "We enjoyed ourselves at the party.", "We enjoyed ourselves at the celebration."),
         tr("Buni oʻzingiz qildingizmi?", "Did you do it yourself?", "Did you make it yourself?"),
         tr("Ular bir-biriga yordam beradi.", "They help each other.", "They help one another."),
       ],

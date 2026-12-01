@@ -26,7 +26,7 @@ export const g4: Record<string, StationLesson> = {
       q("Are there ___ children in the park?", "Parkda bolalar bormi?", ["any", "some", "a"], 0, "Savol: any."),
     ],
     practice: {
-      translate: [tr("Bolalarda bir nechta oʻyinchoq bor.", "The children have got some toys.", "The children have some toys."), tr("Shaharda mehmonxonalar yoʻq.", "There aren't any hotels in the town.", "There aren't any hotels in the city.", "There are no hotels in the town.", "There are no hotels in the city."), tr("Pishloq bormi?", "Is there any cheese?"), tr("Kitobda rasmlar yoʻq.", "There aren't any pictures in the book.", "There are no pictures in the book.")],
+      translate: [tr("Bolalarda bir nechta oʻyinchoq bor.", "The children have got some toys.", "The children have some toys."), tr("Shaharda mehmonxonalar yoʻq.", "There aren't any hotels in the town.", "There aren't any hotels in the city.", "There are no hotels in the town.", "There are no hotels in the city."), tr("Pishloq bormi?", "Is there any cheese?", "~Have you got any cheese?"), tr("Kitobda rasmlar yoʻq.", "There aren't any pictures in the book.", "There are no pictures in the book.")],
       fix: [
         fix("There is any milk in the fridge.", "There is some milk in the fridge.", "Tasdiq gapda — some."),
         fix("We haven't got some homework today.", ["We haven't got any homework today.", "We have no homework today."], "Inkor gapda — any."),
@@ -62,7 +62,7 @@ export const g4: Record<string, StationLesson> = {
       q("I have got ___ friends.", "Doʻstlarim koʻp.", ["a lot of", "much", "many of"], 0, "Tasdiq: a lot of."),
     ],
     practice: {
-      translate: [tr("Sinfda nechta talaba bor?", "How many students are there in the class?"), tr("Bu tuflilar qancha turadi?", "How much are these shoes?"), tr("Shaharda koʻp park bor.", "There are a lot of parks in the city.", "There are many parks in the city.", "There are lots of parks in the city."), tr("Choynakda koʻp choy yoʻq.", "There isn't much tea in the pot.", "There isn't much tea in the teapot.")],
+      translate: [tr("Sinfda nechta talaba bor?", "How many students are there in the class?"), tr("Bu tuflilar qancha turadi?", "How much are these shoes?", "~How much do these shoes cost?"), tr("Shaharda koʻp park bor.", "There are a lot of parks in the city.", "There are many parks in the city.", "There are lots of parks in the city."), tr("Choynakda koʻp choy yoʻq.", "There isn't much tea in the pot.", "There isn't much tea in the teapot.")],
       fix: [
         fix("How much eggs have we got?", "How many eggs have we got?", "eggs — sanaladi: how many."),
         fix("There isn't many sugar.", "There isn't much sugar.", "sugar — sanalmaydi: much."),
@@ -97,7 +97,7 @@ export const g4: Record<string, StationLesson> = {
       q("Qaysi gapda xato bor?", undefined, ["We like music.", "They are work here.", "I read every day."], 1, "are ortiqcha: They work here."),
     ],
     practice: {
-      translate: [tr("Biz shanba kuni bozorga boramiz.", "We go to the market on Saturday.", "We go to the market on Saturdays."), tr("Ular ingliz tilini oʻrganadi.", "They learn English.", "They study English."), tr("Men har kuni non yeyman.", "I eat bread every day."), tr("Siz yaxshi kuylaysiz.", "You sing well.")],
+      translate: [tr("Biz shanba kuni bozorga boramiz.", "We go to the market on Saturday.", "We go to the market on Saturdays."), tr("Ular ingliz tilini oʻrganadi.", "They learn English.", "They study English."), tr("Men har kuni non yeyman.", "I eat bread every day.", "Every day I eat bread."), tr("Siz yaxshi kuylaysiz.", "You sing well.")],
       fix: [
         fix("We bread buy here.", "We buy bread here.", "Tartib: kim + feʼl + nima (feʼl oxirida emas)."),
         fix("I goes to work by bus.", "I go to work by bus.", "I bilan feʼl -s siz: go."),
@@ -167,7 +167,7 @@ export const g4: Record<string, StationLesson> = {
       q("always — oʻzbekcha?", undefined, ["baʼzan", "doim", "hech qachon"], 1, "always = doim."),
     ],
     practice: {
-      translate: [tr("Men hech qachon qahva ichmayman.", "I never drink coffee."), tr("U (erkak) baʼzan avtobusda boradi.", "He sometimes goes by bus.", "Sometimes he goes by bus."), tr("Biz odatda soat toʻqqizda uxlaymiz.", "We usually sleep at nine.", "We usually go to bed at nine."), tr("Mushugim doim och.", "My cat is always hungry.")],
+      translate: [tr("Men hech qachon qahva ichmayman.", "I never drink coffee."), tr("U (erkak) baʼzan avtobusda boradi.", "He sometimes goes by bus.", "Sometimes he goes by bus."), tr("Biz odatda soat toʻqqizda uxlaymiz.", "We usually sleep at nine.", "We usually go to bed at nine.", "We usually go to bed at nine o'clock.", "We usually sleep at nine o'clock."), tr("Mushugim doim och.", "My cat is always hungry.")],
       fix: [
         fix("She drinks always milk.", "She always drinks milk.", "always feʼldan oldin turadi."),
         fix("He never doesn't eat fish.", "He never eats fish.", "never oʻzi inkor — doesn't kerak emas."),

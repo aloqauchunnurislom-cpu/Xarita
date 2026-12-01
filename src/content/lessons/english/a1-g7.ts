@@ -94,7 +94,7 @@ export const g7: Record<string, StationLesson> = {
       q("Qaysi gapda xato bor?", undefined, ["It is the oldest house.", "She is most clever girl.", "This is the best day."], 1, "the kerak: the most clever / the cleverest."),
     ],
     practice: {
-      translate: [tr("Malika — sinfdagi eng yosh qiz.", "Malika is the youngest girl in the class."), tr("Bu shahardagi eng qimmat mehmonxona.", "This is the most expensive hotel in the city.", "It is the most expensive hotel in the city.", "This is the most expensive hotel in town."), tr("Dekabr eng sovuq oymi?", "Is December the coldest month?"), tr("U (erkak) jamoadagi eng yaxshi futbolchi.", "He is the best player in the team.", "He is the best football player in the team.", "He is the best player on the team.")],
+      translate: [tr("Malika — sinfdagi eng yosh qiz.", "Malika is the youngest girl in the class.", "Malika is the youngest girl in her class."), tr("Bu shahardagi eng qimmat mehmonxona.", "This is the most expensive hotel in the city.", "It is the most expensive hotel in the city.", "This is the most expensive hotel in town."), tr("Dekabr eng sovuq oymi?", "Is December the coldest month?"), tr("U (erkak) jamoadagi eng yaxshi futbolchi.", "He is the best player in the team.", "He is the best football player in the team.", "He is the best player on the team.")],
       fix: [
         fix("It is the bigest room.", "It is the biggest room.", "big → biggest (g ikkilanadi)."),
         fix("My grandfather is the most old in the family.", "My grandfather is the oldest in the family.", "Qisqa sifat: old → the oldest."),

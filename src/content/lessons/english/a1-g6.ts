@@ -95,7 +95,7 @@ export const g6: Record<string, StationLesson> = {
       q("Qaysi gapda xato bor?", undefined, ["We are cooking dinner.", "I sitting in the car.", "It is raining."], 1, "am tushib qolgan: I am sitting."),
     ],
     practice: {
-      translate: [tr("Men hozir ovqat pishiryapman.", "I am cooking now.", "I'm cooking now."), tr("Ular avtobus kutyapti.", "They are waiting for the bus.", "They are waiting for a bus."), tr("U (ayol) telefonda gaplashyapti.", "She is talking on the phone.", "She is speaking on the phone."), tr("Nima ichyapsiz?", "What are you drinking?")],
+      translate: [tr("Men hozir ovqat pishiryapman.", "I am cooking now.", "I'm cooking now.", "~I am cooking dinner now.", "~I am cooking food now."), tr("Ular avtobus kutyapti.", "They are waiting for the bus.", "They are waiting for a bus."), tr("U (ayol) telefonda gaplashyapti.", "She is talking on the phone.", "She is speaking on the phone."), tr("Nima ichyapsiz?", "What are you drinking?")],
       fix: [
         fix("He is play tennis now.", "He is playing tennis now.", "is + feʼl + -ing."),
         fix("Look! The dog runs.", "Look! The dog is running.", "Look! — hozir: is running."),
@@ -166,7 +166,7 @@ export const g6: Record<string, StationLesson> = {
       q("Qaysi gapda xato bor?", undefined, ["I ate breakfast at seven.", "She goed to work.", "We had a good day."], 1, "go → went."),
     ],
     practice: {
-      translate: [tr("Kecha onamga yordam berdim.", "I helped my mother yesterday.", "Yesterday I helped my mother.", "I helped my mum yesterday."), tr("Ular oʻtgan hafta Xivaga borishdi.", "They went to Khiva last week.", "Last week they went to Khiva."), tr("U (erkak) yangi telefon sotib oldi.", "He bought a new phone."), tr("Biz kechki ovqat pishirdik.", "We cooked dinner.")],
+      translate: [tr("Kecha onamga yordam berdim.", "I helped my mother yesterday.", "Yesterday I helped my mother.", "I helped my mum yesterday."), tr("Ular oʻtgan hafta Xivaga borishdi.", "They went to Khiva last week.", "Last week they went to Khiva."), tr("U (erkak) yangi telefon sotib oldi.", "He bought a new phone."), tr("Biz kechki ovqat pishirdik.", "We cooked dinner.", "We made dinner.")],
       fix: [
         fix("I buyed a book.", "I bought a book.", "buy — notoʻgʻri feʼl: bought."),
         fix("He visit his grandparents last Sunday.", "He visited his grandparents last Sunday.", "Oʻtgan zamon: -ed."),

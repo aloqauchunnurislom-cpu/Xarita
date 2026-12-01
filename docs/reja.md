@@ -705,6 +705,8 @@ Har bir boʻlim shu savollar bilan, boshidan bittalab oʻqiladi:
 | Z-4 | B1-23 q 1, 3, 6, 7, 8 | hali ham rost boʻlgan gapda *is / will / can / tomorrow* ham qabul qilinadi | oʻtgan vaqt koʻrsatildi yoki variant almashtirildi [+] |
 | Z-5 | B1-26 order 3 | *Put on your shoes and go* ham toʻgʻri tartib | *Put your coat on, please.* (vergul joyni belgilaydi) [+] |
 | Z-6 | 6 ta test gapi, 7 ta gapirish savoli | boshqa bekatdagisini aynan takrorlaydi (A1-01 ↔ A1-03, A1-04; A1-17 ↔ A2-06; A1-36 ↔ A2-08; A1-34 ↔ A2-12; …) | yangi gaplar; tekshiruvchi bekatlararo takrorni ham ushlaydi [+] |
+| Z-8 | Tarjima tekshiruvi | *mum / mother, movie / film, center / centre, favorite / favourite…* — toʻgʻri javob «xato» chiqardi | `normalize` teng soʻzlarni bir xil oʻqiydi [+] |
+| Z-9 | 15 ta tarjima (A1, A2, B1) | tabiiy boshqa tarjima qabul qilinmas edi (*Can I have your pencil?*, *Every day I eat bread.*, *I'm not upset with you.*…) | qoʻshildi (darajadan oshganlari `~` bilan) [+] |
 | Z-7 | Feʼllar testi | *hanged, lighted, shined, broadcasted* ham ishlatiladi — «notoʻgʻri» variant boʻlib chiqishi mumkin edi | bunday feʼllarda -ed varianti berilmaydi [+] |
 
 ## 8. Jurnal
@@ -771,3 +773,5 @@ Har bir boʻlim shu savollar bilan, boshidan bittalab oʻqiladi:
   ish namunasi. `data/xarita_themes.json` ga tegilmadi (mazmun egasi qarori, Q4). Brauzerda 1280 / 380 px tekshirildi.
 - **2026-12-01** — B17 Z2-1: B1 ning 240 test savoli bittalab oʻqildi; ikkinchi toʻgʻri javob xavfi boʻlgan 9 savol, bitta soʻz
   tartibi mashqi, bekatlararo 13 takror va feʼllar testidagi -ed varianti tuzatildi (§9.1 Z-1…Z-7).
+- **2026-12-01** — B17 Z2-2: A1, A2, B1 ning 428 ta tarjima mashqi qabul qilinadigan javoblari bilan oʻqildi; 15 tasiga tabiiy
+  muqobil qoʻshildi, tekshiruv tenglashtirgichi (mum / mother, centre / center…) yozildi (§9.1 Z-8, Z-9).

@@ -100,7 +100,7 @@ export const g1: Record<string, StationLesson> = {
       q("Qaysi gapda xato bor?", undefined, ["The door is open.", "The Bukhara is old.", "The sun is hot."], 1, "Shahar nomi oldidan the yoʻq."),
     ],
     practice: {
-      translate: [tr("Bu it. It katta.", "It is a dog. The dog is big."), tr("Derazalar ochiq.", "The windows are open."), tr("Gullar chiroyli.", "Flowers are beautiful."), tr("Xiva — qadimiy shahar.", "Khiva is an old city.")],
+      translate: [tr("Bu it. It katta.", "It is a dog. The dog is big."), tr("Derazalar ochiq.", "The windows are open."), tr("Gullar chiroyli.", "Flowers are beautiful.", "~The flowers are beautiful."), tr("Xiva — qadimiy shahar.", "Khiva is an old city.")],
       fix: [
         fix("Sky is grey today.", "The sky is grey today.", "Osmon bitta — the sky."),
         fix("Aziz is at the work.", "Aziz is at work.", "Tayyor ibora: at work (the yoʻq)."),
@@ -136,7 +136,7 @@ export const g1: Record<string, StationLesson> = {
       q("___ children are at school.", "Bolalarimiz maktabda.", ["My", "Our", "Their"], 1, "Bolalarimiz = our children."),
     ],
     practice: {
-      translate: [tr("Uning (ayol) ukasi uyda.", "Her brother is at home."), tr("Sizning mashinangiz qayerda?", "Where is your car?"), tr("Ularning qizi shifokor.", "Their daughter is a doctor."), tr("Bu it. Uning ismi Reks.", "It is a dog. Its name is Rex.")],
+      translate: [tr("Uning (ayol) ukasi uyda.", "Her brother is at home."), tr("Sizning mashinangiz qayerda?", "Where is your car?"), tr("Ularning qizi shifokor.", "Their daughter is a doctor."), tr("Bu it. Uning ismi Reks.", "It is a dog. Its name is Rex.", "~It is a dog. Its name is Reks.")],
       fix: [
         fix("She is my sister. His name is Laylo.", "She is my sister. Her name is Laylo.", "Ayol haqida — her."),
         fix("Ali and Malika are here. They car is new.", "Ali and Malika are here. Their car is new.", "«Ularning» — their (they emas)."),

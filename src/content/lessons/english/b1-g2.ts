@@ -66,7 +66,7 @@ export const b1g2: Record<string, StationLesson> = {
     ],
     practice: {
       translate: [
-        tr("Kelishingizni xohlayman.", "I want you to come."),
+        tr("Kelishingizni xohlayman.", "I want you to come.", "I would like you to come.", "I'd like you to come."),
         tr("Onam menga non olishni aytdi.", "My mother told me to buy bread.", "My mum told me to buy bread.", "My mother told me to get bread."),
         tr("Ular bizni toʻyga kelishga taklif qilishdi.", "They invited us to come to the wedding."),
         tr("Undan kechikmaslikni soʻradim.", "I asked him not to be late.", "I asked her not to be late."),

@@ -274,7 +274,7 @@ export const a2g2: Record<string, StationLesson> = {
       translate: [
         tr("Men bu kompaniyada uch yildan beri ishlayman.", "I have worked for this company for three years.", "I've worked for this company for three years.", "I have worked in this company for three years.", "I've worked in this company for three years."),
         tr("Ular yanvardan beri shu yerda yashaydi.", "They have lived here since January.", "They've lived here since January."),
-        tr("U (erkak) qancha vaqtdan beri ingliz tilini oʻrganadi?", "How long has he studied English?", "How long has he learned English?", "How long has he learnt English?"),
+        tr("U (erkak) qancha vaqtdan beri ingliz tilini oʻrganadi?", "How long has he studied English?", "How long has he learned English?", "How long has he learnt English?", "~How long has he been learning English?", "~How long has he been studying English?"),
         tr("Ertalabdan beri hech narsa yemadim.", "I haven't eaten anything since the morning.", "I haven't eaten anything since morning.", "I haven't eaten since the morning."),
       ],
       fix: [

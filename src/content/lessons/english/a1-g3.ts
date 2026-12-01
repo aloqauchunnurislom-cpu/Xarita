@@ -132,7 +132,7 @@ export const g3: Record<string, StationLesson> = {
       q("Qaysi gapda xato bor?", undefined, ["We can play chess.", "They can't swim.", "Aziz cans read."], 2, "can -s olmaydi."),
     ],
     practice: {
-      translate: [tr("Men gitara chala olaman.", "I can play the guitar.", "I can play guitar."), tr("U (ayol) mashina hayday olmaydi.", "She can't drive a car.", "She can't drive."), tr("Qalamingizni olsam boʻladimi?", "Can I take your pencil?"), tr("Biz ruscha gapira olamiz.", "We can speak Russian.")],
+      translate: [tr("Men gitara chala olaman.", "I can play the guitar.", "I can play guitar."), tr("U (ayol) mashina hayday olmaydi.", "She can't drive a car.", "She can't drive."), tr("Qalamingizni olsam boʻladimi?", "Can I take your pencil?", "Can I have your pencil?", "~Can I borrow your pencil?"), tr("Biz ruscha gapira olamiz.", "We can speak Russian.")],
       fix: [
         fix("He can to play chess.", "He can play chess.", "can dan keyin to yoʻq."),
         fix("Can he speaks French?", "Can he speak French?", "can dan keyin feʼl oʻzgarmaydi (-s yoʻq)."),
