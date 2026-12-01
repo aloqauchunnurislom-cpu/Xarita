@@ -511,7 +511,7 @@ koʻchirilmaydi. A1 testlari oʻzgarmaydi.
 
 **B10 — Qoidalar va testlarni kitoblar asosida qayta koʻrib chiqish** (foydalanuvchining keyingi bosqichi)
 - [ ] A1 darslarini kitoblar mundarijasi va `docs/daraja-mezoni.md` bilan solishtirish (avval §4 ga roʻyxat)
-- [~] A2 bekatlariga misollar, testlar, mashqlar (§4 T): T1 ✓ · T2 ✓ · T3 ✓ · T4
+- [+] A2 bekatlariga misollar, testlar, mashqlar (§4 T): T1 ✓ · T2 ✓ · T3 ✓ · T4 ✓
 - [ ] B1 bekatlariga qoidalar va darslar
 
 **B11 — A1 va A2 qoidalari kitoblar asosida (§4 Q)**
@@ -597,3 +597,8 @@ koʻchirilmaydi. A1 testlari oʻzgarmaydi.
   shakllari (Past Continuous, will, Present Perfect, have to, must, should, may / might, used to) bekatlari bilan qoʻshildi —
   0 xato, 0 ogohlantirish. Brauzerda (1280 / 380px) koʻrildi: 380px da jadval sahifani yonga choʻzayotgan edi — bekat sahifasi
   toʻriga `grid-cols-1`; uzun jadval qatorlari animatsiyasi 0,5 s bilan cheklandi.
+- **2026-12-01** — B10 (§4 T1–T4): A2-01…A2-38 ga misollar (≈ 400 gap), 304 test savoli, 152 tarjima, 152 xatoni tuzatish, 114 soʻz
+  tartibi, 114 gapirish savoli (`english/a2-g1…g4.ts`). Test turlari test kitoblaridan (shaklni tanlash, savol soʻzi, «Qaysi gap
+  toʻgʻri?»), notoʻgʻri variantlar — oʻzbek oʻquvchilarining xatolari. Tekshiruvchi: 77 dars · 619 savol · 0 xato, 0 ogohlantirish
+  (A2-24 da keyingi bekatning *must* i variantlardan olib tashlandi). A2 takrorlash bekatlari aralash testni oʻzi yigʻadi —
+  brauzerda A2-01, A2-R1, A2-R8, A2-38 tekshirildi (380px, xato yoʻq). A1 testlari oʻzgarmadi.

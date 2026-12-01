@@ -212,7 +212,7 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   shows positions ("2.3"), ids only appear in URLs — so a new station gets the next free id, never a renumbering.
   Old L0–L3 marks are migrated by migrateMapProgress (src/map/progress.ts), old URLs redirect (next.config.ts).
   Station lessons: src/content/lessons (rules · examples · tests + practice; A1-01…A1-35 written 2026-11-30 in english/a1-g1…g7, A1-36…39 in a1-g8;
-  RULES of A1 + A2 rewritten 2026-12-01 from the books in english/rules/ (lesson files take them with rulesOf(); A2 stations have rules only),
+  RULES of A1 + A2 rewritten 2026-12-01 from the books in english/rules/ (lesson files take them with rulesOf()); A2 lessons in english/a2-g1…g4,
   helpers in build.ts, one list in english/index.ts (new lesson files go there; imports carry `.ts` for the validator);
   reviews get a mixed test built by reviewLesson()), after the test "Oʻrgandim — keyingi bekatga"
   (NextStation) marks the station and opens the next one in file order. Level rules in docs/daraja-mezoni.md,

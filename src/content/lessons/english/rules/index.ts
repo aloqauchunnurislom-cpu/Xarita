@@ -1,4 +1,4 @@
-import type { LessonRule, StationLesson } from "../../types.ts";
+import type { LessonRule } from "../../types.ts";
 import { a1Rules1 } from "./a1-1.ts";
 import { a1Rules2 } from "./a1-2.ts";
 import { a1Rules3 } from "./a1-3.ts";
@@ -35,16 +35,4 @@ export function introOf(stationId: string): string {
   const r = a2[stationId as keyof typeof a2];
   if (!r) throw new Error(`No intro written for station ${stationId}`);
   return r.intro;
-}
-
-/**
- * A2 stations whose lesson file (examples, test, practice) is not written yet: their rules only, so the station page shows
- * the rules and keeps the "under construction" slot. `written` = ids that already have a full lesson.
- */
-export function rulesOnlyLessons(written: string[]): Record<string, StationLesson> {
-  return Object.fromEntries(
-    Object.entries(a2)
-      .filter(([id]) => !written.includes(id))
-      .map(([id, r]) => [id, { intro: r.intro, rules: r.rules, examples: [], quiz: [] }]),
-  );
 }
