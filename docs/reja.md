@@ -602,7 +602,8 @@ uchun gaplar, yodlash uchun gaplar, writing namunalar»)
 **B13 — B1 darslari (§4 U1–U3)** — B10 dagi U1…U3 shu yerda bajariladi (yangi gaplar, V qoidasi bilan)
 - [+] U1 B1-01…B1-10: 23 qoida (`rules/b1-1.ts`), darslar (`english/b1-g1.ts`): 80 test savoli, 40 tarjima, 40 xato, 30 tartib, 30 gapirish;
       tekshiruvchi qoida matnidagi oʻzbek harflarini ham tekshiradi; passiv *must be done* — taxmin (B1-14) deb hisoblanmaydi
-- [ ] U2 B1-11…B1-20
+- [+] U2 B1-11…B1-20: 22 qoida (`rules/b1-2.ts`), darslar (`english/b1-g2.ts`); B1-24 tekshiruvi *told him not to* ni
+      B1-12 ga qoldiradi (u yerda oʻrgatiladi)
 - [ ] U3 B1-21…B1-30; commit + push
 
 **B14 — Oʻqish matnlari (§4 R)**

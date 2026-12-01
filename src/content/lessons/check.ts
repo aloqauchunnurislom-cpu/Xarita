@@ -82,7 +82,7 @@ export const LEVEL_RULES: LevelRule[] = [
   { from: "B1-21", what: "although / however / in spite of (B1-21)", re: /\b(although|even though|though|however|in spite of|despite)\b/i },
   { from: "B1-22", what: "such a / so … that (B1-22)", re: /\bsuch\s+(a|an)\b|\bsuch\s+\w+\s+\w+\s+that\b|\bso\s+\w+\s+that\b/i },
   { from: "B1-23", what: "reported statement (B1-23)", re: /\b(said|told \w+|explained|promised)\s+(that\s+)?(he|she|they|I|we|it|you)\s+(was|were|had|would|could|didn't|wasn't|weren't|'d)\b/i },
-  { from: "B1-24", what: "reported question / order (B1-24)", re: /\b(asked|wanted to know|wondered)\s+(me|him|her|us|them)?\s*(if|whether|where|what|when|why|how|who)\b|\b(told|ordered|asked|advised|warned)\s+(me|him|her|us|them)\s+not\s+to\b/i },
+  { from: "B1-24", what: "reported question / order (B1-24)", re: /\b(asked|wanted to know|wondered)\s+(me|him|her|us|them)?\s*(if|whether|where|what|when|why|how|who)\b/i },
   { from: "B1-28", what: "wish (B1-28)", re: /\b(I|you|he|she|we|they)\s+wish(es)?\b/i },
   { from: "B1-29", what: "Third Conditional (B1-29)", re: /\bif\b[^.?!]*\bhad\b[^.?!]*\b(would|'d|could|might|wouldn't|couldn't)\s+have\b|\b(would|'d|wouldn't)\s+have\s+\w+[^.?!]*\bif\b[^.?!]*\bhad\b/i },
   { from: "B1-30", what: "have something done (B1-30)", re: /\b(have|has|had|get|got|gets|having|getting|'ve|'s)\s+(my|his|her|their|our|your|the|a|its)\s+(\w+\s+)?(cut|done|repaired|fixed|cleaned|painted|checked|delivered|washed|built|tested|serviced|stolen|taken|dyed|made|changed|printed|installed)\b/i },

@@ -8,6 +8,7 @@ import { a2Rules1 } from "./a2-1.ts";
 import { a2Rules2 } from "./a2-2.ts";
 import { a2Rules3 } from "./a2-3.ts";
 import { b1Rules1 } from "./b1-1.ts";
+import { b1Rules2 } from "./b1-2.ts";
 
 /**
  * The rules of every station, rewritten on 2026-12-01 from the coursebooks (plan docs/reja.md §4 Q). They live apart from
@@ -16,7 +17,7 @@ import { b1Rules1 } from "./b1-1.ts";
  */
 const a2 = { ...a2Rules1, ...a2Rules2, ...a2Rules3 };
 /** B1 (plan §4 U): written the same way, from the B1 grammar books. */
-const b1 = { ...b1Rules1 };
+const b1 = { ...b1Rules1, ...b1Rules2 };
 const withIntro = { ...a2, ...b1 };
 
 export const rulesByStation: Record<string, LessonRule[]> = {
