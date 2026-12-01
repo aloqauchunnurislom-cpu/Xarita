@@ -425,6 +425,26 @@ Toʻliq roʻyxat va kitoblardagi oʻrni — `manba/mavzular-tartibi.md`.
 | M7 | Darajani aniqlash: A2 gaplarida passive / reported speech | A2 — *used to*, *who / which*; B1 — passive va reported speech (`uz.ts`) |
 | M8 | Yangi A1 bekatlarida dars yoʻq | A1-36…A1-39 darslari (`english/a1-g8.ts`): qoidalar, misollar, 8 savol, mashqlar |
 
+### Q — A1 va A2 qoidalari kitoblar asosida qayta yoziladi (2026-12-01)
+
+Foydalanuvchi: «a1 va a2 orasidagi barcha mavzularni qoidalarini qayta koʻrib chiq … beginner va elementaryga tegishli barchasini
+oʻqi … qoidalarni oʻzbek tilida juda tushunarli tarzda bayon qil, shunchaki «koʻplikka s yoki es qoʻshiladi» deb emas, badiiy-adabiy
+tilda chiroyli tarzda … past simple mavzusiga irregular verbs jadvalini ham kirit. Testlarga tegma.»
+
+Manbalar (faqat mazmun olinadi, matn koʻchirilmaydi; saytda kitob nomi koʻrsatilmaydi):
+Headway 5th Beginner (Grammar Reference, 14 unit) va Elementary (Grammar Reference 1–12, notoʻgʻri feʼllar roʻyxati) — asosiy;
+Headway 5th Pre-Intermediate Grammar Reference 1–12 — A2; Murphy, *Essential Grammar in Use* (1–113-unitlar: a / the, otlar, some / any,
+(a) little / few, too / enough, give sb sth, predloglar, savollar) — tushuntirish va istisnolar; *Grammar Practice for Elementary
+Students* (99 unit) — A1–A2 qoidalari; Round-Up 1–3; Gʻapporov, Qosimova — oʻzbekcha atamalar (ega, kesim, qiyosiy / orttirma daraja,
+obyekt kelishigi, sanaladigan otlar); `manba/tashqi/uz-*` — oʻzbek oʻquvchilarining odatiy xatolari.
+
+| # | Nima | Qanday |
+|---|---|---|
+| Q1 | A1-01…A1-39 qoidalari | Yangidan: har qoida — nima uchun kerak, oʻzbek tili bilan qiyos, qanday yasaladi, jadval / formula, 2–3 misol (daraja mezoni), oʻzbeklar xatosi, eslab qolish yoʻli. Testlar, mashqlar va «Misollar» qismi **oʻzgarmaydi**; qoidalar testlardagi har bir izohni qamraydi |
+| Q2 | A1-30 Past Simple | Notoʻgʻri feʼllar jadvali (V1 · V2 · V3 · maʼnosi, ~70 feʼl, Headway Elementary roʻyxati boʻyicha) |
+| Q3 | A2-01…A2-38 | Hozir darssiz — faqat qoidalar qoʻshiladi (misollar va testlar keyingi bosqich, B10) |
+| Q4 | Kod | Qoidalar alohida fayllarda (`english/rules/`), dars fayllarida faqat `rules:` qatori almashadi; qoida matni bir necha xatboshi boʻla oladi (`\n`); faqat qoidasi bor bekatda «Misollarga» tugmasi chiqmaydi va «Dars qurilmoqda» qismi qoladi; tekshiruvchiga A2 shakllari (will, have to, must, should) bekatlari bilan |
+
 ## 5. Bajarish tartibi
 
 **B0 — Reja**
@@ -474,6 +494,9 @@ Toʻliq roʻyxat va kitoblardagi oʻrni — `manba/mavzular-tartibi.md`.
 **B10 — Qoidalar va testlarni kitoblar asosida qayta koʻrib chiqish** (foydalanuvchining keyingi bosqichi)
 - [ ] A1 darslarini kitoblar mundarijasi va `docs/daraja-mezoni.md` bilan solishtirish (avval §4 ga roʻyxat)
 - [ ] A2 / B1 bekatlariga darslar (hozir faqat A2-15, A2-17, A2-18 da eski dars havolasi)
+
+**B11 — A1 va A2 qoidalari kitoblar asosida (§4 Q)**
+- [+] Q4 kod · Q1 A1 qoidalari (39 bekat, 136 qoida) · Q2 jadval (60 feʼl) · Q3 A2 qoidalari (38 bekat, 96 qoida); tekshiruvlar; commit + push
 
 ---
 
@@ -548,3 +571,10 @@ Toʻliq roʻyxat va kitoblardagi oʻrni — `manba/mavzular-tartibi.md`.
   bekatlarining id si barqaror (A1-36…A1-39), chunki xarita bekat raqamini joyidan oladi. A1-36 (iltimos) A1-24 dan keyin
   qoʻyildi: A1-14 da *Can I…?* ruxsat allaqachon bor, iltimosga *me / us* kerak. Tekshiruvlar: `validate:map` 0/0/0,
   `validate:lessons` 39 dars 0/0, `tsc`, `eslint`; vaqtinchalik dev serverda bekat sahifalari 200, `L2-M2` → `A2-15`.
+- **2026-12-01** — B11: A1 va A2 qoidalari Headway Beginner / Elementary / Pre-Intermediate Grammar Reference, Murphy
+  (*Essential Grammar in Use*), *Grammar Practice for Elementary Students*, Round-Up va Gʻapporov–Qosimova asosida qayta
+  yozildi: 77 bekat · 232 qoida (`src/content/lessons/english/rules/`). Testlar, mashqlar, «Misollar» oʻzgarmadi (315 savol).
+  A1-30 da 60 ta notoʻgʻri feʼl jadvali (V1 · V2 · V3 · maʼnosi). A2 bekatlarida hozircha faqat qoidalar. Tekshiruvchiga A2
+  shakllari (Past Continuous, will, Present Perfect, have to, must, should, may / might, used to) bekatlari bilan qoʻshildi —
+  0 xato, 0 ogohlantirish. Brauzerda (1280 / 380px) koʻrildi: 380px da jadval sahifani yonga choʻzayotgan edi — bekat sahifasi
+  toʻriga `grid-cols-1`; uzun jadval qatorlari animatsiyasi 0,5 s bilan cheklandi.

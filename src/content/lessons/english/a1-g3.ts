@@ -1,31 +1,13 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import { ex, fix, group, lesson, order, q, speak, tr } from "../build.ts";
 import type { StationLesson } from "../types.ts";
+import { rulesOf } from "./rules/index.ts";
 
 /** A1 stations 11–15 (group 3). Before them: to be, nouns, articles, possessives, this / that, there is, in / on / at. */
 export const g3: Record<string, StationLesson> = {
   // ── A1-11 It: weather, time, day, distance
   "A1-11": lesson({
     intro: "«Sovuq», «Soat besh» — oʻzbekchada ega yoʻq. Inglizchada ega shart, shu joyga it qoʻyiladi.",
-    rules: [
-      {
-        title: "Egasiz gaplar uchun it",
-        titleEn: "It's cold. It's five o'clock.",
-        text: "Ob-havo, vaqt, kun yoki masofa haqida gapirganda inglizcha gapga baribir ega kerak — [it]: [It is] cold. [It is] five o'clock. Qisqasi: it's.",
-        formula: formula("key:It is", "slot:ob-havo / vaqt / kun / masofa"),
-        warn: "✗ Is cold today. → ✓ [It is] cold today.",
-      },
-      {
-        title: "Qayerda ishlatiladi",
-        titleEn: "weather, time, day, distance",
-        text: "Ob-havo: It is hot / sunny / windy. Vaqt: It is six o'clock. It is late. Kun: It is Monday. Masofa: It is far. It is near.",
-        examples: [ex("[It is] hot today.", "Bugun issiq."), ex("[It is] seven o'clock.", "Soat yetti."), ex("[It is] Friday today.", "Bugun juma."), ex("[It is] far.", "Uzoq.")],
-      },
-      {
-        title: "Savol",
-        titleEn: "Is it cold? What time is it?",
-        text: "[Is it] cold? — Yes, it is. / No, it isn't. What time [is it]? — [It is] ten o'clock.",
-      },
-    ],
+    rules: rulesOf("A1-11"),
     examples: [
       group("w", "Ob-havo", [ex("[It is] sunny today.", "Bugun quyoshli."), ex("[It is] windy in Tashkent.", "Toshkentda havo shamolli."), ex("[Is it] cold? — No, it isn't.", "Sovuqmi? — Yoʻq.")]),
       group("t", "Vaqt va kun", [ex("[It is] eight o'clock.", "Soat sakkiz."), ex("[It is] late.", "Kech boʻldi."), ex("[It is] Sunday.", "Bugun yakshanba.")]),
@@ -61,40 +43,7 @@ export const g3: Record<string, StationLesson> = {
   // ── A1-12 Have / Have got
   "A1-12": lesson({
     intro: "have / have got — «… bor». Oʻzbekchada «Mening mashinam bor», inglizchada I have a car yoki I have got a car.",
-    rules: [
-      {
-        title: "Menda bor",
-        titleEn: "I have got / she has got",
-        text: "Egalik, oila, tashqi koʻrinish uchun: I [have got] a car. She [has got] two brothers. he / she / it bilan — has got.",
-        formula: formula("Ega", "key:have got / has got", "slot:nima?"),
-        table: {
-          head: ["Ega", "Shakl", "Qisqasi"],
-          rows: [
-            ["I / you / we / they", "have got", "'ve got"],
-            ["he / she / it", "has got", "'s got"],
-          ],
-          enCols: [0, 1, 2],
-        },
-        warn: "✗ She have got a cat. → ✓ She [has got] a cat.",
-      },
-      {
-        title: "Yoʻq",
-        titleEn: "haven't got / hasn't got",
-        text: "[haven't got] / [hasn't got]: I haven't got a phone. He hasn't got a car.",
-      },
-      {
-        title: "Savol va qisqa javob",
-        titleEn: "Have you got…?",
-        text: "[Have] you [got] a pen? — Yes, I have. / No, I haven't. [Has] she [got] a car? — Yes, she has.",
-        warn: "✗ Yes, I have got. → ✓ Yes, I [have].",
-      },
-      {
-        title: "have — got siz",
-        titleEn: "I have a car. = I have got a car.",
-        text: "Tasdiq gapda got siz ham aytiladi, maʼnosi bir xil: I [have] a car. She [has] a cat. have bilan savol va inkor (Do you have…? I don't have…) A1-21 va A1-22 bekatlarida keladi.",
-        examples: [ex("I [have] a brother.", "Mening akam bor."), ex("Malika [has] a cat.", "Malikaning mushugi bor.")],
-      },
-    ],
+    rules: rulesOf("A1-12"),
     examples: [
       group("pos", "Bor", [ex("I [have got] a new phone.", "Mening yangi telefonim bor."), ex("Malika [has got] two sisters.", "Malikaning ikkita singlisi bor."), ex("We [have got] a big house.", "Bizning katta uyimiz bor.")]),
       group("neg", "Yoʻq", [ex("I [haven't got] a car.", "Mening mashinam yoʻq."), ex("He [hasn't got] a cat.", "Uning mushugi yoʻq.")]),
@@ -135,26 +84,7 @@ export const g3: Record<string, StationLesson> = {
   // ── A1-13 Imperatives and Let's
   "A1-13": lesson({
     intro: "Buyruq va iltimos: Sit down. Open the door. Don't run. Taklif: Let's go!",
-    rules: [
-      {
-        title: "Buyruq",
-        titleEn: "Open the door.",
-        text: "Feʼlning oʻzi, egasiz: [Open] the door. [Sit] down. Muloyim boʻlishi uchun please: Please [close] the window.",
-        formula: formula("key:feʼl", "slot:…"),
-        warn: "✗ You sit down! (qoʻpol) → ✓ [Sit] down, please.",
-      },
-      {
-        title: "Mumkin emas: Don't",
-        titleEn: "Don't run!",
-        text: "[Don't] + feʼl: Don't run! Don't open the window. be bilan: [Don't be] late.",
-        warn: "✗ Not run! / ✗ No run! → ✓ [Don't] run!",
-      },
-      {
-        title: "Taklif: Let's",
-        titleEn: "Let's go!",
-        text: "«Keling, …-aylik»: [Let's] go! [Let's] play football. Inkori: [Let's not] go.",
-      },
-    ],
+    rules: rulesOf("A1-13"),
     examples: [
       group("do", "Buyruq", [ex("[Open] your books.", "Kitoblaringizni oching."), ex("[Sit] down, please.", "Oʻtiring, iltimos."), ex("[Be] quiet, please.", "Iltimos, jim boʻling.")]),
       group("dont", "Don't", [ex("[Don't] run!", "Yugurmang!"), ex("[Don't] be late.", "Kechikmang."), ex("[Don't] open the door.", "Eshikni ochmang.")]),
@@ -190,25 +120,7 @@ export const g3: Record<string, StationLesson> = {
   // ── A1-14 Can / Can't
   "A1-14": lesson({
     intro: "can — «… ola olaman». Qobiliyat va ruxsat uchun.",
-    rules: [
-      {
-        title: "Qila olaman",
-        titleEn: "I can swim.",
-        text: "Qobiliyat uchun: I [can] swim. She [can] speak English. can hamma ega bilan bir xil, -s olmaydi; undan keyin feʼl toʻgʻridan-toʻgʻri (to siz).",
-        formula: formula("Ega", "key:can / can't", "feʼl"),
-        warn: "✗ He cans swim. / ✗ He can to swim. → ✓ He [can] swim.",
-      },
-      {
-        title: "Inkor va savol",
-        titleEn: "can't, Can you…?",
-        text: "[can't] = cannot: I can't drive. Savol: [Can] you cook? — Yes, I can. / No, I can't.",
-      },
-      {
-        title: "Ruxsat",
-        titleEn: "Can I…?",
-        text: "Ruxsat soʻrash: [Can] I open the window? Ruxsat berish: You [can] sit here. Taqiq: You [can't] park here.",
-      },
-    ],
+    rules: rulesOf("A1-14"),
     examples: [
       group("ab", "Qobiliyat", [ex("I [can] swim.", "Men suza olaman."), ex("My sister [can] cook plov.", "Singlim palov pishira oladi."), ex("He [can't] drive.", "U mashina hayday olmaydi.")]),
       group("q", "Savol", [ex("[Can] you speak English? — Yes, I can.", "Inglizcha gapira olasizmi? — Ha."), ex("[Can] Aziz swim? — No, he can't.", "Aziz suza oladimi? — Yoʻq.")]),
@@ -244,34 +156,7 @@ export const g3: Record<string, StationLesson> = {
   // ── A1-15 Countable and uncountable nouns
   "A1-15": lesson({
     intro: "Baʼzi narsalarni sanab boʻladi (an apple, two apples), baʼzilarini — yoʻq (water, bread, money).",
-    rules: [
-      {
-        title: "Sanaladigan otlar",
-        titleEn: "an apple, two apples",
-        text: "Birlikda a / an oladi, koʻplikda -s: [an] apple, two [apples]. Birlik — is, koʻplik — are.",
-      },
-      {
-        title: "Sanalmaydigan otlar",
-        titleEn: "water, milk, bread, money",
-        text: "water, milk, tea, bread, rice, sugar, money, music — ularni sanab boʻlmaydi. Ular a / an olmaydi, -s olmaydi va is bilan keladi: The water [is] cold.",
-        table: {
-          head: ["Sanaladigan", "Sanalmaydigan"],
-          rows: [
-            ["an apple, two apples", "water"],
-            ["a cup, three cups", "tea"],
-            ["a dollar, ten dollars", "money"],
-            ["an egg, two eggs", "bread"],
-          ],
-          enCols: [0, 1],
-        },
-        warn: "✗ a bread, breads → ✓ bread. ✗ The money are… → ✓ The money [is]…",
-      },
-      {
-        title: "Oʻlchov bilan sanash",
-        titleEn: "a cup of tea, a bottle of water",
-        text: "Sanalmaydigan narsani idish bilan sanaymiz: [a cup of] tea, [a bottle of] water, [a kilo of] rice, two [cups of] tea.",
-      },
-    ],
+    rules: rulesOf("A1-15"),
     examples: [
       group("c", "Sanaladigan", [ex("There is [an] egg on the table.", "Stolda tuxum bor."), ex("There are three [apples] in the bag.", "Sumkada uchta olma bor."), ex("I have got two [cups].", "Menda ikkita finjon bor.")]),
       group("u", "Sanalmaydigan", [ex("The water [is] cold.", "Suv sovuq."), ex("The bread [is] fresh.", "Non yangi."), ex("The money [is] in my bag.", "Pul sumkamda.")]),

@@ -1,5 +1,6 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import { ex, fix, group, lesson, order, q, speak, tr } from "../build.ts";
 import type { StationLesson } from "../types.ts";
+import { rulesOf } from "./rules/index.ts";
 
 /**
  * A1 stations added on 2026-12-01 after checking the order against the coursebooks (manba/mavzular-tartibi.md):
@@ -10,27 +11,7 @@ export const g8: Record<string, StationLesson> = {
   // ── A1-37 Would like (before some / any and the Present Simple: nouns with a / an, a cup of…)
   "A1-37": lesson({
     intro: "I'd like… — «… istardim». Doʻkonda, kafeda muloyim soʻrash va taklif qilish uchun.",
-    rules: [
-      {
-        title: "Istardim",
-        titleEn: "I'd like a tea, please.",
-        text: "Biror narsani muloyim soʻrash: I [would like] a sandwich. Ogʻzaki nutqda qisqa: I['d like] a sandwich. would like hamma ega bilan bir xil, -s olmaydi.",
-        formula: formula("Ega", "key:'d like / would like", "slot:a / an + ot"),
-        warn: "✗ I want a tea. (qoʻpolroq eshitiladi) → ✓ I['d like] a tea, please.",
-      },
-      {
-        title: "Taklif qilish",
-        titleEn: "Would you like…?",
-        text: "Taklif: [Would you like] a cup of tea? Javob: Yes, please. / No, thank you. Nima istaysiz?: What [would you like]?",
-        examples: [ex("[Would you like] an apple? — Yes, please.", "Olma olasizmi? — Ha, rahmat."), ex("[Would you like] a cup of coffee? — No, thank you.", "Bir piyola qahva ichasizmi? — Yoʻq, rahmat.")],
-      },
-      {
-        title: "Yoqtiraman va istardim",
-        titleEn: "like ≠ 'd like",
-        text: "I like tea. = Choyni yoqtiraman (doim). I['d like] a tea. = Hozir bitta choy istardim. Ikkalasini aralashtirmang.",
-        warn: "✗ Do you like a cup of tea? (taklif emas) → ✓ [Would you like] a cup of tea?",
-      },
-    ],
+    rules: rulesOf("A1-37"),
     examples: [
       group("want", "Soʻrash", [ex("I['d like] a sandwich, please.", "Bitta sendvich istardim."), ex("We['d like] a big pizza.", "Biz bitta katta pitsa istardik."), ex("My son['d like] an ice cream.", "Oʻgʻlim muzqaymoq istardi.")]),
       group("offer", "Taklif", [ex("[Would you like] a cup of tea?", "Bir piyola choy ichasizmi?"), ex("[Would you like] a glass of water?", "Bir stakan suv ichasizmi?"), ex("What [would you like]?", "Nima istaysiz?")]),
@@ -71,27 +52,7 @@ export const g8: Record<string, StationLesson> = {
   // ── A1-36 Requests: Can you help me? Can I have…, please? (after object pronouns)
   "A1-36": lesson({
     intro: "Can you…? — «… qilib bera olasizmi?», Can I have…? — «… bera olasizmi?». Iltimos qilishning eng oddiy yoʻli.",
-    rules: [
-      {
-        title: "Iltimos qilish",
-        titleEn: "Can you help me, please?",
-        text: "Boshqa odamdan biror ish soʻrash: [Can you] help me, please? [Can you] open the door, please? please — gap oxirida yoki can dan keyin.",
-        formula: formula("key:Can you", "feʼl", "slot:…", "please?"),
-        warn: "✗ You can help me? → ✓ [Can you] help me, please?",
-      },
-      {
-        title: "Narsa soʻrash",
-        titleEn: "Can I have…?",
-        text: "Doʻkonda, kafeda narsa soʻrash: [Can I have] a glass of water, please? [Can I have] the menu, please?",
-        warn: "✗ Give me water. (qoʻpol) → ✓ [Can I have] some water, please?",
-      },
-      {
-        title: "Javob berish",
-        titleEn: "Sure. / Sorry, I can't.",
-        text: "Ha: Sure. / Of course. / Yes, here you are. Yoʻq: Sorry, I [can't]. Iltimosga rahmat: Thank you. — You're welcome.",
-        examples: [ex("Can you help me, please? — Sure.", "Yordam bera olasizmi? — Albatta."), ex("Can I have your pen, please? — Yes, here you are.", "Ruchkangizni bera olasizmi? — Ha, mana.")],
-      },
-    ],
+    rules: rulesOf("A1-36"),
     examples: [
       group("you", "Can you…?", [ex("[Can you] help me, please?", "Menga yordam bera olasizmi?"), ex("[Can you] open the window, please?", "Derazani ochib bera olasizmi?"), ex("[Can you] say it again, please?", "Yana bir marta ayta olasizmi?")]),
       group("have", "Can I have…?", [ex("[Can I have] the menu, please?", "Menyuni bera olasizmi?"), ex("[Can I have] a cup of tea, please?", "Bir piyola choy bera olasizmi?"), ex("[Can I have] your phone number?", "Telefon raqamingizni bera olasizmi?")]),
@@ -132,27 +93,7 @@ export const g8: Record<string, StationLesson> = {
   // ── A1-38 Could / couldn't: past ability (after was / were; no other Past Simple verbs yet)
   "A1-38": lesson({
     intro: "could — can ning oʻtgan zamoni: «… ola olardim». Oʻtmishdagi qobiliyat uchun.",
-    rules: [
-      {
-        title: "Ola olardim",
-        titleEn: "I could swim when I was five.",
-        text: "Oʻtmishdagi qobiliyat: When I was five, I [could] swim. could hamma ega bilan bir xil; undan keyin feʼl toʻgʻridan-toʻgʻri.",
-        formula: formula("Ega", "key:could / couldn't", "feʼl"),
-        warn: "✗ I could to swim. / ✗ I could swam. → ✓ I [could] swim.",
-      },
-      {
-        title: "Inkor",
-        titleEn: "couldn't",
-        text: "[couldn't] = could not: I [couldn't] sleep. It was very hot. — Uxlay olmadim. Juda issiq edi.",
-        examples: [ex("He [couldn't] come. He was ill.", "U kela olmadi. Kasal edi."), ex("We [couldn't] see the sea.", "Biz dengizni koʻra olmadik.")],
-      },
-      {
-        title: "Savol",
-        titleEn: "Could you…?",
-        text: "[Could] you read when you were six? — Yes, I could. / No, I couldn't. Hozir uchun can, oʻtmish uchun could.",
-        tip: "Could you help me? — bu muloyim iltimos, oʻtmish emas. Uni A2 da alohida oʻrganamiz.",
-      },
-    ],
+    rules: rulesOf("A1-38"),
     examples: [
       group("yes", "Qila olardim", [ex("I [could] swim when I was five.", "Besh yoshimda suza olardim."), ex("My grandmother [could] speak Russian.", "Buvim ruscha gapira olardi."), ex("Aziz [could] play chess when he was seven.", "Aziz yetti yoshida shaxmat oʻynay olardi.")]),
       group("no", "Qila olmadim", [ex("I [couldn't] sleep last night.", "Kecha kechasi uxlay olmadim."), ex("She [couldn't] come because she was ill.", "U kasal boʻlgani uchun kela olmadi."), ex("We [couldn't] find the shop.", "Doʻkonni topa olmadik.")]),
@@ -193,27 +134,7 @@ export const g8: Record<string, StationLesson> = {
   // ── A1-39 Directions (after superlatives; before going to)
   "A1-39": lesson({
     intro: "Yoʻl soʻrash va koʻrsatish: Go straight on. Turn left. It's on the right.",
-    rules: [
-      {
-        title: "Yoʻl soʻrash",
-        titleEn: "Excuse me, where is…?",
-        text: "Avval: Excuse me. Keyin: Where is the bank? / How can I get to the station? / Is there a pharmacy near here?",
-        examples: [ex("Excuse me, where is the bus stop?", "Kechirasiz, avtobus bekati qayerda?"), ex("How can I get to the park?", "Bogʻga qanday borsam boʻladi?")],
-      },
-      {
-        title: "Yoʻl koʻrsatish",
-        titleEn: "Go straight on. Turn left.",
-        text: "Buyruq shakli bilan: [Go straight on]. [Turn left] / [Turn right]. [Take the first street] on the left. [Go past] the school. [Go across] the road.",
-        formula: formula("key:Go / Turn / Take", "slot:straight on / left / the second street"),
-        warn: "✗ Go to left. → ✓ [Turn left]. ✗ Go straight. (ham tushuniladi) → ✓ [Go straight on].",
-      },
-      {
-        title: "Qayerda joylashgan",
-        titleEn: "It's on the left.",
-        text: "It's [on the left] / [on the right]. It's [opposite] the bank. It's [next to] the café. It's [near] the station.",
-        tip: "on the left — chap tomonda; turn left — chapga buriling. Biri joy, biri harakat.",
-      },
-    ],
+    rules: rulesOf("A1-39"),
     examples: [
       group("ask", "Soʻrash", [ex("Excuse me, [where is] the hospital?", "Kechirasiz, kasalxona qayerda?"), ex("[How can I get to] the museum?", "Muzeyga qanday borsam boʻladi?"), ex("[Is there] a bank near here?", "Shu yaqinda bank bormi?")]),
       group("go", "Yoʻl koʻrsatish", [ex("[Go straight on] and [turn right].", "Toʻgʻriga yuring va oʻngga buriling."), ex("[Take the second street] on the left.", "Chapdagi ikkinchi koʻchaga kiring."), ex("[Go past] the park and [go across] the bridge.", "Bogʻning yonidan oʻting va koʻprikdan oʻting.")]),

@@ -1,5 +1,6 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import { ex, fix, group, lesson, order, q, speak, tr } from "../build.ts";
 import type { StationLesson } from "../types.ts";
+import { rulesOf } from "./rules/index.ts";
 
 /**
  * A1 stations 02–05 (group 1). Every sentence uses only the grammar of its station and the stations before it
@@ -9,47 +10,7 @@ export const g1: Record<string, StationLesson> = {
   // ── A1-02 Singular and plural nouns ── before: to be
   "A1-02": lesson({
     intro: "Bitta narsa — birlik, bir nechta — koʻplik. Inglizchada koʻplik deyarli doim soʻz oxiridagi -s bilan bilinadi.",
-    rules: [
-      {
-        title: "Koʻplik: -s",
-        titleEn: "one book — two books",
-        text: "Bir nechta narsa haqida gapirganda otga -s qoʻshiladi: book → books, car → cars. Oʻzbekchada «ikkita kitob» deymiz va «-lar» shart emas. Inglizchada raqamdan keyin ham -s shart.",
-        formula: formula("raqam", "ot", "key:-s"),
-        examples: [ex("one [book] — two [books]", "bitta kitob — ikkita kitob"), ex("three [cars]", "uchta mashina"), ex("The [pens] are new.", "Ruchkalar yangi.")],
-        warn: "✗ two book → ✓ two [books]. Raqamdan keyin ham koʻplik shakli kerak.",
-      },
-      {
-        title: "-es va -ies",
-        titleEn: "boxes, cities",
-        text: "Soʻz -s, -sh, -ch, -x bilan tugasa, -es qoʻshiladi: bus → buses, box → boxes, watch → watches. Undosh + y bilan tugasa, y → ies: city → cities, baby → babies. Unli + y — faqat -s: boy → boys, day → days.",
-        examples: [ex("two [buses]", "ikkita avtobus"), ex("three [boxes]", "uchta quti"), ex("big [cities]", "katta shaharlar")],
-        tip: "Tovushga quloq soling: box-es, bus-es — oxirida qoʻshimcha boʻgʻin eshitiladi.",
-      },
-      {
-        title: "Notoʻgʻri koʻplik",
-        titleEn: "men, women, children",
-        text: "Baʼzi soʻzlar -s olmaydi, ularni yodlash kerak: man → men, woman → women, child → children, person → people, foot → feet, tooth → teeth.",
-        table: {
-          head: ["Birlik", "Koʻplik", "Oʻzbekcha"],
-          rows: [
-            ["man", "men", "erkak — erkaklar"],
-            ["woman", "women", "ayol — ayollar"],
-            ["child", "children", "bola — bolalar"],
-            ["person", "people", "odam — odamlar"],
-            ["foot", "feet", "oyoq — oyoqlar"],
-            ["tooth", "teeth", "tish — tishlar"],
-          ],
-          enCols: [0, 1],
-        },
-        warn: "✗ childs, mans → ✓ [children], [men].",
-      },
-      {
-        title: "is yoki are?",
-        titleEn: "The book is… / The books are…",
-        text: "Birlik ot bilan is, koʻplik ot bilan are: The book [is] new. The books [are] new.",
-        warn: "✗ The children is here. → ✓ The children [are] here. children — koʻplik.",
-      },
-    ],
+    rules: rulesOf("A1-02"),
     examples: [
       group("s", "-s", [ex("two [cats]", "ikkita mushuk"), ex("four [pens]", "toʻrtta ruchka"), ex("The [bags] are red.", "Sumkalar qizil.")]),
       group("es", "-es / -ies", [ex("two [boxes]", "ikkita quti"), ex("three [buses]", "uchta avtobus"), ex("five [cities]", "beshta shahar"), ex("two [babies]", "ikkita chaqaloq")]),
@@ -86,37 +47,7 @@ export const g1: Record<string, StationLesson> = {
   // ── A1-03 Articles: a / an ── before: to be, plurals
   "A1-03": lesson({
     intro: "a / an — «bitta, qandaydir». Oʻzbekchada bunday soʻz yoʻq, shuning uchun u koʻp tushib qoladi.",
-    rules: [
-      {
-        title: "a / an nima uchun kerak?",
-        titleEn: "a book, an apple",
-        text: "Bitta (birlikdagi) sanaladigan narsa oldidan a yoki an qoʻyiladi: [a] book, [an] apple. Kasblar oldidan ham: She is [a] doctor. Oʻzbekchada «U shifokor» deymiz — inglizchada a tushib qolmaydi.",
-        formula: formula("key:a / an", "birlik ot"),
-        examples: [ex("It is [a] book.", "Bu kitob."), ex("She is [a] teacher.", "U oʻqituvchi."), ex("It is [an] apple.", "Bu olma.")],
-        warn: "✗ He is doctor. → ✓ He is [a] doctor.",
-      },
-      {
-        title: "a yoki an?",
-        titleEn: "sound, not letter",
-        text: "Harfga emas, tovushga qarang. Undosh tovush oldidan — a: a car, a pen, a university (/ju/). Unli tovush oldidan — an: an apple, an egg, an orange, an hour (h oʻqilmaydi).",
-        table: {
-          head: ["a", "an"],
-          rows: [
-            ["a book", "an apple"],
-            ["a car", "an egg"],
-            ["a university", "an hour"],
-          ],
-          enCols: [0, 1],
-        },
-        tip: "a e i o u bilan boshlansa odatda an, lekin ovozga quloq soling: a university, an hour.",
-      },
-      {
-        title: "Koʻplikda a yoʻq",
-        titleEn: "a book — books",
-        text: "a / an faqat bitta narsa bilan: a book, lekin books (a yoʻq). They are students — a yoʻq.",
-        warn: "✗ They are a students. → ✓ They are students.",
-      },
-    ],
+    rules: rulesOf("A1-03"),
     examples: [
       group("a", "a", [ex("It is [a] car.", "Bu mashina."), ex("He is [a] driver.", "U haydovchi."), ex("It is [a] big city.", "Bu katta shahar."), ex("I am [a] student.", "Men talabaman.")]),
       group("an", "an", [ex("It is [an] apple.", "Bu olma."), ex("It is [an] egg.", "Bu tuxum."), ex("She is [an] artist.", "U rassom."), ex("It is [an] old car.", "Bu eski mashina.")]),
@@ -152,27 +83,7 @@ export const g1: Record<string, StationLesson> = {
   // ── A1-04 The and zero article ── before: to be, plurals, a/an
   "A1-04": lesson({
     intro: "the — «oʻsha, maʼlum». Qaysi biri ekanini ikkalamiz ham bilsak, the qoʻyiladi.",
-    rules: [
-      {
-        title: "the — maʼlum narsa",
-        titleEn: "the door, the sun",
-        text: "Qaysi narsa haqida gapirayotganimiz aniq boʻlsa — the: [The] door is open. (shu xonadagi eshik). Dunyoda bitta boʻlgan narsalar ham the bilan: [the] sun, [the] moon.",
-        examples: [ex("[The] door is open.", "Eshik ochiq."), ex("[The] sun is hot.", "Quyosh issiq."), ex("[The] children are at home.", "Bolalar uyda.")],
-        warn: "✗ Sun is hot. → ✓ [The] sun is hot.",
-      },
-      {
-        title: "a → the",
-        titleEn: "first a, then the",
-        text: "Birinchi marta aytganda — a, ikkinchi marta (endi maʼlum) — the: It is [a] car. [The] car is red.",
-        examples: [ex("It is [a] cat. [The] cat is white.", "Bu mushuk. Mushuk oq."), ex("It is [a] book. [The] book is new.", "Bu kitob. Kitob yangi.")],
-      },
-      {
-        title: "Artiklsiz",
-        titleEn: "no article",
-        text: "Shahar, mamlakat va odam ismlari oldidan artikl yoʻq: Tashkent is big. Aziz is here. Umuman gapirganda koʻplik ham artiklsiz: Cats are nice. Tayyor iboralarda ham artikl yoʻq: at home, at school, at work.",
-        warn: "✗ The Tashkent is big. → ✓ Tashkent is big.",
-      },
-    ],
+    rules: rulesOf("A1-04"),
     examples: [
       group("the", "the", [ex("[The] door is open.", "Eshik ochiq."), ex("[The] moon is big.", "Oy katta."), ex("[The] teacher is here.", "Oʻqituvchi shu yerda."), ex("[The] shops are open.", "Doʻkonlar ochiq.")]),
       group("athe", "a → the", [ex("It is [a] house. [The] house is old.", "Bu uy. Uy eski."), ex("It is [an] apple. [The] apple is red.", "Bu olma. Olma qizil.")]),
@@ -208,42 +119,7 @@ export const g1: Record<string, StationLesson> = {
   // ── A1-05 Possessive adjectives ── before: to be, plurals, articles
   "A1-05": lesson({
     intro: "my, your, his, her… — «kimning?» degan savolga javob. Ular doim otdan oldin keladi.",
-    rules: [
-      {
-        title: "Kimning?",
-        titleEn: "my, your, his, her, its, our, their",
-        text: "Narsa kimga tegishli ekanini aytish uchun otdan oldin egalik soʻzi qoʻyiladi. Oʻzbekchada bu qoʻshimcha (kitob-im), inglizchada oldinda alohida soʻz: [my] book.",
-        formula: formula("key:my / your / his / her / its / our / their", "slot:ot"),
-        table: {
-          head: ["Olmosh", "Egalik", "Oʻzbekcha"],
-          rows: [
-            ["I", "my", "mening"],
-            ["you", "your", "sizning"],
-            ["he", "his", "uning (erkak)"],
-            ["she", "her", "uning (ayol)"],
-            ["it", "its", "uning (narsa)"],
-            ["we", "our", "bizning"],
-            ["they", "their", "ularning"],
-          ],
-          enCols: [0, 1],
-        },
-        examples: [ex("[My] name is Aziz.", "Mening ismim Aziz."), ex("[Our] house is big.", "Bizning uyimiz katta."), ex("[Your] bag is red.", "Sumkangiz qizil.")],
-      },
-      {
-        title: "his yoki her?",
-        titleEn: "Ali — his, Malika — her",
-        text: "Oʻzbekchada «uning» bitta, inglizchada egasiga qarab: erkak — his, ayol — her, narsa — its.",
-        examples: [ex("Ali is here. [His] car is new.", "Ali shu yerda. Uning mashinasi yangi."), ex("Malika is a teacher. [Her] bag is red.", "Malika oʻqituvchi. Uning sumkasi qizil.")],
-        warn: "✗ Malika and his mother → ✓ Malika and [her] mother.",
-      },
-      {
-        title: "Oʻzgarmaydi",
-        titleEn: "my book — my books",
-        text: "Egalik soʻzi koʻplikda oʻzgarmaydi va undan keyin a / the qoʻyilmaydi: my books, our children.",
-        warn: "✗ my the book / ✗ the my book → ✓ [my] book.",
-        tip: "its (uning) va it's (= it is) — boshqa-boshqa soʻz: The house is old. [Its] door is red.",
-      },
-    ],
+    rules: rulesOf("A1-05"),
     examples: [
       group("my", "my / your", [ex("[My] name is Malika.", "Mening ismim Malika."), ex("[Your] book is here.", "Kitobingiz shu yerda."), ex("[My] parents are doctors.", "Ota-onam shifokor.")]),
       group("hh", "his / her / its", [ex("[His] car is black.", "Uning mashinasi qora."), ex("[Her] mother is a teacher.", "Uning onasi oʻqituvchi."), ex("The house is old. [Its] door is red.", "Uy eski. Uning eshigi qizil.")]),

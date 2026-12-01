@@ -1,31 +1,13 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import { ex, fix, group, lesson, order, q, speak, tr } from "../build.ts";
 import type { StationLesson } from "../types.ts";
+import { rulesOf } from "./rules/index.ts";
 
 /** A1 stations 26–30 (group 6). Before them: to be, nouns, possessives, there is, have got, can, Present Simple (all forms), and / but / or. */
 export const g6: Record<string, StationLesson> = {
   // ── A1-26 Because and so
   "A1-26": lesson({
     intro: "because — chunki (sabab), so — shuning uchun (natija).",
-    rules: [
-      {
-        title: "because — sabab",
-        titleEn: "I'm tired because I work a lot.",
-        text: "Nega? degan savolga javob: I am tired [because] I work a lot. because dan keyin sabab keladi.",
-        formula: formula("natija", "key:because", "sabab"),
-      },
-      {
-        title: "so — natija",
-        titleEn: "I work a lot, so I'm tired.",
-        text: "Shuning uchun: I work a lot, [so] I am tired. so dan keyin natija keladi, oldidan vergul.",
-        formula: formula("sabab", "key:, so", "natija"),
-      },
-      {
-        title: "Ikkalasi birga emas",
-        titleEn: "because… so ✗",
-        text: "Oʻzbekchada «chunki … shuning uchun» birga aytilishi mumkin, inglizchada bittasini tanlang.",
-        warn: "✗ Because I am tired, so I sleep. → ✓ I am tired, [so] I sleep. / I sleep [because] I am tired.",
-      },
-    ],
+    rules: rulesOf("A1-26"),
     examples: [
       group("because", "because", [ex("I don't drink coffee [because] I don't like it.", "Qahva ichmayman, chunki yoqtirmayman."), ex("She is happy [because] it is her birthday.", "U xursand, chunki bugun uning tugʻilgan kuni.")]),
       group("so", "so", [ex("It is cold, [so] I wear a coat.", "Sovuq, shuning uchun palto kiyaman."), ex("I am hungry, [so] I eat an apple.", "Ochman, shuning uchun olma yeyman.")]),
@@ -60,34 +42,7 @@ export const g6: Record<string, StationLesson> = {
   // ── A1-27 Prepositions of time
   "A1-27": lesson({
     intro: "at — soat, on — kun, in — oy, yil, fasl. Oʻzbekchada hammasi «-da».",
-    rules: [
-      {
-        title: "at — soat",
-        titleEn: "at 7 o'clock",
-        text: "Aniq vaqt: [at] seven o'clock, [at] noon, [at] night, [at] the weekend.",
-      },
-      {
-        title: "on — kun va sana",
-        titleEn: "on Monday, on 5 May",
-        text: "Hafta kunlari va sanalar: [on] Monday, [on] Sunday, [on] 5 May, [on] my birthday.",
-        warn: "✗ in Monday → ✓ [on] Monday.",
-        tip: "next, last, every, this va today, tomorrow, yesterday bilan predlog qoʻyilmaydi: ✗ on next Monday → ✓ [next Monday].",
-      },
-      {
-        title: "in — oy, yil, fasl, kun qismi",
-        titleEn: "in June, in 2025, in winter, in the morning",
-        text: "[in] June, [in] 2025, [in] winter, [in] the morning, [in] the evening.",
-        table: {
-          head: ["at", "on", "in"],
-          rows: [
-            ["at 7 o'clock", "on Monday", "in June"],
-            ["at night", "on 5 May", "in 2025"],
-            ["at the weekend", "on my birthday", "in the morning"],
-          ],
-          enCols: [0, 1, 2],
-        },
-      },
-    ],
+    rules: rulesOf("A1-27"),
     examples: [
       group("at", "at", [ex("The lesson starts [at] nine.", "Dars toʻqqizda boshlanadi."), ex("I sleep [at] eleven.", "Oʻn birda uxlayman.")]),
       group("on", "on", [ex("I play football [on] Sunday.", "Yakshanba kuni futbol oʻynayman."), ex("My birthday is [on] 3 March.", "Tugʻilgan kunim 3-martda.")]),
@@ -123,26 +78,7 @@ export const g6: Record<string, StationLesson> = {
   // ── A1-28 Present Continuous
   "A1-28": lesson({
     intro: "Hozir boʻlayotgan ish: I am reading now. Oʻzbekchadagi «-yapman».",
-    rules: [
-      {
-        title: "am / is / are + -ing",
-        titleEn: "I am reading now.",
-        text: "Ayni paytda davom etayotgan ish: I [am reading]. She [is cooking]. They [are playing]. Belgilar: now, right now, at the moment, Look!, Listen!",
-        formula: formula("Ega", "key:am / is / are", "key:feʼl-ing"),
-        warn: "✗ I reading now. → ✓ I [am reading] now. am / is / are tushib qolmaydi.",
-        tip: "like, love, want, know odatda -ing olmaydi: I [like] it (✗ I am liking it).",
-      },
-      {
-        title: "-ing imlosi",
-        titleEn: "writing, running",
-        text: "Oddiy: read → reading. -e tushadi: write → [writing], make → [making]. Qisqa soʻz undosh-unli-undosh: oxirgi harf ikkilanadi: run → [running], sit → [sitting], swim → [swimming].",
-      },
-      {
-        title: "Inkor va savol",
-        titleEn: "isn't sleeping, Are you working?",
-        text: "Inkor: [isn't / aren't / am not] + -ing: He isn't sleeping. Savol: [Are] you [working]? — Yes, I am. / No, I'm not.",
-      },
-    ],
+    rules: rulesOf("A1-28"),
     examples: [
       group("pos", "Hozir", [ex("I [am reading] a book now.", "Hozir kitob oʻqiyapman."), ex("Look! It [is raining].", "Qarang! Yomgʻir yogʻyapti."), ex("The children [are playing] in the park.", "Bolalar parkda oʻynashyapti.")]),
       group("neg", "Inkor", [ex("He [isn't sleeping]. He is reading.", "U uxlamayapti. Kitob oʻqiyapti."), ex("We [aren't watching] TV.", "Biz televizor koʻrmayapmiz.")]),
@@ -178,34 +114,7 @@ export const g6: Record<string, StationLesson> = {
   // ── A1-29 was / were
   "A1-29": lesson({
     intro: "am / is → was, are → were. Oʻtgan zamondagi to be: «edim, edi».",
-    rules: [
-      {
-        title: "was / were",
-        titleEn: "I was at home yesterday.",
-        text: "Oʻtgan zamonda: I / he / she / it — [was]; you / we / they — [were]. Belgilar: yesterday, last week, in 2020, two days ago.",
-        formula: formula("Ega", "key:was / were", "slot:…"),
-        table: {
-          head: ["Hozir", "Oʻtgan"],
-          rows: [
-            ["I am", "I was"],
-            ["he / she / it is", "he / she / it was"],
-            ["you / we / they are", "you / we / they were"],
-          ],
-          enCols: [0, 1],
-        },
-        warn: "✗ I were tired. → ✓ I [was] tired.",
-      },
-      {
-        title: "Inkor va savol",
-        titleEn: "wasn't, Were you…?",
-        text: "Inkor: [wasn't] / [weren't]: She wasn't at school. Savol: [Were] you at home? — Yes, I was. / No, I wasn't.",
-      },
-      {
-        title: "There was / were",
-        titleEn: "There was a cinema here.",
-        text: "Oʻtmishda bor edi: [There was] a cinema here. [There were] a lot of people.",
-      },
-    ],
+    rules: rulesOf("A1-29"),
     examples: [
       group("pos", "was / were", [ex("I [was] at home yesterday.", "Kecha uyda edim."), ex("They [were] in Bukhara last week.", "Ular oʻtgan hafta Buxoroda edi."), ex("It [was] cold yesterday.", "Kecha sovuq edi.")]),
       group("neg", "Inkor", [ex("She [wasn't] at school.", "U maktabda emasdi."), ex("We [weren't] tired.", "Biz charchamagan edik.")]),
@@ -241,40 +150,7 @@ export const g6: Record<string, StationLesson> = {
   // ── A1-30 Past Simple: affirmative
   "A1-30": lesson({
     intro: "Oʻtmishda boʻlib tugagan ish: I watched, she went. Hamma ega bilan bir xil shakl.",
-    rules: [
-      {
-        title: "Toʻgʻri feʼllar: -ed",
-        titleEn: "worked, played",
-        text: "Koʻp feʼllarga -ed qoʻshiladi: work → [worked], play → [played]. Imlo: like → [liked], study → [studied], stop → [stopped].",
-        formula: formula("Ega", "key:feʼl + -ed", "slot:yesterday / last week / ago"),
-        examples: [ex("I [watched] a film yesterday.", "Kecha film koʻrdim."), ex("She [studied] English last year.", "U oʻtgan yili ingliz tilini oʻrgandi.")],
-        tip: "-ed uch xil oʻqiladi: worked /t/, played /d/, wanted /ɪd/. «work-ed» deb alohida boʻgʻin qilinmaydi.",
-      },
-      {
-        title: "Notoʻgʻri feʼllar",
-        titleEn: "went, saw, ate, bought, had",
-        text: "Eng koʻp ishlatiladiganlarini yodlash kerak: go → [went], see → [saw], eat → [ate], buy → [bought], have → [had], come → [came], get → [got], make → [made].",
-        table: {
-          head: ["Feʼl", "Oʻtgan zamon", "Oʻzbekcha"],
-          rows: [
-            ["go", "went", "bordi"],
-            ["see", "saw", "koʻrdi"],
-            ["eat", "ate", "yedi"],
-            ["buy", "bought", "sotib oldi"],
-            ["have", "had", "… bor edi / yedi"],
-            ["come", "came", "keldi"],
-          ],
-          enCols: [0, 1],
-        },
-        warn: "✗ I goed to school. → ✓ I [went] to school.",
-      },
-      {
-        title: "Hamma ega bilan bir xil",
-        titleEn: "I went, she went",
-        text: "Oʻtgan zamonda he / she / it uchun -s yoʻq: She [went], he [played].",
-        warn: "✗ She wents. → ✓ She [went].",
-      },
-    ],
+    rules: rulesOf("A1-30"),
     examples: [
       group("ed", "-ed", [ex("We [played] football yesterday.", "Kecha futbol oʻynadik."), ex("He [worked] late last night.", "U kecha kech ishladi."), ex("I [called] my mother.", "Onamga qoʻngʻiroq qildim.")]),
       group("irr", "Notoʻgʻri", [ex("We [went] to Samarkand last summer.", "Oʻtgan yoz Samarqandga bordik."), ex("She [bought] a new dress.", "U yangi koʻylak sotib oldi."), ex("I [saw] Aziz yesterday.", "Kecha Azizni koʻrdim.")]),

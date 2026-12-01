@@ -1,5 +1,6 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import { ex, fix, group, lesson, order, q, speak, tr } from "../build.ts";
 import type { StationLesson } from "../types.ts";
+import { rulesOf } from "./rules/index.ts";
 
 /**
  * A1 stations 16–20 (group 4). Before them: to be, nouns, articles, possessives, this / that, there is, prepositions
@@ -9,27 +10,7 @@ export const g4: Record<string, StationLesson> = {
   // ── A1-16 Some / Any  (no Present Simple yet: there is / have got / can)
   "A1-16": lesson({
     intro: "some — «bir nechta, biroz» (tasdiqda), any — «hech qanday / biror» (inkor va savolda).",
-    rules: [
-      {
-        title: "some — tasdiq gapda",
-        titleEn: "There are some apples.",
-        text: "Aniq sonini aytmasdan «bir nechta / biroz» deyish uchun: There are [some] apples. I have got [some] money. Koʻplik va sanalmaydigan otlar bilan ishlatiladi.",
-        examples: [ex("There are [some] eggs in the fridge.", "Muzlatgichda bir nechta tuxum bor."), ex("I have got [some] money.", "Menda biroz pul bor.")],
-      },
-      {
-        title: "any — odatda inkor va savolda",
-        titleEn: "There isn't any milk. Have you got any…?",
-        text: "Inkor: There isn't [any] milk. Savol: Have you got [any] bread? Is there [any] water?",
-        formula: formula("isn't / aren't / haven't got", "key:any", "slot:ot"),
-        warn: "✗ There isn't some milk. → ✓ There isn't [any] milk.",
-      },
-      {
-        title: "Taklif va iltimosda — some",
-        titleEn: "Can I have some water?",
-        text: "Iltimos va takliflarda savol boʻlsa ham some: Can I have [some] tea? Bu — «bera olasizmi» degan iltimos.",
-        tip: "Muloyim iltimos — tayyor ibora: [I'd like] some water, please. (I'd like = I would like — «… istardim»)",
-      },
-    ],
+    rules: rulesOf("A1-16"),
     examples: [
       group("some", "some", [ex("There are [some] books on the table.", "Stolda bir nechta kitob bor."), ex("I have got [some] friends in Bukhara.", "Buxoroda bir nechta doʻstim bor."), ex("Can I have [some] water?", "Biroz suv bera olasizmi?")]),
       group("any", "any", [ex("There aren't [any] shops here.", "Bu yerda hech qanday doʻkon yoʻq."), ex("I haven't got [any] money.", "Menda umuman pul yoʻq."), ex("Have you got [any] bread?", "Noningiz bormi?")]),
@@ -64,35 +45,7 @@ export const g4: Record<string, StationLesson> = {
   // ── A1-17 Much / Many / A lot of
   "A1-17": lesson({
     intro: "many — koʻp (sanaladigan), much — koʻp (sanalmaydigan), a lot of — ikkalasi bilan.",
-    rules: [
-      {
-        title: "many — sanaladigan otlar bilan",
-        titleEn: "many books, How many…?",
-        text: "Koʻplikdagi sanaladigan otlar bilan: [many] books, [many] friends. Savol: [How many] brothers have you got?",
-        examples: [ex("There aren't [many] cars here.", "Bu yerda mashina koʻp emas."), ex("[How many] rooms are there?", "Nechta xona bor?")],
-      },
-      {
-        title: "much — sanalmaydigan otlar bilan",
-        titleEn: "much water, How much…?",
-        text: "Sanalmaydigan otlar bilan: [much] water, [much] money. Asosan inkor va savolda: I haven't got [much] money. [How much] water is there?",
-        warn: "✗ How much apples? → ✓ [How many] apples? (apple sanaladi)",
-        tip: "Narx soʻrash: [How much] is it? — It is ten dollars.",
-      },
-      {
-        title: "a lot of — ikkalasi bilan",
-        titleEn: "a lot of books, a lot of water",
-        text: "Tasdiq gapda koʻpincha [a lot of]: There are [a lot of] people. There is [a lot of] water.",
-        table: {
-          head: ["", "Sanaladigan", "Sanalmaydigan"],
-          rows: [
-            ["tasdiq", "a lot of books", "a lot of water"],
-            ["inkor", "not many books", "not much water"],
-            ["savol", "How many books?", "How much water?"],
-          ],
-          enCols: [1, 2],
-        },
-      },
-    ],
+    rules: rulesOf("A1-17"),
     examples: [
       group("many", "many", [ex("[How many] brothers have you got?", "Nechta akangiz bor?"), ex("There aren't [many] shops in my street.", "Koʻchamda doʻkon koʻp emas.")]),
       group("much", "much", [ex("[How much] money have you got?", "Qancha pulingiz bor?"), ex("There isn't [much] milk.", "Sut koʻp emas.")]),
@@ -128,27 +81,7 @@ export const g4: Record<string, StationLesson> = {
   // ── A1-18 Present Simple: affirmative (I / you / we / they)
   "A1-18": lesson({
     intro: "Present Simple — doim, odatda yoki muntazam boʻladigan ishlar: I work, we live, they play.",
-    rules: [
-      {
-        title: "Odat va doimiy narsalar",
-        titleEn: "I work in a bank.",
-        text: "Har kuni, odatda yoki doim boʻladigan ish uchun feʼlning oʻzi ishlatiladi: I [work] in a bank. We [live] in Tashkent. Oʻzbekchadagi «ishlayman, yashaymiz» ga mos.",
-        formula: formula("I / you / we / they", "key:feʼl"),
-        examples: [ex("I [drink] tea in the morning.", "Ertalab choy ichaman."), ex("We [live] in Samarkand.", "Biz Samarqandda yashaymiz."), ex("They [play] football on Sunday.", "Ular yakshanba kuni futbol oʻynashadi.")],
-        warn: "✗ I am work in a bank. → ✓ I [work] in a bank. am / is / are kerak emas.",
-      },
-      {
-        title: "Vaqt soʻzlari",
-        titleEn: "every day, in the morning, on Sunday",
-        text: "Present Simple bilan koʻpincha: every day (har kuni), every week, in the morning, on Monday. Ular gap oxirida turadi: I read [every day].",
-      },
-      {
-        title: "Asosiy feʼllar",
-        titleEn: "work, live, like, go, eat, drink…",
-        text: "Eng koʻp kerak boʻladiganlari: work (ishlamoq), live (yashamoq), like (yoqtirmoq), go (bormoq), eat (yemoq), drink (ichmoq), read (oʻqimoq), speak (gapirmoq), get up (turmoq).",
-        warn: "✗ I tea drink. → ✓ I [drink] tea. Oʻzbekchada feʼl oxirida, inglizchada egadan keyin darhol: kim + nima qiladi + nimani.",
-      },
-    ],
+    rules: rulesOf("A1-18"),
     examples: [
       group("i", "I / you", [ex("I [get up] at seven.", "Yettida turaman."), ex("I [like] apples.", "Men olmani yaxshi koʻraman."), ex("You [speak] English well.", "Siz inglizchani yaxshi gapirasiz.")]),
       group("we", "we / they", [ex("We [go] to school every day.", "Biz har kuni maktabga boramiz."), ex("They [work] in a hospital.", "Ular kasalxonada ishlashadi."), ex("My parents [live] in Bukhara.", "Ota-onam Buxoroda yashaydi.")]),
@@ -183,33 +116,7 @@ export const g4: Record<string, StationLesson> = {
   // ── A1-19 Present Simple: he / she / it + -s
   "A1-19": lesson({
     intro: "he, she, it bilan feʼlga -s qoʻshiladi: she works, he lives. Bu — oʻzbeklar eng koʻp unutadigan qoida.",
-    rules: [
-      {
-        title: "he / she / it → -s",
-        titleEn: "she works, he lives",
-        text: "Ega he, she, it (yoki bitta odam: Ali, my mother) boʻlsa, feʼlga -s qoʻshiladi: She [works]. Ali [lives] in Tashkent.",
-        formula: formula("he / she / it", "feʼl", "key:-s"),
-        warn: "✗ She work in a school. → ✓ She [works] in a school.",
-      },
-      {
-        title: "-es, -ies, has",
-        titleEn: "goes, watches, studies, has",
-        text: "-s, -sh, -ch, -x, -o bilan tugasa — -es: go → [goes], do → [does], watch → [watches]. Undosh + y — -ies: study → [studies]. have → [has].",
-        table: {
-          head: ["I / you / we / they", "he / she / it"],
-          rows: [
-            ["work", "works"],
-            ["go", "goes"],
-            ["do", "does"],
-            ["watch", "watches"],
-            ["study", "studies"],
-            ["have", "has"],
-          ],
-          enCols: [0, 1],
-        },
-        tip: "-s uch xil oʻqiladi: works /s/, lives /z/, watches /ɪz/.",
-      },
-    ],
+    rules: rulesOf("A1-19"),
     examples: [
       group("s", "-s", [ex("My mother [works] in a school.", "Onam maktabda ishlaydi."), ex("Aziz [lives] in Bukhara.", "Aziz Buxoroda yashaydi."), ex("She [likes] music.", "U musiqani yoqtiradi.")]),
       group("es", "-es / -ies / has", [ex("He [goes] to work by bus.", "U ishga avtobusda boradi."), ex("My brother [watches] TV every evening.", "Akam har kech televizor koʻradi."), ex("She [studies] English.", "U ingliz tilini oʻrganadi."), ex("Malika [has] a cat.", "Malikaning mushugi bor.")]),
@@ -244,39 +151,7 @@ export const g4: Record<string, StationLesson> = {
   // ── A1-20 Adverbs of frequency
   "A1-20": lesson({
     intro: "always, usually, often, sometimes, never — «qanchalik tez-tez?» Ularning gapdagi oʻrni muhim.",
-    rules: [
-      {
-        title: "Qanchalik tez-tez?",
-        titleEn: "always → never",
-        text: "always (doim, 100%), usually (odatda), often (tez-tez), sometimes (baʼzan), never (hech qachon, 0%).",
-        table: {
-          head: ["Soʻz", "Oʻzbekcha"],
-          rows: [
-            ["always", "doim"],
-            ["usually", "odatda"],
-            ["often", "tez-tez"],
-            ["sometimes", "baʼzan"],
-            ["never", "hech qachon"],
-          ],
-          enCols: [0],
-        },
-        warn: "✗ I never don't eat meat. → ✓ I [never] eat meat. never oʻzi inkor — feʼl tasdiq shaklida qoladi.",
-      },
-      {
-        title: "Feʼldan oldin",
-        titleEn: "I always get up at 7.",
-        text: "Oddiy feʼldan oldin turadi: I [always] get up at seven. She [often] reads.",
-        formula: formula("Ega", "key:always / usually / often…", "feʼl"),
-        warn: "✗ I get up always at seven. → ✓ I [always] get up at seven.",
-        tip: "sometimes gap boshida ham kela oladi: [Sometimes] I walk to work.",
-      },
-      {
-        title: "to be dan keyin",
-        titleEn: "She is always late.",
-        text: "am / is / are dan keyin turadi: She is [always] late. We are [never] tired.",
-        warn: "✗ She always is late. → ✓ She is [always] late.",
-      },
-    ],
+    rules: rulesOf("A1-20"),
     examples: [
       group("v", "Feʼldan oldin", [ex("I [usually] drink tea.", "Odatda choy ichaman."), ex("He [often] goes to the park.", "U tez-tez parkka boradi."), ex("We [never] eat meat.", "Biz hech qachon goʻsht yemaymiz.")]),
       group("be", "be dan keyin", [ex("She is [always] happy.", "U doim xursand."), ex("They are [sometimes] late.", "Ular baʼzan kechikishadi."), ex("I am [never] tired in the morning.", "Ertalab hech qachon charchamayman.")]),

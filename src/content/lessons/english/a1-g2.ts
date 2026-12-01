@@ -1,39 +1,13 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import { ex, fix, group, lesson, order, q, speak, tr } from "../build.ts";
 import type { StationLesson } from "../types.ts";
+import { rulesOf } from "./rules/index.ts";
 
 /** A1 stations 06–10 (group 2). Before them: to be, plurals, a / an, the, my / your … */
 export const g2: Record<string, StationLesson> = {
   // ── A1-06 this / that / these / those
   "A1-06": lesson({
     intro: "this — bu (yaqinda), that — anavi (uzoqda). Koʻplikda: these, those.",
-    rules: [
-      {
-        title: "Yaqin va uzoq",
-        titleEn: "this, that, these, those",
-        text: "Yaqindagi narsa: [this] (bitta), [these] (bir nechta). Uzoqdagi narsa: [that] (bitta), [those] (bir nechta).",
-        table: {
-          head: ["", "Bitta", "Bir nechta"],
-          rows: [
-            ["yaqinda", "this", "these"],
-            ["uzoqda", "that", "those"],
-          ],
-          enCols: [1, 2],
-        },
-        examples: [ex("[This] is my bag.", "Bu mening sumkam."), ex("[These] books are new.", "Bu kitoblar yangi."), ex("[That] car is red.", "Anavi mashina qizil.")],
-      },
-      {
-        title: "Son mos boʻlsin",
-        titleEn: "this book is — these books are",
-        text: "this / that + birlik + is; these / those + koʻplik + are.",
-        formula: formula("key:these / those", "koʻplik ot", "are"),
-        warn: "✗ This books are new. → ✓ [These] books are new.",
-      },
-      {
-        title: "Tanishtirish",
-        titleEn: "This is my brother.",
-        text: "Odamni tanishtirishda this: [This] is my brother. [This] is Malika.",
-      },
-    ],
+    rules: rulesOf("A1-06"),
     examples: [
       group("near", "Yaqinda", [ex("[This] is my pen.", "Bu mening ruchkam."), ex("[These] apples are sweet.", "Bu olmalar shirin."), ex("[This] is my sister.", "Bu mening singlim.")]),
       group("far", "Uzoqda", [ex("[That] house is big.", "Anavi uy katta."), ex("[Those] children are my students.", "Anavi bolalar — mening oʻquvchilarim."), ex("Is [that] your car?", "Anavi sizning mashinangizmi?")]),
@@ -68,30 +42,7 @@ export const g2: Record<string, StationLesson> = {
   // ── A1-07 Possessive 's and s'
   "A1-07": lesson({
     intro: "Ali's book — Alining kitobi. Ismga ’s qoʻshilsa, «-ning» maʼnosi chiqadi.",
-    rules: [
-      {
-        title: "Ism + ’s",
-        titleEn: "Ali's book",
-        text: "Odam yoki hayvonga tegishli narsa uchun otga ’s qoʻshiladi: [Ali's] book — Alining kitobi. Oʻzbekchadagi «-ning» ga oʻxshaydi.",
-        formula: formula("ism / ot", "key:'s", "slot:narsa"),
-        examples: [ex("This is [Ali's] car.", "Bu Alining mashinasi."), ex("[Malika's] bag is red.", "Malikaning sumkasi qizil."), ex("My [brother's] name is Aziz.", "Akamning ismi Aziz.")],
-        warn: "✗ Ali book → ✓ [Ali's] book. ’s tushib qolmaydi.",
-      },
-      {
-        title: "Koʻplik: s'",
-        titleEn: "the boys' room",
-        text: "-s bilan tugaydigan koʻplikka faqat apostrof: my [parents'] house, the [students'] room. -s siz koʻplikka ’s: the [children's] room.",
-        table: {
-          head: ["Kim", "Egalik", "Oʻzbekcha"],
-          rows: [
-            ["my brother", "my brother's car", "akamning mashinasi"],
-            ["my parents", "my parents' house", "ota-onamning uyi"],
-            ["the children", "the children's room", "bolalarning xonasi"],
-          ],
-          enCols: [0, 1],
-        },
-      },
-    ],
+    rules: rulesOf("A1-07"),
     examples: [
       group("one", "Bitta odam", [ex("[Aziz's] phone is new.", "Azizning telefoni yangi."), ex("This is [Malika's] pen.", "Bu Malikaning ruchkasi."), ex("My [sister's] name is Laylo.", "Singlimning ismi Laylo.")]),
       group("many", "Koʻplik", [ex("My [parents'] house is old.", "Ota-onamning uyi eski."), ex("The [teachers'] room is big.", "Oʻqituvchilar xonasi katta."), ex("The [children's] room is small.", "Bolalar xonasi kichik.")]),
@@ -126,32 +77,7 @@ export const g2: Record<string, StationLesson> = {
   // ── A1-08 Possessive pronouns
   "A1-08": lesson({
     intro: "mine, yours, his, hers… — «meniki, sizniki». Ulardan keyin ot kelmaydi.",
-    rules: [
-      {
-        title: "Meniki, sizniki",
-        titleEn: "mine, yours, hers, ours, theirs",
-        text: "Otni takrorlamaslik uchun: This is my book → This book is [mine]. Oʻzbekchadagi «meniki» ga mos.",
-        table: {
-          head: ["Otdan oldin", "Otsiz", "Oʻzbekcha"],
-          rows: [
-            ["my", "mine", "meniki"],
-            ["your", "yours", "sizniki"],
-            ["his", "his", "uniki (erkak)"],
-            ["her", "hers", "uniki (ayol)"],
-            ["our", "ours", "bizniki"],
-            ["their", "theirs", "ularniki"],
-          ],
-          enCols: [0, 1],
-        },
-      },
-      {
-        title: "my yoki mine?",
-        titleEn: "my bag — the bag is mine",
-        text: "Ot bor boʻlsa — my, your…: [my] bag. Ot yoʻq boʻlsa — mine, yours…: The bag is [mine].",
-        warn: "✗ This is mine book. → ✓ This is [my] book. / This book is [mine].",
-        tip: "Apostrof yoʻq: yours, hers, ours (✗ your's, her's).",
-      },
-    ],
+    rules: rulesOf("A1-08"),
     examples: [
       group("m", "mine / yours", [ex("This pen is [mine].", "Bu ruchka meniki."), ex("Is this bag [yours]?", "Bu sumka siznikimi?"), ex("The car is [ours].", "Mashina bizniki.")]),
       group("h", "his / hers / theirs", [ex("The phone is [his].", "Telefon uniki (erkak)."), ex("The red bag is [hers].", "Qizil sumka uniki (ayol)."), ex("The house is [theirs].", "Uy ularniki.")]),
@@ -186,23 +112,7 @@ export const g2: Record<string, StationLesson> = {
   // ── A1-09 There is / There are
   "A1-09": lesson({
     intro: "There is / there are — «… bor». Oʻzbekchada «bor» oxirida, inglizchada boshida.",
-    rules: [
-      {
-        title: "Bor",
-        titleEn: "There is a… / There are…",
-        text: "Biror joyda nimadir borligini aytish uchun: [There is] + birlik, [There are] + koʻplik. Oʻzbekcha «Stolda kitob bor» → There is a book on the table.",
-        formula: formula("key:There is / There are", "nima?", "slot:qayerda?"),
-        examples: [ex("[There is] a cat in the room.", "Xonada mushuk bor."), ex("[There are] two pens on the table.", "Stolda ikkita ruchka bor.")],
-        warn: "✗ Is a book on the table. → ✓ [There is] a book on the table.",
-        tip: "Ogʻzaki nutqda: There is → There's. [There's] a cat in the room.",
-      },
-      {
-        title: "Yoʻq va savol",
-        titleEn: "There isn't… / Is there…?",
-        text: "Inkor: [There isn't] a… / [There aren't]… Savol: [Is there] a…? — Yes, there is. / No, there isn't. [Are there]…? — Yes, there are.",
-        examples: [ex("[There isn't] a bank here.", "Bu yerda bank yoʻq."), ex("[Is there] a park near here?", "Yaqinda park bormi?"), ex("[Are there] children in the park?", "Parkda bolalar bormi?")],
-      },
-    ],
+    rules: rulesOf("A1-09"),
     examples: [
       group("pos", "Bor", [ex("[There is] a bank in my street.", "Koʻchamda bank bor."), ex("[There are] three rooms in our house.", "Uyimizda uchta xona bor."), ex("[There is] a cat in the car.", "Mashinada mushuk bor.")]),
       group("neg", "Yoʻq", [ex("[There isn't] a park here.", "Bu yerda park yoʻq."), ex("[There aren't] cars in the street.", "Koʻchada mashina yoʻq.")]),
@@ -238,36 +148,7 @@ export const g2: Record<string, StationLesson> = {
   // ── A1-10 Prepositions of place
   "A1-10": lesson({
     intro: "in, on, under, next to, behind — narsa qayerda? Oʻzbekchada qoʻshimcha («stol-da») yoki keyin keladigan soʻz («stol ustida»), inglizchada — oldinda.",
-    rules: [
-      {
-        title: "in, on, under",
-        titleEn: "in the box, on the table, under the bed",
-        text: "[in] — ichida: in the box, in Tashkent. [on] — ustida: on the table. [under] — ostida: under the bed.",
-        examples: [ex("The keys are [in] the bag.", "Kalitlar sumkada."), ex("The book is [on] the table.", "Kitob stol ustida."), ex("The cat is [under] the bed.", "Mushuk karavot ostida.")],
-        warn: "✗ The cat is the bed under. → ✓ The cat is [under] the bed. Joy soʻzi otdan oldin keladi.",
-      },
-      {
-        title: "next to, behind, in front of, between",
-        titleEn: "next to, behind…",
-        text: "[next to] — yonida, [behind] — orqasida, [in front of] — oldida, [between] — orasida (ikki narsa).",
-        table: {
-          head: ["Inglizcha", "Oʻzbekcha"],
-          rows: [
-            ["next to the bank", "bankning yonida"],
-            ["behind the house", "uyning orqasida"],
-            ["in front of the school", "maktabning oldida"],
-            ["between the shop and the bank", "doʻkon bilan bank orasida"],
-          ],
-          enCols: [0],
-        },
-      },
-      {
-        title: "at",
-        titleEn: "at home, at school",
-        text: "Joy nuqta yoki vazifa sifatida: [at] home, [at] school, [at] work, [at] the bus stop.",
-        warn: "✗ I am in home. → ✓ I am [at] home.",
-      },
-    ],
+    rules: rulesOf("A1-10"),
     examples: [
       group("in", "in / on / under", [ex("The milk is [in] the fridge.", "Sut muzlatgichda."), ex("My phone is [on] the bed.", "Telefonim karavot ustida."), ex("The shoes are [under] the chair.", "Tuflilar stul ostida.")]),
       group("next", "next to / behind / between", [ex("The bank is [next to] the shop.", "Bank doʻkonning yonida."), ex("The park is [behind] our school.", "Park maktabimiz orqasida."), ex("The cafe is [between] the bank and the shop.", "Kafe bank bilan doʻkon orasida.")]),

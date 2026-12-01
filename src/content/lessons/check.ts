@@ -53,7 +53,16 @@ export const LEVEL_RULES: LevelRule[] = [
   { from: "A1-33", what: "superlative (A1-33)", re: new RegExp(`\\bthe (best|worst|most|(?!(?:${EST_WORDS})\\b)\\w+est)\\b`, "i") },
   { from: "A1-34", what: "going to + verb (A1-34)", re: /\bgoing to (?!(the|a|an|school|work|bed|my|your|his|her|our|their|[A-Z]\w*)\b)/i },
   { from: "A1-35", what: "like / love / hate + -ing (A1-35)", re: new RegExp(`\\b(like|likes|love|loves|hate|hates)\\s+(?!(?:${ING_WORDS})\\b)\\w+ing\\b`, "i") },
-  { from: null, what: "will / should / must / have to (A2)", re: /\b(will|won't|should|must|have to|has to)\b|'ll\b/i },
+  // A2 (2026-12-01: the A2 line has its own stations, so these forms belong to them)
+  { from: "A2-03", what: "was / were + -ing (A2-03)", re: new RegExp(`\\b(was|were|wasn't|weren't)\\s+(not\\s+)?(?!(?:${ING_WORDS})\\b)\\w+ing\\b`, "i") },
+  { from: "A2-11", what: "will / 'll (A2-11)", re: /\b(will|won't)\b|'ll\b/i },
+  { from: "A2-15", what: "Present Perfect (A2-15)", re: /\b(have|has|'ve|haven't|hasn't)\s+(ever\s+|never\s+|just\s+|already\s+)?(been|seen|done|gone|eaten|visited|lived|worked|finished|played|written|met|tried|made|lost|bought)\b/i },
+  { from: "A2-24", what: "have to (A2-24)", re: /\b(have to|has to|had to)\b/i },
+  { from: "A2-25", what: "must (A2-25)", re: /\b(must|mustn't)\b/i },
+  { from: "A2-26", what: "should (A2-26)", re: /\b(should|shouldn't)\b/i },
+  // case-sensitive: the month May is not the verb
+  { from: "A2-28", what: "may / might (A2-28)", re: /\b(might|mightn't)\b|\bmay\b/ },
+  { from: "A2-32", what: "used to (A2-32)", re: /\bused to\b/i },
 ];
 
 const OKINA = /[oOgG]['‘’`´](?=[a-zA-Zʻ])/;

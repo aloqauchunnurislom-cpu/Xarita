@@ -1,4 +1,5 @@
 import type { StationLesson } from "../types.ts";
+import { rulesOf } from "./rules/index.ts";
 
 /**
  * 1.1 To be + pronouns & possessives (A1) — the first station, so every sentence uses ONLY: am / is / are (+ not,
@@ -7,76 +8,7 @@ import type { StationLesson } from "../types.ts";
  */
 const lesson: StationLesson = {
   intro: "Birinchi bekat: am / is / are. Avval qoidalar, keyin misollar, oxirida test.",
-  rules: [
-    {
-      title: "To be: am, is, are",
-      titleEn: "I am, he is, we are",
-      text: "Inglizcha gapda doim feʼl boʻlishi kerak. Gapda harakat boʻlmasa — kimligimiz, qanday ekanimiz yoki qayerdaligimiz haqida gapirsak — feʼl oʻrnida to be keladi. Oʻzbekchada buni qoʻshimcha bildiradi: «Men talaba-man». Inglizchada esa alohida soʻz: «I am a student». Qaysi soʻz kelishi egaga bogʻliq: I — am, he / she / it — is, you / we / they — are.",
-      formula: [{ text: "Ega" }, { text: "am / is / are", kind: "key" }, { text: "kim? qanday? qayerda?", kind: "slot" }],
-      switcher: {
-        label: "Olmoshni bosing — uning yoʻli koʻrinadi:",
-        targets: ["am", "is", "are"],
-        options: [
-          { key: "I", to: 0, en: "I [am] a student.", uz: "Men talabaman." },
-          { key: "he", to: 1, en: "He [is] a teacher.", uz: "U oʻqituvchi." },
-          { key: "she", to: 1, en: "She [is] a doctor.", uz: "U shifokor." },
-          { key: "it", to: 1, en: "It [is] big.", uz: "U katta." },
-          { key: "you", to: 2, en: "You [are] happy.", uz: "Siz xursandsiz." },
-          { key: "we", to: 2, en: "We [are] at home.", uz: "Biz uydamiz." },
-          { key: "they", to: 2, en: "They [are] at school.", uz: "Ular maktabda." },
-        ],
-      },
-      examples: [
-        { en: "I [am] from Tashkent.", uz: "Men Toshkentdanman." },
-        { en: "Ali [is] a teacher.", uz: "Ali — oʻqituvchi." },
-        { en: "The book [is] new.", uz: "Kitob yangi." },
-      ],
-      warn: "✗ I student. → ✓ I [am] a student. Oʻzbekchada alohida feʼl yoʻq, inglizchada am / is / are tushib qolmaydi.",
-      tip: "Oʻzbekcha «u» inglizchada uchta: he (Ali), she (Malika), it (narsa, hayvon). Bitta odam yoki narsa → is, bir nechta (Ali and Malika, the books) → are.",
-    },
-    {
-      title: "Inkor: not",
-      titleEn: "I am not, he is not",
-      text: "«Emas» deyish uchun am / is / are dan keyin not qoʻyiladi. Ogʻzaki nutqda is not → isn't, are not → aren't deb qisqartiriladi.",
-      formula: [{ text: "Ega" }, { text: "am / is / are", kind: "key" }, { text: "not", kind: "key" }, { text: "…", kind: "slot" }],
-      table: {
-        head: ["Ega", "Inkor", "Qisqasi", "Oʻzbekcha"],
-        rows: [
-          ["I", "am not", "I'm not", "men … emasman"],
-          ["he / she / it", "is not", "isn't", "u … emas"],
-          ["you / we / they", "are not", "aren't", "siz / biz / ular … emas"],
-        ],
-        enCols: [0, 1, 2],
-      },
-      examples: [
-        { en: "I [am not] tired.", uz: "Men charchamaganman." },
-        { en: "She [is not] at home.", uz: "U uyda emas." },
-        { en: "We [aren't] late.", uz: "Biz kechikmadik." },
-      ],
-      warn: "✗ He not is a teacher. → ✓ He [is not] a teacher. Not doim am / is / are dan keyin keladi.",
-    },
-    {
-      title: "Savol va qisqa javob",
-      titleEn: "Is he…? Are you…?",
-      text: "Savol uchun am / is / are egadan oldinga chiqadi. Oʻzbekchadagi «-mi» qoʻshimchasining ishini shu joy almashuvi bajaradi. Javob qisqa boʻladi: Yes, I am. / No, I am not.",
-      formula: [{ text: "Am / Is / Are", kind: "key" }, { text: "Ega" }, { text: "…", kind: "slot" }, { text: "?" }],
-      table: {
-        head: ["Savol", "Ha", "Yoʻq"],
-        rows: [
-          ["Are you a student?", "Yes, I am.", "No, I am not."],
-          ["Is he a teacher?", "Yes, he is.", "No, he isn't."],
-          ["Are they at home?", "Yes, they are.", "No, they aren't."],
-        ],
-        enCols: [0, 1, 2],
-      },
-      examples: [
-        { en: "[Are] you a student?", uz: "Siz talabamisiz?" },
-        { en: "[Is] Malika at school?", uz: "Malika maktabdami?" },
-        { en: "[Is] it cold?", uz: "Sovuqmi?" },
-      ],
-      warn: "✗ You are a student? → ✓ [Are] you a student? Savolda soʻz tartibi oʻzgaradi.",
-    },
-  ],
+  rules: rulesOf("A1-01"),
   examples: [
     {
       id: "positive",

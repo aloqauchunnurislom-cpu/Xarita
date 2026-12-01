@@ -1,32 +1,13 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import { ex, fix, group, lesson, order, q, speak, tr } from "../build.ts";
 import type { StationLesson } from "../types.ts";
+import { rulesOf } from "./rules/index.ts";
 
 /** A1 stations 21–25 (group 5). Before them: everything up to Present Simple affirmative, -s and frequency adverbs. */
 export const g5: Record<string, StationLesson> = {
   // ── A1-21 Present Simple: negative
   "A1-21": lesson({
     intro: "«… -mayman» — don't / doesn't + feʼl. doesn't bilan feʼl -s ni yoʻqotadi.",
-    rules: [
-      {
-        title: "don't + feʼl",
-        titleEn: "I don't like coffee.",
-        text: "I / you / we / they bilan: [don't] (= do not) + feʼl: I [don't] like coffee. They [don't] work here.",
-        formula: formula("I / you / we / they", "key:don't", "feʼl"),
-      },
-      {
-        title: "doesn't + feʼl (-s siz)",
-        titleEn: "She doesn't work.",
-        text: "he / she / it bilan: [doesn't] (= does not) + feʼlning oddiy shakli. -s endi doesn't da, feʼlda emas: She [doesn't] work on Sunday.",
-        formula: formula("he / she / it", "key:doesn't", "feʼl (-s siz)"),
-        warn: "✗ He doesn't works. → ✓ He [doesn't] work.",
-      },
-      {
-        title: "to be bilan emas",
-        titleEn: "I am not… / I don't…",
-        text: "to be (am / is / are) inkori — not: I am not tired. Boshqa feʼllar inkori — don't / doesn't: I don't like tea.",
-        warn: "✗ I am not like tea. → ✓ I [don't] like tea. ✗ I don't tired. → ✓ I am not tired.",
-      },
-    ],
+    rules: rulesOf("A1-21"),
     examples: [
       group("dont", "don't", [ex("I [don't] drink coffee.", "Men qahva ichmayman."), ex("We [don't] live in Tashkent.", "Biz Toshkentda yashamaymiz."), ex("They [don't] speak English.", "Ular inglizcha gapirmaydi.")]),
       group("doesnt", "doesn't", [ex("She [doesn't] like milk.", "U sutni yoqtirmaydi."), ex("My father [doesn't] work on Sunday.", "Dadam yakshanba kuni ishlamaydi."), ex("It [doesn't] rain here in summer.", "Bu yerda yozda yomgʻir yogʻmaydi.")]),
@@ -61,28 +42,7 @@ export const g5: Record<string, StationLesson> = {
   // ── A1-22 Present Simple: yes / no questions
   "A1-22": lesson({
     intro: "Do you…? Does she…? — savol uchun do / does gap boshiga chiqadi.",
-    rules: [
-      {
-        title: "Do / Does + ega + feʼl",
-        titleEn: "Do you like tea?",
-        text: "Savol: [Do] + I / you / we / they + feʼl? [Does] + he / she / it + feʼl (-s siz)? Oʻzbekchadagi «-mi» oʻrniga.",
-        formula: formula("key:Do / Does", "Ega", "feʼl", "slot:…?"),
-        examples: [ex("[Do] you like tea?", "Choy yoqadimi?"), ex("[Does] she work here?", "U shu yerda ishlaydimi?"), ex("[Do] you have a brother? — Yes, I do.", "Akangiz bormi? — Ha.")],
-        warn: "✗ Does she works? → ✓ [Does] she work?",
-      },
-      {
-        title: "Qisqa javob",
-        titleEn: "Yes, I do. / No, she doesn't.",
-        text: "Javobda feʼl takrorlanmaydi: Yes, I [do]. / No, I [don't]. Yes, she [does]. / No, she [doesn't].",
-        warn: "✗ Yes, I like. → ✓ Yes, I [do].",
-      },
-      {
-        title: "to be bilan — do yoʻq",
-        titleEn: "Are you…? / Do you…?",
-        text: "to be savoli: Are you tired? Boshqa feʼl: Do you work? Ikkalasini aralashtirmang.",
-        warn: "✗ Do you are tired? → ✓ Are you tired?",
-      },
-    ],
+    rules: rulesOf("A1-22"),
     examples: [
       group("do", "Do", [ex("[Do] you speak English? — Yes, I do.", "Inglizcha gapirasizmi? — Ha."), ex("[Do] they live here? — No, they don't.", "Ular shu yerda yashaydimi? — Yoʻq.")]),
       group("does", "Does", [ex("[Does] Malika go to school? — Yes, she does.", "Malika maktabga boradimi? — Ha."), ex("[Does] your father work on Sunday? — No, he doesn't.", "Dadangiz yakshanba kuni ishlaydimi? — Yoʻq.")]),
@@ -117,33 +77,7 @@ export const g5: Record<string, StationLesson> = {
   // ── A1-23 Wh-questions and word order
   "A1-23": lesson({
     intro: "Where, what, when, who, how… — savol soʻzi gap boshida, keyin do / does yoki am / is / are.",
-    rules: [
-      {
-        title: "Savol soʻzlari",
-        titleEn: "what, where, when, who, how",
-        text: "what — nima, where — qayerda, when — qachon, who — kim, why — nega, how — qanday, how old — necha yoshda, how many — nechta.",
-        table: {
-          head: ["Soʻz", "Oʻzbekcha"],
-          rows: [
-            ["what", "nima"],
-            ["where", "qayerda / qayerga"],
-            ["when", "qachon"],
-            ["who", "kim"],
-            ["why", "nega"],
-            ["how", "qanday"],
-          ],
-          enCols: [0],
-        },
-      },
-      {
-        title: "Tartib",
-        titleEn: "Where do you live?",
-        text: "Savol soʻzi + do / does + ega + feʼl: [Where] do you live? [What] does she do? to be bilan: savol soʻzi + am / is / are + ega: [Where] is your bag?",
-        formula: formula("key:Savol soʻzi", "do / does", "Ega", "feʼl", "slot:?"),
-        warn: "✗ Where you live? → ✓ [Where] do you live? ✗ What she does? → ✓ [What] does she do?",
-        tip: "Egani soʻrasangiz do / does kerak emas: [Who] lives here? (✗ Who does live here?)",
-      },
-    ],
+    rules: rulesOf("A1-23"),
     examples: [
       group("do", "do / does bilan", [ex("[Where] do you live?", "Qayerda yashaysiz?"), ex("[What] does your father do?", "Dadangiz nima ish qiladi?"), ex("[When] do you get up?", "Qachon turasiz?")]),
       group("be", "to be bilan", [ex("[What] is your name?", "Ismingiz nima?"), ex("[How old] are you?", "Necha yoshdasiz?"), ex("[Where] is the bank?", "Bank qayerda?")]),
@@ -178,33 +112,7 @@ export const g5: Record<string, StationLesson> = {
   // ── A1-24 Object pronouns
   "A1-24": lesson({
     intro: "me, him, her, us, them — feʼldan keyin keladigan olmoshlar («meni, unga»).",
-    rules: [
-      {
-        title: "Ega yoki toʻldiruvchi?",
-        titleEn: "I → me, he → him",
-        text: "Feʼldan oldin (bajaruvchi) — I, he, she, we, they. Feʼldan keyin (kimni? kimga?) — [me], [him], [her], [us], [them]. Oʻzbekchada buni «-ni, -ga» beradi.",
-        table: {
-          head: ["Ega", "Toʻldiruvchi", "Oʻzbekcha"],
-          rows: [
-            ["I", "me", "meni / menga"],
-            ["you", "you", "sizni / sizga"],
-            ["he", "him", "uni / unga (erkak)"],
-            ["she", "her", "uni / unga (ayol)"],
-            ["it", "it", "uni / unga (narsa)"],
-            ["we", "us", "bizni / bizga"],
-            ["they", "them", "ularni / ularga"],
-          ],
-          enCols: [0, 1],
-        },
-        warn: "✗ She loves he. → ✓ She loves [him].",
-      },
-      {
-        title: "Predlogdan keyin ham",
-        titleEn: "for me, with us",
-        text: "for, with, to, at dan keyin ham: This is for [you]. Come with [us]. Look at [them].",
-        warn: "✗ This is for she. → ✓ This is for [her].",
-      },
-    ],
+    rules: rulesOf("A1-24"),
     examples: [
       group("v", "Feʼldan keyin", [ex("I know [him].", "Men uni bilaman."), ex("Please call [me].", "Iltimos, menga qoʻngʻiroq qiling."), ex("We help [them].", "Biz ularga yordam beramiz.")]),
       group("p", "Predlogdan keyin", [ex("This gift is for [her].", "Bu sovgʻa u uchun."), ex("Come with [us].", "Biz bilan yuring."), ex("Look at [it]!", "Unga qarang!")]),
@@ -239,24 +147,7 @@ export const g5: Record<string, StationLesson> = {
   // ── A1-25 And / but / or
   "A1-25": lesson({
     intro: "and — va, but — lekin, or — yoki. Ikki soʻz yoki ikki gapni bogʻlaydi.",
-    rules: [
-      {
-        title: "and — va",
-        titleEn: "tea and coffee",
-        text: "Qoʻshish: I like tea [and] coffee. I have got a brother [and] a sister.",
-      },
-      {
-        title: "but — lekin",
-        titleEn: "I like tea, but I don't like coffee.",
-        text: "Qarama-qarshi fikr: I like tea, [but] I don't like coffee. Odatda oldidan vergul qoʻyiladi.",
-        warn: "✗ I like tea and I don't like coffee. (maʼno qarama-qarshi) → ✓ …, [but] I don't like coffee.",
-      },
-      {
-        title: "or — yoki",
-        titleEn: "Tea or coffee?",
-        text: "Tanlov: Tea [or] coffee? Inkor gapda ham or: I don't drink tea [or] coffee.",
-      },
-    ],
+    rules: rulesOf("A1-25"),
     examples: [
       group("and", "and", [ex("I have got a cat [and] a dog.", "Mening mushugim va itim bor."), ex("Aziz [and] Malika are students.", "Aziz va Malika talaba.")]),
       group("but", "but", [ex("My house is small, [but] it is nice.", "Uyim kichik, lekin yoqimli."), ex("He can swim, [but] he can't drive.", "U suza oladi, lekin mashina hayday olmaydi.")]),

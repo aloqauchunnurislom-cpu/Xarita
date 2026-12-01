@@ -12,18 +12,19 @@ export interface ReadyLesson {
  * AI prompts). Stops that already exist are solid; the rest are dashed. Ready lessons (src/map/lessons.ts)
  * link to their topic pages — members only, so guests are asked to create a profile first (GateLink).
  */
-export function LessonSlot({ lessons, levelIndex }: { lessons: ReadyLesson[]; levelIndex: number }) {
+export function LessonSlot({ lessons, levelIndex, rulesReady = false }: { lessons: ReadyLesson[]; levelIndex: number; rulesReady?: boolean }) {
   const c = lineColor(levelIndex);
   const ready = lessons.length > 0;
-  // lesson + AI prompts come together with a ready lesson; practice & tests are a later stage
-  const done = [ready, false, ready];
+  // lesson + AI prompts come together with a ready lesson; practice & tests are a later stage.
+  // A station whose rules are written (above, in its lesson) counts its first stop as done.
+  const done = [ready || rulesReady, false, ready];
 
   return (
     <section aria-labelledby="lesson-title" className="rounded-2xl border border-rule bg-card px-5 py-5 sm:px-6">
       <h2 id="lesson-title" className="text-lg font-bold text-ink">
-        {ready ? t.graph.lessonReadyTitle : t.graph.lessonTitle}
+        {ready ? t.graph.lessonReadyTitle : rulesReady ? t.graph.lessonRulesTitle : t.graph.lessonTitle}
       </h2>
-      <p className="mt-1 text-sm text-ink-2">{ready ? t.graph.lessonReadyText : t.graph.lessonText}</p>
+      <p className="mt-1 text-sm text-ink-2">{ready ? t.graph.lessonReadyText : rulesReady ? t.graph.lessonRulesText : t.graph.lessonText}</p>
 
       {ready && (
         <ul className="mt-4 space-y-2">

@@ -1,33 +1,13 @@
-import { ex, fix, formula, group, lesson, order, q, speak, tr } from "../build.ts";
+import { ex, fix, group, lesson, order, q, speak, tr } from "../build.ts";
 import type { StationLesson } from "../types.ts";
+import { rulesOf } from "./rules/index.ts";
 
 /** A1 stations 31–35 (group 7). Before them: all of A1 up to Past Simple affirmative. */
 export const g7: Record<string, StationLesson> = {
   // ── A1-31 Past Simple: negatives and questions
   "A1-31": lesson({
     intro: "Oʻtgan zamonda inkor va savol uchun did kerak: I didn't go. Did you go? Feʼl oddiy shaklga qaytadi.",
-    rules: [
-      {
-        title: "Inkor: didn't + feʼl",
-        titleEn: "I didn't go.",
-        text: "[didn't] (= did not) + feʼlning oddiy shakli. Oʻtgan zamon belgisi didn't da, feʼlda emas: I [didn't] go. She [didn't] see him.",
-        formula: formula("Ega", "key:didn't", "feʼl (oddiy)"),
-        warn: "✗ I didn't went. → ✓ I [didn't] go.",
-      },
-      {
-        title: "Savol: Did + ega + feʼl",
-        titleEn: "Did you call her?",
-        text: "[Did] you call her? — Yes, I did. / No, I didn't. Savol soʻzi bilan: Where [did] you go? What [did] she buy?",
-        formula: formula("key:(Savol soʻzi) Did", "Ega", "feʼl (oddiy)", "slot:?"),
-        warn: "✗ Did you saw him? → ✓ [Did] you see him?",
-      },
-      {
-        title: "was / were bilan did yoʻq",
-        titleEn: "Were you tired?",
-        text: "to be ning oʻtgan zamoni oʻzi savol va inkor yasaydi: Were you tired? I wasn't at home. did ishlatilmaydi.",
-        warn: "✗ Did you were tired? → ✓ Were you tired?",
-      },
-    ],
+    rules: rulesOf("A1-31"),
     examples: [
       group("neg", "Inkor", [ex("I [didn't go] to school yesterday.", "Kecha maktabga bormadim."), ex("She [didn't like] the film.", "Unga film yoqmadi."), ex("We [didn't eat] meat.", "Biz goʻsht yemadik.")]),
       group("q", "Savol", [ex("[Did] you call your mother? — Yes, I did.", "Onangizga qoʻngʻiroq qildingizmi? — Ha."), ex("Where [did] you go last summer?", "Oʻtgan yoz qayerga bordingiz?"), ex("What [did] she buy?", "U nima sotib oldi?")]),
@@ -62,26 +42,7 @@ export const g7: Record<string, StationLesson> = {
   // ── A1-32 Comparative adjectives
   "A1-32": lesson({
     intro: "«…-roq» — taller, bigger, more expensive. Ikki narsani solishtirish.",
-    rules: [
-      {
-        title: "Qisqa sifat + -er + than",
-        titleEn: "taller than",
-        text: "Qisqa sifat (bir boʻgʻin): + -er + than: tall → [taller than], old → [older than]. Oʻzbekchadagi «Validan baland-roq».",
-        formula: formula("A", "is", "key:sifat + -er", "key:than", "B"),
-        examples: [ex("Ali is [taller than] Vali.", "Ali Validan baland."), ex("My bag is [older than] yours.", "Sumkam siznikidan eskiroq.")],
-      },
-      {
-        title: "Imlo",
-        titleEn: "bigger, easier, nicer",
-        text: "big → [bigger] (oxirgi undosh ikkilanadi), hot → hotter; easy → [easier] (y → ier); nice → [nicer] (faqat -r).",
-      },
-      {
-        title: "Uzun sifat: more",
-        titleEn: "more expensive",
-        text: "Ikki va undan koʻp boʻgʻinli sifat oldidan more: [more expensive], [more beautiful]. Lekin -y bilan tugasa — -ier: easy → easier, happy → happier. Notoʻgʻri: good → [better], bad → [worse].",
-        warn: "✗ more tall / ✗ gooder → ✓ [taller], [better].",
-      },
-    ],
+    rules: rulesOf("A1-32"),
     examples: [
       group("er", "-er", [ex("Tashkent is [bigger than] Samarkand.", "Toshkent Samarqanddan katta."), ex("Today is [hotter than] yesterday.", "Bugun kechagidan issiq.")]),
       group("more", "more", [ex("This phone is [more expensive than] that one.", "Bu telefon anavisidan qimmatroq."), ex("Russian is [more difficult than] English for me.", "Men uchun rus tili ingliz tilidan qiyinroq.")]),
@@ -117,33 +78,7 @@ export const g7: Record<string, StationLesson> = {
   // ── A1-33 Superlative adjectives
   "A1-33": lesson({
     intro: "«eng …» — the tallest, the biggest, the most beautiful.",
-    rules: [
-      {
-        title: "the + sifat + -est",
-        titleEn: "the tallest",
-        text: "Qisqa sifat: [the] + -est: tall → [the tallest], big → [the biggest], easy → [the easiest]. Oʻzbekchadagi «eng».",
-        formula: formula("key:the", "key:sifat + -est", "slot:in … / of …"),
-        examples: [ex("Ali is [the tallest] in the class.", "Ali sinfda eng baland."), ex("Tashkent is [the biggest] city in Uzbekistan.", "Toshkent — Oʻzbekistondagi eng katta shahar.")],
-        warn: "✗ the tallest of the class → ✓ the tallest [in] the class. Joy yoki guruh bilan — in.",
-      },
-      {
-        title: "Uzun sifat: the most",
-        titleEn: "the most beautiful",
-        text: "[the most] + uzun sifat: the most expensive, the most beautiful. Notoʻgʻri: good → [the best], bad → [the worst].",
-        table: {
-          head: ["Sifat", "-roq", "eng"],
-          rows: [
-            ["tall", "taller", "the tallest"],
-            ["big", "bigger", "the biggest"],
-            ["beautiful", "more beautiful", "the most beautiful"],
-            ["good", "better", "the best"],
-            ["bad", "worse", "the worst"],
-          ],
-          enCols: [0, 1, 2],
-        },
-        warn: "✗ the most big / ✗ the goodest → ✓ [the biggest], [the best]. the tushib qolmaydi.",
-      },
-    ],
+    rules: rulesOf("A1-33"),
     examples: [
       group("est", "-est", [ex("This is [the cheapest] cafe here.", "Bu yerdagi eng arzon kafe."), ex("July is [the hottest] month.", "Iyul — eng issiq oy.")]),
       group("most", "the most / the best", [ex("Samarkand is [the most beautiful] city.", "Samarqand — eng chiroyli shahar."), ex("She is [the best] student in our group.", "U guruhimizdagi eng yaxshi talaba."), ex("It was [the worst] day.", "Bu eng yomon kun edi.")]),
@@ -178,26 +113,7 @@ export const g7: Record<string, StationLesson> = {
   // ── A1-34 Be going to
   "A1-34": lesson({
     intro: "be going to — «…-moqchiman». Oldindan qilingan reja va niyat.",
-    rules: [
-      {
-        title: "Reja va niyat",
-        titleEn: "I'm going to visit my grandmother.",
-        text: "Allaqachon qaror qilingan ish: I [am going to] visit my grandmother on Sunday. She [is going to] buy a car.",
-        formula: formula("Ega", "key:am / is / are going to", "feʼl"),
-        warn: "✗ I going to buy a car. → ✓ I [am going to] buy a car.",
-      },
-      {
-        title: "Koʻrinib turgan belgi",
-        titleEn: "Look at the clouds! It's going to rain.",
-        text: "Hozir koʻrib turgan narsaga qarab: Look at those clouds! It [is going to] rain.",
-      },
-      {
-        title: "Inkor va savol",
-        titleEn: "I'm not going to… / Are you going to…?",
-        text: "Inkor: I'm [not going to] watch TV. Savol: [Are] you [going to] study tonight? — Yes, I am. What [are] you [going to] do?",
-        warn: "✗ I am going to visited. → ✓ I am going to [visit]. going to dan keyin feʼl oddiy shaklda.",
-      },
-    ],
+    rules: rulesOf("A1-34"),
     examples: [
       group("plan", "Reja", [ex("We [are going to] visit Khiva next summer.", "Kelasi yoz Xivaga bormoqchimiz."), ex("I [am going to] learn English.", "Ingliz tilini oʻrganmoqchiman."), ex("They [are going to] buy a new house.", "Ular yangi uy olmoqchi.")]),
       group("sign", "Belgi", [ex("Look! It [is going to] rain.", "Qarang! Yomgʻir yogʻadi."), ex("Be careful! You [are going to] fall.", "Ehtiyot boʻling! Yiqilasiz.")]),
@@ -233,36 +149,7 @@ export const g7: Record<string, StationLesson> = {
   // ── A1-35 Like / love / hate + -ing
   "A1-35": lesson({
     intro: "I like reading. — «… -ishni yaxshi koʻraman». like, love, hate dan keyin feʼl -ing oladi.",
-    rules: [
-      {
-        title: "like / love / hate + -ing",
-        titleEn: "I like swimming.",
-        text: "Nimani yoqtirishingizni aytish uchun: I [like reading]. She [loves cooking]. They [hate waiting]. Oʻzbekchadagi «oʻqishni yoqtiraman».",
-        formula: formula("Ega", "like / love / hate", "key:feʼl-ing"),
-        warn: "✗ I like swim. → ✓ I like [swimming].",
-        tip: "I like to swim ham toʻgʻri (ayniqsa Amerikada). [I'd like] esa boshqa: «… istardim» — I'd like a cup of tea, please.",
-      },
-      {
-        title: "Darajalar",
-        titleEn: "love → like → don't like → hate",
-        text: "love — juda yaxshi koʻrmoq, like — yoqtirmoq, don't like — yoqtirmaslik, hate — umuman yoqtirmaslik. -ing imlosi Present Continuous dagidek: swim → swimming, dance → dancing.",
-        table: {
-          head: ["Soʻz", "Oʻzbekcha"],
-          rows: [
-            ["I love dancing.", "Raqsga tushishni juda yaxshi koʻraman."],
-            ["I like reading.", "Kitob oʻqishni yoqtiraman."],
-            ["I don't like running.", "Yugurishni yoqtirmayman."],
-            ["I hate waiting.", "Kutishni umuman yoqtirmayman."],
-          ],
-          enCols: [0],
-        },
-      },
-      {
-        title: "Savol",
-        titleEn: "Do you like cooking?",
-        text: "[Do] you like [cooking]? — Yes, I do. [Does] she like [dancing]? — No, she doesn't.",
-      },
-    ],
+    rules: rulesOf("A1-35"),
     examples: [
       group("like", "like / love", [ex("I [like reading] books.", "Kitob oʻqishni yoqtiraman."), ex("My mother [loves cooking].", "Onam ovqat pishirishni juda yaxshi koʻradi."), ex("We [like playing] football.", "Futbol oʻynashni yoqtiramiz.")]),
       group("hate", "hate / don't like", [ex("I [hate getting up] early.", "Erta turishni umuman yoqtirmayman."), ex("He [doesn't like swimming].", "U suzishni yoqtirmaydi.")]),

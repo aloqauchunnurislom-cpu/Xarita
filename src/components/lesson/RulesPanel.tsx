@@ -10,7 +10,16 @@ import { Marked } from "./Marked";
  * Rules one at a time, as stations on a short line: the line fills up to the current rule, the rule's card slides in
  * from the side you travel to. All rules stay reachable from the line (no forced order).
  */
-export function RulesPanel({ rules, c, onDone }: { rules: LessonRule[]; c: LineColor; onDone: () => void }) {
+export function RulesPanel({
+  rules,
+  c,
+  next,
+}: {
+  rules: LessonRule[];
+  c: LineColor;
+  /** The part after the rules (examples or the test); none when the station has only rules so far. */
+  next?: { label: string; go: () => void };
+}) {
   const [at, setAt] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
   const rule = rules[at];
@@ -61,10 +70,12 @@ export function RulesPanel({ rules, c, onDone }: { rules: LessonRule[]; c: LineC
             </span>
           )}
         </h3>
-        {/* the rule text marks its English key words with [ ] like the examples (plan K1) */}
-        <p className="mt-2 leading-relaxed text-ink-2">
-          <Marked text={rule.text} c={c} />
-        </p>
+        {/* the rule text marks its English key words with [ ] like the examples (plan K1); "\n" starts a new paragraph */}
+        {rule.text.split("\n").map((para, i) => (
+          <p key={i} className={`${i === 0 ? "mt-2" : "mt-3"} leading-relaxed text-ink-2`}>
+            <Marked text={para} c={c} />
+          </p>
+        ))}
 
         {rule.formula && (
           <div className="mt-4">
@@ -104,7 +115,7 @@ export function RulesPanel({ rules, c, onDone }: { rules: LessonRule[]; c: LineC
               </thead>
               <tbody>
                 {rule.table.rows.map((row, ri) => (
-                  <tr key={ri} className="lesson-row border-t border-rule" style={{ "--d": `${80 + ri * 50}ms` } as React.CSSProperties}>
+                  <tr key={ri} className="lesson-row border-t border-rule" style={{ "--d": `${Math.min(80 + ri * 50, 500)}ms` } as React.CSSProperties}>
                     {row.map((cell, ci) => (
                       <td
                         key={ci}
@@ -155,13 +166,15 @@ export function RulesPanel({ rules, c, onDone }: { rules: LessonRule[]; c: LineC
         >
           <span aria-hidden="true">←</span> {rules[Math.max(0, at - 1)].title}
         </button>
-        <button
-          type="button"
-          onClick={() => (last ? onDone() : move(at + 1))}
-          className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-paper"
-        >
-          {last ? t.lesson.toExamples : t.lesson.next} <span aria-hidden="true">→</span>
-        </button>
+        {(!last || next) && (
+          <button
+            type="button"
+            onClick={() => (last ? next!.go() : move(at + 1))}
+            className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-paper"
+          >
+            {last ? next!.label : t.lesson.next} <span aria-hidden="true">→</span>
+          </button>
+        )}
       </div>
     </div>
   );

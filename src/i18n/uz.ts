@@ -695,6 +695,8 @@ export const uz = {
     markNeedsProfile: "Belgilash uchun bepul profil yarating",
     learned: "oʻrganilgan",
     progress: (done: number, total: number) => `${total} ta bekatdan ${done} tasi oʻrganildi`,
+    lessonRulesTitle: "Qoidalar tayyor",
+    lessonRulesText: "Bu bekatning qoidalari yuqorida — «Qoidalar» tugmasini bosing. Misollar, mashqlar va test keyinroq qoʻshiladi.",
     lessonReadyTitle: "Dars tayyor",
     lessonReadyText: "Bu bekat uchun tayyor dars bor: tushuntirish, kichik mavzular, uchta AI prompt va manbalar. Ochish uchun bepul profil kerak.",
     lessonIncludes: "Tushuntirish · 3 ta AI prompt · manbalar",

@@ -76,7 +76,8 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
       ? reviewLesson(node.covers.flatMap((tp) => {
           const home = homeOf(graph, tp);
           const l = home && stationLesson(subjectId, home.id);
-          return l ? [l] : [];
+          // a station with rules only (no test yet) gives a review nothing to mix
+          return l && l.quiz.length > 0 ? [l] : [];
         }))
       : undefined);
   // the next station in learning order (file order), for "keyingi bekat" after the test
@@ -145,7 +146,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
         </div>
       </header>
 
-      <div className="rise mt-8 grid items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem]" style={{ "--d": "80ms" } as React.CSSProperties}>
+      <div className="rise mt-8 grid grid-cols-1 items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem]" style={{ "--d": "80ms" } as React.CSSProperties}>
         <div>
           {stationLessonData && (
             <div className="mb-10">
@@ -197,8 +198,10 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
           />
         </div>
 
-        {/* a station with its own lesson (rules · examples · test) no longer needs the "under construction" slot */}
-        {!stationLessonData && <LessonSlot levelIndex={node.levelIndex} lessons={lessons} />}
+        {/* a station with its own test no longer needs the "under construction" slot; one with rules only keeps it */}
+        {(!stationLessonData || stationLessonData.quiz.length === 0) && (
+          <LessonSlot levelIndex={node.levelIndex} lessons={lessons} rulesReady={(stationLessonData?.rules.length ?? 0) > 0} />
+        )}
       </div>
     </article>
     </MemberGate>

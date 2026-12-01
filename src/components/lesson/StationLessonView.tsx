@@ -94,7 +94,19 @@ export function StationLessonView({ lesson, levelIndex, nav }: { lesson: Station
       <div ref={panelRef} id={`${uid}-panel`} className="scroll-mt-24">
         {open && (
           <div key={open} className="lesson-open mt-5 border-t border-rule pt-5">
-            {open === "rules" && <RulesPanel rules={lesson.rules} c={c} onDone={() => go("examples")} />}
+            {open === "rules" && (
+              <RulesPanel
+                rules={lesson.rules}
+                c={c}
+                next={
+                  counts.examples > 0
+                    ? { label: t.lesson.toExamples, go: () => go("examples") }
+                    : counts.quiz > 0
+                      ? { label: t.lesson.toQuiz, go: () => go("quiz") }
+                      : undefined
+                }
+              />
+            )}
             {open === "examples" && <ExamplesPanel groups={lesson.examples} c={c} onDone={() => go("quiz")} />}
             {open === "quiz" && <TestHub quiz={lesson.quiz} practice={lesson.practice} c={c} onRules={() => go(lesson.rules.length ? "rules" : "quiz")} nav={nav} />}
           </div>
