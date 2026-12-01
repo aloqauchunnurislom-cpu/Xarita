@@ -42,7 +42,7 @@ export const g5: Record<string, StationLesson> = {
       q("Qaysi gapda xato bor?", undefined, ["They don't work here.", "I am not like fish.", "He doesn't eat meat."], 1, "I don't like fish."),
     ],
     practice: {
-      translate: [tr("Men qahva ichmayman.", "I don't drink coffee.", "I do not drink coffee."), tr("U (ayol) sutni yoqtirmaydi.", "She doesn't like milk.", "She does not like milk."), tr("Biz Toshkentda yashamaymiz.", "We don't live in Tashkent.", "We do not live in Tashkent."), tr("Dadam yakshanba kuni ishlamaydi.", "My father doesn't work on Sunday.", "My father doesn't work on Sundays.")],
+      translate: [tr("Men qahva ichmayman.", "I don't drink coffee.", "I do not drink coffee."), tr("U (ayol) sutni yoqtirmaydi.", "She doesn't like milk.", "She does not like milk."), tr("Biz Toshkentda yashamaymiz.", "We don't live in Tashkent.", "We do not live in Tashkent."), tr("Dadam yakshanba kuni ishlamaydi.", "My father doesn't work on Sunday.", "My father doesn't work on Sundays.", "My dad doesn't work on Sunday.", "My dad doesn't work on Sundays.")],
       fix: [
         fix("He doesn't works.", "He doesn't work.", "doesn't + oddiy feʼl."),
         fix("She don't like tea.", "She doesn't like tea.", "she bilan doesn't."),
@@ -67,7 +67,7 @@ export const g5: Record<string, StationLesson> = {
         titleEn: "Do you like tea?",
         text: "Savol: [Do] + I / you / we / they + feʼl? [Does] + he / she / it + feʼl (-s siz)? Oʻzbekchadagi «-mi» oʻrniga.",
         formula: formula("key:Do / Does", "Ega", "feʼl", "slot:…?"),
-        examples: [ex("[Do] you like tea?", "Choy yoqadimi?"), ex("[Does] she work here?", "U shu yerda ishlaydimi?")],
+        examples: [ex("[Do] you like tea?", "Choy yoqadimi?"), ex("[Does] she work here?", "U shu yerda ishlaydimi?"), ex("[Do] you have a brother? — Yes, I do.", "Akangiz bormi? — Ha.")],
         warn: "✗ Does she works? → ✓ [Does] she work?",
       },
       {
@@ -141,6 +141,7 @@ export const g5: Record<string, StationLesson> = {
         text: "Savol soʻzi + do / does + ega + feʼl: [Where] do you live? [What] does she do? to be bilan: savol soʻzi + am / is / are + ega: [Where] is your bag?",
         formula: formula("key:Savol soʻzi", "do / does", "Ega", "feʼl", "slot:?"),
         warn: "✗ Where you live? → ✓ [Where] do you live? ✗ What she does? → ✓ [What] does she do?",
+        tip: "Egani soʻrasangiz do / does kerak emas: [Who] lives here? (✗ Who does live here?)",
       },
     ],
     examples: [
@@ -276,7 +277,7 @@ export const g5: Record<string, StationLesson> = {
       fix: [
         fix("I like tea, and I don't like coffee.", "I like tea, but I don't like coffee.", "Qarama-qarshi: but."),
         fix("Tea and coffee? (tanlov)", "Tea or coffee?", "Tanlov: or."),
-        fix("I like tea and but coffee.", "I like tea and coffee.", "Bitta bogʻlovchi."),
+        fix("Is your bag black and red? (tanlov)", "Is your bag black or red?", "Tanlov: or."),
         fix("I don't drink tea and coffee.", "I don't drink tea or coffee.", "Inkorda or."),
       ],
       order: [order("I like tea and coffee."), order("Tea or coffee?"), order("He can swim, but he can't drive.")],

@@ -419,7 +419,7 @@ I'd like a cup of tea, please.»
       D20-1, D20-2; commit + push
 
 **B4 — Darslar A1-21…A1-35**
-- [ ] D21-1, D22-1, D23-1, D25-1, D26-1, D26-2, D27-1, D27-2, D28-1, D29-1, D29-2, D30-1, D32-1, D33-1, D33-2, D34-1, D35-1;
+- [+] D21-1, D22-1, D23-1, D25-1, D26-1, D26-2, D27-1, D27-2, D28-1, D29-1, D29-2, D30-1, D32-1, D33-1, D33-2, D34-1, D35-1;
       commit + push
 
 **B5 — Boshqa sahifalar**
@@ -481,3 +481,4 @@ I'd like a cup of tea, please.»
   K4 (kitob havolalari yashirildi); `tsc` va `eslint` — 0 xato.
 - **2026-12-01** — B2: A1-01…A1-10 — 23 ta oʻzgarish (D01…D09) §4 boʻyicha; `tsc` 0 xato.
 - **2026-12-01** — B3: A1-11…A1-20 — 29 ta oʻzgarish (D11…D20); A1-12 ga «have — got siz» qoidasi qoʻshildi; `tsc` 0 xato.
+- **2026-12-01** — B4: A1-21…A1-35 — 17 ta oʻzgarish (D21…D35); `tsc` 0 xato.

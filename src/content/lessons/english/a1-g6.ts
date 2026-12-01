@@ -31,10 +31,10 @@ export const g6: Record<string, StationLesson> = {
       group("so", "so", [ex("It is cold, [so] I wear a coat.", "Sovuq, shuning uchun palto kiyaman."), ex("I am hungry, [so] I eat an apple.", "Ochman, shuning uchun olma yeyman.")]),
     ],
     quiz: [
-      q("I am hungry ___ I don't eat breakfast.", "Ochman, chunki nonushta qilmayman.", ["so", "because", "but"], 1, "Sabab: because."),
+      q("I drink a lot of water ___ it is very hot.", "Koʻp suv ichaman, chunki juda issiq.", ["so", "because", "but"], 1, "Sabab: because."),
       q("It's cold, ___ I wear a coat.", "Sovuq, shuning uchun palto kiyaman.", ["so", "because", "or"], 0, "Natija: so."),
       q("She is tired ___ she works a lot.", "U charchagan, chunki koʻp ishlaydi.", ["so", "because", "and"], 1, "Sabab: because."),
-      q("He lives near, ___ he goes to work on foot.", "U yaqinda yashaydi, shuning uchun piyoda boradi.", ["because", "so", "or"], 1, "Natija: so."),
+      q("He lives near the school, ___ he walks there.", "U maktab yaqinida yashaydi, shuning uchun u yerga piyoda boradi.", ["because", "so", "or"], 1, "Natija: so."),
       q("Qaysi gap toʻgʻri?", "Charchadim, shuning uchun uxlayman.", ["Because I am tired, so I sleep.", "I am tired, so I sleep.", "I am tired because so I sleep."], 1, "Bitta bogʻlovchi."),
       q("I like this cafe ___ the tea is good.", "Bu kafeni yoqtiraman, chunki choyi yaxshi.", ["because", "so", "but"], 0, "Sabab: because."),
       q("It's late, ___ let's go home.", "Kech boʻldi, shuning uchun uyga ketaylik.", ["because", "so", "or"], 1, "Natija: so."),
@@ -71,6 +71,7 @@ export const g6: Record<string, StationLesson> = {
         titleEn: "on Monday, on 5 May",
         text: "Hafta kunlari va sanalar: [on] Monday, [on] Sunday, [on] 5 May, [on] my birthday.",
         warn: "✗ in Monday → ✓ [on] Monday.",
+        tip: "next, last, every, this va today, tomorrow, yesterday bilan predlog qoʻyilmaydi: ✗ on next Monday → ✓ [next Monday].",
       },
       {
         title: "in — oy, yil, fasl, kun qismi",
@@ -100,7 +101,7 @@ export const g6: Record<string, StationLesson> = {
       q("My birthday is ___ 5 May.", "Tugʻilgan kunim 5-mayda.", ["in", "at", "on"], 2, "Sana: on."),
       q("It snows ___ winter.", "Qishda qor yogʻadi.", ["on", "in", "at"], 1, "Fasl: in."),
       q("I sleep ___ night.", "Kechasi uxlayman.", ["at", "in", "on"], 0, "at night."),
-      q("Qaysi gapda xato bor?", undefined, ["I get up at 7.", "We have English in Monday.", "She was born in 2010."], 1, "Kun: on Monday."),
+      q("Qaysi gapda xato bor?", undefined, ["I get up at 7.", "We have English in Monday.", "It is cold in winter."], 1, "Kun: on Monday."),
     ],
     practice: {
       translate: [tr("Dars soat toʻqqizda boshlanadi.", "The lesson starts at nine o'clock.", "The lesson starts at nine.", "The lesson starts at 9 o'clock."), tr("Yakshanba kuni futbol oʻynayman.", "I play football on Sunday."), tr("Iyulda issiq.", "It is hot in July.", "It's hot in July."), tr("Ertalab choy ichaman.", "I drink tea in the morning.")],
@@ -129,6 +130,7 @@ export const g6: Record<string, StationLesson> = {
         text: "Ayni paytda davom etayotgan ish: I [am reading]. She [is cooking]. They [are playing]. Belgilar: now, right now, at the moment, Look!, Listen!",
         formula: formula("Ega", "key:am / is / are", "key:feʼl-ing"),
         warn: "✗ I reading now. → ✓ I [am reading] now. am / is / are tushib qolmaydi.",
+        tip: "like, love, want, know odatda -ing olmaydi: I [like] it (✗ I am liking it).",
       },
       {
         title: "-ing imlosi",
@@ -215,7 +217,7 @@ export const g6: Record<string, StationLesson> = {
       q("She ___ at school yesterday. She was ill.", "U kecha maktabda emasdi.", ["wasn't", "weren't", "isn't"], 0, "she bilan wasn't."),
       q("___ you tired last night?", "Kecha kechqurun charchadingizmi?", ["Was", "Are", "Were"], 2, "you bilan Were."),
       q("Was the film good? — Yes, it ___.", "Ha.", ["were", "was", "is"], 1, "it bilan was."),
-      q("There ___ many people at the party.", "Bazmda odam koʻp edi.", ["was", "were", "is"], 1, "Koʻplik: there were."),
+      q("There ___ a lot of people at the party.", "Bazmda odam koʻp edi.", ["was", "were", "is"], 1, "Koʻplik: there were."),
       q("Qaysi gap toʻgʻri?", "Biz kecha band edik.", ["We was busy yesterday.", "We were busy yesterday.", "We are busy yesterday."], 1, "we bilan were."),
       q("Qaysi gapda xato bor?", undefined, ["It was cold yesterday.", "My parents was at work.", "I wasn't hungry."], 1, "Koʻplik: were."),
     ],
@@ -225,7 +227,7 @@ export const g6: Record<string, StationLesson> = {
         fix("I were tired.", "I was tired.", "I bilan was."),
         fix("They was at work.", "They were at work.", "they bilan were."),
         fix("Was you at home?", "Were you at home?", "you bilan were."),
-        fix("There was many people.", "There were many people.", "Koʻplik: were."),
+        fix("There was a lot of people.", "There were a lot of people.", "Koʻplik: were."),
       ],
       order: [order("I was at home yesterday."), order("They were in Bukhara."), order("Were you tired?")],
       speaking: [
@@ -246,6 +248,7 @@ export const g6: Record<string, StationLesson> = {
         text: "Koʻp feʼllarga -ed qoʻshiladi: work → [worked], play → [played]. Imlo: like → [liked], study → [studied], stop → [stopped].",
         formula: formula("Ega", "key:feʼl + -ed", "slot:yesterday / last week / ago"),
         examples: [ex("I [watched] a film yesterday.", "Kecha film koʻrdim."), ex("She [studied] English last year.", "U oʻtgan yili ingliz tilini oʻrgandi.")],
+        tip: "-ed uch xil oʻqiladi: worked /t/, played /d/, wanted /ɪd/. «work-ed» deb alohida boʻgʻin qilinmaydi.",
       },
       {
         title: "Notoʻgʻri feʼllar",

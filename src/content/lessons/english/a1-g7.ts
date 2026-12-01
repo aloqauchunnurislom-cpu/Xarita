@@ -78,7 +78,7 @@ export const g7: Record<string, StationLesson> = {
       {
         title: "Uzun sifat: more",
         titleEn: "more expensive",
-        text: "Uzun sifat (2–3 boʻgʻin) oldidan more: [more expensive], [more beautiful]. Notoʻgʻri: good → [better], bad → [worse].",
+        text: "Ikki va undan koʻp boʻgʻinli sifat oldidan more: [more expensive], [more beautiful]. Lekin -y bilan tugasa — -ier: easy → easier, happy → happier. Notoʻgʻri: good → [better], bad → [worse].",
         warn: "✗ more tall / ✗ gooder → ✓ [taller], [better].",
       },
     ],
@@ -124,6 +124,7 @@ export const g7: Record<string, StationLesson> = {
         text: "Qisqa sifat: [the] + -est: tall → [the tallest], big → [the biggest], easy → [the easiest]. Oʻzbekchadagi «eng».",
         formula: formula("key:the", "key:sifat + -est", "slot:in … / of …"),
         examples: [ex("Ali is [the tallest] in the class.", "Ali sinfda eng baland."), ex("Tashkent is [the biggest] city in Uzbekistan.", "Toshkent — Oʻzbekistondagi eng katta shahar.")],
+        warn: "✗ the tallest of the class → ✓ the tallest [in] the class. Joy yoki guruh bilan — in.",
       },
       {
         title: "Uzun sifat: the most",
@@ -149,7 +150,7 @@ export const g7: Record<string, StationLesson> = {
     ],
     quiz: [
       q("Tashkent is ___ city in Uzbekistan.", "Toshkent — eng katta shahar.", ["the bigger", "the most big", "the biggest"], 2, "Qisqa sifat: the -est."),
-      q("This is ___ film I know.", "Bu men bilgan eng yomon film.", ["the worst", "the baddest", "worse"], 0, "bad → the worst."),
+      q("It is ___ film of the year.", "Bu yilning eng yomon filmi.", ["the worst", "the baddest", "worse"], 0, "bad → the worst."),
       q("She is ___ student in the group.", "U guruhdagi eng yaxshi talaba.", ["the goodest", "the best", "better"], 1, "good → the best."),
       q("Samarkand is ___ city.", "Samarqand — eng chiroyli shahar.", ["the most beautiful", "the beautifulest", "most beautiful"], 0, "Uzun sifat: the most."),
       q("July is ___ month.", "Iyul — eng issiq oy.", ["the hotest", "the hottest", "hottest"], 1, "hot → the hottest."),
@@ -206,7 +207,7 @@ export const g7: Record<string, StationLesson> = {
       q("We ___ visit Khiva next summer.", "Kelasi yoz Xivaga bormoqchimiz.", ["is going to", "are going to", "going to"], 1, "we bilan are going to."),
       q("Look at those clouds! It ___ rain.", "Bulutlarga qarang! Yomgʻir yogʻadi.", ["is going to", "are going to", "goes to"], 0, "it bilan is going to."),
       q("Qaysi gap toʻgʻri?", "U yangi telefon olmoqchi.", ["She going to buy a new phone.", "She is going to buy a new phone.", "She is going buy a new phone."], 1, "is going to + feʼl."),
-      q("___ you going to study tonight?", "Bugun kechqurun oʻqimoqchimisiz?", ["Do", "Are", "Will"], 1, "Savol: Are you going to…?"),
+      q("___ you going to study tonight?", "Bugun kechqurun oʻqimoqchimisiz?", ["Do", "Are", "Is"], 1, "Savol: Are you going to…?"),
       q("I'm going to ___ my grandmother.", "Buvimnikiga bormoqchiman.", ["visit", "visited", "visits"], 0, "going to + oddiy feʼl."),
       q("I ___ going to watch TV tonight.", "Bugun televizor koʻrmoqchi emasman.", ["don't", "am not", "isn't"], 1, "Inkor: am not going to."),
       q("What ___ he going to do?", "U nima qilmoqchi?", ["is", "does", "are"], 0, "he bilan is."),
@@ -239,6 +240,7 @@ export const g7: Record<string, StationLesson> = {
         text: "Nimani yoqtirishingizni aytish uchun: I [like reading]. She [loves cooking]. They [hate waiting]. Oʻzbekchadagi «oʻqishni yoqtiraman».",
         formula: formula("Ega", "like / love / hate", "key:feʼl-ing"),
         warn: "✗ I like swim. → ✓ I like [swimming].",
+        tip: "I like to swim ham toʻgʻri (ayniqsa Amerikada). [I'd like] esa boshqa: «… istardim» — I'd like a cup of tea, please.",
       },
       {
         title: "Darajalar",
