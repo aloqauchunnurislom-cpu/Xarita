@@ -56,9 +56,9 @@ qatʼiy sxema, hash’langan kodlar, tasdiqlash tugmalari va infratuzilma talabl
 - Bot serveri yozilmagan — uning xavfsizligi §9 roʻyxati bajarilishiga bogʻliq.
 
 ## 6. Keyin qilinadiganlar
-- [ ] Bot serveri yozilganda §9 roʻyxatini band-band tekshirish (yoki menga topshiring)
-- [x] PostCSS zaifliklari — `overrides` bilan yopildi (2026-11-29), Next 16 shart emas
-- [x] Production’da CSP va sarlavhalar tekshirildi (2026-11-29, jonli sayt)
+- Bot serveri yozilganda §9 roʻyxatini band-band tekshirish — bu ish endi yagona rejada: `docs/reja.md` §7.
+- ✓ PostCSS zaifliklari — `overrides` bilan yopildi (2026-11-29), Next 16 shart emas
+- ✓ Production’da CSP va sarlavhalar tekshirildi (2026-11-29, jonli sayt)
 
 ## 7. Ikkinchi tekshiruv (2026-11-29) — Vercel + Supabase + admin qulfi
 

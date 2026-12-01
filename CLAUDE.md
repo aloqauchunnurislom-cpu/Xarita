@@ -178,7 +178,7 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   `bg-paper`, `text-ink`, `border-rule`, … Use them, never raw slate/amber/white classes. Level colours come only from
   `lineColor(index)` / `var(--lN)` (never hex), text on a line colour uses its `fg`. Light and dark values are defined
   twice (media query for "device" + `:root[data-theme="dark"]`) — change both. Contrast is measured in
-  docs/dizayn-reja.md §5 (text ≥ 4.5, lines vs paper ≥ 3); re-measure when changing a colour.
+  docs/reja.md §1.1 (text ≥ 4.5, lines vs paper ≥ 3); re-measure when changing a colour.
 - Visual language: levels = coloured lines, topics = stations (filled when learned), checkpoints = black-ringed
   interchanges, the next topic = "Keyingi bekat" (ink chip + `here-pulse`). Primary buttons are ink on paper.
 - Motion: classes in globals.css, all inside the `no-preference` query (`rise`, `draw-line` with `pathLength={1}`,
@@ -224,20 +224,25 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - No English hard-coding: subject facts (title, contentLang, files) live in `src/map/registry.ts`.
 - Not here yet: tests, AI prompts, lesson content, login, bot. Never show book/unit references.
 
-## Design plan
-There is ONE design plan: `docs/dizayn-reja.md` (Uzbek, checkboxes + log). Read it before design work, continue from the
-first unchecked item, tick items / add a log line when done. Older plans were deleted on 2026-11-25 (git: 216c853); don't
-revive the space design (backup outside the project: `~/Desktop/xarita-koinot-zaxira-2026-11-23/`).
+## The plan (ONE plan)
+There is ONE plan for everything: `docs/reja.md` (Uzbek; user decision 2026-12-01: "avvalgi barcha rejalarni o'chir va
+yagona reja qoldir"). It holds the constant rules (§1: data limits, level criteria, colour contrast, metro principles), the
+researched sources (§2), the content audit (§3), the exact change list old → new (§4), the work order (§5, items marked
+`[+]` when done, `[ ]` not yet), questions for the user (§6) and later work (§7). Start every session there: continue from
+the first `[ ]` in §5, mark `[+]`, add a log line in §8, commit + push after each block. New changes go into §4 first.
+Older plans (docs/umumiy-reja.md, docs/dizayn-reja.md) were deleted on 2026-12-01 (git: f6cf670). Don't revive the space
+design (backup outside the project: `~/Desktop/xarita-koinot-zaxira-2026-11-23/`).
 - Don't run `npm run build` while `npm run dev` is running (shared `.next`).
+- Downloaded reference PDFs live in `manba/tashqi/` (git-ignored: copyrighted; links in docs/reja.md §2).
 
 
 ## Staged plan
 1. ✅ **Stage 1 — skeleton**: pages, generic data model, sample English data.
-2. ✅ **Stage 2 — visual design**: metro / route map (the first space design was dropped); polish continues in the design plan.
+2. ✅ **Stage 2 — visual design**: metro / route map (the first space design was dropped); polish continues in docs/reja.md §7.
 3. Stage 3 — real content for English (replace draft data, set `status: "published"`).
 4. Stage 4 — tests at checkpoints.
 5. 🟡 Stage 5 — login and saved progress: local profile, "learned" marks and the profile page are done
    (browser storage). Still to do: a real backend with sign-in (e.g. Google/Telegram) and cross-device sync.
 6. Stage 6 — AI-based level check.
 
-Build only the stage the user asks for.
+Build only the stage the user asks for. The stages are also listed in docs/reja.md §7.

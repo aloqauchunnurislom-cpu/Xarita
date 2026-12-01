@@ -30,7 +30,7 @@ admin va statistika uchun Vercel funksiyalari va Supabase.
 
 ## Hujjatlar
 - `CLAUDE.md` — loyiha tuzilishi va qoidalari
-- `docs/umumiy-reja.md` — umumiy reja; `docs/dizayn-reja.md` — dizayn rejasi
+- `docs/reja.md` — yagona reja (tekshiruv, oʻzgartirishlar roʻyxati, keyingi ishlar)
 - `docs/xavfsizlik-audit.md`, `docs/telegram-bot.md`, `docs/sorovnoma.md`
 
 Muallif: Nurislom · Telegram: [@Nur1slommm](https://t.me/Nur1slommm)
