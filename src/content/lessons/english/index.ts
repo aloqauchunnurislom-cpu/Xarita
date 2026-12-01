@@ -7,10 +7,11 @@ import { g4 } from "./a1-g4.ts";
 import { g5 } from "./a1-g5.ts";
 import { g6 } from "./a1-g6.ts";
 import { g7 } from "./a1-g7.ts";
+import { g8 } from "./a1-g8.ts";
 
 /**
  * Every English station lesson, keyed by graph node id. One list for the site (../index.ts) and for
  * `npm run validate:lessons` (scripts/validate-lessons.ts), so a new lesson file is added here only.
  * Relative imports carry `.ts` so the validator runs on plain Node (like src/map).
  */
-export const english: Record<string, StationLesson> = { "A1-01": toBe, ...g1, ...g2, ...g3, ...g4, ...g5, ...g6, ...g7 };
+export const english: Record<string, StationLesson> = { "A1-01": toBe, ...g1, ...g2, ...g3, ...g4, ...g5, ...g6, ...g7, ...g8 };

@@ -1,7 +1,7 @@
 # Mavzular ketma-ketligi A1 → B1 — kitoblar asosida (2026-12-01)
 
 Foydalanuvchi: «yuklagan 155 ta kitobni oʻrganib chiqib, A1–B1 oraligʻida (B1 ham) mavzular ketma-ketligini tuz».
-Holati: **taklif.** `data/xarita_topics.json`, darslar va sayt hali oʻzgarmaydi — foydalanuvchi tasdiqlagandan keyin.
+Holati: **xaritaga kiritildi (2026-12-01, foydalanuvchi: «ha … amalga joriy qilaver»).** `data/xarita_topics.json` — shu tartib; reja `docs/reja.md` B9.
 Oldingi versiya (tashqi AI tadqiqoti, 2026-11-30): `git show HEAD:manba/mavzular-tartibi.md`. Bu versiya oʻsha roʻyxatni
 kitoblarning **mundarijalari** bilan tekshiradi: kitob matni koʻchirilmagan, faqat mavzu nomi va kitobdagi oʻrni olingan.
 
@@ -56,8 +56,9 @@ Psychology of Money, New Scientist, The art of saying no — ingliz tili darslig
 
 ## 3. A1 — hozirgi 35 bekat + 4 yangi
 
-Hozirgi A1-01…A1-35 tartibi **saqlanadi** (darslar yozilgan, progress shu kodlarga bogʻlangan). Yangi bekatlar orasiga qoʻyiladi;
-tasdiqlansa kodlar qayta raqamlanadi va eski belgilar `migrateMapProgress` bilan koʻchiriladi.
+Hozirgi A1-01…A1-35 tartibi **saqlanadi** (darslar yozilgan, progress shu kodlarga bogʻlangan). Yangi bekatlar yangi id oladi
+(A1-36…A1-39) va kerakli joyga qoʻyiladi: xaritada bekat raqami joyidan olinadi, id faqat havolada — qayta raqamlash shart emas.
+L0 = «A1 · 1-qism» (A1-01…A1-15), L1 = «A1 · 2-qism» (A1-37, A1-16…A1-35, A1-36, A1-38, A1-39).
 
 | Kod | Bekat | Kitoblarda | Izoh |
 |---|---|---|---|
@@ -75,11 +76,10 @@ tasdiqlansa kodlar qayta raqamlanadi va eski belgilar `migrateMapProgress` bilan
 | A1-12 | have / have got | HB4, HE9, RU1, RU2-1 | |
 | A1-13 | Imperatives, Let's | RU1, RU2-7, GPE64, GPE69 | |
 | A1-14 | can / can't | HB11, HE5, RU1-8, RU2-1 | |
-| **A1-14a** | **Can I…? / Can you…? — soʻrash va iltimos** | HB7, HB11, HE5, GPE59, GPE62 | **YANGI**, kichik |
 | A1-15 | Countable and uncountable nouns | HE8, GPE4, RU3-1 | |
+| **A1-37** | **would like: I'd like… / Would you like…?** | HB12, HE8, GPE79 | **YANGI** (Q2); 2-qism boshida, *some / any* dan oldin |
 | A1-16 | some / any | HB12, HE4, HE8, RU2-4 | |
 | A1-17 | much / many / a lot of (+ narx) | HE8, RU1-17, RU2-10 | |
-| **A1-17a** | **would like: I'd like… / Would you like…?** | HB12, HE8, GPE79 | **YANGI** (Q2) |
 | A1-18 | Present Simple: affirmative | HB5, HE3, RU2-6 | |
 | A1-19 | -s / -es (he, she, it) | HB6, HE2 | |
 | A1-20 | Adverbs of frequency | HB6, GPE31 | |
@@ -87,22 +87,22 @@ tasdiqlansa kodlar qayta raqamlanadi va eski belgilar `migrateMapProgress` bilan
 | A1-22 | Present Simple: yes / no questions | HB5–6, HE2–3 | |
 | A1-23 | Wh-questions | HB7, RU1-16, RU2-19 | |
 | A1-24 | Object pronouns | HB7, RU2-1, GPE10 | |
+| **A1-36** | **Requests: Can you help me? Can I have…, please?** | HB7, HB11, HE5, GPE59, GPE62 | **YANGI**; *me / us* kerak → A1-24 dan keyin (A1-14 da *Can I…?* ruxsat allaqachon bor) |
 | A1-25 | and / but / or | HE4 (writing), RU2-22, GPE84 | |
 | A1-26 | because / so | HE4 (writing), RU2-22, GPE84 | |
 | A1-27 | Prepositions of time: at / on / in | HB6, HE7, RU1-15, RU2-9 | |
 | A1-28 | Present Continuous | HB13, HE10, RU2-5 | |
 | A1-29 | was / were | HB9, HE5, RU2-14 | |
-| **A1-29a** | **could / couldn't — oʻtmishdagi qobiliyat** | HE5, RU2-15, GPE58 | **YANGI** (Q2) |
+| **A1-38** | **could / couldn't — oʻtmishdagi qobiliyat** | HE5, RU2-15, GPE58 | **YANGI** (Q2) |
 | A1-30 | Past Simple: affirmative | HB9–10, HE6, RU2-16–17 | |
 | A1-31 | Past Simple: negative and questions | HB10, HE7, GPE43 | |
 | A1-32 | Comparative adjectives | HE9, RU2-21 | |
 | A1-33 | Superlative adjectives | HE9, RU2-21 | |
-| **A1-33a** | **Yoʻnalish: along, over, through; Go straight, turn left** | HE9, GPE90, RU3-9 | **YANGI** (Q2: yoʻl soʻrash) |
+| **A1-39** | **Yoʻnalish: along, over, through; Go straight, turn left** | HE9, GPE90, RU3-9 | **YANGI** (Q2: yoʻl soʻrash) |
 | A1-34 | be going to | HB14, HE11, RU2-11 | |
 | A1-35 | like / love / hate + -ing | HB4–5, RU2-12, GPE77 | |
 
-Takrorlash: hozir har 5 bekatdan keyin (R1…R7). 4 ta yangi bekat bilan 39 bekat → R1…R8; aniq oʻrni raqamlashda.
-Q3 (A1-R7 nomi) — kitoblarda yakuniy takrorlash butun darajani qamraydi (RU «Revision 1–N»), shuning uchun R8 = butun A1.
+Takrorlash: R1…R7 oʻz joyida; R4, R5, R6, R7 endi 6 ta bekatni qamraydi (yangi bekat oʻz guruhining takrorlashiga kirdi).
 
 ## 4. A2 — 38 bekat
 
@@ -116,7 +116,7 @@ Q3 (A1-R7 nomi) — kitoblarda yakuniy takrorlash butun darajani qamraydi (RU «
 | A2-06 | Countable / uncountable: a few, a little, a lot of | A1-15…17 | HP4, NHP4, GPE8 | eski A2.16–17 birlashdi |
 | A2-07 | something / anyone / nobody / everywhere | A1-16 | HP4, NHP4, GPE18–19 | **YANGI** |
 | A2-08 | Articles: a / the / — (review) | A1-03, A1-04 | HP4, NHP4, GPE20–22 | eski A2.35 oldinga |
-| A2-09 | Verbs + to: want, hope, decide, would like to | A1-17a | HP5, NHP5, GPE78 | |
+| A2-09 | Verbs + to: want, hope, decide, would like to | A1-37 | HP5, NHP5, GPE78 | |
 | A2-10 | Verbs + -ing: enjoy, finish, stop | A1-35 | HP5, NHP5, GPE77 | |
 | A2-11 | will: decisions, offers, predictions | A1-34 | HP5, NHP5, RU2-18 | |
 | A2-12 | going to vs will | A2-11 | HP5, GPE54 | |
@@ -134,7 +134,7 @@ Q3 (A1-R7 nomi) — kitoblarda yakuniy takrorlash butun darajani qamraydi (RU «
 | A2-24 | have to / don't have to | A1-14 | HP8, NHP8, GPE61 | |
 | A2-25 | must / mustn't | A2-24 | HP8, NHP8, GPE60 | |
 | A2-26 | should / shouldn't — maslahat | A2-24 | HP8, NHP8, GPE65 | **YANGI** |
-| A2-27 | Could you…? Shall I…? Let's… — iltimos, taklif | A1-14a | GPE62–64, HB11 | |
+| A2-27 | Could you…? Shall I…? Let's… — iltimos, taklif | A1-36 | GPE62–64, HB11 | |
 | A2-28 | may / might — ehtimol | A1-14 | NHP12, GPE66 | |
 | A2-29 | Infinitive of purpose: I went there to buy… | A2-09 | HE11, NHP10, GPE80 | |
 | A2-30 | First Conditional | A2-11 | HP12, NHP9, GPE86 | Zero Conditional ichida |
@@ -148,7 +148,7 @@ Q3 (A1-R7 nomi) — kitoblarda yakuniy takrorlash butun darajani qamraydi (RU «
 | A2-38 | Prepositions of time: before, during, after, until | A1-27 | GPE92, EGiU175 | |
 
 Oldingi taklifdan olib tashlangan / koʻchgan: *Zero Conditional* (alohida bekat emas — First Conditional ichida, HP12);
-*Because of / Although / Even though* → B1-21 (DB1-40, EGU113 — B1 mavzusi); *Could: past ability* → A1-29a.
+*Because of / Although / Even though* → B1-21 (DB1-40, EGU113 — B1 mavzusi); *Could: past ability* → A1-38.
 
 ## 5. B1 — 30 bekat
 
@@ -189,17 +189,14 @@ B1 dan chiqarilgan (B2 ga): Past Perfect Continuous, Future Perfect, Mixed Condi
 needn't have, Impersonal passive, Non-defining relative clauses, Participle clauses, *would* (oʻtmish odati), gradable adjectives.
 Bular EGU / HI ning B1+ qismi yoki DB2 da.
 
-## 6. Tasdiqlash uchun savollar
+## 6. Tasdiqlash uchun savollar (2026-12-01 — javob: «ha», hammasi kiritildi)
 
-1. A1 ga 4 yangi bekat (A1-14a, A1-17a, A1-29a, A1-33a) — roziman? Tasdiqlansa: A1 qayta raqamlanadi (39 bekat), progress koʻchiriladi.
-2. A2 (38) va B1 (30) roʻyxati — shu tartibda `data/xarita_topics.json` ga kiritilsinmi? (Hozirgi A2 / B1 eski modullar.)
-3. B1 oxiridagi *wish*, *Third Conditional*, *have something done* — B1 da qolsinmi (Destination B1, Headway Intermediate) yoki B2 ga?
+1. A1 ga 4 yangi bekat (A1-36…A1-39) — kiritildi, darslari yozildi (`src/content/lessons/english/a1-g8.ts`).
+2. A2 (38) va B1 (30) — kiritildi: A2-01…A2-38, B1-01…B1-30, har 5 bekatdan keyin takrorlash (A2-R1…R8, B1-R1…R6).
+   Eski L2 / L3 modullaridagi belgilar yangi bekatlarga koʻchadi (`src/map/progress.ts`), eski havolalar yoʻnaltiriladi.
+3. *wish*, *Third Conditional*, *have something done* — B1 oxirida qoldi (B1-28…B1-30), kitoblar shunday beradi.
+4. Liniya nomlari — «A1 · 1-qism», «A1 · 2-qism», «A2», «B1». «Starter (A1 dan oldin)» chizigʻi hali qurilmadi: unga grammatika
+   emas, alifbo / sonlar / salomlashish darslari kerak — `docs/reja.md` §7 da.
 
-4. **«Boshlangʻich poydevor» chizigʻi (L0, A1-01…A1-15).** Xaritada daraja belgisisiz koʻrinadi, shuning uchun «A1 dan oldingi,
-   hech bir darajaga kirmagan» boʻlib koʻrinadi. Kitoblar boʻyicha bu mavzularning hammasi **A1** (Headway Beginner 1–8, Round-Up 1–2).
-   Taklif: L0 → «A1 · 1-qism», L1 → «A1 · 2-qism» (`data/xarita_titles.uz.json`). A1 dan oldingi haqiqiy narsalar (alifbo,
-   sonlar, salomlashish, kunlar, ranglar) — hozir yon chiziqlarda (S-PHON, S-CHUNK, S-NUM, S-VOCAB) va bekat emas; kitoblarda ular
-   Headway Beginner 1–6 lugʻat / «Everyday English» qismida. Kerak boʻlsa — alohida «Starter (A1 dan oldin)» chizigʻi.
-
-Keyingi bosqich (tasdiqdan keyin): har bekatning qoidasi va testlarini shu kitoblar mundarijasi va daraja mezoni
+Keyingi bosqich: har bekatning qoidasi va testlarini shu kitoblar mundarijasi va daraja mezoni
 (`docs/daraja-mezoni.md`) bilan qayta koʻrib chiqish; lugʻat — 4000 Essential Words, Oxford Picture Dictionary.

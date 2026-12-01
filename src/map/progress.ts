@@ -26,11 +26,42 @@ const A1_FROM_OLD: Record<string, string[]> = {
   "l1-m3": ["a1-29", "a1-30", "a1-31"],
   "l1-m5": ["a1-34"],
 };
+/**
+ * 2026-12-01: A2 and B1 were rebuilt (A2-01 … A2-38, B1-01 … B1-30, manba/mavzular-tartibi.md). Same idea: a mark on
+ * an old module becomes marks on the stations that took over its topics. Reviews are not marked.
+ */
+const A2_B1_FROM_OLD: Record<string, string[]> = {
+  "l2-m1": ["a2-01", "a2-03", "a2-32"],
+  "l2-m2": ["a2-15"],
+  "l2-m3": ["a2-17", "a2-18"],
+  "l2-m4": ["a2-11", "a2-13", "a2-24", "a2-25", "a2-28"],
+  "l2-m5": ["a2-22"],
+  "l2-m6": ["a2-30"],
+  "l2-m7": ["b1-06"],
+  "l2-m8": ["b1-23", "b1-24"],
+  "l2-m9": ["a2-33"],
+  "l2-m10": ["a2-09", "a2-14", "a2-37", "b1-21"],
+  "l3-m1": ["b1-04", "b1-05"],
+  "l3-m2": ["b1-02"],
+  "l3-m3": ["a2-31", "b1-09"],
+  "l3-m4": ["b1-13", "b1-14"],
+  "l3-m5": ["b1-10", "b1-11", "b1-16"],
+  "l3-m6": ["b1-17", "b1-18", "b1-22", "b1-26", "b1-27"],
+};
 const OLD_A1 = /^l[01]-[mr]\d+$/;
+const OLD_A2_B1 = /^l[23]-[mr]\d+$/;
 
 export function migrateMapProgress(progress: Record<string, Record<string, string>>): void {
   const marks = progress["english-xarita"];
-  if (!marks || !Object.keys(marks).some((k) => OLD_A1.test(k))) return;
+  if (!marks) return;
+  if (Object.keys(marks).some((k) => OLD_A2_B1.test(k))) {
+    for (const [old, next] of Object.entries(A2_B1_FROM_OLD)) {
+      const at = marks[old];
+      if (at) for (const id of next) if (!marks[id]) marks[id] = at;
+    }
+    for (const k of Object.keys(marks)) if (OLD_A2_B1.test(k)) delete marks[k];
+  }
+  if (!Object.keys(marks).some((k) => OLD_A1.test(k))) return;
   for (const [old, next] of Object.entries(A1_FROM_OLD)) {
     const at = marks[old];
     if (!at) continue;
@@ -38,6 +69,11 @@ export function migrateMapProgress(progress: Record<string, Record<string, strin
   }
   for (let g = 1; g <= 7; g++) {
     const group = Array.from({ length: 5 }, (_, i) => `a1-${String((g - 1) * 5 + i + 1).padStart(2, "0")}`);
+    // since 2026-12-01 these reviews also cover a new station (A1-36…A1-39) that an old mark cannot include
+    if (g === 5) group.push("a1-36");
+    if (g === 4) group.push("a1-37");
+    if (g === 6) group.push("a1-38");
+    if (g === 7) group.push("a1-39");
     const dates = group.map((id) => marks[id]);
     if (dates.every(Boolean) && !marks[`a1-r${g}`]) marks[`a1-r${g}`] = dates.sort().at(-1)!;
   }

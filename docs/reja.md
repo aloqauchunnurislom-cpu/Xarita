@@ -410,6 +410,21 @@ I'd like a cup of tea, please.»
 
 ---
 
+### M — xarita: kitoblar asosidagi ketma-ketlik (2026-12-01, foydalanuvchi: «ha … amalga joriy qilaver»)
+
+Toʻliq roʻyxat va kitoblardagi oʻrni — `manba/mavzular-tartibi.md`.
+
+| # | Eski | Yangi |
+|---|---|---|
+| M1 | Liniyalar: «Boshlangʻich poydevor», «A1», «A2 poydevori», «B1» | «A1 · 1-qism», «A1 · 2-qism», «A2», «B1» (`data/xarita_titles.uz.json`) |
+| M2 | A1 da *I'd like*, *could*, iltimos (*Can you…?*), yoʻl soʻrash yoʻq (§6 Q2) | A1-37 (2-qism boshi), A1-36 (A1-24 dan keyin), A1-38 (A1-29 dan keyin), A1-39 (A1-33 dan keyin); id lar barqaror |
+| M3 | A2: 10 ta katta modul (L2-M1…M10) | A2-01…A2-38, takrorlash har 5 tadan keyin (A2-R1…R8) |
+| M4 | B1: 6 ta katta modul (L3-M1…M6) | B1-01…B1-30 (B1-R1…R6); *wish*, Third Conditional, *have something done* — B1 oxiri |
+| M5 | Eski L2 / L3 belgilari va havolalari | `migrateMapProgress` koʻchiradi; `next.config.ts` yoʻnaltiradi; tayyor darslar A2-15, A2-17, A2-18 ga |
+| M6 | Darslar tekshiruvchisi *would*, *could* ni bilmaydi | `LEVEL_RULES`: A1-37 dan *would like*, A1-38 dan *could* |
+| M7 | Darajani aniqlash: A2 gaplarida passive / reported speech | A2 — *used to*, *who / which*; B1 — passive va reported speech (`uz.ts`) |
+| M8 | Yangi A1 bekatlarida dars yoʻq | A1-36…A1-39 darslari (`english/a1-g8.ts`): qoidalar, misollar, 8 savol, mashqlar |
+
 ## 5. Bajarish tartibi
 
 **B0 — Reja**
@@ -451,16 +466,24 @@ I'd like a cup of tea, please.»
 - [+] Kitoblar saralandi; Headway (Beginner → Intermediate), Round-Up 1–4, Essential Grammar in Use, Grammar Practice for
       Elementary, English Grammar in Use, Destination B1 mundarijalari oʻqildi (matn koʻchirilmadi)
 - [+] `manba/mavzular-tartibi.md` yangilandi: A1 35 + 4 yangi, A2 38, B1 30; har bekatda kitobdagi oʻrni; tartib tekshirildi
-- [?] Foydalanuvchi tasdigʻi (hujjatning §6 savollari) → keyin `data/xarita_topics.json`, keyin qoidalar va testlar (B9…)
+- [+] Foydalanuvchi tasdigʻi: «ha … amalga joriy qilaver» (2026-12-01)
+
+**B9 — Ketma-ketlikni xaritaga kiritish (§4 M)**
+- [+] M1…M8; `tsc`, `eslint`, `validate:map` 0/0/0, `validate:lessons` 0/0; dev’da yangi bekat sahifalari va yoʻnaltirish; commit + push
+
+**B10 — Qoidalar va testlarni kitoblar asosida qayta koʻrib chiqish** (foydalanuvchining keyingi bosqichi)
+- [ ] A1 darslarini kitoblar mundarijasi va `docs/daraja-mezoni.md` bilan solishtirish (avval §4 ga roʻyxat)
+- [ ] A2 / B1 bekatlariga darslar (hozir faqat A2-15, A2-17, A2-18 da eski dars havolasi)
 
 ---
 
 ## 6. Foydalanuvchi qarori kerak (`data/xarita_topics.json` yoki mazmun egasi)
 
-- [?] **Q1. A1-09 (there is) ↔ A1-10 (joy predloglari) tartibi.** *There is* gaplari *in / on* siz boʻlmaydi, predloglar esa
+- [+] **Q1** (2026-12-01): kitoblar (Headway Beginner 8, Round-Up 2) ham *there is* → predloglar tartibida — tartib qoladi.
+  Eski matn: **A1-09 (there is) ↔ A1-10 (joy predloglari) tartibi.** *There is* gaplari *in / on* siz boʻlmaydi, predloglar esa
   keyingi bekatda. Taklif: tartibni almashtirish (A1-10 → A1-09) yoki ikkalasini bitta bekat qilish. Hozircha darsda faqat
   *in / on* ishlatiladi.
-- [?] **Q2. A1 da yetishmaydiganlar (Core Inventory A1):** *I'd like* (tayyor ibora bekati yoki S-CHUNK), *could / couldn't*
+- [+] **Q2** (2026-12-01): A1-36…A1-39 bekatlari qoʻshildi (§4 M2). Eski matn: **A1 da yetishmaydiganlar (Core Inventory A1):** *I'd like* (tayyor ibora bekati yoki S-CHUNK), *could / couldn't*
   (oʻtmishdagi qobiliyat, *Could you…?*), yoʻl soʻrash (*Go straight, turn left*). Hozircha faqat eslatmalar (D16-1, D35-1, D17-1).
 - [?] **Q3. A1-R7 "A1 yakuniy aralash takrorlash"** faqat 31–35-bekatlarni qamraydi. Taklif: butun A1 dan savol olish yoki
   nomini «Takrorlash: oʻtgan zamon savollari, solishtirish, going to, like + -ing» qilish.
@@ -474,7 +497,7 @@ I'd like a cup of tea, please.»
 - [?] **Q5. Mahalliy, commit qilinmagan ish** (GitHub’da yoʻq): `PlatformStrip` (bekat lavhasida oldingi ← shu → keyingi bekat) va
   profil formasidagi daraja tanlovi xarita liniyalaridan (`src/map/route.ts`, `ProfileForm`, `ProfileView`, `LoginView`,
   `level-check/page.tsx`, `uz.ts` da 6 qator). Bu eski rejadagi D4 va «profil darajasi» bandlari. Koʻrib chiqib — push yoki tashlash.
-- [?] **Q6. A2 va B1 liniyalarini** `manba/mavzular-tartibi.md` boʻyicha A1 kabi qayta qurish — foydalanuvchi A1 ni koʻrib chiqqach.
+- [+] **Q6** (2026-12-01): A2 va B1 qayta qurildi (§4 M3, M4). Eski matn: **A2 va B1 liniyalarini** `manba/mavzular-tartibi.md` boʻyicha A1 kabi qayta qurish — foydalanuvchi A1 ni koʻrib chiqqach.
 
 ---
 
@@ -489,6 +512,11 @@ I'd like a cup of tea, please.»
 - [ ] Faqat soʻralsa: marshrut rejalashtirgich («qaysi mavzuga yetmoqchisiz?»); OG rasm uchun qalin shrift.
 - [ ] Bosqichlar: 3 — B1–C1 haqiqiy kontent; 4 — nazorat testlari; 5 — server va kirish (Google / Telegram), qurilmalararo
       progress; 6 — AI bilan daraja testi.
+
+---
+
+- [ ] «Starter (A1 dan oldin)» chizigʻi: alifbo, sonlar, salomlashish, kunlar, ranglar (hozir yon chiziqlar S-PHON, S-NUM,
+      S-CHUNK, S-VOCAB) — foydalanuvchi soʻrasa; kitoblarda Headway Beginner 1–6 lugʻat / Everyday English.
 
 ---
 
@@ -516,3 +544,7 @@ I'd like a cup of tea, please.»
 - **2026-12-01** — B8: `ingliz tili/` dagi kitoblar saralandi (A1–B1 uchun 10 tasi asos, IELTS / B2+ / lugʻat / test kitoblari
   keyingi bosqichlarga). Kitoblar §6 Q1 (tartib toʻgʻri) va Q2 (*I'd like*, *could*, *Can I…?*, yoʻl soʻrash — A1 ga)
   savollariga javob berdi. Yangi ketma-ketlik — `manba/mavzular-tartibi.md`; xarita hali oʻzgarmadi.
+- **2026-12-01** — B9: ketma-ketlik xaritaga kiritildi: 4 liniya · 107 bekat · 21 takrorlash (A1 39, A2 38, B1 30). Yangi A1
+  bekatlarining id si barqaror (A1-36…A1-39), chunki xarita bekat raqamini joyidan oladi. A1-36 (iltimos) A1-24 dan keyin
+  qoʻyildi: A1-14 da *Can I…?* ruxsat allaqachon bor, iltimosga *me / us* kerak. Tekshiruvlar: `validate:map` 0/0/0,
+  `validate:lessons` 39 dars 0/0, `tsc`, `eslint`; vaqtinchalik dev serverda bekat sahifalari 200, `L2-M2` → `A2-15`.

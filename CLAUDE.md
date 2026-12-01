@@ -206,10 +206,12 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - Thematic topics are shown on the map page as `ThemesRibbon` (4 week cards, above the map; user request 2026-11-29).
 - Metro style, NOT space (user, 2026-11-25). Levels = lines, modules = stations, reviews = interchanges, satellites only on
   their module's page, strands = thin lines beside the map. Parked topics are dropped in `load.ts`. `meta` is never shown.
-- A1 (2026-11-30, user approved A1 only): rebuilt from manba/mavzular-tartibi.md into 35 one-idea stations A1-01…A1-35
-  (lines L0 = 1–15, L1 = 16–35) with a review A1-R1…R7 after every 5; A2/B1 still the old modules (they wait for the same
-  rebuild). Old L0/L1 marks are migrated by migrateMapProgress (src/map/progress.ts), old URLs redirect (next.config.ts).
-  Station lessons: src/content/lessons (rules · examples · tests + practice; A1-01…A1-35 written 2026-11-30 in english/a1-g1…g7,
+- Order (2026-12-01, user approved): checked against the coursebooks in `ingliz tili/` (git-ignored) → manba/mavzular-tartibi.md.
+  Lines: L0 «A1 · 1-qism» (A1-01…15), L1 «A1 · 2-qism» (A1-37, A1-16…35 with A1-36 after A1-24, A1-38 after A1-29, A1-39
+  after A1-33), L2 «A2» (A2-01…38), L3 «B1» (B1-01…30); a review after every 5 stations. Station ids are stable — the map
+  shows positions ("2.3"), ids only appear in URLs — so a new station gets the next free id, never a renumbering.
+  Old L0–L3 marks are migrated by migrateMapProgress (src/map/progress.ts), old URLs redirect (next.config.ts).
+  Station lessons: src/content/lessons (rules · examples · tests + practice; A1-01…A1-35 written 2026-11-30 in english/a1-g1…g7, A1-36…39 in a1-g8,
   helpers in build.ts, one list in english/index.ts (new lesson files go there; imports carry `.ts` for the validator);
   reviews get a mixed test built by reviewLesson()), after the test "Oʻrgandim — keyingi bekatga"
   (NextStation) marks the station and opens the next one in file order. Level rules in docs/daraja-mezoni.md,

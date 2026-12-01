@@ -67,7 +67,11 @@ const nextConfig: NextConfig = {
     // 2026-11-30: A1 was rebuilt (A1-01 … A1-35); old station links lead to the first station that took over the topic
     const oldA1: Record<string, string> = {
       "L0-M1": "A1-01", "L0-M2": "A1-02", "L0-M3": "A1-12", "L0-R1": "A1-R3",
-      "L1-M1": "A1-18", "L1-M2": "A1-28", "L1-R1": "A1-R6", "L1-M3": "A1-29", "L1-M4": "L2-M4", "L1-M5": "A1-34", "L1-R2": "A1-R7",
+      "L1-M1": "A1-18", "L1-M2": "A1-28", "L1-R1": "A1-R6", "L1-M3": "A1-29", "L1-M4": "A2-24", "L1-M5": "A1-34", "L1-R2": "A1-R7",
+      // 2026-12-01: A2 and B1 were rebuilt (A2-01 … A2-38, B1-01 … B1-30)
+      "L2-M1": "A2-03", "L2-M2": "A2-15", "L2-M3": "A2-17", "L2-R1": "A2-R4", "L2-M4": "A2-24", "L2-M5": "A2-22", "L2-M6": "A2-30",
+      "L2-M7": "B1-06", "L2-M8": "B1-23", "L2-M9": "A2-33", "L2-M10": "A2-09", "L2-R2": "A2-R8",
+      "L3-M1": "B1-04", "L3-M2": "B1-02", "L3-M3": "A2-31", "L3-R1": "B1-R1", "L3-M4": "B1-14", "L3-M5": "B1-10", "L3-M6": "B1-17", "L3-R2": "B1-R6",
     };
     return [
       { source: "/maps/english", missing: [{ type: "query", key: "eski" }], destination: "/xarita/english", permanent: false },
