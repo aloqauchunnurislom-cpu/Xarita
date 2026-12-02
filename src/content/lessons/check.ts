@@ -355,6 +355,11 @@ export function checkVerbs(verbs: IrregularVerb[], sentences: VerbSentence[]): L
  * right, and a sentence to learn by heart is new — not a sentence of the theme's reading, dialogue, writing or examples,
  * and not one of another theme.
  */
+/** Sentences to learn by heart in each theme workbook. */
+export const MEMORIZE_COUNT = 50;
+/** Two sentences to learn that share this much of their words are one sentence learned twice. */
+const MEMORIZE_SAME = 0.6;
+
 export function checkThemes(work: Record<string, ThemeWork>, themeIds: string[]): LessonIssue[] {
   const issues: LessonIssue[] = [];
   const err = (lesson: string, at: string, message: string) => issues.push({ severity: "error", lesson, at, message });
@@ -366,7 +371,8 @@ export function checkThemes(work: Record<string, ThemeWork>, themeIds: string[])
   for (const [id, wk] of Object.entries(work)) {
     if (!themeIds.includes(id)) err(id, "id", "no theme with this id in data/xarita_themes.json");
     if (wk.words.length < 12) warn(id, "words", `${wk.words.length} words (12–20 expected)`);
-    if (wk.memorize.length !== 10) warn(id, "memorize", `${wk.memorize.length} sentences (10 expected)`);
+    // 50 sentences to learn per theme (user request 2026-12-02)
+    if (wk.memorize.length !== MEMORIZE_COUNT) warn(id, "memorize", `${wk.memorize.length} sentences (${MEMORIZE_COUNT} expected)`);
     if (wk.reading.questions.length < 3) warn(id, "reading", "fewer than 3 questions");
     const uz: [string, string][] = [
       ["reading title", wk.reading.title],
@@ -395,7 +401,19 @@ export function checkThemes(work: Record<string, ThemeWork>, themeIds: string[])
       const key = words(m.en).join(" ");
       const before = learnt.get(key);
       if (before) warn(id, at, `the same sentence as ${before}`);
-      else learnt.set(key, `${id} ${at}`);
+      else {
+        // near-same: one frame with a word or two swapped, in this theme or another one
+        const w = words(m.en);
+        if (w.length >= 4)
+          for (const [k2, where] of learnt) {
+            const o = k2.split(" ");
+            if (o.length >= 4 && overlap(w, o) >= MEMORIZE_SAME) {
+              warn(id, at, `almost the same as ${where}: "${m.en}"`);
+              break;
+            }
+          }
+        learnt.set(key, `${id} ${at}`);
+      }
     });
   }
   return issues;

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { t } from "@/i18n";
 import { useHydrated, useUserData } from "@/lib/user-store";
 import { Avatar } from "@/components/ui/Avatar";
-import { ProfileForm, type LevelOption } from "./ProfileForm";
+import { ProfileForm } from "./ProfileForm";
 import { safeLocalPath } from "@/lib/safe-path";
 
 /**
@@ -22,7 +22,7 @@ const panel = "rounded-2xl border border-rule bg-card";
  * "Login" without a server: the learner creates a local profile (no
  * password). If a profile already exists, it points to the account panel.
  */
-export function LoginView({ levels }: { levels: LevelOption[] }) {
+export function LoginView() {
   const router = useRouter();
   const hydrated = useHydrated();
   const { profile } = useUserData();
@@ -48,7 +48,7 @@ export function LoginView({ levels }: { levels: LevelOption[] }) {
           <>
             <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{t.auth.createTitle}</h1>
             <p className="mb-7 mt-2 text-ink-2">{t.auth.createText}</p>
-            <ProfileForm levels={levels} askLevel={false} submitLabel={t.auth.submitCreate} onSaved={() => router.push(returnPath())} />
+            <ProfileForm askLevel={false} submitLabel={t.auth.submitCreate} onSaved={() => router.push(returnPath())} />
           </>
         )}
       </section>

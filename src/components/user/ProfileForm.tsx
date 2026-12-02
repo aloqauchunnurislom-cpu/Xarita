@@ -4,18 +4,14 @@ import { useId, useState } from "react";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
 import { userActions, type Profile } from "@/lib/user-store";
-
-export interface LevelOption {
-  id: string;
-  code: string;
-  title: string;
-}
+import type { ProfileLevelOption } from "@/map/route";
 
 const GOALS = [10, 15, 20, 30];
 const AVATARS = t.auth.avatarColors.map((name, index) => ({ name, index }));
 
 interface Props {
-  levels: LevelOption[];
+  /** Levels to pick from (one per start line of the main map, src/map/route.ts); only used with `askLevel`. */
+  levels?: ProfileLevelOption[];
   /** Existing profile when editing. */
   initial?: Profile | null;
   submitLabel: string;
@@ -29,7 +25,7 @@ const chip =
   "block rounded-full border border-rule-2 bg-card px-4 py-2 text-sm text-ink-2 transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:font-semibold peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--focus)] hover:border-ink";
 
 /** Create / edit the local profile: name, avatar colour, level, daily goal. */
-export function ProfileForm({ levels, initial, submitLabel, onSaved, onCancel, askLevel = true }: Props) {
+export function ProfileForm({ levels = [], initial, submitLabel, onSaved, onCancel, askLevel = true }: Props) {
   const uid = useId();
   const [name, setName] = useState(initial?.name ?? "");
   const [avatar, setAvatar] = useState(initial?.avatar ?? 0);
@@ -113,7 +109,10 @@ export function ProfileForm({ levels, initial, submitLabel, onSaved, onCancel, a
       <fieldset>
         <legend className="text-sm font-semibold text-ink">{t.auth.levelLabel}</legend>
         <div className="mt-3 flex flex-wrap gap-2">
-          {[...levels.map((l) => ({ id: l.id as string | null, label: l.code, title: l.title })), { id: null, label: t.auth.levelUnknown, title: "" }].map(
+          {[
+            ...levels.map((l) => ({ id: l.id as string | null, label: l.code, title: l.title, line: l.lineIndex as number | null })),
+            { id: null, label: t.auth.levelUnknown, title: "", line: null },
+          ].map(
             (l) => (
               <label key={l.id ?? "unknown"} className="cursor-pointer" title={l.title || undefined}>
                 <input
@@ -123,9 +122,14 @@ export function ProfileForm({ levels, initial, submitLabel, onSaved, onCancel, a
                   onChange={() => setLevelId(l.id)}
                   className="peer sr-only"
                 />
-                <span className={chip}>
-                  {l.label}
-                  {l.title && <span className="sr-only"> — {l.title}</span>}
+                <span className={`${chip} inline-flex items-center gap-2`}>
+                  {l.line !== null && (
+                    <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: lineColor(l.line).base }} />
+                  )}
+                  <span>
+                    <span className="font-semibold">{l.label}</span>
+                    {l.title && l.title !== l.label && <span> · {l.title}</span>}
+                  </span>
                 </span>
               </label>
             ),

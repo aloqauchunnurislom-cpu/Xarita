@@ -3,13 +3,15 @@
  *   npm run validate:practice
  * Exit code 1 when there are errors. The goal is 0 errors · 0 warnings.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { englishConversation } from "../src/content/conversation/english.ts";
 import { englishIdioms } from "../src/content/idioms/english.ts";
 import { english } from "../src/content/lessons/english/index.ts";
 import { checkPractice } from "../src/content/practice/check.ts";
 import { englishTranslation } from "../src/content/translation/english.ts";
 import { englishWriting } from "../src/content/writing/english.ts";
+import { irregularVerbs } from "../src/content/verbs/english.ts";
+import type { WordLists } from "../src/content/practice/vocab.ts";
 
 interface MapFile {
   levels: { nodes: { id: string; type: string }[] }[];
@@ -17,7 +19,15 @@ interface MapFile {
 const map = JSON.parse(readFileSync("data/xarita_topics.json", "utf8")) as MapFile;
 const order = map.levels.flatMap((l) => l.nodes).filter((n) => n.type === "module").map((n) => n.id);
 
-const issues = checkPractice({ conversation: englishConversation, idioms: englishIdioms, translation: englishTranslation, writing: englishWriting, lessons: english, order });
+// Cambridge word lists (git-ignored, scripts/build-wordlists.py); without them the vocabulary check is skipped
+const WORDS = "manba/tashqi/wordlists.json";
+const words = existsSync(WORDS) ? (JSON.parse(readFileSync(WORDS, "utf8")) as WordLists) : undefined;
+if (!words) console.log(`(${WORDS} not found: vocabulary check skipped — python3 -I scripts/build-wordlists.py)`);
+const irregular: Record<string, string> = {};
+for (const v of irregularVerbs)
+  for (const f of [...v.v2.split(" / "), ...v.v3.split(" / ")]) irregular[f.trim()] = v.v1;
+
+const issues = checkPractice({ conversation: englishConversation, idioms: englishIdioms, translation: englishTranslation, writing: englishWriting, lessons: english, order, words, irregular });
 const pairs = englishConversation.reduce((n, s) => n + s.pairs.length, 0);
 const idioms = Object.values(englishIdioms).reduce((n, l) => n + l.length, 0);
 const sentences = englishTranslation.reduce((n, t) => n + t.toEn.length + t.toUz.length, 0);

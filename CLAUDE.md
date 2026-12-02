@@ -31,6 +31,9 @@ new subjects are added by adding data only.
 - `npm run validate:practice` — checks the conversation pairs, idioms, translation sentences and writing samples (docs/sifat-mezonlari.md):
   counts, tense of each pair, level grammar (A1–B1), and NO repeats or templates — across all three files, all levels and
   the station lessons (T1 same sentence, T2 near-same, T3 same frame / content, T6 lesson sentences). Keep it at 0 / 0
+  Level criteria (2026-12-02): docs/daraja-mezoni.md §2 — grammar (A1 conversation sections follow the stations), vocabulary
+  (Cambridge Starters+Movers → A1, Flyers+A2 Key → A2, B1 Preliminary → B1; `manba/tashqi/wordlists.json`, git-ignored, built by
+  `python3 -I scripts/build-wordlists.py`; extras in src/content/practice/vocab.ts), sentence length and A1 clauses
 - `npm run validate:lessons` — checks the station lessons (`src/content/lessons/check.ts`): broken test items, `[ ]` marks,
   Uzbek letters, lesson id ↔ map module (errors) and English that uses a later station's grammar (warnings). Keep it at 0 / 0;
   a translation answer starting with `~` is accepted but not shown (a correct form not taught yet)
@@ -48,7 +51,7 @@ src/
                             station's page. THE MAIN MAP: every "Xarita" link uses mainMapHref (map/links.ts)
                             mavzular/ = "Tematik mavzular" (2026-11-29): weekly themes, vocabulary → speaking → Q&A,
                             data/xarita_themes.json (draft, sources later) via src/map/themes.ts; linked from the map header;
-                            each week has a workbook (words, reading, dialogue, sentences to learn, model writing) from
+                            each week has a workbook (words, reading, dialogue, 50 sentences to learn, model writing) from
                             src/content/themes (2026-12-01)
                             oqish/ = graded reading texts (2026-12-01): list public, oqish/[text] members only; data in
                             src/content/reading, each text tied to the station after which it can be read (`after`)

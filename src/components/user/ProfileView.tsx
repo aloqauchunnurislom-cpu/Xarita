@@ -7,7 +7,7 @@ import { earlierMapHref, mainMapHref } from "@/map/links";
 import { lineColor, softLine } from "@/lib/lines";
 import { currentStreak, useHydrated, useUserData, userActions } from "@/lib/user-store";
 import type { MapRoute } from "@/map/route";
-import { nextStep, routeProgress, type RouteLevel } from "@/lib/next-step";
+import { nextStep, routeProgress } from "@/lib/next-step";
 import { Avatar } from "@/components/ui/Avatar";
 import { LineBullet } from "@/components/ui/LineBullet";
 import { ProfileForm } from "./ProfileForm";
@@ -16,11 +16,7 @@ import { botApi, botConfigured } from "@/lib/bot-api";
 import { OPEN_SURVEY_EVENT } from "./Onboarding";
 import { SURVEY_ORDER } from "@/lib/survey";
 
-export type ProfileLevel = RouteLevel;
-
 interface Props {
-  /** Levels of the profile form (a1, a2… — the profile's own level). */
-  levels: ProfileLevel[];
   /** The main map as a route: progress, next station and per-line progress follow it (src/map/route.ts). */
   route: MapRoute;
 }
@@ -136,7 +132,7 @@ function ResetCard({ disabled }: { disabled: boolean }) {
  * The account panel (separate from the public site): who you are, what is next,
  * progress per level, and settings. Plain on purpose — no decorative motion.
  */
-export function ProfileView({ levels, route }: Props) {
+export function ProfileView({ route }: Props) {
   const hydrated = useHydrated();
   const { profile, progress, survey, reminders } = useUserData();
   const [editing, setEditing] = useState(false);
@@ -166,7 +162,7 @@ export function ProfileView({ levels, route }: Props) {
   const { learned, total } = routeProgress(route.levels, done);
   const percent = total ? Math.round((learned / total) * 100) : 0;
   const streak = currentStreak(progress);
-  const myLevel = levels.find((l) => l.id === profile.levelId) ?? null;
+  const myLevel = route.profileLevels.find((l) => l.id === profile.levelId) ?? null;
   const next = nextStep(route.levels, done, profile.levelId ? route.startLine[profile.levelId] : null);
 
   const stats = [
@@ -186,7 +182,7 @@ export function ProfileView({ levels, route }: Props) {
           <>
             <h1 className="mb-6 text-xl font-extrabold text-ink">{t.auth.editTitle}</h1>
             <ProfileForm
-              levels={levels}
+              levels={route.profileLevels}
               initial={profile}
               submitLabel={t.auth.submitSave}
               onSaved={() => setEditing(false)}
@@ -200,7 +196,13 @@ export function ProfileView({ levels, route }: Props) {
               <h1 className="break-words text-2xl font-extrabold text-ink">{t.account.hello(profile.name)}</h1>
               <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-3">
                 <span className="rounded-full bg-card-2 px-2.5 py-0.5 font-semibold text-ink-2">
-                  {myLevel ? `${myLevel.code} · ${myLevel.title}` : t.profile.levelUnknown}
+                  {myLevel
+                    ? myLevel.title === myLevel.code
+                      ? myLevel.code
+                      : `${myLevel.code} · ${myLevel.title}`
+                    : profile.levelId
+                      ? profile.levelId.toUpperCase()
+                      : t.profile.levelUnknown}
                 </span>
                 {t.profile.joined(formatDate(profile.createdAt))}
               </p>
@@ -280,15 +282,17 @@ export function ProfileView({ levels, route }: Props) {
                   <LineBullet index={i} code={level.code} size="sm" />
                   <span className="w-28 shrink-0 truncate text-sm font-medium text-ink group-hover:underline sm:w-40">{level.title}</span>
                   {/* the level as a small line: one dot per topic, filled when learned */}
-                  <span aria-hidden="true" className="relative flex flex-1 items-center justify-between">
+                  {/* long lines (20+ stations) shrink their dots instead of overflowing a phone screen */}
+                  <span aria-hidden="true" className="relative flex min-w-0 flex-1 items-center">
                     <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full" style={{ background: softLine(lineColor(i)) }} />
                     {level.topics.map((tp) => (
-                      <span
-                        key={tp.id}
-                        title={tp.title}
-                        className="relative h-3.5 w-3.5 rounded-full border-[3px]"
-                        style={{ borderColor: lineColor(i).base, background: done[tp.id] ? lineColor(i).base : "var(--card)" }}
-                      />
+                      <span key={tp.id} className="relative flex min-w-0 flex-1 justify-center first:justify-start last:justify-end">
+                        <span
+                          title={tp.title}
+                          className="block aspect-square w-full max-w-3.5 rounded-full border-2 sm:border-[3px]"
+                          style={{ borderColor: lineColor(i).base, background: done[tp.id] ? lineColor(i).base : "var(--card)" }}
+                        />
+                      </span>
                     ))}
                   </span>
                   <span className="tabular w-12 shrink-0 text-right text-sm font-semibold text-ink-2">

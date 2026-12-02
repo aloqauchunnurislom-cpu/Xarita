@@ -3,11 +3,9 @@ import { LevelCheck, type CheckLine } from "@/components/level/LevelCheck";
 import { t } from "@/i18n";
 import { mainMapHref, nodeHref } from "@/map/links";
 import { getMap } from "@/map/load";
+import { lineProfileLevel } from "@/map/route";
 
 export const metadata: Metadata = { title: t.levelCheck.title, description: t.levelCheck.text };
-
-/** Line of the main map → the profile level it starts (profile levels come from the earlier content: a1, a2, b1…). */
-const PROFILE_LEVEL = ["a1", "a1", "a2", "b1"];
 
 export default function LevelCheckPage() {
   const graph = getMap("english");
@@ -16,7 +14,7 @@ export default function LevelCheckPage() {
     title: l.title,
     mapHref: `${mainMapHref}#level-${l.id}`,
     firstHref: l.nodeIds[0] ? nodeHref("english", l.nodeIds[0]) : null,
-    profileLevel: PROFILE_LEVEL[i] ?? "b1",
+    profileLevel: lineProfileLevel(i),
   }));
   const lastLevel = graph?.levels.at(-1);
   const finalId = lastLevel?.nodeIds.at(-1);

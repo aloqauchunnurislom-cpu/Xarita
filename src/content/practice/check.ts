@@ -1,6 +1,7 @@
 import { ASCII_TUTUQ, LEVEL_RULES, OKINA, type LessonIssue } from "../lessons/check.ts";
 import type { StationLesson } from "../lessons/types.ts";
 import type { ConversationSection, Idiom, PracticeLevel, Tense, TranslationSet, WritingSample } from "./types.ts";
+import { levelWords, wordsAbove, type WordLists } from "./vocab.ts";
 
 /**
  * Checks of the conversation pairs, idioms and translation sentences for `npm run validate:practice`
@@ -22,7 +23,21 @@ interface Sentence {
 
 export const COUNTS = { conversation: 100, idioms: 25, toEn: 150, toUz: 50, writing: 20 } as const;
 /** Words in the shown English sentence of a translation item, per level (§2). */
-export const LENGTH: Record<PracticeLevel, [number, number]> = { A1: [3, 12], A2: [4, 15], B1: [6, 18], B2: [8, 26] };
+export const LENGTH: Record<PracticeLevel, [number, number]> = { A1: [3, 9], A2: [4, 13], B1: [6, 18], B2: [8, 26] };
+/** Words in a conversation question / answer, per level (docs/daraja-mezoni.md §2.3). */
+export const CONV_LENGTH: Record<PracticeLevel, { q: number; a: number }> = { A1: { q: 9, a: 12 }, A2: { q: 12, a: 18 }, B1: { q: 16, a: 26 }, B2: { q: 22, a: 36 } };
+/**
+ * A1 conversation sections follow the stations: a section uses only the grammar taught up to its tense's station
+ * (§2.1 — a Present Simple pair has no past, no comparatives, no going to).
+ */
+const A1_SECTION_STATION: Partial<Record<Tense, string>> = {
+  "present-simple": "A1-27",
+  "present-continuous": "A1-28",
+  "past-simple": "A1-33",
+};
+/** A1: a clause joined by a subordinating word (when I…, before he…, that she…) — A1 has only and / but / or / so / because. */
+const A1_CLAUSE = /\b(before|after|when|while|until|till|if|unless|although|that|who|which|where)\s+(I|you|he|she|it|we|they|there)\s+(?!(is|are)\s+(you|they|we|he|she)\b)[a-z']+/i;
+const A1_CLAUSE_OK = /^(when|where|who|which|what|how|why)\b[^,]*\?$|^(is|was) that\b|\bthat (is|was|'s)\b|\b(where|who|which|when) (is|are|was|were|do|does|did|can)\b/i;
 /** T2: at or above this share of common words two sentences are "the same sentence". */
 export const SAME_SHARE = 0.6;
 /** T3: two sentences share at least this many content words, and this share of the shorter one → one template. */
@@ -155,6 +170,10 @@ export interface PracticeData {
   lessons: Record<string, StationLesson>;
   /** module node ids in learning order (for LEVEL_RULES) */
   order: string[];
+  /** Cambridge word lists (manba/tashqi/wordlists.json); without them the vocabulary check is skipped */
+  words?: WordLists;
+  /** irregular verb forms → base form (went → go) */
+  irregular?: Record<string, string>;
 }
 
 export function checkPractice(d: PracticeData): PracticeIssue[] {
@@ -164,6 +183,9 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
 
   const en: Sentence[] = [];
   const uz: Sentence[] = [];
+  const sectionLimit: { at: string; text: string; station: string; tense: Tense }[] = [];
+  /** words of an idiom: an idiom example may use them whatever their level */
+  const idiomWords = new Map<string, string>();
   const add = (list: Sentence[], level: PracticeLevel, at: string, item: string, text: string, writing = false) => list.push({ at, item, level, text, writing });
 
   // ── counts and per-item rules ──
@@ -189,6 +211,12 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
       add(uz, sec.level, `${at} q`, at, p.qUz);
       add(uz, sec.level, `${at} a`, at, p.aUz);
       if (!TENSE_RE[sec.tense].test(`${p.q} ${p.a}`)) err(at, "tense", `no ${sec.tense} form in "${p.q} / ${p.a}"`);
+      const lim = CONV_LENGTH[sec.level];
+      if (words(p.q).length > lim.q) warn(at, "length", `question ${words(p.q).length} words (${sec.level}: ≤ ${lim.q}): "${p.q}"`);
+      if (words(p.a).length > lim.a) warn(at, "length", `answer ${words(p.a).length} words (${sec.level}: ≤ ${lim.a}): "${p.a}"`);
+      if (sec.level === "A1" && p.a.split(/(?<=[.!?])\s+/).filter((x) => words(x).length > 0).length > 2) warn(at, "length", `A1 answer: at most 2 sentences: "${p.a}"`);
+      const station = sec.level === "A1" ? A1_SECTION_STATION[sec.tense] : undefined;
+      if (station) sectionLimit.push({ at, text: `${p.q} ${p.a}`, station, tense: sec.tense });
     }),
   );
   for (const level of ["A1", "A2", "B1", "B2"] as PracticeLevel[]) {
@@ -201,6 +229,7 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
       for (const other of ["A1", "A2", "B1", "B2"] as PracticeLevel[])
         if (other !== level && (d.idioms[other] ?? []).some((y) => normEn(y.idiom) === key) && other < level) err(at, "idiom", `"${x.idiom}" is also in ${other}`);
       add(en, level, `${at} example`, at, x.example);
+      idiomWords.set(`${at} example`, x.idiom);
       add(uz, level, `${at} example`, at, x.exampleUz);
       if (!x.usage.trim() || !x.meaning.trim()) err(at, "usage", "meaning and usage are required");
       for (const [k2, v] of Object.entries({ meaning: x.meaning, usage: x.usage, exampleUz: x.exampleUz, uzLike: x.uzLike ?? "" }))
@@ -272,6 +301,37 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
     const max = last[s.level];
     if (max === undefined) continue;
     for (const r of LEVEL_RULES) if (pos(r.from) > max && r.re.test(s.text)) warn(s.at, "level", `${r.what} is above ${s.level}: "${s.text}"`);
+  }
+  for (const x of sectionLimit) {
+    const max = pos(x.station);
+    for (const r of LEVEL_RULES) if (pos(r.from) > max && r.re.test(x.text)) warn(x.at, "section", `${r.what} comes after the ${x.tense} station: "${x.text}"`);
+  }
+  // ── A1 sentence structure: one clause, or clauses joined by and / but / or / so / because ──
+  for (const s of en) {
+    if (s.level !== "A1") continue;
+    for (const part of s.text.split(/(?<=[.!?])\s+/)) {
+      const m = part.match(A1_CLAUSE);
+      if (m && !A1_CLAUSE_OK.test(part)) warn(s.at, "clause", `"${m[1]} …" clause is A2: "${part}"`);
+    }
+  }
+
+  // ── vocabulary (A1–B1): every word in the level's word list (docs/daraja-mezoni.md §2.2) ──
+  if (d.words) {
+    const lessonText: Record<"A1" | "A2" | "B1", string[]> = { A1: [], A2: [], B1: [] };
+    for (const [id, l] of Object.entries(d.lessons)) {
+      const lv = id.slice(0, 2).toUpperCase() as "A1" | "A2" | "B1";
+      if (!lessonText[lv]) continue;
+      const t = lessonText[lv];
+      l.examples.forEach((g) => g.items.forEach((x) => t.push(x.en.replace(/\[|\]/g, ""))));
+      l.rules.forEach((r) => r.examples?.forEach((x) => t.push(x.en.replace(/\[|\]/g, ""))));
+    }
+    const known = levelWords(d.words, lessonText);
+    const irr = d.irregular ?? {};
+    for (const s of en) {
+      const skip = new Set((idiomWords.get(s.at) ?? "").toLowerCase().match(/[a-z]+/g) ?? []);
+      const above = wordsAbove(s.text, s.level, known, irr).filter((w) => !skip.has(w));
+      if (above.length) warn(s.at, "vocab", `${above.join(", ")} — above ${s.level}: "${s.text}"`);
+    }
   }
 
   // ── T1 / T2 / T3 inside the collection (English) ──

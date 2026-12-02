@@ -11,6 +11,7 @@ import { getSubject } from "@/content";
 import { topicHref } from "@/content/links";
 import { lessonsOf } from "@/map/lessons";
 import { Neighbourhood, type Neighbour } from "@/components/graph/Neighbourhood";
+import { PlatformStrip, type PlatformStop } from "@/components/graph/PlatformStrip";
 import { StrandMark } from "@/components/graph/StrandMark";
 import { TopicTable } from "@/components/graph/TopicTable";
 import { lineColor } from "@/lib/lines";
@@ -85,6 +86,14 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
   const order = graph.levels.flatMap((l) => l.nodeIds);
   const nextId = order[order.indexOf(node.id) + 1];
   const nextNode = nextId ? graph.nodes.get(nextId) : undefined;
+  const prevId = order[order.indexOf(node.id) - 1];
+  const prevNode = prevId ? graph.nodes.get(prevId) : undefined;
+  const platformStop = (n: GraphNode): PlatformStop => ({
+    href: nodeHref(subjectId, n.id),
+    title: n.title,
+    number: stationNumber(graph, n.id),
+    lang: n.type === "module" ? graph.contentLang : undefined,
+  });
   const nav = {
     subjectId,
     nodeId: node.id,
@@ -123,9 +132,10 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
 
       {/* the station sign: a full-width band in the line's colour (design plan D4) */}
       <header
-        className="rise mt-6 flex gap-4 rounded-2xl px-5 py-6 sm:gap-5 sm:px-8 sm:py-8"
+        className="rise mt-6 rounded-2xl px-5 py-6 sm:px-8 sm:py-8"
         style={{ "--d": "40ms", background: line.base, color: line.fg } as React.CSSProperties}
       >
+        <div className="flex gap-4 sm:gap-5">
         <span
           aria-hidden="true"
           className="tabular flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4 text-base font-extrabold sm:h-14 sm:w-14"
@@ -145,6 +155,13 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
             <MarkStation subjectId={subjectId} nodeId={node.id} levelIndex={node.levelIndex} href={nodeHref(subjectId, node.id)} />
           </div>
         </div>
+        </div>
+        <PlatformStrip
+          prev={prevNode && platformStop(prevNode)}
+          current={{ title: node.title, number: stationNumber(graph, node.id), lang: node.type === "module" ? graph.contentLang : undefined }}
+          next={nextNode && platformStop(nextNode)}
+          fg={line.fg}
+        />
       </header>
 
       <div className="rise mt-8 grid grid-cols-1 items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem]" style={{ "--d": "80ms" } as React.CSSProperties}>

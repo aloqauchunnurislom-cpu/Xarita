@@ -41,16 +41,9 @@ ob-havo, bayram, oshxona, transport…), boshqa egadan (men, singlim, qoʻshni, 
 
 ## 2. Daraja mosligi
 
-| Daraja | Grammatika | Soʻz | Uzunlik (tarjima) |
-|---|---|---|---|
-| A1 | to be, Present Simple, Present Continuous, there is, have got, can, Past Simple, going to, qiyoslash | eng koʻp ishlatiladigan 1000 soʻz | 3–12 soʻz |
-| A2 | + Past Continuous, will, Present Perfect, must / should / have to, may / might, used to, 1-shart gap | A2 Key roʻyxati | 4–15 soʻz |
-| B1 | + Present Perfect Continuous, Past Perfect, passiv, 2- va 3-shart gap, koʻchirma gap, wish, relative clause | B1 Preliminary roʻyxati | 6–18 soʻz |
-| B2 | + Future Perfect, Past Perfect Continuous, aralash shart gaplar, inversiya, modal + have V3, participle clause | B2 First darajasidagi soʻzlar | 8–26 soʻz |
-
-- Tekshiruvchi A1, A2 va B1 gaplarini darslarning grammatika qoidalari (`LEVEL_RULES`) bilan solishtiradi: yuqori daraja
-  grammatikasi topilsa — ogohlantirish. Har ogohlantirish oʻqiladi va gap tuzatiladi.
-- Uzunlik chegarasidan chiqish — ogohlantirish.
+Aniq mezon — `docs/daraja-mezoni.md` §2 (2026-12-02): grammatika (A1 suhbat boʻlimlari bekat tartibida), lugʻat
+(Cambridge Starters / Movers → A1, Flyers / A2 Key → A2, B1 Preliminary → B1), gap tuzilishi va uzunligi, mavzular.
+Tekshiruvchi: `level`, `section`, `clause`, `vocab`, `length`.
 
 ## 3. Suhbat (savol + javob)
 

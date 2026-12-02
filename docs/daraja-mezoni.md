@@ -1,4 +1,6 @@
-# Darajaga moslik mezoni (darslar, misollar, testlar)
+# Darajaga moslik mezoni
+
+## 1. Darslar (qoida misollari, misollar, testlar)
 
 Har bir bekatning qoida misoli, misoli va test savoli (notoʻgʻri variantlari ham) shu 5 shartdan oʻtishi kerak.
 Bittasidan oʻtmasa — gap almashtiriladi.
@@ -14,9 +16,102 @@ Bittasidan oʻtmasa — gap almashtiriladi.
    B1 da soʻzlar — A2 Key / B1 Preliminary roʻyxatlari darajasida.
 5. **Tarjima** — oʻzbekcha qanday aytilsa shunday, qisqa.
 
-## 1.1 "To be" bekati uchun aniq roʻyxat
+### 1.1 "To be" bekati uchun aniq roʻyxat
 - Bor: am / is / are; is not / are not (isn't, aren't); savol (Is he…? Are you…?) va qisqa javob (Yes, I am.);
   I, you, he, she, it, we, they.
 - Yoʻq (keyingi bekatlarda): my / your / his / her… (egalik — alohida mavzu), me / him / us / them, ’s (Ali's), its / it's, I'm / he's / we're qisqartmalari
   (jadvalda eslatiladi, gaplarda yoʻq), boshqa har qanday feʼl (live, like, have, go, saw…), buyruq, a / the qoidasi
   (a teacher — tayyor ibora sifatida mumkin).
+
+---
+
+## 2. Mashqlar uchun daraja mezoni (suhbat, tarjima, idiomalar, yozish, tematik gaplar)
+
+Foydalanuvchi talabi (2026-12-02): «darajalar uchun aniq mezon belgilab ol va mashqlarni shu mezon asosida shakllantir».
+Bu boʻlim `src/content/conversation|translation|idioms|writing` dagi har bir inglizcha gapga qoʻllanadi. Gap besh
+shartdan (2.1–2.5) oʻtmasa, almashtiriladi yoki yuqoriroq darajaga koʻchiriladi. Takrorlanmaslik qoidalari
+(`docs/sifat-mezonlari.md` §1) oʻz kuchida qoladi.
+
+### 2.0 Manbalar
+
+| Nima uchun | Manba | Qayerda |
+|---|---|---|
+| Grammatika chegarasi | Destination A1 / A2, Murphy *Essential* va *English Grammar in Use*, Eastwood, Swan — 65 mavzuli qiyosiy jadval | `manba/daraja` |
+| Grammatika chegarasi | British Council / EAQUALS *Core Inventory for General English* (2011), CEFR *Companion Volume* (2020) | `manba/tashqi/` |
+| Grammatika tartibi | xarita bekatlari (`data/xarita_topics.json`) va `LEVEL_RULES` (`src/content/lessons/check.ts`) | loyiha |
+| Lugʻat: A1 | Cambridge *Pre A1 Starters* + *A1 Movers* soʻz roʻyxati (2018) + kattalar uchun A1 soʻzlari (`ADULT_A1`) | `manba/tashqi/yle-wordlists-2018.pdf`, `src/content/practice/vocab.ts` |
+| Lugʻat: A2 | Cambridge *A2 Flyers* + *A2 Key Vocabulary List* (2025) | `manba/tashqi/` |
+| Lugʻat: B1 | Cambridge *B1 Preliminary Vocabulary List* (2025) | `manba/tashqi/b1-preliminary-vocabulary.pdf` |
+| Oʻzbek oʻquvchilari xatolari | uz-frequent-errors, uz-interference, uz-interlanguage, Avilova (2019) | `manba/tashqi/` |
+
+Roʻyxatlar mualliflik huquqi bilan himoyalangan: git'ga kirmaydi, faqat soʻzlar
+`manba/tashqi/wordlists.json` ga ajratib olinadi (`python3 -I scripts/build-wordlists.py`).
+
+### 2.1 Grammatika
+
+| Daraja | Bor (shu va oldingi darajalar) | Yoʻq (keyingi daraja) |
+|---|---|---|
+| **A1** | to be; there is / are; this / that; egalik (my, ’s, mine); have got; buyruq, Let's; can; would like; some / any, much / many; chastota ravishlari; Present Simple; Present Continuous; was / were; Past Simple (A1 notoʻgʻri feʼllari); could (oʻtmishdagi qobiliyat); qiyosiy va orttirma daraja; be going to; like + -ing; and, but, or, so, because | ergash gap (*when I…, before he…, if…, who / which / that…*); will; Present Perfect; Past Continuous; must / should / have to; passiv; phrasal verb (*look after*) |
+| **A2** | + Past Continuous; will; Present Perfect (ever, just, already, yet, for / since); have to, must, should; may / might; used to; 0- va 1-shart gap; when / before / after / while / until gaplari; who / which / that / where (aniqlovchi ergash gap); to + infinitive, -ing; oddiy phrasal verb | Past Perfect; Present Perfect Continuous; passivning murakkab shakllari; 2- va 3-shart gap; koʻchirma gap; wish; modal + have V3 |
+| **B1** | + Present Perfect Continuous; Past Perfect; passiv (oddiy va modal); 2- va 3-shart gap; koʻchirma gap va savol; wish; modal + have V3 (deduksiya, afsus); be / get used to; indirect questions; although / however; such … that; have something done | Future Perfect; Past Perfect Continuous; aralash shart gap; inversiya; participle clause |
+| **B2** | + Future Perfect (Continuous); Past Perfect Continuous; aralash shart gaplar; inversiya (*Never have I…*); participle clause; murakkab passiv (*is said to*); cleft gap (*What I need is…*) | C1 uslubiy vositalari |
+
+**A1 suhbat boʻlimlari bekat tartibida** (bitta yangi narsa — 1-boʻlim, 2-shart): Present Simple boʻlimi faqat A1-27
+gacha oʻrgatilgan grammatikani ishlatadi (oʻtgan zamon, qiyoslash, going to yoʻq); Present Continuous boʻlimi A1-28
+gacha; Past Simple boʻlimi A1-33 gacha; be going to boʻlimi — butun A1.
+
+Tekshiruv: `level` (darajadan yuqori shakl), `section` (A1 boʻlimidan keyingi bekat shakli), `clause` (A1 dagi ergash gap).
+
+### 2.2 Lugʻat
+
+- Har bir soʻz (asosiy shakli: *walked → walk*, *children → child*, *bigger → big*) shu daraja roʻyxatida boʻladi:
+  - **A1** = Starters + Movers + `ADULT_A1` (ish, shahar, ovqat, vaqt, oila: *job, office, nurse, bank, ticket…*) + A1 darslarida ishlatilgan soʻzlar (~1 100 soʻz);
+  - **A2** = A1 + Flyers + A2 Key + A2 darslari (~2 300 soʻz);
+  - **B1** = A2 + B1 Preliminary + B1 darslari (~3 500 soʻz);
+  - **B2** — roʻyxat yoʻq (English Vocabulary Profile bepul emas): B1 roʻyxatidan tashqari soʻzlar qoʻlda tekshiriladi, faqat keng tarqalgan (*crucial, consequence, reluctant*), tor sohaviy yoki kitobiy soʻzlar yoʻq.
+- Istisnolar: ismlar va joy nomlari (*Dilnoza, Chorsu, Nukus*), oʻzbek hayotiga oid soʻzlar (`LOCAL`: *plov, somsa,
+  sumalak, Navruz, mahalla, lyceum, wedding*), idioma misolida idiomaning oʻz soʻzlari.
+- Roʻyxatda yoʻq soʻz kerak boʻlsa — gap yuqori darajaga koʻchiriladi yoki soʻz oddiyrogʻiga almashtiriladi
+  (*kettle → water*, *fluently → well*, *narrow → small*). Bir soʻz uchun istisno qilinmaydi.
+
+Tekshiruv: `vocab`.
+
+### 2.3 Gap tuzilishi va uzunligi
+
+| | A1 | A2 | B1 | B2 |
+|---|---|---|---|---|
+| Tarjima gapi (soʻz) | 3–9 | 4–13 | 6–18 | 8–26 |
+| Suhbat savoli (soʻz) | ≤ 9 | ≤ 12 | ≤ 16 | ≤ 22 |
+| Suhbat javobi (soʻz) | ≤ 12, ≤ 2 gap | ≤ 18 | ≤ 26 | ≤ 36 |
+| Gap tuzilishi | sodda gap yoki and / but / or / so / because bilan ikki sodda gap | + bitta ergash gap (when, before, if, who…) | + ikki ergash gap, sabab va natija | + murakkab, fikr va dalil |
+| Yozish namunasi (soʻz) | 25–55 | 40–90 | 80–140 | 140–200 |
+
+Tekshiruv: `length`, `clause`.
+
+### 2.4 Mavzu va nutq vazifalari (CEFR / Core Inventory)
+
+- **A1** — oʻzi va oilasi, uy, kundalik ish, ovqat, xarid, shahar, ob-havo, boʻsh vaqt. Vazifalar: tanishtirish,
+  odat va hozirgi ish haqida aytish, oddiy savol berish, nima yoqishini aytish, oʻtgan kun haqida qisqa gapirish, reja.
+- **A2** — sayohat, sogʻliq, ish va oʻqish, oʻtgan voqealar, tajriba, rejalar, odam va joyni tasvirlash. Vazifalar:
+  taklif, iltimos, maslahat, solishtirish, sabab aytish, oddiy hikoya.
+- **B1** — fikr va his-tuygʻu, muammo va yechim, yangiliklar, ommaviy axborot, madaniyat. Vazifalar: fikr bildirish
+  va asoslash, rozi / norozi boʻlish, taxmin, afsus, eshitganini yetkazish.
+- **B2** — mavhum mavzular (texnologiya, taʼlim, jamiyat, atrof-muhit). Vazifalar: bahslashish, ikki tomonni
+  solishtirish, faraz, rasmiy va norasmiy uslub.
+
+### 2.5 Mashq turi boʻyicha
+
+- **Suhbat:** savol oʻquvchi oʻzi javob bera oladigan savol; javob — shu darajadagi tabiiy, maʼlumotli javob (2.3
+  uzunlikda). A1 javobi oʻquvchi yod olib aytadigan namuna boʻladi, shuning uchun eng qisqa va eng toza.
+- **Tarjima oʻzbekcha → inglizcha:** oʻquvchi gapni oʻzi tuzadi, shuning uchun hamma soʻz shu darajada (2.2) va
+  oʻzbekchasi bitta maʼnoli; ikki-uch toʻgʻri variant qabul qilinadi.
+- **Tarjima inglizcha → oʻzbekcha:** oʻqib tushunish, lekin baribir shu daraja roʻyxatidagi soʻzlar.
+- **Idiomalar:** `sifat-mezonlari.md` I2 (A1 — qotib qolgan kundalik iboralar). Misol gap 2.1–2.3 ga boʻysunadi,
+  idiomaning oʻzidan boshqa soʻzlar darajada.
+- **Yozish:** har gap 2.1–2.3 dan oʻtadi; hajm 2.3 jadvalida.
+
+### 2.6 Tekshiruv
+
+`npm run validate:practice` — natija **0 xato · 0 ogohlantirish**. Har ogohlantirish oʻqiladi: gap almashtiriladi
+yoki yuqoriroq darajaga koʻchiriladi; mezonni yumshatish uchun roʻyxatga soʻz qoʻshilmaydi (faqat `ADULT_A1` /
+`LOCAL` ga, agar soʻz haqiqatan A1 darsliklarida boʻlsa yoki oʻzbek hayotining nomi boʻlsa).
