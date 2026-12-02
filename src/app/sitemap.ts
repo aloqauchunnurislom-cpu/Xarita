@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
+import { practiceSubjects } from "@/content/practice";
 import { readingSubjects } from "@/content/reading";
-import { mapHref, readingHref, themesHref } from "@/map/links";
+import { conversationHref, idiomsHref, mapHref, practiceHref, readingHref, themesHref, translationHref } from "@/map/links";
 import { mapSubjects } from "@/map/registry";
 import { themeSubjects } from "@/map/themes";
 
-/** Public pages only: the main map, thematic topics, the reading list, level check. Members-only pages and /admin stay out. */
+/** Public pages only: the main map, thematic topics, the reading list, the practice section, level check. Members-only pages and /admin stay out. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (p: string, priority: number) => ({ url: `${site.url}${p}`, priority });
   return [
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...themeSubjects.map((id) => url(themesHref(id), 0.7)),
     // the list of reading texts is public; the texts themselves are members only
     ...readingSubjects.map((id) => url(readingHref(id), 0.6)),
+    // the practice section: the hub, the conversation and idiom lists, the translation page (its trainer needs a profile)
+    ...practiceSubjects.flatMap((id) => [url(practiceHref(id), 0.7), url(conversationHref(id), 0.6), url(idiomsHref(id), 0.6), url(translationHref(id), 0.5)]),
     url("/level-check", 0.5),
     url("/maslahatlar", 0.6),
   ];

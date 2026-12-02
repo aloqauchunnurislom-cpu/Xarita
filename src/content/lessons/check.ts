@@ -91,8 +91,8 @@ export const LEVEL_RULES: LevelRule[] = [
   { from: "B1-30", what: "have something done (B1-30)", re: /\b(have|has|had|get|got|gets|having|getting|'ve|'s)\s+(my|his|her|their|our|your|the|a|its)\s+(\w+\s+)?(cut|done|repaired|fixed|cleaned|painted|checked|delivered|washed|built|tested|serviced|stolen|taken|dyed|made|changed|printed|installed)\b/i },
 ];
 
-const OKINA = /[oOgG]['‘’`´](?=[a-zA-Zʻ])/;
-const ASCII_TUTUQ = /[a-zA-Zʻ]['’`´](?!(s|t|re|ve|ll|m|d|clock)\b)[a-zA-Zʻ]/;
+export const OKINA = /[oOgG]['‘’`´](?=[a-zA-Zʻ])/;
+export const ASCII_TUTUQ = /[a-zA-Zʻ]['’`´](?!(s|t|re|ve|ll|m|d|clock)\b)[a-zA-Zʻ]/;
 
 const norm = (s: string) =>
   s

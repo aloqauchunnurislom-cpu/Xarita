@@ -4,15 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { t } from "@/i18n";
-import { mainMapHref } from "@/map/links";
+import { mainMapHref, practiceHref } from "@/map/links";
 import { useHydrated, useUserData } from "@/lib/user-store";
 import { Avatar } from "@/components/ui/Avatar";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Logo } from "./Logo";
 
+const mainPracticeHref = practiceHref("english");
+/** Pages of the practice section (2026-12-01): under /xarita/<subject>/ but they light up "Mashgʻulotlar", not the map. */
+const PRACTICE_PAGE = /^\/xarita\/[^/]+\/(mashgulotlar|suhbat|idiomalar|tarjima|oqish|feellar|mavzular)(\/|$)/;
+
 const NAV = [
   { href: "/", label: t.nav.home },
   { href: mainMapHref, label: t.nav.map },
+  { href: mainPracticeHref, label: t.nav.practice },
   { href: "/level-check", label: t.nav.levelCheck },
   { href: "/maslahatlar", label: t.nav.tips },
 ];
@@ -33,7 +38,12 @@ export function SiteHeader() {
   const listRef = useRef<HTMLUListElement>(null);
   const [marker, setMarker] = useState<{ x: number; w: number } | null>(null);
   const hydrated = useHydrated();
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href === mainPracticeHref) return PRACTICE_PAGE.test(pathname);
+    if (href === mainMapHref) return pathname.startsWith(href) && !PRACTICE_PAGE.test(pathname);
+    return pathname.startsWith(href);
+  };
   const activeIndex = NAV.findIndex((n) => isActive(n.href));
   const overHero = pathname === "/" && !scrolled && !open;
 

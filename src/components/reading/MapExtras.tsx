@@ -20,10 +20,10 @@ export interface MapExtra {
  * Next to the map: sections that belong to the whole map, not to one station (reading texts, irregular verbs). Shaped as
  * interchange signs on the paper, so they read as part of the map.
  */
-export function MapExtras({ items }: { items: MapExtra[] }) {
+export function MapExtras({ items, label = t.reading.extrasLabel }: { items: MapExtra[]; label?: string }) {
   if (items.length === 0) return null;
   return (
-    <nav aria-label={t.reading.extrasLabel} className="grid gap-3 sm:grid-cols-2">
+    <nav aria-label={label} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {items.map((it) => {
         const Tag = it.gated ? GateLink : Link;
         return (

@@ -1,0 +1,31 @@
+import type { MapExtra } from "@/components/reading/MapExtras";
+import { conversationCount, idiomCount, practiceData, translationCount } from "@/content/practice";
+import { readingTexts } from "@/content/reading";
+import { verbsData } from "@/content/verbs";
+import { t } from "@/i18n";
+import { conversationHref, idiomsHref, readingHref, themesHref, translationHref, verbsHref } from "@/map/links";
+import { getThemes } from "@/map/themes";
+
+/**
+ * Every practice section of a subject as sign cards (server-side): the hub page lists them all, the map page shows them
+ * beside the map. Members-only pages are `gated` (guests go to sign-up first).
+ */
+export function practiceExtras(subjectId: string): MapExtra[] {
+  const practice = practiceData(subjectId);
+  const reading = readingTexts(subjectId);
+  const themes = getThemes(subjectId);
+  const verbs = verbsData(subjectId);
+  const p = t.practice;
+  return [
+    ...(practice
+      ? [
+          { href: conversationHref(subjectId), title: p.conversation.title, titleEn: p.conversation.titleEn, hint: p.conversation.hint, meta: p.conversation.count(conversationCount(practice)), lineIndex: 0, code: "Q·A" },
+          { href: idiomsHref(subjectId), title: p.idioms.title, titleEn: p.idioms.titleEn, hint: p.idioms.hint, meta: p.idioms.count(idiomCount(practice)), lineIndex: 1, code: "Id" },
+          { href: translationHref(subjectId), title: p.translation.title, titleEn: p.translation.titleEn, hint: p.translation.hint, meta: p.translation.count(translationCount(practice)), lineIndex: 3, code: "Tr" },
+        ]
+      : []),
+    ...(reading.length > 0 ? [{ href: readingHref(subjectId), title: t.reading.mapLink, titleEn: t.reading.titleEn, hint: t.reading.mapLinkHint, meta: t.reading.count(reading.length), lineIndex: 2, code: "Aa" }] : []),
+    ...(themes ? [{ href: themesHref(subjectId), title: t.themes.title, titleEn: t.themes.titleEn, hint: t.themes.metaDescription, meta: t.themes.count(themes.themes.length), lineIndex: 5, code: "T" }] : []),
+    ...(verbs ? [{ href: verbsHref(subjectId), title: t.verbs.title, titleEn: t.verbs.titleEn, hint: t.verbs.mapHint, meta: t.verbs.count(verbs.verbs.length), lineIndex: 4, code: "V2", gated: true }] : []),
+  ];
+}

@@ -20,4 +20,10 @@ export const readingTextHref = (subjectId: string, id: string) => `/xarita/${sub
 /** Irregular verbs: table and practice (plan §4 N). */
 export const verbsHref = (subjectId: string) => `/xarita/${subjectId}/feellar`;
 
+/** The practice section (2026-12-01): the hub and its own pages. */
+export const practiceHref = (subjectId: string) => `/xarita/${subjectId}/mashgulotlar`;
+export const conversationHref = (subjectId: string) => `/xarita/${subjectId}/suhbat`;
+export const idiomsHref = (subjectId: string) => `/xarita/${subjectId}/idiomalar`;
+export const translationHref = (subjectId: string) => `/xarita/${subjectId}/tarjima`;
+
 export const nodeHref = (subjectId: string, nodeId: string) => `/xarita/${subjectId}/${encodeURIComponent(nodeId)}`;

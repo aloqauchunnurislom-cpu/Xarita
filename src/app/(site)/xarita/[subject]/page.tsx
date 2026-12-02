@@ -8,10 +8,10 @@ import { LineBullet } from "@/components/ui/LineBullet";
 import { t } from "@/i18n";
 import { MapGate } from "@/components/graph/MapGate";
 import { MapExtras, type MapExtra } from "@/components/reading/MapExtras";
-import { readingTexts } from "@/content/reading";
-import { verbsData } from "@/content/verbs";
+import { practiceExtras } from "@/components/practice/extras";
+import { practiceData } from "@/content/practice";
 import { ThemesRibbon } from "@/components/themes/ThemesRibbon";
-import { mapHref, readingHref, verbsHref } from "@/map/links";
+import { mapHref, practiceHref, themesHref } from "@/map/links";
 import { getMap } from "@/map/load";
 import { getThemes } from "@/map/themes";
 import { mapSubjects } from "@/map/registry";
@@ -38,14 +38,11 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
   const view = toView(graph);
   const reviews = view.nodes.filter((n) => n.type === "review").length;
   const themes = getThemes(graph.subjectId);
-  const reading = readingTexts(graph.subjectId);
-  const verbs = verbsData(graph.subjectId);
+  // the practice sections beside the map (themes have their own ribbon above), then the hub with all of them
   const extras: MapExtra[] = [
-    ...(reading.length > 0
-      ? [{ href: readingHref(graph.subjectId), title: t.reading.mapLink, titleEn: t.reading.titleEn, hint: t.reading.mapLinkHint, meta: t.reading.count(reading.length), lineIndex: 2, code: "Aa" }]
-      : []),
-    ...(verbs
-      ? [{ href: verbsHref(graph.subjectId), title: t.verbs.title, titleEn: t.verbs.titleEn, hint: t.verbs.mapHint, meta: t.verbs.count(verbs.verbs.length), lineIndex: 4, code: "V2", gated: true }]
+    ...practiceExtras(graph.subjectId).filter((x) => x.href !== themesHref(graph.subjectId)),
+    ...(practiceData(graph.subjectId)
+      ? [{ href: practiceHref(graph.subjectId), title: t.practice.title, titleEn: t.practice.titleEn, hint: t.practice.mapHint, meta: t.practice.count(practiceExtras(graph.subjectId).length), lineIndex: 5, code: "+" }]
       : []),
   ];
 

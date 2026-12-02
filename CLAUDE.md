@@ -28,6 +28,9 @@ new subjects are added by adding data only.
 - `npm run build` / `npm start` — production build / serve
 - `npm run lint`
 - `npm run validate:map` — checks `data/*_topics.json` (errors / warnings / info) and their Uzbek titles
+- `npm run validate:practice` — checks the conversation pairs, idioms and translation sentences (docs/sifat-mezonlari.md):
+  counts, tense of each pair, level grammar (A1–B1), and NO repeats or templates — across all three files, all levels and
+  the station lessons (T1 same sentence, T2 near-same, T3 same frame / content, T6 lesson sentences). Keep it at 0 / 0
 - `npm run validate:lessons` — checks the station lessons (`src/content/lessons/check.ts`): broken test items, `[ ]` marks,
   Uzbek letters, lesson id ↔ map module (errors) and English that uses a later station's grammar (warnings). Keep it at 0 / 0;
   a translation answer starting with `~` is accepted but not shown (a correct form not taught yet)
@@ -51,6 +54,11 @@ src/
                             src/content/reading, each text tied to the station after which it can be read (`after`)
                             feellar/ = irregular verbs (2026-12-01, members only): table + cards, test, typing, gap sentences;
                             data in src/content/verbs. Both are linked from the map page (MapExtras) and from station pages
+                            mashgulotlar/ = the PRACTICE hub (user request 2026-12-01, in the main menu as «Mashgʻulotlar»):
+                            suhbat/ (conversation Q&A, 100 per level A1–B2, by tense), idiomalar/ (25 per level), tarjima/
+                            (200 per level: 150 uz→en, 50 en→uz) + reading, themes, verbs. Lists public, practice modes and
+                            the translation trainer members only. Data: src/content/conversation|idioms|translation
+                            (english.ts each, types in src/content/practice), cards from components/practice/extras.ts
     (admin)/admin/          ADMIN PANEL (user request 2026-11-24), own frame (AdminShell), noindex, not linked, LOCKED (middleware):
                             dashboard, content/ (subject JSON editor), site/ (home texts), users/ (stats, survey,
                             learners), bot/ (broadcast, send log). Local editors → /api/admin/* (dev only);
@@ -157,8 +165,9 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - Client components must not import `@/content` (it bundles all subject data); pass slim props
   (`routeLevels()`) from the server page and import helpers from `@/content/links`.
 - Accessibility: respect `prefers-reduced-motion` (all animations live inside a `no-preference` media query in globals.css), keep text contrast high (ink-3 is the lightest text colour), everything must work at ~360–400px width and by keyboard.
-- Guests vs members (user decision, 2026-11-23, replaces the earlier "short public map"): the main menu has only
-  Bosh sahifa + Xarita (the open graph map, user decision 2026-11-25) + Darajani aniqlash (+ Kirish / Kabinet). The OLD map and the resources are members-only: their pages are
+- Guests vs members (user decision, 2026-11-23, replaces the earlier "short public map"): the main menu has
+  Bosh sahifa + Xarita (the open graph map, user decision 2026-11-25) + Mashgʻulotlar (2026-12-01) + Darajani aniqlash +
+  Maslahatlar (+ Kirish / Kabinet). The OLD map and the resources are members-only: their pages are
   wrapped in `<MemberGate>` (guests see a "Profil yaratish" card). Every link into them from public pages uses
   `<GateLink>` (guests → `/login?next=<that link>`; `LoginView` returns there, same-site paths only), so clicking a
   topic on the home page either opens it in the member's map or asks to sign up. This is a UX gate, not access
@@ -188,8 +197,7 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   `--rule`, `--rule-2`, `--ok`, `--warn-*`, `--danger`), redefined for dark mode and exposed to Tailwind as
   `bg-paper`, `text-ink`, `border-rule`, … Use them, never raw slate/amber/white classes. Level colours come only from
   `lineColor(index)` / `var(--lN)` (never hex), text on a line colour uses its `fg`. Light and dark values are defined
-  twice (media query for "device" + `:root[data-theme="dark"]`) — change both. Contrast is measured in
-  docs/reja.md §1.1 (text ≥ 4.5, lines vs paper ≥ 3); re-measure when changing a colour.
+  twice (media query for "device" + `:root[data-theme="dark"]`) — change both. Contrast targets: text ≥ 4.5, lines vs paper ≥ 3; re-measure when changing a colour.
 - Visual language: levels = coloured lines, topics = stations (filled when learned), checkpoints = black-ringed
   interchanges, the next topic = "Keyingi bekat" (ink chip + `here-pulse`). Primary buttons are ink on paper.
 - Motion: classes in globals.css, all inside the `no-preference` query (`rise`, `draw-line` with `pathLength={1}`,
@@ -239,28 +247,26 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - React Flow must not pan, zoom or trap scrolling; `layoutMap(view, width)` fits the map to the page. After changing label
   fonts or sizes keep `SIZES` in layout.ts in step and re-check overlaps at 360–1920px. File order = learning order.
 - No English hard-coding: subject facts (title, contentLang, files) live in `src/map/registry.ts`.
+- Practice content (conversation, idioms, translation): every sentence is new — never a copy of a lesson sentence or of
+  another practice sentence, never the same frame with one word swapped (user rule 2026-12-01). Write new items with a new
+  situation, then run `npm run validate:practice`.
 - Not here yet: AI prompts on stations, checkpoint tests, login, bot, a B2 line (plan §6 Q7). Every A1–B1 station has a lesson.
   Never show book/unit references.
 
-## The plan (ONE plan)
-There is ONE plan for everything: `docs/reja.md` (Uzbek; user decision 2026-12-01: "avvalgi barcha rejalarni o'chir va
-yagona reja qoldir"). It holds the constant rules (§1: data limits, level criteria, colour contrast, metro principles), the
-researched sources (§2), the content audit (§3), the exact change list old → new (§4), the work order (§5, items marked
-`[+]` when done, `[ ]` not yet), questions for the user (§6) and later work (§7). Start every session there: continue from
-the first `[ ]` in §5, mark `[+]`, add a log line in §8, commit + push after each block. New changes go into §4 first.
-Older plans (docs/umumiy-reja.md, docs/dizayn-reja.md) were deleted on 2026-12-01 (git: f6cf670). Don't revive the space
-design (backup outside the project: `~/Desktop/xarita-koinot-zaxira-2026-11-23/`).
+## Plans
+No plan file exists (user decision 2026-12-01: all plans deleted, including docs/reja.md — still in git history, e.g. a0b93ae).
+Work only on what the user asks. Don't revive the space design (backup outside the project: `~/Desktop/xarita-koinot-zaxira-2026-11-23/`).
 - Don't run `npm run build` while `npm run dev` is running (shared `.next`).
-- Downloaded reference PDFs live in `manba/tashqi/` (git-ignored: copyrighted; links in docs/reja.md §2).
+- Downloaded reference PDFs live in `manba/tashqi/` (git-ignored: copyrighted).
 
 
 ## Staged plan
 1. ✅ **Stage 1 — skeleton**: pages, generic data model, sample English data.
-2. ✅ **Stage 2 — visual design**: metro / route map (the first space design was dropped); polish continues in docs/reja.md §7.
+2. ✅ **Stage 2 — visual design**: metro / route map (the first space design was dropped).
 3. Stage 3 — real content for English (replace draft data, set `status: "published"`).
 4. Stage 4 — tests at checkpoints.
 5. 🟡 Stage 5 — login and saved progress: local profile, "learned" marks and the profile page are done
    (browser storage). Still to do: a real backend with sign-in (e.g. Google/Telegram) and cross-device sync.
 6. Stage 6 — AI-based level check.
 
-Build only the stage the user asks for. The stages are also listed in docs/reja.md §7.
+Build only the stage the user asks for. 
