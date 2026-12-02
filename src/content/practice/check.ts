@@ -1,6 +1,6 @@
 import { ASCII_TUTUQ, LEVEL_RULES, OKINA, type LessonIssue } from "../lessons/check.ts";
 import type { StationLesson } from "../lessons/types.ts";
-import type { ConversationSection, Idiom, PracticeLevel, Tense, TranslationSet } from "./types.ts";
+import type { ConversationSection, Idiom, PracticeLevel, Tense, TranslationSet, WritingSample } from "./types.ts";
 
 /**
  * Checks of the conversation pairs, idioms and translation sentences for `npm run validate:practice`
@@ -16,9 +16,11 @@ interface Sentence {
   item: string;
   level: PracticeLevel;
   text: string;
+  /** a sentence of a writing sample: no opening check (T4) — letters and descriptions start alike by nature */
+  writing?: boolean;
 }
 
-export const COUNTS = { conversation: 100, idioms: 25, toEn: 150, toUz: 50 } as const;
+export const COUNTS = { conversation: 100, idioms: 25, toEn: 150, toUz: 50, writing: 20 } as const;
 /** Words in the shown English sentence of a translation item, per level (§2). */
 export const LENGTH: Record<PracticeLevel, [number, number]> = { A1: [3, 12], A2: [4, 15], B1: [6, 18], B2: [8, 26] };
 /** T2: at or above this share of common words two sentences are "the same sentence". */
@@ -149,6 +151,7 @@ export interface PracticeData {
   conversation: ConversationSection[];
   idioms: Record<PracticeLevel, Idiom[]>;
   translation: TranslationSet[];
+  writing?: WritingSample[];
   lessons: Record<string, StationLesson>;
   /** module node ids in learning order (for LEVEL_RULES) */
   order: string[];
@@ -161,7 +164,7 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
 
   const en: Sentence[] = [];
   const uz: Sentence[] = [];
-  const add = (list: Sentence[], level: PracticeLevel, at: string, item: string, text: string) => list.push({ at, item, level, text });
+  const add = (list: Sentence[], level: PracticeLevel, at: string, item: string, text: string, writing = false) => list.push({ at, item, level, text, writing });
 
   // ── counts and per-item rules ──
   for (const level of ["A1", "A2", "B1", "B2"] as PracticeLevel[]) {
@@ -226,6 +229,39 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
       if (uzLetters(x.uz)) err(at, "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${x.uz}"`);
     });
   }
+  // writing samples: every sentence of a sample joins the repetition checks (a sample is one item); fixed letter
+  // formulas are learned as they are, so they may repeat
+  const FORMULA = new Set(["dear sir or madam", "hurmatli janob yoki xonim", "i look forward to hearing from you", "i look forward to your reply", "yours faithfully", "yours sincerely"]);
+  if (d.writing) {
+    const ids = new Set<string>();
+    for (const level of ["A1", "A2", "B1", "B2"] as PracticeLevel[]) {
+      const n = d.writing.filter((w) => w.level === level).length;
+      if (n !== COUNTS.writing) err(`yozish ${level}`, "count", `${n} samples, expected ${COUNTS.writing}`);
+    }
+    for (const w of d.writing) {
+      const at = `yozish ${w.level} ${w.id}`;
+      if (ids.has(w.id)) err(at, "id", "the same id twice");
+      ids.add(w.id);
+      if (w.sample.length !== w.sampleUz.length) err(at, "uz", `${w.sample.length} paragraphs, ${w.sampleUz.length} translated`);
+      const n = words(w.sample.join(" ")).length;
+      if (n < w.words[0] || n > w.words[1]) warn(at, "length", `${n} words (${w.level}: ${w.words[0]}–${w.words[1]})`);
+      if (w.phrases.length < 3 || w.checklist.length < 3) err(at, "parts", "at least 3 phrases and 3 checklist items");
+      for (const v of [w.title, w.task, ...w.sampleUz, ...w.phrases.map((x) => x.uz), ...w.checklist])
+        if (uzLetters(v)) err(at, "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${v}"`);
+      w.sample.forEach((para, k) =>
+        para
+          .split(/(?<=[.!?])\s+/)
+          .filter((x) => words(x).length >= 4 && !FORMULA.has(normEn(x)))
+          .forEach((x, j) => add(en, w.level, `${at} ¶${k + 1}.${j + 1}`, at, x, true)),
+      );
+      w.sampleUz.forEach((para, k) =>
+        para
+          .split(/(?<=[.!?])\s+/)
+          .filter((x) => normUz(x).split(" ").length >= 4 && !FORMULA.has(normUz(x)))
+          .forEach((x, j) => add(uz, w.level, `${at} ¶${k + 1}.${j + 1}`, at, x, true)),
+      );
+    }
+  }
   for (const s of uz) if (uzLetters(s.text)) err(s.item, s.at.slice(s.item.length).trim() || "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${s.text}"`);
 
   // ── level grammar (A1–B1: forms a later station teaches) ──
@@ -279,6 +315,7 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
   // ── T4: the same opening in a level ──
   const openings = new Map<string, string[]>();
   for (const s of en) {
+    if (s.writing) continue;
     const key = `${s.level} ${words(s.text).slice(0, 3).join(" ")}`;
     if (words(s.text).length < 4) continue;
     openings.set(key, [...(openings.get(key) ?? []), s.at]);

@@ -3,7 +3,7 @@ import { conversationCount, idiomCount, practiceData, translationCount } from "@
 import { readingTexts } from "@/content/reading";
 import { verbsData } from "@/content/verbs";
 import { t } from "@/i18n";
-import { conversationHref, idiomsHref, readingHref, themesHref, translationHref, verbsHref } from "@/map/links";
+import { conversationHref, idiomsHref, readingHref, themesHref, translationHref, verbsHref, writingHref } from "@/map/links";
 import { getThemes } from "@/map/themes";
 
 /**
@@ -21,6 +21,7 @@ export function practiceExtras(subjectId: string): MapExtra[] {
       ? [
           { href: conversationHref(subjectId), title: p.conversation.title, titleEn: p.conversation.titleEn, hint: p.conversation.hint, meta: p.conversation.count(conversationCount(practice)), lineIndex: 0, code: "Q·A" },
           { href: idiomsHref(subjectId), title: p.idioms.title, titleEn: p.idioms.titleEn, hint: p.idioms.hint, meta: p.idioms.count(idiomCount(practice)), lineIndex: 1, code: "Id" },
+          { href: writingHref(subjectId), title: p.writing.title, titleEn: p.writing.titleEn, hint: p.writing.hint, meta: p.writing.count(practice.writing.length), lineIndex: 2, code: "Wr" },
           { href: translationHref(subjectId), title: p.translation.title, titleEn: p.translation.titleEn, hint: p.translation.hint, meta: p.translation.count(translationCount(practice)), lineIndex: 3, code: "Tr" },
         ]
       : []),

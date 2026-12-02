@@ -9,6 +9,7 @@ import { englishIdioms } from "../src/content/idioms/english.ts";
 import { english } from "../src/content/lessons/english/index.ts";
 import { checkPractice } from "../src/content/practice/check.ts";
 import { englishTranslation } from "../src/content/translation/english.ts";
+import { englishWriting } from "../src/content/writing/english.ts";
 
 interface MapFile {
   levels: { nodes: { id: string; type: string }[] }[];
@@ -16,11 +17,11 @@ interface MapFile {
 const map = JSON.parse(readFileSync("data/xarita_topics.json", "utf8")) as MapFile;
 const order = map.levels.flatMap((l) => l.nodes).filter((n) => n.type === "module").map((n) => n.id);
 
-const issues = checkPractice({ conversation: englishConversation, idioms: englishIdioms, translation: englishTranslation, lessons: english, order });
+const issues = checkPractice({ conversation: englishConversation, idioms: englishIdioms, translation: englishTranslation, writing: englishWriting, lessons: english, order });
 const pairs = englishConversation.reduce((n, s) => n + s.pairs.length, 0);
 const idioms = Object.values(englishIdioms).reduce((n, l) => n + l.length, 0);
 const sentences = englishTranslation.reduce((n, t) => n + t.toEn.length + t.toUz.length, 0);
-console.log(`\nsuhbat: ${pairs} pairs · idiomalar: ${idioms} · tarjima: ${sentences} sentences`);
+console.log(`\nsuhbat: ${pairs} pairs · idiomalar: ${idioms} · tarjima: ${sentences} sentences · yozish: ${englishWriting.length} samples`);
 const only = process.argv[2];
 for (const severity of ["error", "warning"] as const)
   for (const i of issues.filter((x) => x.severity === severity && (!only || x.at === only)))

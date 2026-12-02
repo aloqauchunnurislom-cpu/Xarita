@@ -1,20 +1,23 @@
 import { englishConversation } from "../conversation/english.ts";
 import { englishIdioms } from "../idioms/english.ts";
 import { englishTranslation } from "../translation/english.ts";
-import type { ConversationSection, Idiom, PracticeLevel, TranslationSet } from "./types.ts";
+import { englishWriting } from "../writing/english.ts";
+import type { ConversationSection, Idiom, PracticeLevel, TranslationSet, WritingSample } from "./types.ts";
 
 /**
- * Practice content by subject (user request 2026-12-01): conversation pairs, idioms and translation sentences.
+ * Practice content by subject (user requests 2026-12-01 / 02): conversation pairs, idioms, translation sentences and
+ * writing samples.
  * Server-side: pages pass the data to their client components as props.
  */
 export interface PracticeData {
   conversation: ConversationSection[];
   idioms: Record<PracticeLevel, Idiom[]>;
   translation: TranslationSet[];
+  writing: WritingSample[];
 }
 
 const data: Record<string, PracticeData> = {
-  english: { conversation: englishConversation, idioms: englishIdioms, translation: englishTranslation },
+  english: { conversation: englishConversation, idioms: englishIdioms, translation: englishTranslation, writing: englishWriting },
 };
 
 export const practiceSubjects = Object.keys(data);

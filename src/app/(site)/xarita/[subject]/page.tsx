@@ -11,7 +11,7 @@ import { MapExtras, type MapExtra } from "@/components/reading/MapExtras";
 import { practiceExtras } from "@/components/practice/extras";
 import { practiceData } from "@/content/practice";
 import { ThemesRibbon } from "@/components/themes/ThemesRibbon";
-import { mapHref, practiceHref, themesHref } from "@/map/links";
+import { mapHref, practiceHref, themesHref, verbsHref } from "@/map/links";
 import { getMap } from "@/map/load";
 import { getThemes } from "@/map/themes";
 import { mapSubjects } from "@/map/registry";
@@ -38,9 +38,10 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
   const view = toView(graph);
   const reviews = view.nodes.filter((n) => n.type === "review").length;
   const themes = getThemes(graph.subjectId);
-  // the practice sections beside the map (themes have their own ribbon above), then the hub with all of them
+  // the practice sections beside the map (themes have their own ribbon above, verbs are linked from their stations),
+  // then the hub with all of them
   const extras: MapExtra[] = [
-    ...practiceExtras(graph.subjectId).filter((x) => x.href !== themesHref(graph.subjectId)),
+    ...practiceExtras(graph.subjectId).filter((x) => x.href !== themesHref(graph.subjectId) && x.href !== verbsHref(graph.subjectId)),
     ...(practiceData(graph.subjectId)
       ? [{ href: practiceHref(graph.subjectId), title: t.practice.title, titleEn: t.practice.titleEn, hint: t.practice.mapHint, meta: t.practice.count(practiceExtras(graph.subjectId).length), lineIndex: 5, code: "+" }]
       : []),

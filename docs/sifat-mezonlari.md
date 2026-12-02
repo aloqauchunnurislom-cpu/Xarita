@@ -8,6 +8,8 @@ Fayllar:
 - `src/content/conversation/english.ts` — suhbat: savol + javob, A1–B2 da 100 tadan, zamon boʻyicha saralangan.
 - `src/content/idioms/english.ts` — idiomalar: A1–B2 da 25 tadan, maʼnosi, qayerda va qanday ishlatilishi, misol.
 - `src/content/translation/english.ts` — tarjima: A1–B2 da 200 tadan (150 oʻzbekcha → inglizcha, 50 inglizcha → oʻzbekcha).
+- `src/content/writing/english.ts` — yozish namunalari (2026-12-02): A1–B2 da 20 tadan; topshiriq (oʻzbekcha + inglizcha),
+  namuna matn va paragrafma-paragraf tarjimasi, foydali iboralar, tekshirish roʻyxati.
 - Tekshiruvchi: `npm run validate:practice` (`src/content/practice/check.ts`). Natija **0 xato · 0 ogohlantirish** boʻlishi shart.
 
 Manbalar (`ingliz tili/`, git-ignored, matn koʻchirilmaydi, faqat mavzu, vaziyat va tuzilma olinadi):
@@ -77,9 +79,19 @@ ob-havo, bayram, oshxona, transport…), boshqa egadan (men, singlim, qoʻshni, 
 - R4. Oʻzbekcha gaplar tabiiy adabiy tilda, `oʻ`, `gʻ` (U+02BB) va `ʼ` (U+02BC) bilan.
 - R5. Gap maʼnosi aniq: kontekstsiz ham bitta tarjima kutiladi (ikki maʼnoli soʻzlar izoh bilan).
 
+## 5a. Yozish namunalari
+
+- Y1. Turlari Cambridge A2 Key (qisqa xabar, hikoya), B1 Preliminary (e-mail, maqola, hikoya), B2 First (esse, maqola,
+  sharh, hisobot, xat, taklifnoma) va darsliklarning writing sahifalariga tayanadi; imtihon formatiga bogʻlanmagan.
+- Y2. Hajm: A1 25–55, A2 40–90, B1 80–140, B2 140–200 soʻz (tekshiruvchi sanaydi).
+- Y3. Har gap alohida T1, T2, T3 va T6 tekshiruvidan oʻtadi (butun toʻplam va darslar bilan). Faqat qotib qolgan xat
+  formulalari (*Dear Sir or Madam*, *I look forward to hearing from you*, *Yours faithfully*) takrorlanishi mumkin.
+- Y4. A1–B1 namunalarida darajadan yuqori grammatika yoʻq (LEVEL_RULES); har paragrafning tarjimasi bor.
+
 ## 6. Saytda
 
 `/xarita/english/mashgulotlar` — «Mashgʻulotlar» boʻlimi (asosiy menyuda): Suhbat (`/suhbat`), Idiomalar (`/idiomalar`),
+Yozish (`/yozish`: topshiriqlar ochiq, namuna profil bilan),
 Tarjima mashqlari (`/tarjima`), Oʻqish, Tematik mavzular, Notoʻgʻri feʼllar. Suhbat va idiomalar roʻyxati hammaga ochiq,
 mashq rejimi va tarjima trenajyori profil bilan (MemberGate). Hech narsa saqlanmaydi va yuborilmaydi.
 

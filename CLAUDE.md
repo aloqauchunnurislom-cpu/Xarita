@@ -28,7 +28,7 @@ new subjects are added by adding data only.
 - `npm run build` / `npm start` — production build / serve
 - `npm run lint`
 - `npm run validate:map` — checks `data/*_topics.json` (errors / warnings / info) and their Uzbek titles
-- `npm run validate:practice` — checks the conversation pairs, idioms and translation sentences (docs/sifat-mezonlari.md):
+- `npm run validate:practice` — checks the conversation pairs, idioms, translation sentences and writing samples (docs/sifat-mezonlari.md):
   counts, tense of each pair, level grammar (A1–B1), and NO repeats or templates — across all three files, all levels and
   the station lessons (T1 same sentence, T2 near-same, T3 same frame / content, T6 lesson sentences). Keep it at 0 / 0
 - `npm run validate:lessons` — checks the station lessons (`src/content/lessons/check.ts`): broken test items, `[ ]` marks,
@@ -55,9 +55,10 @@ src/
                             feellar/ = irregular verbs (2026-12-01, members only): table + cards, test, typing, gap sentences;
                             data in src/content/verbs. Both are linked from the map page (MapExtras) and from station pages
                             mashgulotlar/ = the PRACTICE hub (user request 2026-12-01, in the main menu as «Mashgʻulotlar»):
-                            suhbat/ (conversation Q&A, 100 per level A1–B2, by tense), idiomalar/ (25 per level), tarjima/
+                            suhbat/ (conversation Q&A, 100 per level A1–B2, by tense), idiomalar/ (25 per level), yozish/
+                            (writing samples, 20 per level, 2026-12-02: task, sample + translation, phrases, checklist), tarjima/
                             (200 per level: 150 uz→en, 50 en→uz) + reading, themes, verbs. Lists public, practice modes and
-                            the translation trainer members only. Data: src/content/conversation|idioms|translation
+                            the translation trainer members only. Data: src/content/conversation|idioms|translation|writing
                             (english.ts each, types in src/content/practice), cards from components/practice/extras.ts
     (admin)/admin/          ADMIN PANEL (user request 2026-11-24), own frame (AdminShell), noindex, not linked, LOCKED (middleware):
                             dashboard, content/ (subject JSON editor), site/ (home texts), users/ (stats, survey,
@@ -247,7 +248,7 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - React Flow must not pan, zoom or trap scrolling; `layoutMap(view, width)` fits the map to the page. After changing label
   fonts or sizes keep `SIZES` in layout.ts in step and re-check overlaps at 360–1920px. File order = learning order.
 - No English hard-coding: subject facts (title, contentLang, files) live in `src/map/registry.ts`.
-- Practice content (conversation, idioms, translation): every sentence is new — never a copy of a lesson sentence or of
+- Practice content (conversation, idioms, translation, writing samples): every sentence is new — never a copy of a lesson sentence or of
   another practice sentence, never the same frame with one word swapped (user rule 2026-12-01). Write new items with a new
   situation, then run `npm run validate:practice`.
 - Not here yet: AI prompts on stations, checkpoint tests, login, bot, a B2 line (plan §6 Q7). Every A1–B1 station has a lesson.

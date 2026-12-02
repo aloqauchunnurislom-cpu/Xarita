@@ -69,3 +69,47 @@ export interface TranslationSet {
   toEn: ToEnItem[];
   toUz: ToUzItem[];
 }
+
+/** Kinds of writing (Cambridge A2 Key / B1 Preliminary / B2 First task types and the coursebooks' writing pages). */
+export type WritingGenre =
+  | "description"
+  | "message"
+  | "note"
+  | "postcard"
+  | "email"
+  | "letter"
+  | "formal-email"
+  | "story"
+  | "diary"
+  | "blog"
+  | "advert"
+  | "instructions"
+  | "review"
+  | "article"
+  | "essay"
+  | "report"
+  | "proposal";
+
+/** A model piece of writing (user request 2026-12-02): the task, a sample answer with its translation, phrases, a checklist. */
+export interface WritingSample {
+  /** stable slug, unique across levels */
+  id: string;
+  level: PracticeLevel;
+  genre: WritingGenre;
+  /** Uzbek title */
+  title: string;
+  /** the task in Uzbek */
+  task: string;
+  /** the task as an English exam rubric */
+  taskEn: string;
+  /** target length in words */
+  words: [number, number];
+  /** the sample, paragraph by paragraph (English) */
+  sample: string[];
+  /** the Uzbek translation, one entry per paragraph */
+  sampleUz: string[];
+  /** useful phrases from the sample */
+  phrases: { en: string; uz: string }[];
+  /** what to check before handing it in (Uzbek) */
+  checklist: string[];
+}

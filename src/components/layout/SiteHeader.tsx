@@ -12,7 +12,7 @@ import { Logo } from "./Logo";
 
 const mainPracticeHref = practiceHref("english");
 /** Pages of the practice section (2026-12-01): under /xarita/<subject>/ but they light up "Mashgʻulotlar", not the map. */
-const PRACTICE_PAGE = /^\/xarita\/[^/]+\/(mashgulotlar|suhbat|idiomalar|tarjima|oqish|feellar|mavzular)(\/|$)/;
+const PRACTICE_PAGE = /^\/xarita\/[^/]+\/(mashgulotlar|suhbat|idiomalar|tarjima|yozish|oqish|feellar|mavzular)(\/|$)/;
 
 const NAV = [
   { href: "/", label: t.nav.home },
