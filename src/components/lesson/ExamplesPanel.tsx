@@ -10,7 +10,7 @@ import { Marked } from "./Marked";
  * Example sentences, filtered by group (Tasdiq / Inkor / Savol / …). With the translation hidden every card becomes a
  * small self-check: read the English, guess the meaning, tap to see it.
  */
-export function ExamplesPanel({ groups, c, onDone }: { groups: ExampleGroup[]; c: LineColor; onDone: () => void }) {
+export function ExamplesPanel({ groups, c, onDone, math = false }: { groups: ExampleGroup[]; c: LineColor; onDone: () => void; math?: boolean }) {
   const [group, setGroup] = useState<string>("all");
   const [hideUz, setHideUz] = useState(false);
   const [shown, setShown] = useState<Set<string>>(new Set());
@@ -55,7 +55,7 @@ export function ExamplesPanel({ groups, c, onDone }: { groups: ExampleGroup[]; c
           <span aria-hidden="true" className="relative inline-block h-5 w-9 rounded-full transition-colors" style={{ background: hideUz ? c.base : "var(--rule-2)" }}>
             <span className={`lesson-knob absolute top-0.5 h-4 w-4 rounded-full bg-card ${hideUz ? "left-[18px]" : "left-0.5"}`} />
           </span>
-          {t.lesson.hideUz}
+          {math ? t.lesson.hideSolution : t.lesson.hideUz}
         </button>
       </div>
 
@@ -63,17 +63,26 @@ export function ExamplesPanel({ groups, c, onDone }: { groups: ExampleGroup[]; c
         {visible.map((g) => (
           <section key={g.id} aria-label={g.title}>
             {group === "all" && <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-ink-3">{g.title}</h3>}
-            <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+            <ul className={`mt-2 grid gap-2 ${math ? "" : "sm:grid-cols-2"}`}>
               {g.items.map((e, i) => {
                 const key = `${g.id}-${i}`;
                 const open = !hideUz || shown.has(key);
                 const body = (
                   <>
-                    <span className="block font-semibold text-ink"><Marked text={e.en} c={c} lang="en" /></span>
+                    <span className="block font-semibold text-ink"><Marked text={e.en} c={c} lang={math ? undefined : "en"} /></span>
                     {open ? (
-                      <span key="uz" className="lesson-swap block text-sm text-ink-2">{e.uz}</span>
+                      <span key="uz" className="lesson-swap block text-sm text-ink-2">
+                        {e.steps && e.steps.length > 0 && (
+                          <ol className="my-1.5 list-decimal space-y-0.5 pl-5">
+                            {e.steps.map((st, k) => (
+                              <li key={k}><Marked text={st} c={c} /></li>
+                            ))}
+                          </ol>
+                        )}
+                        <span className={e.steps?.length ? "font-semibold text-ink" : undefined}><Marked text={e.uz} c={c} /></span>
+                      </span>
                     ) : (
-                      <span className="block text-sm italic text-ink-3">{t.lesson.tapToReveal}</span>
+                      <span className="block text-sm italic text-ink-3">{math ? t.lesson.tapToRevealSolution : t.lesson.tapToReveal}</span>
                     )}
                   </>
                 );

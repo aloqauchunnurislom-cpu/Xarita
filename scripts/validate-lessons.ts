@@ -1,12 +1,14 @@
 /**
  * Checks the station lessons (src/content/lessons) and prints every problem. Exit code 1 when there are errors.
  *   npm run validate:lessons
+ * Also the Diskret tuzilmalar lessons (math mode): structure, [ ] marks, Uzbek letters, every module has a lesson.
  * Errors: broken test items, unbalanced [ ] marks, wrong Uzbek letters, a lesson id that is not a module on the map.
  * Warnings: English that may use grammar from a later station (docs/daraja-mezoni.md) — read and decide.
  */
 import { readFileSync } from "node:fs";
+import { diskret } from "../src/content/lessons/diskret/index.ts";
 import { english } from "../src/content/lessons/english/index.ts";
-import { checkLessons, checkReading, checkReviews, checkThemes, checkVerbs } from "../src/content/lessons/check.ts";
+import { checkLessons, checkMathLessons, checkReading, checkReviews, checkThemes, checkVerbs } from "../src/content/lessons/check.ts";
 import { englishReviews } from "../src/content/lessons/english/reviews.ts";
 import { englishThemeWork } from "../src/content/themes/english.ts";
 import { irregularVerbs, verbSentences } from "../src/content/verbs/english.ts";
@@ -74,4 +76,20 @@ for (const i of themeIssues) console.log(`  ${i.severity.toUpperCase().padEnd(8)
 const themeErrors = themeIssues.filter((i) => i.severity === "error").length;
 console.log(`  → ${themeErrors} error · ${themeIssues.length - themeErrors} warning`);
 errors += themeErrors;
+
+// Diskret tuzilmalar (math mode, 2026-12-02): every module station has a lesson, items and marks are sound
+const dmap = JSON.parse(readFileSync("data/diskret_topics.json", "utf8")) as MapFile;
+const dnodes = dmap.levels.flatMap((l) => l.nodes);
+const mathIssues = checkMathLessons(
+  diskret,
+  dnodes.filter((n) => n.type === "module").map((n) => n.id),
+  dnodes.filter((n) => n.type === "review").map((n) => n.id),
+);
+const dids = Object.keys(diskret);
+console.log(`\nsrc/content/lessons/diskret: ${dids.length} lessons · ${dids.reduce((n, id) => n + diskret[id].quiz.length, 0)} test questions · ${dids.reduce((n, id) => n + (diskret[id].practice?.solve?.length ?? 0), 0)} problems`);
+for (const severity of ["error", "warning"] as const)
+  for (const i of mathIssues.filter((x) => x.severity === severity)) console.log(`  ${severity.toUpperCase().padEnd(8)} ${i.lesson.padEnd(6)} ${i.at.padEnd(26)} ${i.message}`);
+const mathErrors = mathIssues.filter((i) => i.severity === "error").length;
+console.log(`  → ${mathErrors} error · ${mathIssues.length - mathErrors} warning`);
+errors += mathErrors;
 process.exitCode = errors > 0 ? 1 : 0;

@@ -8,14 +8,29 @@ import { Marked } from "./Marked";
 import type { LessonNav } from "./NextStation";
 import { QuizPanel } from "./QuizPanel";
 
-type Kind = "quiz" | "translate" | "fix" | "order" | "speaking";
+type Kind = "quiz" | "translate" | "fix" | "order" | "speaking" | "solve";
 
 /**
  * "Bilimni sinash": the multiple-choice test plus the other practice kinds a lesson has (translate, fix the mistake,
  * word order, speaking), as small tabs. Nothing is saved or sent.
  */
-export function TestHub({ quiz, practice, c, onRules, nav }: { quiz: QuizQuestion[]; practice?: LessonPractice; c: LineColor; onRules: () => void; nav?: LessonNav }) {
-  const kinds: Kind[] = ["quiz", ...(["translate", "fix", "order", "speaking"] as const).filter((k) => (practice?.[k]?.length ?? 0) > 0)];
+export function TestHub({
+  quiz,
+  practice,
+  c,
+  onRules,
+  nav,
+  lang = "en",
+}: {
+  quiz: QuizQuestion[];
+  practice?: LessonPractice;
+  c: LineColor;
+  onRules: () => void;
+  nav?: LessonNav;
+  /** undefined in math lessons (Uzbek page text) */
+  lang?: string;
+}) {
+  const kinds: Kind[] = ["quiz", ...(["translate", "fix", "order", "speaking", "solve"] as const).filter((k) => (practice?.[k]?.length ?? 0) > 0)];
   const [kind, setKind] = useState<Kind>("quiz");
 
   return (
@@ -36,7 +51,7 @@ export function TestHub({ quiz, practice, c, onRules, nav }: { quiz: QuizQuestio
         </div>
       )}
       <div key={kind} className="lesson-slide from-right">
-        {kind === "quiz" && <QuizPanel quiz={quiz} c={c} onRules={onRules} nav={nav} />}
+        {kind === "quiz" && <QuizPanel quiz={quiz} c={c} onRules={onRules} nav={nav} lang={lang} />}
         {kind !== "quiz" && <p className="mb-4 text-sm text-ink-2">{t.lesson.practiceHint[kind]}</p>}
         {kind === "translate" && (
           <ol className="space-y-3">
@@ -68,6 +83,13 @@ export function TestHub({ quiz, practice, c, onRules, nav }: { quiz: QuizQuestio
           <ol className="space-y-3">
             {practice!.order!.map((it, i) => (
               <OrderCard key={i} n={i + 1} words={it.words} answer={it.answer} c={c} />
+            ))}
+          </ol>
+        )}
+        {kind === "solve" && (
+          <ol className="space-y-3">
+            {practice!.solve!.map((it, i) => (
+              <SolveCard key={i} n={i + 1} q={it.q} a={it.a} steps={it.steps} c={c} />
             ))}
           </ol>
         )}
@@ -299,6 +321,38 @@ function OrderCard({ n, words, answer, c }: { n: number; words: string[]; answer
 }
 
 /** A question to answer aloud; the sample answer stays hidden until asked for. */
+/** A problem to solve on paper: the answer and its steps open on a click (math lessons). */
+function SolveCard({ n, q, a, steps, c }: { n: number; q: string; a: string; steps?: string[]; c: LineColor }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <li className={card}>
+      <p>
+        <span className={num}>{n}.</span>
+        <span className="font-semibold text-ink"><Marked text={q} c={c} /></span>
+      </p>
+      <div className="mt-2 pl-6">
+        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="text-sm font-semibold text-ink underline decoration-rule-2 underline-offset-4 hover:decoration-ink">
+          {open ? t.lesson.solutionHide : t.lesson.solution}
+        </button>
+        {open && (
+          <div className="lesson-row mt-1.5 rounded-lg border-l-4 bg-card px-3 py-2 text-sm text-ink-2" style={{ borderColor: c.base }}>
+            {steps && steps.length > 0 && (
+              <ol className="mb-1.5 list-decimal space-y-0.5 pl-5">
+                {steps.map((st, k) => (
+                  <li key={k}><Marked text={st} c={c} /></li>
+                ))}
+              </ol>
+            )}
+            <p className="font-semibold text-ink">
+              {t.lesson.answerIs}: <Marked text={a} c={c} />
+            </p>
+          </div>
+        )}
+      </div>
+    </li>
+  );
+}
+
 function SpeakCard({ n, q, uz, sample, c }: { n: number; q: string; uz?: string; sample: string; c: LineColor }) {
   const [open, setOpen] = useState(false);
   return (

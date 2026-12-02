@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapCanvas } from "@/components/graph/MapCanvas";
 import { MapLegend } from "@/components/graph/MapLegend";
@@ -54,6 +55,24 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
         <p className="mt-4 max-w-2xl text-ink-2">{t.graph.intro}</p>
         <p className="tabular mt-3 text-sm font-medium text-ink-3">{t.graph.stats(view.levels.length, view.nodes.length - reviews, reviews)}</p>
         <MapProgress subjectId={view.subjectId} nodeIds={view.nodes.map((n) => n.id)} />
+        {/* every subject's map, the current one marked (Diskret tuzilmalar joined 2026-12-02) */}
+        {mapSubjects.length > 1 && (
+          <nav aria-label={t.graph.subjectsNav} className="mt-5">
+            <ul className="flex flex-wrap gap-2">
+              {mapSubjects.map((s) => (
+                <li key={s.id}>
+                  <Link
+                    href={mapHref(s.id)}
+                    aria-current={s.id === graph.subjectId ? "page" : undefined}
+                    className={`inline-flex rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors ${s.id === graph.subjectId ? "border-ink bg-ink text-paper" : "border-rule-2 bg-card text-ink hover:border-ink"}`}
+                  >
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <nav aria-label={t.graph.linesNav} className="mt-5">
           <ul className="flex flex-wrap gap-2">
             {view.levels.map((level, i) => (

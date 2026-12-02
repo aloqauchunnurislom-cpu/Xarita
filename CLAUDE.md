@@ -257,6 +257,20 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - Not here yet: AI prompts on stations, checkpoint tests, login, bot, a B2 line (plan §6 Q7). Every A1–B1 station has a lesson.
   Never show book/unit references.
 
+## Diskret tuzilmalar (/xarita/diskret, user request 2026-12-02)
+- Second subject on the graph map: `data/diskret_topics.json` + `data/diskret_titles.uz.json` (registered in
+  `src/map/registry.ts`, contentLang "uz"), built from the user's sources in `Diskret tuzilmalar/` (9 lectures, a 0-variant
+  exam, set exercises, Rosen's textbook PDF — copyrighted, keep out of git). 5 lines: D1 mulohazalar mantiqi, D2 predikatlar
+  va isbotlar, D3 Bul algebrasi va sxemalar, D4 toʻplamlar/funksiyalar/algoritmlar, D5 «Qoʻshimcha» (sanash, munosabatlar,
+  graflar, daraxtlar — not in the lectures). Stations D-01…D-32, reviews D-R1…D-R8; ids stable. The topic table's CEFR
+  column holds the SOURCE (`t.graph.topicLabels.diskret`): official = in the course, estimated = added by Claude.
+- Lessons: `src/content/lessons/diskret/` (helpers in build.ts: rule/fm/tbl/rows/wx/group/q/sv/mathLesson; one file per
+  topic group, list in index.ts). `mode: "math"`: parts Nazariya / Yechilgan misollar / Test va masalalar, rules may carry
+  `formulas` and `table.keyCol`, examples `steps`, practice `solve` (paper problems, answer on click); `en` fields hold
+  formulas, not English (no lang="en"). Complement = x̄ or (…)′. `[ ]` is a highlight — write intervals in words.
+  `npm run validate:lessons` checks them with checkMathLessons (every module has a lesson; keep 0 / 0).
+- The map page shows a subject switcher (all `mapSubjects`).
+
 ## Plans
 No plan file exists (user decision 2026-12-01: all plans deleted, including docs/reja.md — still in git history, e.g. a0b93ae).
 Work only on what the user asks. Don't revive the space design (backup outside the project: `~/Desktop/xarita-koinot-zaxira-2026-11-23/`).

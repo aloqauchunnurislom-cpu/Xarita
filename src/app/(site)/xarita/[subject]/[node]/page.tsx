@@ -107,6 +107,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
 
   const topicRows = (ids: number[], caption: string, withHome = false) => (
     <TopicTable
+      subjectId={subjectId}
       lang={graph.contentLang}
       caption={caption}
       rows={ids.map((id) => {
@@ -189,7 +190,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
               {topicRows(node.covers, t.graph.covers, true)}
             </section>
           )}
-          <p className="mt-3 text-xs text-ink-3">{t.graph.statusNote}</p>
+          <p className="mt-3 text-xs text-ink-3">{t.graph.topicLabels[subjectId]?.note ?? t.graph.statusNote}</p>
           {strands.length > 0 && (
             <section aria-labelledby="strands-title" className="mt-8">
               <h2 id="strands-title" className={h2}>{t.graph.strandsTitle}</h2>

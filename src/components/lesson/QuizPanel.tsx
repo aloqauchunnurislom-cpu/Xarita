@@ -24,7 +24,22 @@ function shuffled(quiz: QuizQuestion[]): QuizQuestion[] {
 }
 
 /** `backLabel` replaces "Qoidalarni qayta oʻqish" (a reading text goes back to the text, not to rules). */
-export function QuizPanel({ quiz: source, c, onRules, nav, backLabel }: { quiz: QuizQuestion[]; c: LineColor; onRules: () => void; nav?: LessonNav; backLabel?: string }) {
+export function QuizPanel({
+  quiz: source,
+  c,
+  onRules,
+  nav,
+  backLabel,
+  lang = "en",
+}: {
+  quiz: QuizQuestion[];
+  c: LineColor;
+  onRules: () => void;
+  nav?: LessonNav;
+  backLabel?: string;
+  /** language of the prompts and options; undefined = the page's (Uzbek, math lessons) */
+  lang?: string;
+}) {
   const [quiz, setQuiz] = useState(() => shuffled(source));
   const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() => quiz.map(() => null));
@@ -66,12 +81,12 @@ export function QuizPanel({ quiz: source, c, onRules, nav, backLabel }: { quiz: 
       </ol>
 
       {finished ? (
-        <Result quiz={quiz} answers={answers} right={right} c={c} onRetry={restart} onRules={onRules} nav={nav} backLabel={backLabel} />
+        <Result quiz={quiz} answers={answers} right={right} c={c} onRetry={restart} onRules={onRules} nav={nav} backLabel={backLabel} lang={lang} />
       ) : (
         <div key={at} className="lesson-slide from-right mt-5">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-3">{t.lesson.question(at + 1, quiz.length)}</p>
           <p className="mt-2 text-xl font-extrabold text-ink sm:text-2xl">
-            <Gap text={q.prompt} fill={picked !== null ? q.options[q.answer] : null} c={c} />
+            <Gap text={q.prompt} fill={picked !== null ? q.options[q.answer] : null} c={c} lang={lang} />
           </p>
           {q.uz && <p className="mt-1 text-sm text-ink-3">{q.uz}</p>}
 
@@ -83,7 +98,7 @@ export function QuizPanel({ quiz: source, c, onRules, nav, backLabel }: { quiz: 
                 <button
                   key={o}
                   type="button"
-                  lang="en"
+                  lang={lang}
                   onClick={() => pick(k)}
                   disabled={picked !== null}
                   className={`flex items-center gap-2 rounded-xl border-2 px-3 py-3 text-left font-bold transition-colors ${
@@ -146,13 +161,13 @@ export function QuizPanel({ quiz: source, c, onRules, nav, backLabel }: { quiz: 
  * The prompt with its gaps: empty slots until answered, then the right words in them. A prompt may have several gaps;
  * its answer then names one word per gap, split by " / " ("I ___ coffee. My sister ___ tea." ← "drink / drinks").
  */
-function Gap({ text, fill, c }: { text: string; fill: string | null; c: LineColor }) {
+function Gap({ text, fill, c, lang }: { text: string; fill: string | null; c: LineColor; lang?: string }) {
   const parts = text.split("___");
   if (parts.length === 1) return <span>{text}</span>;
   const gaps = parts.length - 1;
   const words = fill === null ? [] : gaps > 1 && fill.split(" / ").length === gaps ? fill.split(" / ") : [fill];
   return (
-    <span lang="en">
+    <span lang={lang}>
       {parts.map((part, i) => (
         <Fragment key={i}>
           {part}
@@ -181,6 +196,7 @@ function Result({
   onRules,
   nav,
   backLabel,
+  lang,
 }: {
   quiz: QuizQuestion[];
   answers: (number | null)[];
@@ -190,6 +206,7 @@ function Result({
   onRules: () => void;
   nav?: LessonNav;
   backLabel?: string;
+  lang?: string;
 }) {
   const n = quiz.length;
   const r = 34;
@@ -231,10 +248,10 @@ function Result({
             {wrong.map(({ q, a }, i) => (
               <li key={q.prompt} className="lesson-row rounded-xl border border-rule bg-paper px-3 py-2.5 text-sm" style={{ "--d": `${i * 70}ms` } as React.CSSProperties}>
                 <p className="font-semibold text-ink">
-                  <Gap text={q.prompt} fill={q.options[q.answer]} c={c} />
+                  <Gap text={q.prompt} fill={q.options[q.answer]} c={c} lang={lang} />
                 </p>
                 <p className="mt-0.5 text-ink-3">
-                  {t.lesson.yourAnswer}: <s lang="en" className="text-danger">{a === null ? "—" : q.options[a]}</s> · {q.explain}
+                  {t.lesson.yourAnswer}: <s lang={lang} className="text-danger">{a === null ? "—" : q.options[a]}</s> · {q.explain}
                 </p>
               </li>
             ))}

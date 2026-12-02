@@ -1,0 +1,62 @@
+{
+ "D1": {
+  "from": "Mulohazalar mantiqi",
+  "uz": "Mulohazalar mantiqi"
+ },
+ "D-R1": {
+  "from": "Takrorlash: mulohazalar mantiqi",
+  "uz": "Takrorlash: mulohazalar mantiqi"
+ },
+ "D2": {
+  "from": "Predikatlar va isbotlar",
+  "uz": "Predikatlar va isbotlar"
+ },
+ "D-R2": {
+  "from": "Takrorlash: predikatlar, kvantorlar va xulosa qoidalari",
+  "uz": "Takrorlash: predikatlar, kvantorlar va xulosa qoidalari"
+ },
+ "D-R3": {
+  "from": "Takrorlash: isbot usullari",
+  "uz": "Takrorlash: isbot usullari"
+ },
+ "D3": {
+  "from": "Bul algebrasi va sxemalar",
+  "uz": "Bul algebrasi va sxemalar"
+ },
+ "D-R4": {
+  "from": "Takrorlash: Bul funksiyalari",
+  "uz": "Takrorlash: Bul funksiyalari"
+ },
+ "D-R5": {
+  "from": "Takrorlash: sxemalar va minimallashtirish",
+  "uz": "Takrorlash: sxemalar va minimallashtirish"
+ },
+ "D4": {
+  "from": "Toʻplamlar, funksiyalar va algoritmlar",
+  "uz": "Toʻplamlar, funksiyalar va algoritmlar"
+ },
+ "D-R6": {
+  "from": "Takrorlash: toʻplamlar va funksiyalar",
+  "uz": "Takrorlash: toʻplamlar va funksiyalar"
+ },
+ "D-R7": {
+  "from": "Takrorlash: ketma-ketliklar, algoritmlar va oʻsish",
+  "uz": "Takrorlash: ketma-ketliklar, algoritmlar va oʻsish"
+ },
+ "D5": {
+  "from": "Qoʻshimcha: sanash, munosabatlar va graflar",
+  "uz": "Qoʻshimcha: sanash, munosabatlar va graflar"
+ },
+ "D-R8": {
+  "from": "Yakuniy aralash takrorlash",
+  "uz": "Yakuniy aralash takrorlash"
+ },
+ "S-TERM": {
+  "from": "Inglizcha atamalar: imtihon savollari ikki tilda",
+  "uz": "Inglizcha atamalar: imtihon savollari ikki tilda"
+ },
+ "S-IT": {
+  "from": "Dasturlash va IT dagi tatbiqlar",
+  "uz": "Dasturlash va IT dagi tatbiqlar"
+ }
+}

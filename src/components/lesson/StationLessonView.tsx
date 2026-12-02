@@ -36,8 +36,10 @@ export function StationLessonView({ lesson, levelIndex, nav }: { lesson: Station
     quiz: lesson.quiz.length + Object.values(lesson.practice ?? {}).reduce((n, xs) => n + (xs?.length ?? 0), 0),
   };
 
-  // a review has only the test part (rules and examples live on its stations)
-  const parts = t.lesson.parts.filter((p) => counts[p.id as Part] > 0);
+  // a review has only the test part (rules and examples live on its stations); math lessons name their parts differently
+  const math = lesson.mode === "math";
+  const lang = math ? undefined : "en";
+  const parts = (math ? t.lesson.partsMath : t.lesson.parts).filter((p) => counts[p.id as Part] > 0);
 
   const go = (part: Part) => {
     setOpen(part);
@@ -98,6 +100,7 @@ export function StationLessonView({ lesson, levelIndex, nav }: { lesson: Station
               <RulesPanel
                 rules={lesson.rules}
                 c={c}
+                math={math}
                 next={
                   counts.examples > 0
                     ? { label: t.lesson.toExamples, go: () => go("examples") }
@@ -107,8 +110,8 @@ export function StationLessonView({ lesson, levelIndex, nav }: { lesson: Station
                 }
               />
             )}
-            {open === "examples" && <ExamplesPanel groups={lesson.examples} c={c} onDone={() => go("quiz")} />}
-            {open === "quiz" && <TestHub quiz={lesson.quiz} practice={lesson.practice} c={c} onRules={() => go(lesson.rules.length ? "rules" : "quiz")} nav={nav} />}
+            {open === "examples" && <ExamplesPanel groups={lesson.examples} c={c} math={math} onDone={() => go("quiz")} />}
+            {open === "quiz" && <TestHub quiz={lesson.quiz} practice={lesson.practice} c={c} lang={lang} onRules={() => go(lesson.rules.length ? "rules" : "quiz")} nav={nav} />}
           </div>
         )}
       </div>
@@ -118,7 +121,7 @@ export function StationLessonView({ lesson, levelIndex, nav }: { lesson: Station
           <span className="text-ink-3">{t.lesson.nextStation}</span>
           <Link href={nav.next.href} className="inline-flex items-center gap-2 font-semibold text-ink hover:underline">
             <span className="tabular text-ink-3">{nav.next.number}</span>
-            <span lang="en">{nav.next.title}</span>
+            <span lang={lang}>{nav.next.title}</span>
             <span aria-hidden="true">→</span>
           </Link>
         </p>

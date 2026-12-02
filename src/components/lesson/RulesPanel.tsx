@@ -14,9 +14,12 @@ export function RulesPanel({
   rules,
   c,
   next,
+  math = false,
 }: {
   rules: LessonRule[];
   c: LineColor;
+  /** a math lesson: formulas, not English sentences */
+  math?: boolean;
   /** The part after the rules (examples or the test); none when the station has only rules so far. */
   next?: { label: string; go: () => void };
 }) {
@@ -24,6 +27,8 @@ export function RulesPanel({
   const [dir, setDir] = useState<1 | -1>(1);
   const rule = rules[at];
   const last = at === rules.length - 1;
+  const lang = math ? undefined : "en";
+  const keyCol = rule.table?.keyCol ?? 1;
   const move = (i: number) => {
     setDir(i >= at ? 1 : -1);
     setAt(i);
@@ -61,7 +66,7 @@ export function RulesPanel({
       </ol>
 
       <article key={at} className={`lesson-slide mt-5 ${dir > 0 ? "from-right" : "from-left"}`} aria-live="polite">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-3">{t.lesson.ruleStep(at + 1, rules.length)}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-3">{(math ? t.lesson.ruleStepMath : t.lesson.ruleStep)(at + 1, rules.length)}</p>
         <h3 className="mt-1 text-xl font-extrabold text-ink sm:text-2xl">
           {rule.title}
           {rule.titleEn && (
@@ -103,6 +108,26 @@ export function RulesPanel({
           </div>
         )}
 
+        {rule.formulas && (
+          <div className="mt-4">
+            <p className="text-xs font-semibold text-ink-3">{t.lesson.formulas}</p>
+            <ul className="mt-1.5 space-y-2">
+              {rule.formulas.map((f, i) => (
+                <li
+                  key={i}
+                  className="lesson-row overflow-x-auto rounded-xl border border-rule bg-paper px-4 py-2.5"
+                  style={{ "--d": `${Math.min(100 + i * 70, 500)}ms` } as React.CSSProperties}
+                >
+                  <span className="block whitespace-nowrap text-center text-lg font-bold text-ink [font-variant-numeric:tabular-nums]">
+                    <Marked text={f.expr} c={c} />
+                  </span>
+                  {f.note && <span className="mt-0.5 block text-center text-sm text-ink-3">{f.note}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {rule.table && (
           <div className="relative mt-4 overflow-x-auto rounded-xl border border-rule">
             <table className="w-full min-w-[22rem] text-left text-sm">
@@ -120,9 +145,9 @@ export function RulesPanel({
                       <td
                         key={ci}
                         lang={rule.table!.enCols?.includes(ci) ? "en" : undefined}
-                        className={`px-3 py-2 ${ci === 1 ? "font-bold text-ink" : ci === 0 ? "font-semibold text-ink" : "text-ink-2"}`}
+                        className={`px-3 py-2 ${ci === keyCol ? "font-bold text-ink" : ci === 0 ? "font-semibold text-ink" : "text-ink-2"}`}
                       >
-                        {ci === 1 ? <Marked text={`[${cell}]`} c={c} /> : cell}
+                        {ci === keyCol ? <Marked text={`[${cell}]`} c={c} /> : <Marked text={cell} c={c} />}
                       </td>
                     ))}
                   </tr>
@@ -138,7 +163,7 @@ export function RulesPanel({
           <ul className="mt-4 space-y-2">
             {rule.examples.map((e, i) => (
               <li key={e.en} className="lesson-row rounded-xl border-l-4 bg-paper px-3 py-2" style={{ borderColor: c.base, "--d": `${150 + i * 80}ms` } as React.CSSProperties}>
-                <span className="block font-semibold text-ink"><Marked text={e.en} c={c} lang="en" /></span>
+                <span className="block font-semibold text-ink"><Marked text={e.en} c={c} lang={lang} /></span>
                 <span className="block text-sm text-ink-3">{e.uz}</span>
               </li>
             ))}
@@ -172,7 +197,7 @@ export function RulesPanel({
             onClick={() => (last ? next!.go() : move(at + 1))}
             className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-paper"
           >
-            {last ? next!.label : t.lesson.next} <span aria-hidden="true">→</span>
+            {last ? next!.label : math ? t.lesson.nextMath : t.lesson.next} <span aria-hidden="true">→</span>
           </button>
         )}
       </div>

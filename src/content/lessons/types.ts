@@ -10,6 +10,8 @@
 export interface LessonExample {
   en: string;
   uz: string;
+  /** a worked example's solution, step by step (math lessons) */
+  steps?: string[];
 }
 
 /** A row of coloured "chips": the shape of a sentence, e.g. Ega + am/is/are + … */
@@ -35,7 +37,10 @@ export interface LessonRule {
   titleEn?: string;
   text: string;
   formula?: FormulaPart[];
-  table?: { head: string[]; rows: string[][]; enCols?: number[] };
+  /** `keyCol` = the highlighted column (default 1; -1 = none) */
+  table?: { head: string[]; rows: string[][]; enCols?: number[]; keyCol?: number };
+  /** display formulas (math lessons), each with an optional short note under it */
+  formulas?: { expr: string; note?: string }[];
   switcher?: LessonSwitch;
   examples?: LessonExample[];
   /** a common mistake (for Uzbek speakers) */
@@ -72,9 +77,16 @@ export interface LessonPractice {
   order?: { words: string[]; answer: string }[];
   /** a question to answer aloud, with a sample answer (… = the learner's own words) */
   speaking?: { q: string; uz?: string; sample: string }[];
+  /** a problem to solve on paper; the answer (and its steps) open on a click (math lessons) */
+  solve?: { q: string; a: string; steps?: string[] }[];
 }
 
 export interface StationLesson {
+  /**
+   * "math" (Diskret tuzilmalar, 2026-12-02): the `en` fields hold formulas and problems, not English; the parts are
+   * named Nazariya / Yechilgan misollar / Test va masalalar. Default: a language lesson.
+   */
+  mode?: "math";
   /** a sentence under the three buttons */
   intro: string;
   rules: LessonRule[];

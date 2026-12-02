@@ -477,3 +477,63 @@ export function checkReviews(
   }
   return issues;
 }
+
+/**
+ * Checks of the math-mode lessons (Diskret tuzilmalar, 2026-12-02): broken test items, unbalanced [ ] marks (an interval
+ * written as [a, b] would turn into a highlight), wrong Uzbek letters, and lesson ids ↔ the map's module stations.
+ */
+export function checkMathLessons(lessons: Record<string, StationLesson>, order: string[], reviews: string[] = []): LessonIssue[] {
+  const issues: LessonIssue[] = [];
+  for (const id of order) if (!lessons[id]) issues.push({ severity: "error", lesson: id, at: "id", message: "module station without a lesson" });
+  for (const [id, l] of Object.entries(lessons)) {
+    const err = (at: string, message: string) => issues.push({ severity: "error", lesson: id, at, message });
+    const warn = (at: string, message: string) => issues.push({ severity: "warning", lesson: id, at, message });
+    if (reviews.includes(id)) err("id", "a review station gets its test from its stations — no lesson of its own");
+    else if (!order.includes(id)) err("id", "no module station with this id on the map");
+    if (l.mode !== "math") err("mode", 'not a math lesson (mode: "math")');
+
+    const texts: [string, string][] = [["intro", l.intro]];
+    l.rules.forEach((r, i) => {
+      const at = `qoida ${i + 1}`;
+      if (/[[\]]/.test(r.title + (r.titleEn ?? ""))) err(`${at} title`, "[ ] in a title is shown as is");
+      texts.push([`${at} text`, r.text]);
+      if (r.warn) texts.push([`${at} warn`, r.warn]);
+      if (r.tip) texts.push([`${at} tip`, r.tip]);
+      r.examples?.forEach((e, j) => texts.push([`${at} misol ${j + 1}`, e.en], [`${at} misol ${j + 1} izoh`, e.uz]));
+      r.formulas?.forEach((f, j) => texts.push([`${at} formula ${j + 1}`, f.expr + " " + (f.note ?? "")]));
+      r.table?.rows.forEach((row, j) => {
+        if (row.length !== r.table!.head.length) err(`${at} jadval ${j + 1}`, `${row.length} cells, the head has ${r.table!.head.length}`);
+        row.forEach((c, k) => texts.push([`${at} jadval ${j + 1}.${k + 1}`, c]));
+      });
+    });
+    l.examples.forEach((g) =>
+      g.items.forEach((e, j) => {
+        const at = `misollar ${g.id} ${j + 1}`;
+        texts.push([at, e.en], [`${at} javob`, e.uz]);
+        e.steps?.forEach((s, k) => texts.push([`${at} qadam ${k + 1}`, s]));
+      }),
+    );
+    l.quiz.forEach((q, i) => {
+      const at = `q ${i + 1}`;
+      if (q.answer < 0 || q.answer >= q.options.length) err(at, `answer ${q.answer} is not an option`);
+      if (new Set(q.options.map((o) => o.trim())).size !== q.options.length) err(at, `two options are the same: ${q.options.join(" | ")}`);
+      if (q.options.length < 3) err(at, `${q.options.length} options`);
+      if (!q.explain.trim()) err(at, "no explanation");
+      texts.push([at, q.prompt], [`${at} izoh`, q.explain], ...q.options.map((o, k): [string, string] => [`${at} variant ${k + 1}`, o]));
+    });
+    if (l.quiz.length < 8) warn("quiz", `${l.quiz.length} test questions (8–10 expected)`);
+    l.practice?.solve?.forEach((s, i) => {
+      const at = `masala ${i + 1}`;
+      if (!s.a.trim()) err(at, "no answer");
+      texts.push([at, s.q], [`${at} javob`, s.a], ...(s.steps ?? []).map((st, k): [string, string] => [`${at} qadam ${k + 1}`, st]));
+    });
+
+    for (const [at, s] of texts) {
+      if ((s.match(/\[/g) ?? []).length !== (s.match(/]/g) ?? []).length || /\[[^\]]*\[/.test(s)) err(at, `unbalanced [ ]: "${s.slice(0, 90)}"`);
+      else if (/\[[^\]]*[,;][^\]]*\]/.test(s) && /\[\s*-?[\d.∞]+\s*[,;]/.test(s)) warn(at, `[a, b] is shown as a highlight, not an interval: "${s.slice(0, 90)}"`);
+      if (/[oOgG]['‘’`´ʼ](?=[a-zʻ])(?!(clock|s|t|ll|re|ve|d|m)\b)/.test(s)) err(at, `oʻ / gʻ must use ʻ (U+02BB): "${s.slice(0, 90)}"`);
+      else if (/[a-z]['‘’`´](?=[a-z])(?!(s|t|re|ve|ll|m|d)\b)/.test(s)) warn(at, `apostrophe inside a word — tutuq is ʼ (U+02BC)? "${s.slice(0, 90)}"`);
+    }
+  }
+  return issues;
+}

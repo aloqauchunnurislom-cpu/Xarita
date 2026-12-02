@@ -1,0 +1,1446 @@
+{
+ "meta": {
+  "project": "XARITA",
+  "subject": "Diskret tuzilmalar (Diskret matematika)",
+  "sources": "Kursning 1–9-maʼruza va seminar materiallari, 0-variant namunaviy testi, toʻplamlar boʻyicha misollar toʻplami va darslik (Rosen, 8-nashr). Fayllar: «Diskret tuzilmalar/» papkasi (git-ignored).",
+  "decisions_taken": [
+   "2026-12-02: first map built from the course sources (user request): lines 1–4 follow lectures 1–9 in order; line 5 and topics marked estimated are additions the course needs later or the exam asks (nested quantifiers, rules of inference, counting, relations, graphs, trees).",
+   "cefr = the source (lecture) of the topic; status official = in the course, estimated = added from the textbook.",
+   "Station ids D-01… are stable; a new station gets the next free id."
+  ],
+  "node_types": {
+   "module": "one idea, lesson = theory + formulas · worked examples · test + problems",
+   "review": "mixed test of the stations before it"
+  }
+ },
+ "strands": [
+  {
+   "id": "S-TERM",
+   "title": "Inglizcha atamalar: imtihon savollari ikki tilda",
+   "starts_at": "D-01",
+   "runs_through": "D5"
+  },
+  {
+   "id": "S-IT",
+   "title": "Dasturlash va IT dagi tatbiqlar",
+   "starts_at": "D-01",
+   "runs_through": "D5"
+  }
+ ],
+ "topics": {
+  "1": {
+   "name": "Mulohaza tushunchasi",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "2": {
+   "name": "Inkor (¬)",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "3": {
+   "name": "Konyunksiya (∧)",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "4": {
+   "name": "Dizyunksiya — inklyuziv «yoki» (∨)",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "5": {
+   "name": "Eksklyuziv «yoki» — XOR (⊕)",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "6": {
+   "name": "Shartli mulohaza — implikatsiya (→)",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "7": {
+   "name": "«Zarur» va «yetarli»: shartni aytish usullari",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "8": {
+   "name": "Teskari, kontrapozitiv va inversiya",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "9": {
+   "name": "Bishartli mulohaza — ekvivalensiya (↔)",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "10": {
+   "name": "Murakkab mulohazaning rostlik jadvali",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "11": {
+   "name": "Amallar ustuvorligi",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "12": {
+   "name": "Bitlar va bit amallari (AND, OR, XOR)",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "13": {
+   "name": "Bitlar satri",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "14": {
+   "name": "Tabiiy tilni mantiq tiliga tarjima qilish",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "15": {
+   "name": "Tizim spetsifikatsiyalari va ularning izchilligi",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "16": {
+   "name": "Bul qidiruvi (AND, OR, NOT)",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "17": {
+   "name": "Ritsarlar va firibgarlar, sandiqlar jumbogʻi",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "18": {
+   "name": "Mantiqiy sxemaga birinchi qadam",
+   "cefr": "1-maʼruza",
+   "status": "official"
+  },
+  "19": {
+   "name": "Mantiqiy ekvivalentlik (≡)",
+   "cefr": "2-maʼruza",
+   "status": "official"
+  },
+  "20": {
+   "name": "Tavtologiya, ziddiyat va ehtimoliy formula",
+   "cefr": "2-maʼruza",
+   "status": "official"
+  },
+  "21": {
+   "name": "F ≡ G ⇔ F ↔ G tavtologiya",
+   "cefr": "2-maʼruza",
+   "status": "official"
+  },
+  "22": {
+   "name": "Bajariluvchanlik (satisfiability)",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "23": {
+   "name": "Asosiy teng kuchlilik qonunlari",
+   "cefr": "2-maʼruza",
+   "status": "official"
+  },
+  "24": {
+   "name": "De Morgan qonunlari",
+   "cefr": "2-maʼruza",
+   "status": "official"
+  },
+  "25": {
+   "name": "→ va ↔ ni ¬, ∧, ∨ orqali yozish",
+   "cefr": "2-maʼruza",
+   "status": "official"
+  },
+  "26": {
+   "name": "Soddalashtirish strategiyasi",
+   "cefr": "2-maʼruza",
+   "status": "official"
+  },
+  "27": {
+   "name": "Predikat — mulohazaviy funksiya",
+   "cefr": "3-maʼruza",
+   "status": "official"
+  },
+  "28": {
+   "name": "Umumiylik kvantori (∀)",
+   "cefr": "3-maʼruza",
+   "status": "official"
+  },
+  "29": {
+   "name": "Mavjudlik kvantori (∃) va yagonalik (∃!)",
+   "cefr": "3-maʼruza",
+   "status": "official"
+  },
+  "30": {
+   "name": "Chekli sohada kvantorlar",
+   "cefr": "3-maʼruza",
+   "status": "official"
+  },
+  "31": {
+   "name": "Erkin va bogʻlangan oʻzgaruvchilar",
+   "cefr": "3-maʼruza",
+   "status": "official"
+  },
+  "32": {
+   "name": "Dastlabki va yakuniy shartlar",
+   "cefr": "3-maʼruza",
+   "status": "official"
+  },
+  "33": {
+   "name": "Kvantorlar uchun De Morgan qonunlari",
+   "cefr": "3-maʼruza",
+   "status": "official"
+  },
+  "34": {
+   "name": "Cheklangan sohali kvantorlar",
+   "cefr": "3-maʼruza",
+   "status": "official"
+  },
+  "35": {
+   "name": "Tarjima: ∀ bilan →, ∃ bilan ∧",
+   "cefr": "3-maʼruza",
+   "status": "official"
+  },
+  "36": {
+   "name": "Kvantorlar ustuvorligi va taqsimlanishi",
+   "cefr": "3-maʼruza",
+   "status": "official"
+  },
+  "37": {
+   "name": "Mantiqiy dasturlash (Prolog)",
+   "cefr": "3-maʼruza",
+   "status": "official"
+  },
+  "38": {
+   "name": "Ichma-ich kvantorlar",
+   "cefr": "Imtihon savollari; Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "39": {
+   "name": "Kvantorlar tartibi: ∀x∃y va ∃y∀x",
+   "cefr": "Imtihon savollari; Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "40": {
+   "name": "Ichma-ich kvantorlarni inkor qilish",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "41": {
+   "name": "Argument, premisa va xulosa",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "42": {
+   "name": "Modus ponens, modus tollens va sillogizmlar",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "43": {
+   "name": "Rezolyutsiya",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "44": {
+   "name": "Kvantorli xulosa qoidalari",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "45": {
+   "name": "Mantiqiy xatolar (fallacies)",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "46": {
+   "name": "Toʻgʻridan-toʻgʻri isbot",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "47": {
+   "name": "Teorema, lemma, natija, aksioma",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "48": {
+   "name": "Juft va toq sonlarning taʼrifi",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "49": {
+   "name": "Boʻsh va trivial isbot",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "50": {
+   "name": "Kontrapozitsiya orqali isbot",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "51": {
+   "name": "Ziddiyatga keltirish usuli",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "52": {
+   "name": "√2 ning irratsionalligi",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "53": {
+   "name": "«Faqat va faqat» hukmini isbotlash",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "54": {
+   "name": "Qarshi misol",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "55": {
+   "name": "Hollar boʻyicha isbot",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "56": {
+   "name": "Toʻliq tekshirish va WLOG",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "57": {
+   "name": "Konstruktiv va nokonstruktiv mavjudlik",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "58": {
+   "name": "Yagonalik isboti",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "59": {
+   "name": "Isbotdagi tipik xatolar",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "60": {
+   "name": "Matematik induksiya prinsipi",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "61": {
+   "name": "Yigʻindi formulalarini isbotlash",
+   "cefr": "4-maʼruza",
+   "status": "official"
+  },
+  "62": {
+   "name": "Tengsizlik va boʻlinuvchanlikni isbotlash",
+   "cefr": "4-maʼruza; Darslik (Rosen)",
+   "status": "official"
+  },
+  "63": {
+   "name": "Kuchli induksiya",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "64": {
+   "name": "Bul funksiyasi",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "65": {
+   "name": "Bul amallari va ularning ustuvorligi",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "66": {
+   "name": "n oʻzgaruvchili Bul funksiyalari soni",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "67": {
+   "name": "Bul algebrasining qonunlari",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "68": {
+   "name": "Duallik prinsipi",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "69": {
+   "name": "Mintermlar yigʻindisi — SOP / DNF",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "70": {
+   "name": "Literal va minterm",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "71": {
+   "name": "Σm va ΠM yozuvlari",
+   "cefr": "Imtihon savollari",
+   "status": "estimated"
+  },
+  "72": {
+   "name": "Maxterm va POS / KNF",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "73": {
+   "name": "SOP ni algebraik usulda olish",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "74": {
+   "name": "Funksional toʻliqlik",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "75": {
+   "name": "NAND operatori (Sheffer shtrixi)",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "76": {
+   "name": "NOR operatori (Pirs strelkasi)",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "77": {
+   "name": "XOR va XNOR xossalari",
+   "cefr": "5-maʼruza",
+   "status": "official"
+  },
+  "78": {
+   "name": "Mantiqiy darvozalar",
+   "cefr": "6-maʼruza",
+   "status": "official"
+  },
+  "79": {
+   "name": "Formuladan sxemaga va sxemadan formulaga",
+   "cefr": "6-maʼruza",
+   "status": "official"
+  },
+  "80": {
+   "name": "Koʻpchilik ovozi sxemasi",
+   "cefr": "6-maʼruza",
+   "status": "official"
+  },
+  "81": {
+   "name": "Bir necha kalitli chiroq (paritet)",
+   "cefr": "6-maʼruza",
+   "status": "official"
+  },
+  "82": {
+   "name": "Sxema chuqurligi",
+   "cefr": "6-maʼruza",
+   "status": "official"
+  },
+  "83": {
+   "name": "Yarim va toʻliq yigʻindi",
+   "cefr": "6-maʼruza",
+   "status": "official"
+  },
+  "84": {
+   "name": "Koʻp razryadli qoʻshish (ripple-carry)",
+   "cefr": "6-maʼruza",
+   "status": "official"
+  },
+  "85": {
+   "name": "Yarim ayirgich",
+   "cefr": "6-maʼruza",
+   "status": "official"
+  },
+  "86": {
+   "name": "Bitlarni solishtirish",
+   "cefr": "6-maʼruza",
+   "status": "official"
+  },
+  "87": {
+   "name": "Multiplekser",
+   "cefr": "6-maʼruza",
+   "status": "official"
+  },
+  "88": {
+   "name": "Ikkilik sanoq sistemasi",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "89": {
+   "name": "Karno xaritasi (K-map)",
+   "cefr": "7-maʼruza",
+   "status": "official"
+  },
+  "90": {
+   "name": "Gray kodi va qoʻshni kataklar",
+   "cefr": "7-maʼruza",
+   "status": "official"
+  },
+  "91": {
+   "name": "Implikant, asosiy va zaruriy asosiy implikant",
+   "cefr": "7-maʼruza",
+   "status": "official"
+  },
+  "92": {
+   "name": "Toʻrt oʻzgaruvchili xarita",
+   "cefr": "7-maʼruza",
+   "status": "official"
+  },
+  "93": {
+   "name": "Quine–McCluskey usuli",
+   "cefr": "7-maʼruza",
+   "status": "official"
+  },
+  "94": {
+   "name": "Ahamiyatsiz shartlar (don't care)",
+   "cefr": "7-maʼruza",
+   "status": "official"
+  },
+  "95": {
+   "name": "Qoplash jadvali",
+   "cefr": "7-maʼruza",
+   "status": "official"
+  },
+  "96": {
+   "name": "Toʻplam tushunchasi",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "97": {
+   "name": "Toʻplamni berish usullari",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "98": {
+   "name": "Qism-toʻplam va xos qism-toʻplam",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "99": {
+   "name": "Quvvat va darajali toʻplam P(A)",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "100": {
+   "name": "Dekart koʻpaytmasi",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "101": {
+   "name": "Birlashma, kesishma, ayirma, toʻldiruvchi",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "102": {
+   "name": "Venn diagrammasi",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "103": {
+   "name": "Toʻplamlar algebrasining qonunlari",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "104": {
+   "name": "Kiritish-chiqarish prinsipi",
+   "cefr": "Seminar misollari",
+   "status": "official"
+  },
+  "105": {
+   "name": "Simmetrik ayirma",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "106": {
+   "name": "Predikatning rostlik toʻplami",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "107": {
+   "name": "Sanaluvchan toʻplam",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "108": {
+   "name": "Hilbertning cheksiz mehmonxonasi",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "109": {
+   "name": "ℤ va ℚ sanaluvchan",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "110": {
+   "name": "Kantorning diagonal argumenti",
+   "cefr": "8-maʼruza",
+   "status": "official"
+  },
+  "111": {
+   "name": "Funksiya (akslantirish)",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "112": {
+   "name": "Aniqlanish sohasi, qiymatlar sohasi, tasvir",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "113": {
+   "name": "Inʼyektiv, syurʼyektiv va biyektiv funksiyalar",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "114": {
+   "name": "Teskari funksiya va kompozitsiya",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "115": {
+   "name": "Butun qism: ⌊x⌋ va ⌈x⌉",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "116": {
+   "name": "Ketma-ketlik",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "117": {
+   "name": "Arifmetik va geometrik progressiya",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "118": {
+   "name": "Rekurrent munosabatlar va iteratsiya",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "119": {
+   "name": "Σ yozuvi va muhim yigʻindilar",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "120": {
+   "name": "Algoritm va uning xossalari",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "121": {
+   "name": "Chiziqli va binar qidiruv",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "122": {
+   "name": "Pufakchali va kiritish saralash",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "123": {
+   "name": "Ochkoʻz algoritm",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "124": {
+   "name": "Big-O belgisi",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "125": {
+   "name": "Guvohlar C va k",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "126": {
+   "name": "Big-Ω va Big-Θ",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "127": {
+   "name": "Oʻsish tartibi ierarxiyasi",
+   "cefr": "9-maʼruza",
+   "status": "official"
+  },
+  "128": {
+   "name": "Algoritm murakkabligi",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "129": {
+   "name": "Koʻpaytirish va qoʻshish qoidalari",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "130": {
+   "name": "Oʻrinlashtirish va guruhlash",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "131": {
+   "name": "Dirixle (kaptarlar) prinsipi",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "132": {
+   "name": "Qism-toʻplamlarni sanash",
+   "cefr": "Seminar misollari",
+   "status": "official"
+  },
+  "133": {
+   "name": "Binar munosabat",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "134": {
+   "name": "Refleksiv, simmetrik, antisimmetrik, tranzitiv",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "135": {
+   "name": "Ekvivalentlik munosabati va sinflar",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "136": {
+   "name": "Qisman tartib",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "137": {
+   "name": "Munosabat matritsasi",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "138": {
+   "name": "Graf, uch va qirra",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "139": {
+   "name": "Qoʻl siqish teoremasi",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "140": {
+   "name": "Maxsus graflar: Kₙ, Cₙ, ikki boʻlakli",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "141": {
+   "name": "Yoʻl, sikl va bogʻlanganlik",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "142": {
+   "name": "Eyler va Gamilton yoʻllari",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "143": {
+   "name": "Qoʻshnilik matritsasi",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "144": {
+   "name": "Daraxt",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "145": {
+   "name": "Daraxtda n − 1 ta qirra",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "146": {
+   "name": "Ildizli va m-ar daraxtlar",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "147": {
+   "name": "Daraxtni aylanib chiqish",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  },
+  "148": {
+   "name": "Minimal ostov daraxt",
+   "cefr": "Darslik (Rosen)",
+   "status": "estimated"
+  }
+ },
+ "levels": [
+  {
+   "id": "D1",
+   "title": "Mulohazalar mantiqi",
+   "nodes": [
+    {
+     "id": "D-01",
+     "type": "module",
+     "title": "Mulohaza va asosiy amallar: ¬, ∧, ∨, ⊕",
+     "anchor": [
+      1
+     ],
+     "satellites": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "prerequisites": []
+    },
+    {
+     "id": "D-02",
+     "type": "module",
+     "title": "Implikatsiya va ekvivalensiya: →, ↔",
+     "anchor": [
+      6
+     ],
+     "satellites": [
+      7,
+      8,
+      9
+     ],
+     "prerequisites": [
+      "D-01"
+     ]
+    },
+    {
+     "id": "D-03",
+     "type": "module",
+     "title": "Rostlik jadvallari, ustuvorlik va bit amallari",
+     "anchor": [
+      10
+     ],
+     "satellites": [
+      11,
+      12,
+      13
+     ],
+     "prerequisites": [
+      "D-02"
+     ]
+    },
+    {
+     "id": "D-04",
+     "type": "module",
+     "title": "Tarjima, spetsifikatsiya va mantiqiy jumboqlar",
+     "anchor": [
+      14
+     ],
+     "satellites": [
+      15,
+      16,
+      17,
+      18
+     ],
+     "prerequisites": [
+      "D-03"
+     ]
+    },
+    {
+     "id": "D-05",
+     "type": "module",
+     "title": "Tavtologiya, ziddiyat va teng kuchlilik",
+     "anchor": [
+      19
+     ],
+     "satellites": [
+      20,
+      21,
+      22
+     ],
+     "prerequisites": [
+      "D-04"
+     ]
+    },
+    {
+     "id": "D-06",
+     "type": "module",
+     "title": "Ekvivalentlik qonunlari va soddalashtirish",
+     "anchor": [
+      23
+     ],
+     "satellites": [
+      24,
+      25,
+      26
+     ],
+     "prerequisites": [
+      "D-05"
+     ]
+    },
+    {
+     "id": "D-R1",
+     "type": "review",
+     "title": "Takrorlash: mulohazalar mantiqi",
+     "covers": [
+      1,
+      6,
+      10,
+      14,
+      19,
+      23
+     ],
+     "prerequisites": [
+      "D-06"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "title": "Predikatlar va isbotlar",
+   "nodes": [
+    {
+     "id": "D-07",
+     "type": "module",
+     "title": "Predikatlar va kvantorlar",
+     "anchor": [
+      27
+     ],
+     "satellites": [
+      28,
+      29,
+      30,
+      31,
+      32
+     ],
+     "prerequisites": [
+      "D-R1"
+     ]
+    },
+    {
+     "id": "D-08",
+     "type": "module",
+     "title": "Kvantorlar inkori va gaplarni tarjima qilish",
+     "anchor": [
+      33
+     ],
+     "satellites": [
+      34,
+      35,
+      36,
+      37
+     ],
+     "prerequisites": [
+      "D-07"
+     ]
+    },
+    {
+     "id": "D-09",
+     "type": "module",
+     "title": "Ichma-ich kvantorlar",
+     "anchor": [
+      38
+     ],
+     "satellites": [
+      39,
+      40
+     ],
+     "prerequisites": [
+      "D-08"
+     ]
+    },
+    {
+     "id": "D-10",
+     "type": "module",
+     "title": "Xulosa chiqarish qoidalari",
+     "anchor": [
+      41
+     ],
+     "satellites": [
+      42,
+      43,
+      44,
+      45
+     ],
+     "prerequisites": [
+      "D-09"
+     ]
+    },
+    {
+     "id": "D-R2",
+     "type": "review",
+     "title": "Takrorlash: predikatlar, kvantorlar va xulosa qoidalari",
+     "covers": [
+      27,
+      33,
+      38,
+      41
+     ],
+     "prerequisites": [
+      "D-10"
+     ]
+    },
+    {
+     "id": "D-11",
+     "type": "module",
+     "title": "Toʻgʻridan-toʻgʻri isbot va kontrapozitsiya",
+     "anchor": [
+      46
+     ],
+     "satellites": [
+      47,
+      48,
+      49,
+      50
+     ],
+     "prerequisites": [
+      "D-R2"
+     ]
+    },
+    {
+     "id": "D-12",
+     "type": "module",
+     "title": "Ziddiyatga keltirish, ekvivalentlik va qarshi misol",
+     "anchor": [
+      51
+     ],
+     "satellites": [
+      52,
+      53,
+      54
+     ],
+     "prerequisites": [
+      "D-11"
+     ]
+    },
+    {
+     "id": "D-13",
+     "type": "module",
+     "title": "Hollar, mavjudlik va yagonalik isbotlari",
+     "anchor": [
+      55
+     ],
+     "satellites": [
+      56,
+      57,
+      58,
+      59
+     ],
+     "prerequisites": [
+      "D-12"
+     ]
+    },
+    {
+     "id": "D-14",
+     "type": "module",
+     "title": "Matematik induksiya",
+     "anchor": [
+      60
+     ],
+     "satellites": [
+      61,
+      62,
+      63
+     ],
+     "prerequisites": [
+      "D-13"
+     ]
+    },
+    {
+     "id": "D-R3",
+     "type": "review",
+     "title": "Takrorlash: isbot usullari",
+     "covers": [
+      46,
+      51,
+      55,
+      60
+     ],
+     "prerequisites": [
+      "D-14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "title": "Bul algebrasi va sxemalar",
+   "nodes": [
+    {
+     "id": "D-15",
+     "type": "module",
+     "title": "Bul funksiyalari va Bul algebrasi qonunlari",
+     "anchor": [
+      64
+     ],
+     "satellites": [
+      65,
+      66,
+      67,
+      68
+     ],
+     "prerequisites": [
+      "D-R3"
+     ]
+    },
+    {
+     "id": "D-16",
+     "type": "module",
+     "title": "Minterm va maxterm: SOP (DNF) va POS (KNF)",
+     "anchor": [
+      69
+     ],
+     "satellites": [
+      70,
+      71,
+      72,
+      73
+     ],
+     "prerequisites": [
+      "D-15"
+     ]
+    },
+    {
+     "id": "D-17",
+     "type": "module",
+     "title": "Funksional toʻliqlik: NAND, NOR, XOR",
+     "anchor": [
+      74
+     ],
+     "satellites": [
+      75,
+      76,
+      77
+     ],
+     "prerequisites": [
+      "D-16"
+     ]
+    },
+    {
+     "id": "D-R4",
+     "type": "review",
+     "title": "Takrorlash: Bul funksiyalari",
+     "covers": [
+      64,
+      69,
+      74
+     ],
+     "prerequisites": [
+      "D-17"
+     ]
+    },
+    {
+     "id": "D-18",
+     "type": "module",
+     "title": "Mantiqiy darvozalar: formula ↔ sxema",
+     "anchor": [
+      78
+     ],
+     "satellites": [
+      79,
+      80,
+      81,
+      82
+     ],
+     "prerequisites": [
+      "D-R4"
+     ]
+    },
+    {
+     "id": "D-19",
+     "type": "module",
+     "title": "Yigʻindi, ayirgich, solishtirgich va multiplekser",
+     "anchor": [
+      83
+     ],
+     "satellites": [
+      84,
+      85,
+      86,
+      87,
+      88
+     ],
+     "prerequisites": [
+      "D-18"
+     ]
+    },
+    {
+     "id": "D-20",
+     "type": "module",
+     "title": "Karno xaritalari",
+     "anchor": [
+      89
+     ],
+     "satellites": [
+      90,
+      91,
+      92
+     ],
+     "prerequisites": [
+      "D-19"
+     ]
+    },
+    {
+     "id": "D-21",
+     "type": "module",
+     "title": "Ahamiyatsiz shartlar va Quine–McCluskey usuli",
+     "anchor": [
+      93
+     ],
+     "satellites": [
+      94,
+      95
+     ],
+     "prerequisites": [
+      "D-20"
+     ]
+    },
+    {
+     "id": "D-R5",
+     "type": "review",
+     "title": "Takrorlash: sxemalar va minimallashtirish",
+     "covers": [
+      78,
+      83,
+      89,
+      93
+     ],
+     "prerequisites": [
+      "D-21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D4",
+   "title": "Toʻplamlar, funksiyalar va algoritmlar",
+   "nodes": [
+    {
+     "id": "D-22",
+     "type": "module",
+     "title": "Toʻplamlar: qism-toʻplam, quvvat, Dekart koʻpaytma",
+     "anchor": [
+      96
+     ],
+     "satellites": [
+      97,
+      98,
+      99,
+      100
+     ],
+     "prerequisites": [
+      "D-R5"
+     ]
+    },
+    {
+     "id": "D-23",
+     "type": "module",
+     "title": "Toʻplam amallari va qonunlari",
+     "anchor": [
+      101
+     ],
+     "satellites": [
+      102,
+      103,
+      104,
+      105,
+      106
+     ],
+     "prerequisites": [
+      "D-22"
+     ]
+    },
+    {
+     "id": "D-24",
+     "type": "module",
+     "title": "Sanaluvchan va sanalmaydigan toʻplamlar",
+     "anchor": [
+      107
+     ],
+     "satellites": [
+      108,
+      109,
+      110
+     ],
+     "prerequisites": [
+      "D-23"
+     ]
+    },
+    {
+     "id": "D-25",
+     "type": "module",
+     "title": "Funksiyalar: inʼyeksiya, syurʼyeksiya, biyeksiya",
+     "anchor": [
+      111
+     ],
+     "satellites": [
+      112,
+      113,
+      114,
+      115
+     ],
+     "prerequisites": [
+      "D-24"
+     ]
+    },
+    {
+     "id": "D-R6",
+     "type": "review",
+     "title": "Takrorlash: toʻplamlar va funksiyalar",
+     "covers": [
+      96,
+      101,
+      107,
+      111
+     ],
+     "prerequisites": [
+      "D-25"
+     ]
+    },
+    {
+     "id": "D-26",
+     "type": "module",
+     "title": "Ketma-ketliklar va yigʻindilar",
+     "anchor": [
+      116
+     ],
+     "satellites": [
+      117,
+      118,
+      119
+     ],
+     "prerequisites": [
+      "D-R6"
+     ]
+    },
+    {
+     "id": "D-27",
+     "type": "module",
+     "title": "Algoritmlar: qidiruv, saralash, ochkoʻz algoritm",
+     "anchor": [
+      120
+     ],
+     "satellites": [
+      121,
+      122,
+      123
+     ],
+     "prerequisites": [
+      "D-26"
+     ]
+    },
+    {
+     "id": "D-28",
+     "type": "module",
+     "title": "Funksiyalar oʻsishi: Big-O, Big-Ω, Big-Θ",
+     "anchor": [
+      124
+     ],
+     "satellites": [
+      125,
+      126,
+      127,
+      128
+     ],
+     "prerequisites": [
+      "D-27"
+     ]
+    },
+    {
+     "id": "D-R7",
+     "type": "review",
+     "title": "Takrorlash: ketma-ketliklar, algoritmlar va oʻsish",
+     "covers": [
+      116,
+      120,
+      124
+     ],
+     "prerequisites": [
+      "D-28"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5",
+   "title": "Qoʻshimcha: sanash, munosabatlar va graflar",
+   "nodes": [
+    {
+     "id": "D-29",
+     "type": "module",
+     "title": "Sanash asoslari",
+     "anchor": [
+      129
+     ],
+     "satellites": [
+      130,
+      131,
+      132
+     ],
+     "prerequisites": [
+      "D-R7"
+     ]
+    },
+    {
+     "id": "D-30",
+     "type": "module",
+     "title": "Munosabatlar va ularning xossalari",
+     "anchor": [
+      133
+     ],
+     "satellites": [
+      134,
+      135,
+      136,
+      137
+     ],
+     "prerequisites": [
+      "D-29"
+     ]
+    },
+    {
+     "id": "D-31",
+     "type": "module",
+     "title": "Graflar: asosiy tushunchalar",
+     "anchor": [
+      138
+     ],
+     "satellites": [
+      139,
+      140,
+      141,
+      142,
+      143
+     ],
+     "prerequisites": [
+      "D-30"
+     ]
+    },
+    {
+     "id": "D-32",
+     "type": "module",
+     "title": "Daraxtlar",
+     "anchor": [
+      144
+     ],
+     "satellites": [
+      145,
+      146,
+      147,
+      148
+     ],
+     "prerequisites": [
+      "D-31"
+     ]
+    },
+    {
+     "id": "D-R8",
+     "type": "review",
+     "title": "Yakuniy aralash takrorlash",
+     "covers": [
+      129,
+      133,
+      138,
+      144
+     ],
+     "prerequisites": [
+      "D-32"
+     ]
+    }
+   ]
+  }
+ ]
+}

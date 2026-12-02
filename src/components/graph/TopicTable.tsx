@@ -9,14 +9,17 @@ export interface TopicTableRow {
 }
 
 /** A station's grammar topics as a real table: topic · CEFR (and where the map places it) · status (design plan D4). */
-export function TopicTable({ rows, lang, caption }: { rows: TopicTableRow[]; lang: string; caption: string }) {
+export function TopicTable({ rows, lang, caption, subjectId }: { rows: TopicTableRow[]; lang: string; caption: string; subjectId?: string }) {
+  // a subject that is not CEFR-levelled (Diskret tuzilmalar) names the column and the statuses its own way
+  const own = subjectId ? t.graph.topicLabels[subjectId] : undefined;
+  const status = own?.status ?? t.graph.status;
   return (
     <table className="mt-2 w-full border-collapse text-left text-sm">
       <caption className="sr-only">{caption}</caption>
       <thead>
         <tr className="border-b border-rule text-xs uppercase tracking-[0.12em] text-ink-3">
           <th scope="col" className="py-2 pr-3 font-semibold">{t.graph.colTopic}</th>
-          <th scope="col" className="w-24 py-2 pr-3 font-semibold sm:w-36">{t.graph.colCefr}</th>
+          <th scope="col" className="w-24 py-2 pr-3 font-semibold sm:w-36">{own?.col ?? t.graph.colCefr}</th>
           <th scope="col" className="w-20 py-2 font-semibold sm:w-24">{t.graph.colStatus}</th>
         </tr>
       </thead>
@@ -39,7 +42,7 @@ export function TopicTable({ rows, lang, caption }: { rows: TopicTableRow[]; lan
               {topic.placed_at && topic.placed_at !== topic.cefr && <span className="block text-xs text-ink-3">{t.graph.placedAt(topic.placed_at)}</span>}
             </td>
             {/* parked topics are dropped by load.ts, so every status left has a label */}
-            <td className="py-3 text-ink-2">{t.graph.status[topic.status as keyof typeof t.graph.status]}</td>
+            <td className="py-3 text-ink-2">{status[topic.status as keyof typeof status]}</td>
           </tr>
         ))}
       </tbody>
