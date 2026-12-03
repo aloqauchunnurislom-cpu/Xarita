@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StationVideos } from "@/components/video/StationVideos";
 import { verbStations } from "@/content/verbs";
 import { t } from "@/i18n";
 import { verbsHref } from "@/map/links";
@@ -10,6 +11,7 @@ export function StationExtras({ subjectId, nodeId, levelIndex, lang }: { subject
   return (
     <>
       <ReadAfter subjectId={subjectId} nodeId={nodeId} levelIndex={levelIndex} lang={lang} />
+      <StationVideos subjectId={subjectId} nodeId={nodeId} />
       {verbs && (
         <section aria-labelledby="verbs-link" className="mb-10 rounded-2xl border border-rule bg-card p-5">
           <h2 id="verbs-link" className="text-xs font-bold uppercase tracking-[0.14em] text-ink-3">

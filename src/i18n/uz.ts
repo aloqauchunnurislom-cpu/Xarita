@@ -884,6 +884,14 @@ export const uz = {
     open: "Oʻqish",
   },
 
+  /** Extra videos on a station page; the author is credited. */
+  videos: {
+    title: "Qoʻshimcha videolar",
+    credit: (channel: string) => `Muallif: ${channel} kanali.`,
+    playlist: "Pleylistni koʻrish",
+    newTab: "(yangi oynada ochiladi)",
+  },
+
   /** Irregular verbs: table and practice (plan docs/reja.md §4 N). */
   verbs: {
     title: "Notoʻgʻri feʼllar",
