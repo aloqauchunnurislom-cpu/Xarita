@@ -277,6 +277,20 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   `npm run validate:lessons` checks them with checkMathLessons (every module has a lesson; keep 0 / 0).
 - The map page shows a subject switcher (all `mapSubjects`).
 
+## Linux (/xarita/linux, user request 2026-12-05)
+- Third subject: `data/linux_topics.json` + `data/linux_titles.uz.json` (registry, contentLang "uz"), built from the user's guide
+  «Linux_va_Kiberxavfsizlik_Mukammal_Qollanma» (docx in the repo root, untracked). Chapters 1–7 and 10 only; chapters 8–9
+  (OSINT, exploitation, passwords, Wi-Fi) are NOT on the site. 8 lines LX1…LX8 (line = chapter, LX8 = chapter 10), stations
+  LX-01…LX-46, reviews LX-R1…LX-R10; ids stable. The topic table's column = «Bob» (`t.graph.topicLabels.linux`).
+- No CEFR levels → `LevelMap` offers one card per line («Boʻlimni tanlang»).
+- Lessons: `src/content/lessons/linux/` (build.ts helpers: rule/cmd/tbl/wx/group/q/qa/techLesson; one file per chapter group,
+  list in index.ts). `mode: "tech"`: parts Nazariya / Amaliy misollar / Test va savol-javob, `formulas` = terminal commands
+  (monospace, kept as typed), `practice.solve` = Savol-javob. In rule text, commands, tables, examples and Q&A `[…]` is a
+  highlight and a real bracket is `\\[` / `\\]` (shell tests, regex, unit files, Python slices); quiz items are plain text.
+  Checked by checkMathLessons(…, "tech") in validate:lessons — keep 0 / 0.
+- Content is written from the defender's / administrator's side: no exploit recipes, payloads or privilege-escalation
+  commands; scanning only on one's own lab network.
+
 ## Plans
 No plan file exists (user decision 2026-12-01: all plans deleted, including docs/reja.md — still in git history, e.g. a0b93ae).
 Work only on what the user asks. Don't revive the space design (backup outside the project: `~/Desktop/xarita-koinot-zaxira-2026-11-23/`).

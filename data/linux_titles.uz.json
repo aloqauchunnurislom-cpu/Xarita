@@ -1,0 +1,78 @@
+{
+ "LX1": {
+  "from": "Linux va Kali Linux asoslari",
+  "uz": "Linux va Kali Linux asoslari"
+ },
+ "LX-R1": {
+  "from": "Takrorlash: Linux va Kali Linux asoslari",
+  "uz": "Takrorlash: Linux va Kali Linux asoslari"
+ },
+ "LX2": {
+  "from": "Terminal va fayl tizimi",
+  "uz": "Terminal va fayl tizimi"
+ },
+ "LX-R2": {
+  "from": "Takrorlash: terminal va fayl tizimi",
+  "uz": "Takrorlash: terminal va fayl tizimi"
+ },
+ "LX3": {
+  "from": "Matn, oqimlar va qidiruv",
+  "uz": "Matn, oqimlar va qidiruv"
+ },
+ "LX-R3": {
+  "from": "Takrorlash: matn, oqimlar va qidiruv",
+  "uz": "Takrorlash: matn, oqimlar va qidiruv"
+ },
+ "LX4": {
+  "from": "Foydalanuvchilar va ruxsatlar",
+  "uz": "Foydalanuvchilar va ruxsatlar"
+ },
+ "LX-R4": {
+  "from": "Takrorlash: foydalanuvchilar va ruxsatlar",
+  "uz": "Takrorlash: foydalanuvchilar va ruxsatlar"
+ },
+ "LX5": {
+  "from": "Jarayonlar va tizim boshqaruvi",
+  "uz": "Jarayonlar va tizim boshqaruvi"
+ },
+ "LX-R5": {
+  "from": "Takrorlash: jarayonlar, paketlar va arxivlar",
+  "uz": "Takrorlash: jarayonlar, paketlar va arxivlar"
+ },
+ "LX-R6": {
+  "from": "Takrorlash: disklar, jurnallar va cron",
+  "uz": "Takrorlash: disklar, jurnallar va cron"
+ },
+ "LX6": {
+  "from": "Kompyuter tarmoqlari",
+  "uz": "Kompyuter tarmoqlari"
+ },
+ "LX-R7": {
+  "from": "Takrorlash: modellar, IP va portlar",
+  "uz": "Takrorlash: modellar, IP va portlar"
+ },
+ "LX-R8": {
+  "from": "Takrorlash: DNS, diagnostika va HTTP",
+  "uz": "Takrorlash: DNS, diagnostika va HTTP"
+ },
+ "LX7": {
+  "from": "Tarmoq xizmatlari va firewall",
+  "uz": "Tarmoq xizmatlari va firewall"
+ },
+ "LX-R9": {
+  "from": "Takrorlash: tarmoq xizmatlari va firewall",
+  "uz": "Takrorlash: tarmoq xizmatlari va firewall"
+ },
+ "LX8": {
+  "from": "Bash skripting va Python",
+  "uz": "Bash skripting va Python"
+ },
+ "LX-R10": {
+  "from": "Yakuniy takrorlash: Bash va Python",
+  "uz": "Yakuniy takrorlash: Bash va Python"
+ },
+ "S-SEC": {
+  "from": "Kiberxavfsizlik nigohi: har mavzuning himoya va hujum tomoni",
+  "uz": "Kiberxavfsizlik nigohi: har mavzuning himoya va hujum tomoni"
+ }
+}

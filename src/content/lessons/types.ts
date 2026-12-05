@@ -85,8 +85,10 @@ export interface StationLesson {
   /**
    * "math" (Diskret tuzilmalar, 2026-12-02): the `en` fields hold formulas and problems, not English; the parts are
    * named Nazariya / Yechilgan misollar / Test va masalalar. Default: a language lesson.
+   * "tech" (Linux, 2026-12-05): drawn like "math", but `formulas` are terminal commands (monospace) and the parts are
+   * named Nazariya / Amaliy misollar / Test va savol-javob; `solve` items are questions with answers.
    */
-  mode?: "math";
+  mode?: "math" | "tech";
   /** a sentence under the three buttons */
   intro: string;
   rules: LessonRule[];

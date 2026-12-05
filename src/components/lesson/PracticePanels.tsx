@@ -21,6 +21,7 @@ export function TestHub({
   onRules,
   nav,
   lang = "en",
+  tech = false,
 }: {
   quiz: QuizQuestion[];
   practice?: LessonPractice;
@@ -29,6 +30,8 @@ export function TestHub({
   nav?: LessonNav;
   /** undefined in math lessons (Uzbek page text) */
   lang?: string;
+  /** a Linux lesson: the "solve" items are questions with answers (Savol-javob) */
+  tech?: boolean;
 }) {
   const kinds: Kind[] = ["quiz", ...(["translate", "fix", "order", "speaking", "solve"] as const).filter((k) => (practice?.[k]?.length ?? 0) > 0)];
   const [kind, setKind] = useState<Kind>("quiz");
@@ -45,14 +48,14 @@ export function TestHub({
               onClick={() => setKind(k)}
               className={`shrink-0 rounded-full border px-3 py-1 text-sm font-semibold transition-colors ${kind === k ? "border-ink bg-ink text-paper" : "border-rule-2 text-ink hover:border-ink"}`}
             >
-              {t.lesson.practiceTabs[k]}
+              {tech && k === "solve" ? t.lesson.solveTech : t.lesson.practiceTabs[k]}
             </button>
           ))}
         </div>
       )}
       <div key={kind} className="lesson-slide from-right">
         {kind === "quiz" && <QuizPanel quiz={quiz} c={c} onRules={onRules} nav={nav} lang={lang} />}
-        {kind !== "quiz" && <p className="mb-4 text-sm text-ink-2">{t.lesson.practiceHint[kind]}</p>}
+        {kind !== "quiz" && <p className="mb-4 text-sm text-ink-2">{tech && kind === "solve" ? t.lesson.solveTechHint : t.lesson.practiceHint[kind]}</p>}
         {kind === "translate" && (
           <ol className="space-y-3">
             {practice!.translate!.map((it, i) => (

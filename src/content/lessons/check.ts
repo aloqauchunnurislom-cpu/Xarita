@@ -555,8 +555,10 @@ export function checkReviews(
 /**
  * Checks of the math-mode lessons (Diskret tuzilmalar, 2026-12-02): broken test items, unbalanced [ ] marks (an interval
  * written as [a, b] would turn into a highlight), wrong Uzbek letters, and lesson ids ↔ the map's module stations.
+ * `mode` = the mode every lesson must have ("tech" for Linux, 2026-12-05: there `\[` `\]` are plain brackets, and test
+ * prompts / options are plain text, so brackets in them are not marks).
  */
-export function checkMathLessons(lessons: Record<string, StationLesson>, order: string[], reviews: string[] = []): LessonIssue[] {
+export function checkMathLessons(lessons: Record<string, StationLesson>, order: string[], reviews: string[] = [], mode: "math" | "tech" = "math"): LessonIssue[] {
   const issues: LessonIssue[] = [];
   for (const id of order) if (!lessons[id]) issues.push({ severity: "error", lesson: id, at: "id", message: "module station without a lesson" });
   for (const [id, l] of Object.entries(lessons)) {
@@ -564,7 +566,9 @@ export function checkMathLessons(lessons: Record<string, StationLesson>, order: 
     const warn = (at: string, message: string) => issues.push({ severity: "warning", lesson: id, at, message });
     if (reviews.includes(id)) err("id", "a review station gets its test from its stations — no lesson of its own");
     else if (!order.includes(id)) err("id", "no module station with this id on the map");
-    if (l.mode !== "math") err("mode", 'not a math lesson (mode: "math")');
+    if (l.mode !== mode) err("mode", `not a ${mode} lesson (mode: "${mode}")`);
+    /** plain-text fields (test prompts and options of tech lessons): letters are checked, brackets are not marks */
+    const plainText = new Set<string>();
 
     const texts: [string, string][] = [["intro", l.intro]];
     l.rules.forEach((r, i) => {
@@ -593,7 +597,9 @@ export function checkMathLessons(lessons: Record<string, StationLesson>, order: 
       if (new Set(q.options.map((o) => o.trim())).size !== q.options.length) err(at, `two options are the same: ${q.options.join(" | ")}`);
       if (q.options.length < 3) err(at, `${q.options.length} options`);
       if (!q.explain.trim()) err(at, "no explanation");
-      texts.push([at, q.prompt], [`${at} izoh`, q.explain], ...q.options.map((o, k): [string, string] => [`${at} variant ${k + 1}`, o]));
+      const items: [string, string][] = [[at, q.prompt], [`${at} izoh`, q.explain], ...q.options.map((o, k): [string, string] => [`${at} variant ${k + 1}`, o])];
+      texts.push(...items);
+      if (mode === "tech") for (const [where] of items) plainText.add(where);
     });
     if (l.quiz.length < 8) warn("quiz", `${l.quiz.length} test questions (8–10 expected)`);
     l.practice?.solve?.forEach((s, i) => {
@@ -602,9 +608,15 @@ export function checkMathLessons(lessons: Record<string, StationLesson>, order: 
       texts.push([at, s.q], [`${at} javob`, s.a], ...(s.steps ?? []).map((st, k): [string, string] => [`${at} qadam ${k + 1}`, st]));
     });
 
-    for (const [at, s] of texts) {
-      if ((s.match(/\[/g) ?? []).length !== (s.match(/]/g) ?? []).length || /\[[^\]]*\[/.test(s)) err(at, `unbalanced [ ]: "${s.slice(0, 90)}"`);
+    for (const [at, raw] of texts) {
+      // tech lessons: \[ \] are plain brackets
+      const s = mode === "tech" ? raw.replaceAll("\\[", "(").replaceAll("\\]", ")") : raw;
+      if (plainText.has(at)) {
+        // test items are plain text: brackets show as typed, an escape would show its backslash
+        if (/\\[[\]]/.test(raw)) warn(at, `\\[ in a test item is shown with its backslash — write a plain [: "${raw.slice(0, 90)}"`);
+      } else if ((s.match(/\[/g) ?? []).length !== (s.match(/]/g) ?? []).length || /\[[^\]]*\[/.test(s)) err(at, `unbalanced [ ]: "${s.slice(0, 90)}"`);
       else if (/\[[^\]]*[,;][^\]]*\]/.test(s) && /\[\s*-?[\d.∞]+\s*[,;]/.test(s)) warn(at, `[a, b] is shown as a highlight, not an interval: "${s.slice(0, 90)}"`);
+      else if (mode === "tech" && /\[(\s|[^\]]*\s\])|\[[!^]?[a-zA-Z0-9]-[a-zA-Z0-9]\]/.test(s)) warn(at, `looks like a shell / regex bracket shown as a highlight — write \\[ \\]: "${s.slice(0, 90)}"`);
       if (/[oOgG]['‘’`´ʼ](?=[a-zʻ])(?!(clock|s|t|ll|re|ve|d|m)\b)/.test(s)) err(at, `oʻ / gʻ must use ʻ (U+02BB): "${s.slice(0, 90)}"`);
       else if (/[a-z]['‘’`´](?=[a-z])(?!(s|t|re|ve|ll|m|d)\b)/.test(s)) warn(at, `apostrophe inside a word — tutuq is ʼ (U+02BC)? "${s.slice(0, 90)}"`);
     }

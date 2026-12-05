@@ -7,6 +7,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { diskret } from "../src/content/lessons/diskret/index.ts";
+import { linux } from "../src/content/lessons/linux/index.ts";
 import { english } from "../src/content/lessons/english/index.ts";
 import { checkLessons, checkMathLessons, checkReading, checkReviews, checkThemes, checkVerbs, type ReadingPlace } from "../src/content/lessons/check.ts";
 import { baseForms, levelWords, wordsAbove, type WordLists } from "../src/content/practice/vocab.ts";
@@ -113,4 +114,21 @@ for (const severity of ["error", "warning"] as const)
 const mathErrors = mathIssues.filter((i) => i.severity === "error").length;
 console.log(`  → ${mathErrors} error · ${mathIssues.length - mathErrors} warning`);
 errors += mathErrors;
+
+// Linux (tech mode, 2026-12-05): the same checks; \[ \] are plain brackets there
+const lmap = JSON.parse(readFileSync("data/linux_topics.json", "utf8")) as MapFile;
+const lnodes = lmap.levels.flatMap((l) => l.nodes);
+const techIssues = checkMathLessons(
+  linux,
+  lnodes.filter((n) => n.type === "module").map((n) => n.id),
+  lnodes.filter((n) => n.type === "review").map((n) => n.id),
+  "tech",
+);
+const lids = Object.keys(linux);
+console.log(`\nsrc/content/lessons/linux: ${lids.length} lessons · ${lids.reduce((n, id) => n + linux[id].quiz.length, 0)} test questions · ${lids.reduce((n, id) => n + (linux[id].practice?.solve?.length ?? 0), 0)} questions with answers`);
+for (const severity of ["error", "warning"] as const)
+  for (const i of techIssues.filter((x) => x.severity === severity)) console.log(`  ${severity.toUpperCase().padEnd(8)} ${i.lesson.padEnd(6)} ${i.at.padEnd(26)} ${i.message}`);
+const techErrors = techIssues.filter((i) => i.severity === "error").length;
+console.log(`  → ${techErrors} error · ${techIssues.length - techErrors} warning`);
+errors += techErrors;
 process.exitCode = errors > 0 ? 1 : 0;

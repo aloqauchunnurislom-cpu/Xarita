@@ -15,11 +15,14 @@ export function RulesPanel({
   c,
   next,
   math = false,
+  tech = false,
 }: {
   rules: LessonRule[];
   c: LineColor;
   /** a math lesson: formulas, not English sentences */
   math?: boolean;
+  /** a Linux lesson: `formulas` are terminal commands */
+  tech?: boolean;
   /** The part after the rules (examples or the test); none when the station has only rules so far. */
   next?: { label: string; go: () => void };
 }) {
@@ -110,7 +113,7 @@ export function RulesPanel({
 
         {rule.formulas && (
           <div className="mt-4">
-            <p className="text-xs font-semibold text-ink-3">{t.lesson.formulas}</p>
+            <p className="text-xs font-semibold text-ink-3">{tech ? t.lesson.commands : t.lesson.formulas}</p>
             <ul className="mt-1.5 space-y-2">
               {rule.formulas.map((f, i) => (
                 <li
@@ -118,10 +121,17 @@ export function RulesPanel({
                   className="lesson-row overflow-x-auto rounded-xl border border-rule bg-paper px-4 py-2.5"
                   style={{ "--d": `${Math.min(100 + i * 70, 500)}ms` } as React.CSSProperties}
                 >
-                  <span className="block whitespace-nowrap text-center text-lg font-bold text-ink [font-variant-numeric:tabular-nums]">
-                    <Marked text={f.expr} c={c} />
-                  </span>
-                  {f.note && <span className="mt-0.5 block text-center text-sm text-ink-3">{f.note}</span>}
+                  {tech ? (
+                    // a command: kept as typed (spaces, quotes), left-aligned like a terminal
+                    <code className="block whitespace-pre font-mono text-sm font-semibold text-ink sm:text-[0.95rem]">
+                      <Marked text={f.expr} c={c} />
+                    </code>
+                  ) : (
+                    <span className="block whitespace-nowrap text-center text-lg font-bold text-ink [font-variant-numeric:tabular-nums]">
+                      <Marked text={f.expr} c={c} />
+                    </span>
+                  )}
+                  {f.note && <span className={`mt-0.5 block text-sm text-ink-3 ${tech ? "" : "text-center"}`}>{f.note}</span>}
                 </li>
               ))}
             </ul>

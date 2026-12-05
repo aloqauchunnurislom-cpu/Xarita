@@ -37,9 +37,10 @@ export function StationLessonView({ lesson, levelIndex, nav }: { lesson: Station
   };
 
   // a review has only the test part (rules and examples live on its stations); math lessons name their parts differently
-  const math = lesson.mode === "math";
+  const tech = lesson.mode === "tech";
+  const math = lesson.mode === "math" || tech;
   const lang = math ? undefined : "en";
-  const parts = (math ? t.lesson.partsMath : t.lesson.parts).filter((p) => counts[p.id as Part] > 0);
+  const parts = (tech ? t.lesson.partsTech : math ? t.lesson.partsMath : t.lesson.parts).filter((p) => counts[p.id as Part] > 0);
 
   const go = (part: Part) => {
     setOpen(part);
@@ -101,6 +102,7 @@ export function StationLessonView({ lesson, levelIndex, nav }: { lesson: Station
                 rules={lesson.rules}
                 c={c}
                 math={math}
+                tech={tech}
                 next={
                   counts.examples > 0
                     ? { label: t.lesson.toExamples, go: () => go("examples") }
@@ -111,7 +113,7 @@ export function StationLessonView({ lesson, levelIndex, nav }: { lesson: Station
               />
             )}
             {open === "examples" && <ExamplesPanel groups={lesson.examples} c={c} math={math} onDone={() => go("quiz")} />}
-            {open === "quiz" && <TestHub quiz={lesson.quiz} practice={lesson.practice} c={c} lang={lang} onRules={() => go(lesson.rules.length ? "rules" : "quiz")} nav={nav} />}
+            {open === "quiz" && <TestHub quiz={lesson.quiz} practice={lesson.practice} c={c} lang={lang} tech={tech} onRules={() => go(lesson.rules.length ? "rules" : "quiz")} nav={nav} />}
           </div>
         )}
       </div>

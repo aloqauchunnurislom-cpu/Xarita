@@ -12,13 +12,22 @@ import { MapCanvas } from "./MapCanvas";
  * The map by level (user request 2026-12-05: on phones the whole map was far too long). First only the CEFR levels
  * are shown (A1 … C1); choosing one draws that level's lines alone. The choice lives in the URL (?daraja=a2), so
  * Back and shared links keep it; #level-… / #station-… links open the level they point into.
+ * A map whose lines are not CEFR levels (Linux, 2026-12-05) offers its lines instead: 1, 2, … with their titles.
  */
 
 const CEFR = ["A1", "A2", "B1", "B2", "C1"] as const;
-type Cefr = (typeof CEFR)[number];
 const PARAM = "daraja";
 
-const cefrOf = (title: string): Cefr | null => (CEFR.find((c) => new RegExp(`\\b${c}\\b`, "i").test(title)) ?? null);
+interface Group {
+  /** shown in the badge and kept in the URL (lower case) */
+  code: string;
+  /** the line's title, when the groups are lines */
+  name?: string;
+  lines: number[];
+  nodeIds: string[];
+}
+
+const cefrOf = (title: string): string | null => CEFR.find((c) => new RegExp(`\\b${c}\\b`, "i").test(title)) ?? null;
 
 /** Only the lines of `group`: indexes, colours and station numbers stay those of the whole map. */
 function viewOf(view: MapView, lines: number[]): MapView {
@@ -37,25 +46,25 @@ function viewOf(view: MapView, lines: number[]): MapView {
 }
 
 export function LevelMap({ view, children }: { view: MapView; children: React.ReactNode }) {
-  // CEFR level → the map's lines (A1 has two)
-  const groups = useMemo(
-    () =>
-      CEFR.map((code) => {
-        const lines = view.levels.flatMap((l, i) => (cefrOf(l.title) === code ? [i] : []));
-        const nodeIds = view.nodes.filter((n) => lines.includes(n.levelIndex)).map((n) => n.id);
-        return { code, lines, nodeIds };
-      }),
-    [view],
-  );
-  const [chosen, setChosen] = useState<Cefr | null>(null);
+  // CEFR level → the map's lines (A1 has two); a map without CEFR levels: one group per line
+  const byCefr = useMemo(() => view.levels.some((l) => cefrOf(l.title)), [view]);
+  const groups = useMemo((): Group[] => {
+    const idsOf = (lines: number[]) => view.nodes.filter((n) => lines.includes(n.levelIndex)).map((n) => n.id);
+    if (!byCefr) return view.levels.map((l, i) => ({ code: String(i + 1), name: l.title, lines: [i], nodeIds: idsOf([i]) }));
+    return CEFR.map((code) => {
+      const lines = view.levels.flatMap((l, i) => (cefrOf(l.title) === code ? [i] : []));
+      return { code, lines, nodeIds: idsOf(lines) };
+    });
+  }, [view, byCefr]);
+  const [chosen, setChosen] = useState<string | null>(null);
   const mapRef = useRef<HTMLDivElement>(null);
 
   // from the URL: ?daraja=… or a link into a line / station
   useEffect(() => {
     const url = new URL(window.location.href);
-    const fromParam = CEFR.find((c) => c.toLowerCase() === url.searchParams.get(PARAM));
+    const fromParam = groups.find((g) => g.code.toLowerCase() === url.searchParams.get(PARAM))?.code;
     const hash = decodeURIComponent(url.hash.slice(1));
-    let fromHash: Cefr | undefined;
+    let fromHash: string | undefined;
     if (hash.startsWith("level-")) {
       const i = view.levels.findIndex((l) => l.id === hash.slice(6));
       fromHash = groups.find((g) => g.lines.includes(i))?.code;
@@ -73,7 +82,7 @@ export function LevelMap({ view, children }: { view: MapView; children: React.Re
     [hydrated, profile, progress, view],
   );
 
-  function choose(code: Cefr) {
+  function choose(code: string) {
     setChosen(code);
     const url = new URL(window.location.href);
     url.searchParams.set(PARAM, code.toLowerCase());
@@ -88,10 +97,10 @@ export function LevelMap({ view, children }: { view: MapView; children: React.Re
 
   return (
     <div className="flex flex-col gap-6">
-      <nav aria-label={t.graph.levelPick}>
-        <h2 className="text-xl font-extrabold text-ink sm:text-2xl">{t.graph.levelPick}</h2>
-        <p className="mt-1 text-sm text-ink-3">{t.graph.levelPickHint}</p>
-        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <nav aria-label={byCefr ? t.graph.levelPick : t.graph.linePick}>
+        <h2 className="text-xl font-extrabold text-ink sm:text-2xl">{byCefr ? t.graph.levelPick : t.graph.linePick}</h2>
+        <p className="mt-1 text-sm text-ink-3">{byCefr ? t.graph.levelPickHint : t.graph.linePickHint}</p>
+        <ul className={`mt-4 grid gap-3 ${byCefr ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
           {groups.map((g) => {
             const ready = g.lines.length > 0;
             const colour = ready ? lineColor(g.lines[0]) : null;
@@ -114,7 +123,7 @@ export function LevelMap({ view, children }: { view: MapView; children: React.Re
                     {g.code}
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-bold text-ink">{g.code}</span>
+                    <span className="block font-bold text-ink">{g.name ?? g.code}</span>
                     <span className="block text-xs text-ink-3">
                       {!ready ? t.graph.levelSoon : learned !== null ? t.graph.levelDone(learned, g.nodeIds.length) : t.graph.levelStations(g.nodeIds.length)}
                     </span>

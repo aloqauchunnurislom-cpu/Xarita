@@ -1,0 +1,1967 @@
+{
+ "meta": {
+  "project": "XARITA",
+  "subject": "Linux (Linux tizimi va kiberxavfsizlik asoslari)",
+  "sources": "Foydalanuvchining «Linux tizimi va kiberxavfsizlik asoslari» qoʻllanmasi (Toshkent, 2026): 1–7-boblar va 10-bob. Fayl: «Linux_va_Kiberxavfsizlik_Mukammal_Qollanma (1).docx» (loyiha papkasida).",
+  "decisions_taken": [
+   "2026-12-05: first map built from the guide (user request): lines follow chapters 1–7 and 10 in order, one station per topic (5.7 and 7.6 are stations too).",
+   "Chapters 8–9 (OSINT, scanning, exploitation, web, passwords, Wi-Fi) are not on the map yet: the user asked for the Linux part.",
+   "cefr = the source chapter (bob); status official = in the guide.",
+   "Station ids LX-01… are stable; a new station gets the next free id."
+  ],
+  "node_types": {
+   "module": "one topic, lesson = theory + commands · hands-on examples · test + Q&A",
+   "review": "mixed test of the stations before it"
+  }
+ },
+ "strands": [
+  {
+   "id": "S-SEC",
+   "title": "Kiberxavfsizlik nigohi: har mavzuning himoya va hujum tomoni",
+   "starts_at": "LX-01",
+   "runs_through": "LX8"
+  }
+ ],
+ "topics": {
+  "1": {
+   "name": "Operatsion tizim tushunchasi",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "2": {
+   "name": "Kernel Space va User Space (Ring 0 / Ring 3)",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "3": {
+   "name": "Tizim chaqiruvlari (syscall)",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "4": {
+   "name": "Monolit yadro va mikroyadro",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "5": {
+   "name": "Yuklanadigan yadro modullari (LKM)",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "6": {
+   "name": "UNIX va C tili (1969)",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "7": {
+   "name": "GNU loyihasi va GPL litsenziyasi",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "8": {
+   "name": "MINIX va Linus Torvalds (1991)",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "9": {
+   "name": "Linux, Windows va macOS qiyosi",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "10": {
+   "name": "Distributiv oilalari: Debian, Red Hat, Arch",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "11": {
+   "name": "Kali Linux tarixi va Debian bazasi",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "12": {
+   "name": "White, Gray va Black Hat",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "13": {
+   "name": "VA, Pentest va Red Team",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "14": {
+   "name": "Cyber Kill Chain bosqichlari",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "15": {
+   "name": "Gipervizor: Host va Guest tizim",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "16": {
+   "name": "Live va Forensic rejimlari",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "17": {
+   "name": "Virtual tarmoq rejimlari: NAT, Bridged, Host-Only",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "18": {
+   "name": "ISO obrazning SHA256 xeshini tekshirish",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "19": {
+   "name": "kali-rolling va xizmatlar siyosati",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "20": {
+   "name": "GPG imzo bilan obraz haqiqiyligini tekshirish",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "21": {
+   "name": "LUKS va LVM bilan diskni shifrlash",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "22": {
+   "name": "Shifrlangan Live USB persistence",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "23": {
+   "name": "Preseed bilan avtomatik oʻrnatish",
+   "cefr": "1-bob",
+   "status": "official"
+  },
+  "24": {
+   "name": "Terminal emulyatori va Shell farqi",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "25": {
+   "name": "Bash va Zsh qobiqlari",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "26": {
+   "name": "Prompt tuzilmasi",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "27": {
+   "name": "Bayroqlar va argumentlar",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "28": {
+   "name": "Terminal tezkor tugmalari",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "29": {
+   "name": "man sahifalarining 9 boʻlimi",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "30": {
+   "name": "apropos va man -k",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "31": {
+   "name": "--help va whatis",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "32": {
+   "name": "type, which va whereis",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "33": {
+   "name": "Yagona ildiz katalogi va FHS",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "34": {
+   "name": "/etc, /var, /home, /tmp va boshqalar",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "35": {
+   "name": "/proc va /sys virtual tizimlari",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "36": {
+   "name": "Blokli va belgili qurilmalar",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "37": {
+   "name": "/dev/null, /dev/zero, /dev/urandom",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "38": {
+   "name": "Absolyut va nisbiy yoʻl",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "39": {
+   "name": "pwd, cd, ls, tree",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "40": {
+   "name": "mkdir, touch, cp, mv, rm",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "41": {
+   "name": "file: faylning haqiqiy turi",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "42": {
+   "name": "Inode va metamaʼlumotlar",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "43": {
+   "name": "Qattiq havola (ln)",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "44": {
+   "name": "Ramziy havola (ln -s)",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "45": {
+   "name": "Uzilgan havola",
+   "cefr": "2-bob",
+   "status": "official"
+  },
+  "46": {
+   "name": "cat, tac, nl",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "47": {
+   "name": "head va tail -f",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "48": {
+   "name": "less va more",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "49": {
+   "name": "nano muharriri",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "50": {
+   "name": "vim rejimlari",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "51": {
+   "name": "stdin, stdout, stderr (0, 1, 2)",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "52": {
+   "name": "Yoʻnaltirish: >, >>, 2>, &>",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "53": {
+   "name": "Quvur (|) va tee",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "54": {
+   "name": "Zanjir operatorlari: ;, &&, ||",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "55": {
+   "name": "locate va updatedb",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "56": {
+   "name": "find: nom, tur, hajm",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "57": {
+   "name": "find: egasi, ruxsat, vaqt",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "58": {
+   "name": "find -exec",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "59": {
+   "name": "grep bayroqlari",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "60": {
+   "name": "Wildcard (globbing) belgilari",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "61": {
+   "name": "Regex: ^, $, ., *, +",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "62": {
+   "name": "grep -E va kengaytirilgan regex",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "63": {
+   "name": "wc, sort, uniq",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "64": {
+   "name": "cut va tr",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "65": {
+   "name": "awk ustunlari",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "66": {
+   "name": "sed bilan almashtirish",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "67": {
+   "name": "strings, diff, comm",
+   "cefr": "3-bob",
+   "status": "official"
+  },
+  "68": {
+   "name": "Root, xizmat va oddiy hisoblar",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "69": {
+   "name": "UID va GID",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "70": {
+   "name": "/etc/passwd tuzilishi",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "71": {
+   "name": "/etc/shadow va parol xeshlari",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "72": {
+   "name": "/etc/group",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "73": {
+   "name": "useradd va adduser",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "74": {
+   "name": "usermod -aG va bloklash",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "75": {
+   "name": "userdel, passwd, chage",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "76": {
+   "name": "groupadd, gpasswd, id, su",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "77": {
+   "name": "sudo nima uchun kerak",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "78": {
+   "name": "/etc/sudoers qoidasi tuzilishi",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "79": {
+   "name": "visudo bilan xavfsiz tahrirlash",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "80": {
+   "name": "sudo -l auditi",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "81": {
+   "name": "u, g, o va rwx",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "82": {
+   "name": "Fayl va katalog uchun rwx maʼnosi",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "83": {
+   "name": "chmod: ramziy va oktal usul",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "84": {
+   "name": "chown va chgrp",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "85": {
+   "name": "umask",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "86": {
+   "name": "SUID (4000)",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "87": {
+   "name": "SGID (2000)",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "88": {
+   "name": "Sticky Bit (1000)",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "89": {
+   "name": "SUID auditi va GTFOBins xavfi",
+   "cefr": "4-bob",
+   "status": "official"
+  },
+  "90": {
+   "name": "Dastur va jarayon, PID va PPID",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "91": {
+   "name": "ps, pstree, top, htop",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "92": {
+   "name": "Fon vazifalari: &, jobs, fg, bg",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "93": {
+   "name": "kill, SIGTERM va SIGKILL",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "94": {
+   "name": "nohup, w, watch",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "95": {
+   "name": "dpkg — pastki pogʻona",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "96": {
+   "name": "Bogʻliqliklar (Dependency Hell)",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "97": {
+   "name": "APT va sources.list",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "98": {
+   "name": "apt update, install, purge, autoremove",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "99": {
+   "name": "Arxivlash va siqish farqi",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "100": {
+   "name": "tar bayroqlari",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "101": {
+   "name": "gzip, bzip2, xz",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "102": {
+   "name": "zip va 7z",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "103": {
+   "name": "free, df, du",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "104": {
+   "name": "Inode limiti (df -i)",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "105": {
+   "name": "lsblk, fdisk, mkfs",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "106": {
+   "name": "mount, umount va /etc/fstab",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "107": {
+   "name": "lspci, lsusb, lshw",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "108": {
+   "name": "/var/log katalogi",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "109": {
+   "name": "auth.log va syslog",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "110": {
+   "name": "wtmp, btmp: last va lastb",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "111": {
+   "name": "journalctl va dmesg",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "112": {
+   "name": "cron demoni",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "113": {
+   "name": "crontab -e va -l",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "114": {
+   "name": "Besh vaqt maydoni",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "115": {
+   "name": "*/15 kabi qadamlar",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "116": {
+   "name": ".deb paket tuzilishi",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "117": {
+   "name": "control maydonlari va maintainer skriptlari",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "118": {
+   "name": "APT Pinning va Multi-Arch",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "119": {
+   "name": "dpkg -V va AIDE",
+   "cefr": "5-bob",
+   "status": "official"
+  },
+  "120": {
+   "name": "OSI ning 7 pogʻonasi",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "121": {
+   "name": "TCP/IP modeli",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "122": {
+   "name": "Enkapsulyatsiya",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "123": {
+   "name": "PDU: bit, kadr, paket, segment",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "124": {
+   "name": "IPv4 va oktetlar",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "125": {
+   "name": "Subnet mask va CIDR",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "126": {
+   "name": "Xostlar sonini hisoblash",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "127": {
+   "name": "Xususiy IP diapazonlari va NAT",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "128": {
+   "name": "IPv6 va MAC manzil",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "129": {
+   "name": "ip addr va ip link",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "130": {
+   "name": "ip route va shlyuz",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "131": {
+   "name": "DHCP: DORA",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "132": {
+   "name": "ARP va ip neigh",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "133": {
+   "name": "macchanger",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "134": {
+   "name": "TCP: Three-Way Handshake",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "135": {
+   "name": "UDP",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "136": {
+   "name": "Port diapazonlari",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "137": {
+   "name": "Muhim portlar jadvali",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "138": {
+   "name": "Name Resolution bosqichlari",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "139": {
+   "name": "/etc/hosts va resolv.conf",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "140": {
+   "name": "DNS yozuvlari: A, AAAA, MX, NS, TXT",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "141": {
+   "name": "dig va Zone Transfer (AXFR)",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "142": {
+   "name": "ping va traceroute",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "143": {
+   "name": "ss -tulnp",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "144": {
+   "name": "netdiscover va nmap",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "145": {
+   "name": "tcpdump va ARP spoofing",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "146": {
+   "name": "URL qismlari",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "147": {
+   "name": "HTTP metodlari",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "148": {
+   "name": "Status kodlar",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "149": {
+   "name": "Sarlavhalar va xavfsizlik sarlavhalari",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "150": {
+   "name": "curl, wget, gobuster",
+   "cefr": "6-bob",
+   "status": "official"
+  },
+  "151": {
+   "name": "Demonlar",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "152": {
+   "name": "SysVinit runlevel va systemd target",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "153": {
+   "name": "systemctl buyruqlari",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "154": {
+   "name": ".service unit fayli",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "155": {
+   "name": "SSH va kalit juftligi",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "156": {
+   "name": "ssh-keygen va ssh-copy-id",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "157": {
+   "name": "sshd_config xavfsizligi",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "158": {
+   "name": "scp bilan fayl koʻchirish",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "159": {
+   "name": "FTP: boshqaruv va maʼlumot kanali",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "160": {
+   "name": "Active va Passive FTP",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "161": {
+   "name": "Apache2",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "162": {
+   "name": "python3 -m http.server",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "163": {
+   "name": "nc bilan port tinglash",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "164": {
+   "name": "nc bilan fayl uzatish",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "165": {
+   "name": "Bind shell va reverse shell",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "166": {
+   "name": "socat va proxychains",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "167": {
+   "name": "Netfilter",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "168": {
+   "name": "INPUT, OUTPUT, FORWARD zanjirlari",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "169": {
+   "name": "ACCEPT, REJECT, DROP",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "170": {
+   "name": "conntrack holatlari",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "171": {
+   "name": "UFW",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "172": {
+   "name": "PostgreSQL va pg_hba.conf",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "173": {
+   "name": "Paketni manbadan qayta yigʻish",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "174": {
+   "name": "Yadroni kompilyatsiya qilish",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "175": {
+   "name": "live-build va SaltStack",
+   "cefr": "7-bob",
+   "status": "official"
+  },
+  "176": {
+   "name": "Qobiq va muhit oʻzgaruvchilari",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "177": {
+   "name": "$PATH",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "178": {
+   "name": "$? — chiqish kodi",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "179": {
+   "name": "alias va source",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "180": {
+   "name": "Shebang va chmod +x",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "181": {
+   "name": "Oʻzgaruvchilar va $(...)",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "182": {
+   "name": "read va arifmetika",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "183": {
+   "name": "Pozitsion argumentlar: $1, $#, $@",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "184": {
+   "name": "if, elif, else, fi",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "185": {
+   "name": "Son taqqoslash: -eq, -gt …",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "186": {
+   "name": "Matn va fayl tekshiruvlari",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "187": {
+   "name": "case … esac",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "188": {
+   "name": "for sikli",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "189": {
+   "name": "while va satrma-satr oʻqish",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "190": {
+   "name": "Ping sweeper skripti",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "191": {
+   "name": "Log tahlili skripti",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "192": {
+   "name": "set -e, -u, -o pipefail",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "193": {
+   "name": "bash -x bilan izlash",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "194": {
+   "name": "trap va ERR",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "195": {
+   "name": "Yakuniy amaliy loyihalar",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "196": {
+   "name": "Maʼlumot turlari va type casting",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "197": {
+   "name": "Satr kesish (slicing)",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "198": {
+   "name": "List, dict va fayllar",
+   "cefr": "10-bob",
+   "status": "official"
+  },
+  "199": {
+   "name": "socket bilan TCP mijoz",
+   "cefr": "10-bob",
+   "status": "official"
+  }
+ },
+ "levels": [
+  {
+   "id": "LX1",
+   "title": "Linux va Kali Linux asoslari",
+   "nodes": [
+    {
+     "id": "LX-01",
+     "type": "module",
+     "title": "Operatsion tizim va Linux yadrosi",
+     "anchor": [
+      1
+     ],
+     "satellites": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "prerequisites": []
+    },
+    {
+     "id": "LX-02",
+     "type": "module",
+     "title": "Unix, GNU va Linux tarixi",
+     "anchor": [
+      6
+     ],
+     "satellites": [
+      7,
+      8,
+      9
+     ],
+     "prerequisites": [
+      "LX-01"
+     ]
+    },
+    {
+     "id": "LX-03",
+     "type": "module",
+     "title": "Distributivlar, Kali Linux va pentest",
+     "anchor": [
+      10
+     ],
+     "satellites": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "prerequisites": [
+      "LX-02"
+     ]
+    },
+    {
+     "id": "LX-04",
+     "type": "module",
+     "title": "Xavfsiz laboratoriya: VirtualBox va SHA256",
+     "anchor": [
+      15
+     ],
+     "satellites": [
+      16,
+      17,
+      18
+     ],
+     "prerequisites": [
+      "LX-03"
+     ]
+    },
+    {
+     "id": "LX-05",
+     "type": "module",
+     "title": "GPG imzo, LUKS shifrlash va Preseed",
+     "anchor": [
+      19
+     ],
+     "satellites": [
+      20,
+      21,
+      22,
+      23
+     ],
+     "prerequisites": [
+      "LX-04"
+     ]
+    },
+    {
+     "id": "LX-R1",
+     "type": "review",
+     "title": "Takrorlash: Linux va Kali Linux asoslari",
+     "covers": [
+      1,
+      6,
+      10,
+      15,
+      19
+     ],
+     "prerequisites": [
+      "LX-05"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LX2",
+   "title": "Terminal va fayl tizimi",
+   "nodes": [
+    {
+     "id": "LX-06",
+     "type": "module",
+     "title": "Terminal, Shell va buyruq sintaksisi",
+     "anchor": [
+      24
+     ],
+     "satellites": [
+      25,
+      26,
+      27,
+      28
+     ],
+     "prerequisites": [
+      "LX-R1"
+     ]
+    },
+    {
+     "id": "LX-07",
+     "type": "module",
+     "title": "man va yordam tizimi",
+     "anchor": [
+      29
+     ],
+     "satellites": [
+      30,
+      31,
+      32
+     ],
+     "prerequisites": [
+      "LX-06"
+     ]
+    },
+    {
+     "id": "LX-08",
+     "type": "module",
+     "title": "FHS kataloglari va /dev qurilmalari",
+     "anchor": [
+      33
+     ],
+     "satellites": [
+      34,
+      35,
+      36,
+      37
+     ],
+     "prerequisites": [
+      "LX-07"
+     ]
+    },
+    {
+     "id": "LX-09",
+     "type": "module",
+     "title": "Yoʻllar va fayllar bilan ishlash",
+     "anchor": [
+      38
+     ],
+     "satellites": [
+      39,
+      40,
+      41
+     ],
+     "prerequisites": [
+      "LX-08"
+     ]
+    },
+    {
+     "id": "LX-10",
+     "type": "module",
+     "title": "Inode, hardlink va softlink",
+     "anchor": [
+      42
+     ],
+     "satellites": [
+      43,
+      44,
+      45
+     ],
+     "prerequisites": [
+      "LX-09"
+     ]
+    },
+    {
+     "id": "LX-R2",
+     "type": "review",
+     "title": "Takrorlash: terminal va fayl tizimi",
+     "covers": [
+      24,
+      29,
+      33,
+      38,
+      42
+     ],
+     "prerequisites": [
+      "LX-10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LX3",
+   "title": "Matn, oqimlar va qidiruv",
+   "nodes": [
+    {
+     "id": "LX-11",
+     "type": "module",
+     "title": "Matnni koʻrish va tahrirlash: less, tail, nano, vim",
+     "anchor": [
+      46
+     ],
+     "satellites": [
+      47,
+      48,
+      49,
+      50
+     ],
+     "prerequisites": [
+      "LX-R2"
+     ]
+    },
+    {
+     "id": "LX-12",
+     "type": "module",
+     "title": "Oqimlar, quvurlar va yoʻnaltirish",
+     "anchor": [
+      51
+     ],
+     "satellites": [
+      52,
+      53,
+      54
+     ],
+     "prerequisites": [
+      "LX-11"
+     ]
+    },
+    {
+     "id": "LX-13",
+     "type": "module",
+     "title": "find va locate bilan qidirish",
+     "anchor": [
+      55
+     ],
+     "satellites": [
+      56,
+      57,
+      58
+     ],
+     "prerequisites": [
+      "LX-12"
+     ]
+    },
+    {
+     "id": "LX-14",
+     "type": "module",
+     "title": "grep, regex va wildcard",
+     "anchor": [
+      59
+     ],
+     "satellites": [
+      60,
+      61,
+      62
+     ],
+     "prerequisites": [
+      "LX-13"
+     ]
+    },
+    {
+     "id": "LX-15",
+     "type": "module",
+     "title": "Matn tahlili: sort, uniq, cut, awk, sed",
+     "anchor": [
+      63
+     ],
+     "satellites": [
+      64,
+      65,
+      66,
+      67
+     ],
+     "prerequisites": [
+      "LX-14"
+     ]
+    },
+    {
+     "id": "LX-R3",
+     "type": "review",
+     "title": "Takrorlash: matn, oqimlar va qidiruv",
+     "covers": [
+      46,
+      51,
+      55,
+      59,
+      63
+     ],
+     "prerequisites": [
+      "LX-15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LX4",
+   "title": "Foydalanuvchilar va ruxsatlar",
+   "nodes": [
+    {
+     "id": "LX-16",
+     "type": "module",
+     "title": "Foydalanuvchi turlari, passwd va shadow",
+     "anchor": [
+      68
+     ],
+     "satellites": [
+      69,
+      70,
+      71,
+      72
+     ],
+     "prerequisites": [
+      "LX-R3"
+     ]
+    },
+    {
+     "id": "LX-17",
+     "type": "module",
+     "title": "Hisoblarni boshqarish: useradd, usermod, chage",
+     "anchor": [
+      73
+     ],
+     "satellites": [
+      74,
+      75,
+      76
+     ],
+     "prerequisites": [
+      "LX-16"
+     ]
+    },
+    {
+     "id": "LX-18",
+     "type": "module",
+     "title": "sudo va /etc/sudoers",
+     "anchor": [
+      77
+     ],
+     "satellites": [
+      78,
+      79,
+      80
+     ],
+     "prerequisites": [
+      "LX-17"
+     ]
+    },
+    {
+     "id": "LX-19",
+     "type": "module",
+     "title": "Ruxsatlar: rwx, chmod, chown, umask",
+     "anchor": [
+      81
+     ],
+     "satellites": [
+      82,
+      83,
+      84,
+      85
+     ],
+     "prerequisites": [
+      "LX-18"
+     ]
+    },
+    {
+     "id": "LX-20",
+     "type": "module",
+     "title": "Maxsus bitlar: SUID, SGID, Sticky Bit",
+     "anchor": [
+      86
+     ],
+     "satellites": [
+      87,
+      88,
+      89
+     ],
+     "prerequisites": [
+      "LX-19"
+     ]
+    },
+    {
+     "id": "LX-R4",
+     "type": "review",
+     "title": "Takrorlash: foydalanuvchilar va ruxsatlar",
+     "covers": [
+      68,
+      73,
+      77,
+      81,
+      86
+     ],
+     "prerequisites": [
+      "LX-20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LX5",
+   "title": "Jarayonlar va tizim boshqaruvi",
+   "nodes": [
+    {
+     "id": "LX-21",
+     "type": "module",
+     "title": "Jarayonlar va signallar",
+     "anchor": [
+      90
+     ],
+     "satellites": [
+      91,
+      92,
+      93,
+      94
+     ],
+     "prerequisites": [
+      "LX-R4"
+     ]
+    },
+    {
+     "id": "LX-22",
+     "type": "module",
+     "title": "Paketlar: dpkg va APT",
+     "anchor": [
+      95
+     ],
+     "satellites": [
+      96,
+      97,
+      98
+     ],
+     "prerequisites": [
+      "LX-21"
+     ]
+    },
+    {
+     "id": "LX-23",
+     "type": "module",
+     "title": "Arxivlash va siqish: tar, gzip, zip, 7z",
+     "anchor": [
+      99
+     ],
+     "satellites": [
+      100,
+      101,
+      102
+     ],
+     "prerequisites": [
+      "LX-22"
+     ]
+    },
+    {
+     "id": "LX-R5",
+     "type": "review",
+     "title": "Takrorlash: jarayonlar, paketlar va arxivlar",
+     "covers": [
+      90,
+      95,
+      99
+     ],
+     "prerequisites": [
+      "LX-23"
+     ]
+    },
+    {
+     "id": "LX-24",
+     "type": "module",
+     "title": "Xotira, disklar va mount",
+     "anchor": [
+      103
+     ],
+     "satellites": [
+      104,
+      105,
+      106,
+      107
+     ],
+     "prerequisites": [
+      "LX-R5"
+     ]
+    },
+    {
+     "id": "LX-25",
+     "type": "module",
+     "title": "Tizim jurnallari va journalctl",
+     "anchor": [
+      108
+     ],
+     "satellites": [
+      109,
+      110,
+      111
+     ],
+     "prerequisites": [
+      "LX-24"
+     ]
+    },
+    {
+     "id": "LX-26",
+     "type": "module",
+     "title": "Cron bilan rejalashtirish",
+     "anchor": [
+      112
+     ],
+     "satellites": [
+      113,
+      114,
+      115
+     ],
+     "prerequisites": [
+      "LX-25"
+     ]
+    },
+    {
+     "id": "LX-27",
+     "type": "module",
+     "title": "Chuqur APT va butunlik nazorati: dpkg -V, AIDE",
+     "anchor": [
+      116
+     ],
+     "satellites": [
+      117,
+      118,
+      119
+     ],
+     "prerequisites": [
+      "LX-26"
+     ]
+    },
+    {
+     "id": "LX-R6",
+     "type": "review",
+     "title": "Takrorlash: disklar, jurnallar va cron",
+     "covers": [
+      103,
+      108,
+      112,
+      116
+     ],
+     "prerequisites": [
+      "LX-27"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LX6",
+   "title": "Kompyuter tarmoqlari",
+   "nodes": [
+    {
+     "id": "LX-28",
+     "type": "module",
+     "title": "OSI va TCP/IP modellari",
+     "anchor": [
+      120
+     ],
+     "satellites": [
+      121,
+      122,
+      123
+     ],
+     "prerequisites": [
+      "LX-R6"
+     ]
+    },
+    {
+     "id": "LX-29",
+     "type": "module",
+     "title": "IP manzil, subnet va CIDR",
+     "anchor": [
+      124
+     ],
+     "satellites": [
+      125,
+      126,
+      127,
+      128
+     ],
+     "prerequisites": [
+      "LX-28"
+     ]
+    },
+    {
+     "id": "LX-30",
+     "type": "module",
+     "title": "Interfeyslar, marshrut, DHCP va ARP",
+     "anchor": [
+      129
+     ],
+     "satellites": [
+      130,
+      131,
+      132,
+      133
+     ],
+     "prerequisites": [
+      "LX-29"
+     ]
+    },
+    {
+     "id": "LX-31",
+     "type": "module",
+     "title": "TCP, UDP va portlar",
+     "anchor": [
+      134
+     ],
+     "satellites": [
+      135,
+      136,
+      137
+     ],
+     "prerequisites": [
+      "LX-30"
+     ]
+    },
+    {
+     "id": "LX-R7",
+     "type": "review",
+     "title": "Takrorlash: modellar, IP va portlar",
+     "covers": [
+      120,
+      124,
+      129,
+      134
+     ],
+     "prerequisites": [
+      "LX-31"
+     ]
+    },
+    {
+     "id": "LX-32",
+     "type": "module",
+     "title": "DNS: nomdan IP gacha",
+     "anchor": [
+      138
+     ],
+     "satellites": [
+      139,
+      140,
+      141
+     ],
+     "prerequisites": [
+      "LX-R7"
+     ]
+    },
+    {
+     "id": "LX-33",
+     "type": "module",
+     "title": "Tarmoq diagnostikasi: ping, ss, nmap, tcpdump",
+     "anchor": [
+      142
+     ],
+     "satellites": [
+      143,
+      144,
+      145
+     ],
+     "prerequisites": [
+      "LX-32"
+     ]
+    },
+    {
+     "id": "LX-34",
+     "type": "module",
+     "title": "HTTP: URL, metodlar, status kodlar, curl",
+     "anchor": [
+      146
+     ],
+     "satellites": [
+      147,
+      148,
+      149,
+      150
+     ],
+     "prerequisites": [
+      "LX-33"
+     ]
+    },
+    {
+     "id": "LX-R8",
+     "type": "review",
+     "title": "Takrorlash: DNS, diagnostika va HTTP",
+     "covers": [
+      138,
+      142,
+      146
+     ],
+     "prerequisites": [
+      "LX-34"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LX7",
+   "title": "Tarmoq xizmatlari va firewall",
+   "nodes": [
+    {
+     "id": "LX-35",
+     "type": "module",
+     "title": "Xizmatlar: systemd va systemctl",
+     "anchor": [
+      151
+     ],
+     "satellites": [
+      152,
+      153,
+      154
+     ],
+     "prerequisites": [
+      "LX-R8"
+     ]
+    },
+    {
+     "id": "LX-36",
+     "type": "module",
+     "title": "SSH kalitlari va SCP",
+     "anchor": [
+      155
+     ],
+     "satellites": [
+      156,
+      157,
+      158
+     ],
+     "prerequisites": [
+      "LX-35"
+     ]
+    },
+    {
+     "id": "LX-37",
+     "type": "module",
+     "title": "FTP, Apache va Python http.server",
+     "anchor": [
+      159
+     ],
+     "satellites": [
+      160,
+      161,
+      162
+     ],
+     "prerequisites": [
+      "LX-36"
+     ]
+    },
+    {
+     "id": "LX-38",
+     "type": "module",
+     "title": "Netcat va Socat: bind va reverse shell",
+     "anchor": [
+      163
+     ],
+     "satellites": [
+      164,
+      165,
+      166
+     ],
+     "prerequisites": [
+      "LX-37"
+     ]
+    },
+    {
+     "id": "LX-39",
+     "type": "module",
+     "title": "Firewall: UFW va iptables",
+     "anchor": [
+      167
+     ],
+     "satellites": [
+      168,
+      169,
+      170,
+      171
+     ],
+     "prerequisites": [
+      "LX-38"
+     ]
+    },
+    {
+     "id": "LX-40",
+     "type": "module",
+     "title": "PostgreSQL, paket yigʻish va live-build",
+     "anchor": [
+      172
+     ],
+     "satellites": [
+      173,
+      174,
+      175
+     ],
+     "prerequisites": [
+      "LX-39"
+     ]
+    },
+    {
+     "id": "LX-R9",
+     "type": "review",
+     "title": "Takrorlash: tarmoq xizmatlari va firewall",
+     "covers": [
+      151,
+      155,
+      159,
+      163,
+      167,
+      172
+     ],
+     "prerequisites": [
+      "LX-40"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LX8",
+   "title": "Bash skripting va Python",
+   "nodes": [
+    {
+     "id": "LX-41",
+     "type": "module",
+     "title": "Muhit oʻzgaruvchilari, alias va .bashrc",
+     "anchor": [
+      176
+     ],
+     "satellites": [
+      177,
+      178,
+      179
+     ],
+     "prerequisites": [
+      "LX-R9"
+     ]
+    },
+    {
+     "id": "LX-42",
+     "type": "module",
+     "title": "Bash skript asoslari",
+     "anchor": [
+      180
+     ],
+     "satellites": [
+      181,
+      182,
+      183
+     ],
+     "prerequisites": [
+      "LX-41"
+     ]
+    },
+    {
+     "id": "LX-43",
+     "type": "module",
+     "title": "Shartlar: if va case",
+     "anchor": [
+      184
+     ],
+     "satellites": [
+      185,
+      186,
+      187
+     ],
+     "prerequisites": [
+      "LX-42"
+     ]
+    },
+    {
+     "id": "LX-44",
+     "type": "module",
+     "title": "Sikllar: for, while va ping sweeper",
+     "anchor": [
+      188
+     ],
+     "satellites": [
+      189,
+      190,
+      191
+     ],
+     "prerequisites": [
+      "LX-43"
+     ]
+    },
+    {
+     "id": "LX-45",
+     "type": "module",
+     "title": "Xatolarni ushlash: set -euo pipefail, trap",
+     "anchor": [
+      192
+     ],
+     "satellites": [
+      193,
+      194,
+      195
+     ],
+     "prerequisites": [
+      "LX-44"
+     ]
+    },
+    {
+     "id": "LX-46",
+     "type": "module",
+     "title": "Python: turlar, satrlar, fayllar va socket",
+     "anchor": [
+      196
+     ],
+     "satellites": [
+      197,
+      198,
+      199
+     ],
+     "prerequisites": [
+      "LX-45"
+     ]
+    },
+    {
+     "id": "LX-R10",
+     "type": "review",
+     "title": "Yakuniy takrorlash: Bash va Python",
+     "covers": [
+      176,
+      180,
+      184,
+      188,
+      192,
+      196
+     ],
+     "prerequisites": [
+      "LX-46"
+     ]
+    }
+   ]
+  }
+ ]
+}
