@@ -399,7 +399,7 @@ export const uz = {
     resetConfirm: "Ha, oʻchirilsin",
     backupTitle: "Zaxira nusxa",
     backupText:
-      "Natijalaringiz shu brauzerda turadi (muallifga faqat statistikasi boradi). Ularni faylga saqlab qoʻying — boshqa qurilma yoki brauzerda shu fayl bilan tiklaysiz.",
+      "Google hisobisiz natijalar faqat shu brauzerda turadi. Google bilan kirsangiz, ular hisobingizga oʻzi saqlanadi va fayl kerak boʻlmaydi. Hisobsiz boʻlsangiz, natijalarni faylga saqlab qoʻying — boshqa qurilma yoki brauzerda shu fayl bilan tiklaysiz.",
     backupExport: "Faylga saqlash",
     backupImport: "Fayldan tiklash",
     backupImported: (n: number) => (n > 0 ? `Tiklandi: ${n} ta yangi mavzu qoʻshildi.` : "Tiklandi: yangi mavzu yoʻq — hammasi allaqachon bor edi."),

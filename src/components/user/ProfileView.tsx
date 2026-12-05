@@ -361,7 +361,8 @@ export function ProfileView({ route }: Props) {
               {!account && <GoogleButton next="/profile" label={t.auth.googleLink} className="mt-3 max-w-xs" />}
             </div>
           )}
-          <BackupCard />
+          {/* with an account the results are saved there; the file is for profiles kept only in this browser */}
+          {!account && <BackupCard />}
           <ResetCard disabled={learned === 0} />
         </div>
       </section>

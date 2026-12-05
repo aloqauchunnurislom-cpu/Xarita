@@ -1,12 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { t } from "@/i18n";
 import { authConfigured, startGoogleSignIn } from "@/lib/auth";
 
 /** "Google bilan kirish": leaves for Google, comes back to /login/callback, then to `next` (a same-site path). */
 export function GoogleButton({ next, label = t.auth.google, className = "" }: { next: string; label?: string; className?: string }) {
   const [state, setState] = useState<"idle" | "busy" | "failed">("idle");
+  // coming back with the browser's Back button restores the page as it was ("busy"): make the button usable again
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setState("idle");
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
   if (!authConfigured) return null;
 
   return (
