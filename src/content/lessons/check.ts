@@ -272,14 +272,38 @@ export function checkLessons(lessons: Record<string, StationLesson>, order: stri
   return issues;
 }
 
-/** Word limits of a reading text by level (plan §4 R1). */
-const READING_WORDS: Record<string, [number, number]> = { A1: [55, 140], A2: [120, 240], B1: [170, 300] };
+/**
+ * Norms of a reading text by map line (docs/daraja-mezoni.md §3, user request 2026-12-04: "the texts are short and do not
+ * match the levels"). Lengths follow the graded reading of Cambridge (A2 Key, B1 Preliminary) and British Council
+ * LearnEnglish texts of each level: words of the text, the longest average sentence, the fewest questions, and how many
+ * different words above the level's word list a text may use (each of them is in the glossary).
+ */
+export const READING_NORMS: { words: [number, number]; sentence: number; questions: number; above: number }[] = [
+  { words: [120, 200], sentence: 9, questions: 6, above: 6 }, // A1 · 1-qism
+  { words: [200, 300], sentence: 11, questions: 7, above: 8 }, // A1 · 2-qism
+  { words: [300, 450], sentence: 14, questions: 8, above: 12 }, // A2
+  { words: [450, 650], sentence: 18, questions: 9, above: 15 }, // B1
+];
+
+/** Where a station is: its line (index into READING_NORMS) and the CEFR level of that line. */
+export interface ReadingPlace {
+  line: number;
+  level: "A1" | "A2" | "B1";
+}
 
 /**
- * Checks of the reading texts (plan docs/reja.md §4 R): stable ids, a real station in `after`, the level guard of
- * LEVEL_RULES on every English sentence, test items, Uzbek letters and the length for the level.
+ * Checks of the reading texts (docs/daraja-mezoni.md §3): stable ids, a real station in `after`, the level guard of
+ * LEVEL_RULES on every English sentence, test items, Uzbek letters, the norms of the line (length, sentence length,
+ * questions) and — when the word lists are there — every word above the level is explained in the glossary.
+ * `above(sentence, level)` gives the words of a sentence that the level's word list does not know.
  */
-export function checkReading(texts: ReadingText[], order: string[], levelOf: (nodeId: string) => string | undefined): LessonIssue[] {
+export function checkReading(
+  texts: ReadingText[],
+  order: string[],
+  placeOf: (nodeId: string) => ReadingPlace | undefined,
+  above?: (sentence: string, level: ReadingPlace["level"]) => string[],
+  baseOf?: (word: string) => string[],
+): LessonIssue[] {
   const issues: LessonIssue[] = [];
   const ids = new Set<string>();
   for (const r of texts) {
@@ -315,12 +339,40 @@ export function checkReading(texts: ReadingText[], order: string[], levelOf: (no
     // explanations quote the English text, so English contractions and o'clock are not Uzbek letters
     for (const [at, s] of uz) if (/[oOgG]['‘’`´](?=[a-zA-Zʻ])(?!(clock|s|t|ll|re|ve|d|m)\b)/.test(s)) err(at, `oʻ / gʻ must use ʻ (U+02BB): "${s.slice(0, 80)}"`);
 
-    const level = levelOf(r.after);
-    const n = r.paragraphs.reduce((sum, p) => sum + p.en.split(/\s+/).filter((x) => /[A-Za-z]/.test(x)).length, 0);
-    const lim = level ? READING_WORDS[level] : undefined;
-    if (lim && (n < lim[0] || n > lim[1])) warn("matn", `${n} words — ${level} texts have ${lim[0]}–${lim[1]}`);
     if (r.paragraphs.length !== r.paragraphs.filter((p) => p.uz.trim()).length) err("matn", "a paragraph without a translation");
-    if (r.questions.length < 4) warn("savollar", `${r.questions.length} questions (4–6 expected)`);
+    const place = placeOf(r.after);
+    if (!place) continue;
+    const lim = READING_NORMS[place.line] ?? READING_NORMS[READING_NORMS.length - 1];
+    const count = (s: string) => s.split(/\s+/).filter((x) => /[A-Za-z]/.test(x)).length;
+    const n = r.paragraphs.reduce((sum, p) => sum + count(p.en), 0);
+    if (n < lim.words[0] || n > lim.words[1]) warn("matn", `${n} words — texts of this line have ${lim.words[0]}–${lim.words[1]}`);
+    const lines = r.paragraphs.flatMap((p) => p.en.split(/(?<=[.!?…])\s+|\n/)).filter((s) => count(s) > 0);
+    const avg = n / Math.max(lines.length, 1);
+    if (avg > lim.sentence) warn("matn", `${avg.toFixed(1)} words per sentence on average — at most ${lim.sentence} on this line`);
+    for (const s of lines) if (count(s) > lim.sentence * 2.2) warn("matn", `a ${count(s)}-word sentence is too long for this line: "${s.slice(0, 80)}…"`);
+    if (r.questions.length < lim.questions) warn("savollar", `${r.questions.length} questions — at least ${lim.questions} on this line`);
+
+    // every glossary entry is a word or phrase of the text (in any form: "get lost" = "got lost", "loaf" = "loaves")
+    const bases = (w: string) => (baseOf ? baseOf(w) : [w, w.replace(/(es|s|ed|ing|d)$/, "")]);
+    const textBases = new Set(r.paragraphs.flatMap((p) => p.en.toLowerCase().match(/[a-z]+/g) ?? []).flatMap(bases));
+    for (const g of r.glossary) {
+      const forms = g.en.split(/\s*[/,;]\s*|\s+\(|\)/).map((x) => x.replace(/\(.*?\)|…|\.\.\./g, " ").trim()).filter(Boolean);
+      const found = forms.some((f) => {
+        const all = f.toLowerCase().match(/[a-z]+/g) ?? [];
+        const main = all.filter((w) => w.length > 2 && !["the", "and", "something", "someone"].includes(w));
+        const ws = main.length > 0 ? main : all;
+        return ws.length > 0 && ws.every((w) => bases(w).some((b) => textBases.has(b)));
+      });
+      if (!found) warn("lugʻat", `"${g.en}" is not in the text`);
+    }
+    // words above the level: explained in the glossary, and not too many of them
+    if (above && baseOf) {
+      const glossed = new Set(r.glossary.flatMap((g) => g.en.toLowerCase().match(/[a-z]+/g) ?? []).flatMap(baseOf));
+      const hard = [...new Set(lines.flatMap((s) => above(s, place.level)))];
+      const unexplained = hard.filter((w) => !baseOf(w).some((b) => glossed.has(b)));
+      if (unexplained.length) warn("lugʻat", `above ${place.level}, not in the glossary: ${unexplained.join(", ")}`);
+      if (hard.length > lim.above) warn("lugʻat", `${hard.length} words above ${place.level} (at most ${lim.above}): ${hard.join(", ")}`);
+    }
   }
   return issues;
 }
@@ -351,14 +403,20 @@ export function checkVerbs(verbs: IrregularVerb[], sentences: VerbSentence[]): L
 }
 
 /**
- * The workbooks of the thematic topics (plan §4 W): every theme of the plan has one, the parts are full, Uzbek letters are
- * right, and a sentence to learn by heart is new — not a sentence of the theme's reading, dialogue, writing or examples,
- * and not one of another theme.
+ * The workbooks of the thematic topics: every theme has one, the parts are full, Uzbek letters are right, and a sentence to
+ * learn by heart is new — not a sentence of the theme's reading, dialogue, writing or examples, and not one of another
+ * theme. The sentences to learn come in situations (docs/daraja-mezoni.md §4): five groups of ten, each group going from
+ * the simplest sentence to the hardest, `[ ]` marking the same personal parts in English and Uzbek. Their level and the
+ * repeats across the practice collections are checked by `npm run validate:practice`.
  */
-/** Sentences to learn by heart in each theme workbook. */
-export const MEMORIZE_COUNT = 50;
+/** Sentences to learn by heart in each theme workbook: five situations of ten (user request 2026-12-02, grouped 2026-12-04). */
+export const MEMORIZE_GROUPS = 5;
+export const MEMORIZE_PER_GROUP = 10;
 /** Two sentences to learn that share this much of their words are one sentence learned twice. */
 const MEMORIZE_SAME = 0.6;
+const LEVEL_RANK: Record<string, number> = { A1: 0, A2: 1, B1: 2 };
+/** `[ ]` parts of a sentence; `bad` = a bracket left without its pair */
+const slots = (s: string) => ({ n: (s.match(/\[[^\][]+\]/g) ?? []).length, bad: /[[\]]/.test(s.replace(/\[[^\][]+\]/g, "")) });
 
 export function checkThemes(work: Record<string, ThemeWork>, themeIds: string[]): LessonIssue[] {
   const issues: LessonIssue[] = [];
@@ -371,9 +429,13 @@ export function checkThemes(work: Record<string, ThemeWork>, themeIds: string[])
   for (const [id, wk] of Object.entries(work)) {
     if (!themeIds.includes(id)) err(id, "id", "no theme with this id in data/xarita_themes.json");
     if (wk.words.length < 12) warn(id, "words", `${wk.words.length} words (12–20 expected)`);
-    // 50 sentences to learn per theme (user request 2026-12-02)
-    if (wk.memorize.length !== MEMORIZE_COUNT) warn(id, "memorize", `${wk.memorize.length} sentences (${MEMORIZE_COUNT} expected)`);
     if (wk.reading.questions.length < 3) warn(id, "reading", "fewer than 3 questions");
+    if (wk.memorize.length !== MEMORIZE_GROUPS) warn(id, "memorize", `${wk.memorize.length} groups (${MEMORIZE_GROUPS} expected)`);
+    const memorize = wk.memorize.flatMap((g, gi) => {
+      if (g.items.length !== MEMORIZE_PER_GROUP) warn(id, `memorize ${gi + 1}`, `${g.items.length} sentences (${MEMORIZE_PER_GROUP} expected)`);
+      if (!g.title.trim()) err(id, `memorize ${gi + 1}`, "a group without a title");
+      return g.items.map((x, i) => ({ ...x, at: `memorize ${gi + 1}.${i + 1}`, group: gi, prev: g.items[i - 1] }));
+    });
     const uz: [string, string][] = [
       ["reading title", wk.reading.title],
       ["dialogue title", wk.dialogue.title],
@@ -384,7 +446,8 @@ export function checkThemes(work: Record<string, ThemeWork>, themeIds: string[])
       ...wk.reading.glossary.map((x, i): [string, string] => [`glossary ${i + 1}`, x.uz]),
       ...wk.dialogue.lines.map((x, i): [string, string] => [`dialogue ${i + 1} uz`, x.uz]),
       ...wk.dialogue.phrases.map((x, i): [string, string] => [`phrase ${i + 1} uz`, x.uz]),
-      ...wk.memorize.map((x, i): [string, string] => [`memorize ${i + 1} uz`, x.uz]),
+      ...wk.memorize.flatMap((g, i): [string, string][] => [[`memorize ${i + 1} title`, g.title], [`memorize ${i + 1} hint`, g.hint ?? ""]]),
+      ...memorize.map((x): [string, string] => [`${x.at} uz`, x.uz]),
       ...wk.writing.checklist.map((x, i): [string, string] => [`checklist ${i + 1}`, x]),
     ];
     for (const [at, s] of uz) if (uzBad.test(s)) err(id, at, `oʻ / gʻ must use ʻ (U+02BB): "${s.slice(0, 70)}"`);
@@ -394,8 +457,19 @@ export function checkThemes(work: Record<string, ThemeWork>, themeIds: string[])
       ...wk.dialogue.lines.map((x, i): [string, string] => [`dialogue ${i + 1}`, x.en]),
       ...sentences(wk.writing.sample.en).map((s): [string, string] => ["writing", s]),
     ];
-    wk.memorize.forEach((m, i) => {
-      const at = `memorize ${i + 1}`;
+    for (const m of memorize) {
+      const at = m.at;
+      if (!(m.level in LEVEL_RANK)) err(id, at, `unknown level "${m.level}"`);
+      // a group goes from the simplest sentence to the hardest
+      if (m.prev && LEVEL_RANK[m.level] < LEVEL_RANK[m.prev.level]) warn(id, at, `${m.level} after ${m.prev.level}: put the simpler sentences first`);
+      const en = slots(m.en);
+      const uzs = slots(m.uz);
+      if (en.bad || uzs.bad) err(id, at, `a [ ] mark without its pair: "${m.en}" / "${m.uz}"`);
+      else if (en.n !== uzs.n) warn(id, at, `${en.n} [ ] parts in English, ${uzs.n} in Uzbek: "${m.en}" / "${m.uz}"`);
+      // one start of three words once per group: a list, not a template
+      const start = words(m.en).slice(0, 3).join(" ");
+      const twin = memorize.find((o, k) => k < memorize.indexOf(m) && o.group === m.group && words(o.en).length >= 4 && words(o.en).slice(0, 3).join(" ") === start);
+      if (twin && words(m.en).length >= 4) warn(id, at, `starts like ${twin.at} ("${start} …"): "${m.en}"`);
       const same = others.find(([, o]) => overlap(words(m.en), words(o)) >= REPEAT_SHARE);
       if (same) warn(id, at, `repeats ${same[0]}: "${m.en}" ~ "${same[1]}"`);
       const key = words(m.en).join(" ");
@@ -414,7 +488,7 @@ export function checkThemes(work: Record<string, ThemeWork>, themeIds: string[])
           }
         learnt.set(key, `${id} ${at}`);
       }
-    });
+    }
   }
   return issues;
 }

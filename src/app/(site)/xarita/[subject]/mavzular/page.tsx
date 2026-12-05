@@ -148,7 +148,7 @@ export default async function ThemesPage({ params }: { params: Promise<Params> }
                   </section>
                 </div>
 
-                <ThemeWorkbook work={themeWork(subject, theme.id)} lang={lang} line={LINE} />
+                <ThemeWorkbook id={theme.id} work={themeWork(subject, theme.id)} lang={lang} line={LINE} />
 
                 <ThemeResources id={theme.id} resources={theme.resources} planned={theme.planned} line={LINE} />
               </div>

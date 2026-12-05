@@ -11,9 +11,13 @@ import { NextStation, type LessonNav } from "./NextStation";
  * A short test, one question at a time: pick an answer → it is checked at once with a one-line reason → next.
  * The dots above are the test's own little line (green = right, red = wrong). Nothing is saved or sent yet.
  */
+/** A scale whose order means something (True / False / Not given): it is never shuffled. */
+const FIXED_SCALES = ["True|False|Not given", "True|False"];
+
 /** The options in a new order (the panel only renders after a click, so this never runs on the server). */
 function shuffled(quiz: QuizQuestion[]): QuizQuestion[] {
   return quiz.map((q) => {
+    if (FIXED_SCALES.includes(q.options.join("|"))) return q;
     const order = q.options.map((_, i) => i);
     for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));

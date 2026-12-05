@@ -1,6 +1,7 @@
 import type { ThemeWork } from "@/content/themes";
 import { t } from "@/i18n";
 import type { LineColor } from "@/lib/lines";
+import { MemorizeList } from "./MemorizeList";
 
 const summary =
   "flex cursor-pointer select-none items-center justify-between gap-3 rounded-xl px-4 py-3 font-bold text-ink hover:bg-card-2 [&::-webkit-details-marker]:hidden";
@@ -36,10 +37,10 @@ function Translation({ text }: { text: string }) {
 }
 
 /**
- * The workbook of one theme (plan docs/reja.md §4 W): words, a reading text, a dialogue, sentences to learn by heart and a
- * model piece of writing — five folding parts under the theme's card. Nothing for a theme without a workbook yet.
+ * The workbook of one theme: words, a reading text, a dialogue, sentences to learn by heart and a model piece of writing —
+ * five folding parts under the theme's card. Nothing for a theme without a workbook yet.
  */
-export function ThemeWorkbook({ work, lang, line }: { work: ThemeWork | undefined; lang: string; line: LineColor }) {
+export function ThemeWorkbook({ id, work, lang, line }: { id: string; work: ThemeWork | undefined; lang: string; line: LineColor }) {
   if (!work) return null;
   return (
     <section aria-label={t.themes.work.label} className="mt-6 space-y-2">
@@ -136,25 +137,7 @@ export function ThemeWorkbook({ work, lang, line }: { work: ThemeWork | undefine
       </Part>
 
       <Part title={t.themes.work.memorize} hint={t.themes.work.memorizeHint}>
-        <ol className="space-y-2.5">
-          {work.memorize.map((m, i) => (
-            <li key={m.en} className="flex gap-3">
-              <span
-                aria-hidden="true"
-                className="tabular mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-[3px] bg-card text-xs font-extrabold text-ink"
-                style={{ borderColor: line.base }}
-              >
-                {i + 1}
-              </span>
-              <span className="min-w-0">
-                <span lang={lang} className="block font-semibold text-ink">
-                  {m.en}
-                </span>
-                <span className="block text-sm text-ink-2">{m.uz}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
+        <MemorizeList id={id} groups={work.memorize} lang={lang} line={line} />
       </Part>
 
       <Part title={t.themes.work.writing} hint={work.writing.task}>

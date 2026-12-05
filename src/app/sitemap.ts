@@ -20,5 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...practiceSubjects.flatMap((id) => [url(practiceHref(id), 0.7), url(conversationHref(id), 0.6), url(idiomsHref(id), 0.6), url(writingHref(id), 0.6), url(translationHref(id), 0.5)]),
     url("/level-check", 0.5),
     url("/maslahatlar", 0.6),
+    url("/maxfiylik", 0.2),
   ];
 }

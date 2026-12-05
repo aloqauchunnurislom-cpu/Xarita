@@ -132,6 +132,48 @@ export const uz = {
     contactText: "Savol, taklif yoki hamkorlik boʻyicha yozing.",
     telegram: "Telegram",
     email: "Elektron pochta",
+    privacy: "Maxfiylik siyosati",
+  },
+
+  privacy: {
+    title: "Maxfiylik siyosati",
+    titleEn: "Privacy policy",
+    updated: "Soʻnggi tahrir: 2026-yil 5-dekabr",
+    intro:
+      "XARITA — bepul taʼlim loyihasi. Bu sahifa sayt qanday maʼlumot olishi, uni nima uchun ishlatishi va qanday oʻchirish mumkinligini tushuntiradi.",
+    sections: [
+      {
+        title: "Qanday maʼlumot olinadi",
+        items: [
+          "Google orqali kirsangiz: ismingiz, elektron pochtangiz va profil rasmingiz (Google beradigan asosiy maʼlumot). Parolingiz saytga hech qachon kelmaydi.",
+          "Oʻqish jarayoni: qaysi bekatlarni oʻrganganingiz, tanlagan darajangiz, kunlik ketma-ketlik va xush kelibsiz soʻrovnomasidagi javoblaringiz.",
+          "Kirmasdan foydalansangiz, profil faqat shu brauzerda saqlanadi; statistika uchun unga tasodifiy raqam beriladi.",
+        ],
+      },
+      {
+        title: "Nima uchun ishlatiladi",
+        items: [
+          "Progressingizni saqlash va boshqa qurilmada ham koʻrsatish.",
+          "Muallif saytni yaxshilashi uchun umumiy statistika (nechta oʻquvchi, qaysi darajalar).",
+          "Maʼlumot sotilmaydi, reklama uchun ishlatilmaydi va uchinchi shaxslarga berilmaydi.",
+        ],
+      },
+      {
+        title: "Qayerda saqlanadi",
+        items: [
+          "Maʼlumotlar Supabase maʼlumotlar bazasida saqlanadi; har bir foydalanuvchi faqat oʻz yozuvini koʻra oladi.",
+          "Sayt Vercel serverlarida ishlaydi. Kirish Google hisobingiz orqali amalga oshadi.",
+        ],
+      },
+      {
+        title: "Maʼlumotni oʻchirish",
+        items: [
+          "Kabinetdagi «Chiqish» tugmasi shu brauzerdagi profilni oʻchiradi.",
+          "Hisobingiz va bulutdagi barcha maʼlumotni butunlay oʻchirish uchun pastdagi manzilga yozing — bir necha kun ichida oʻchiriladi.",
+        ],
+      },
+    ],
+    contact: "Savollar va oʻchirish soʻrovlari uchun:",
   },
 
   map: {
@@ -843,7 +885,12 @@ export const uz = {
       dialogue: "Suhbat",
       phrases: "Suhbat uchun iboralar",
       memorize: "Yodlash uchun gaplar",
-      memorizeHint: "Har kuni 2–3 tasini ovoz chiqarib takrorlang: avval inglizchasini oʻqing, keyin tarjimasini koʻrib, oʻzingiz aytib koʻring.",
+      memorizeHint:
+        "5 ta vaziyat, har birida 10 ta gap — oddiydan murakkabga (A1 → B1). Nuqtali chiziq ostidagi soʻzlarni oʻzingizga moslab almashtiring. Har kuni 3–5 tasini ovoz chiqarib takrorlang.",
+      memorizeHide: "Inglizchasini yashirish — oʻzimni tekshiraman",
+      memorizeHideHint: "Oʻzbekchasini oʻqib, inglizchasini oʻzingiz ayting. Tekshirish uchun yashirilgan gapga bosing.",
+      memorizeShow: "Inglizchasini koʻrsatish",
+      levelTitle: (level: string) => `Daraja: ${level}`,
       writing: "Yozma ish",
       task: "Topshiriq",
       sample: "Namuna",
@@ -858,9 +905,9 @@ export const uz = {
   reading: {
     title: "Oʻqish",
     titleEn: "Reading",
-    metaDescription: "Darajangizga mos qisqa matnlar: har biri xaritadagi bekatdan keyin oʻqiladi — lugʻat, tarjima va savollar bilan.",
+    metaDescription: "Darajangizga mos matnlar — A1 da 150–250, A2 da 300–450, B1 da 450–650 soʻz: har biri xaritadagi bekatdan keyin oʻqiladi, lugʻat, tarjima va savollar bilan.",
     intro:
-      "Har bir matn xaritadagi bitta bekatga bogʻlangan: unda faqat shu bekatgacha oʻrganilgan grammatika ishlatiladi. Avval matnni oʻqing, notanish soʻzlarni lugʻatdan qarang, keyin savollarga javob bering. Tarjimani oxirida, oʻzingizni tekshirish uchun oching.",
+      "Har bir matn xaritadagi bitta bekatga bogʻlangan: unda faqat shu bekatgacha oʻrganilgan grammatika ishlatiladi, daraja ustidagi har bir soʻz lugʻatda berilgan. Matnlar darajaga qarab uzayib boradi: A1 da 150–250, A2 da 300–450, B1 da 450–650 soʻz. Avval matnni oʻqing, notanish soʻzlarni lugʻatdan qarang, keyin savollarga javob bering. Tarjimani oxirida, oʻzingizni tekshirish uchun oching.",
     count: (n: number) => `${n} ta matn`,
     words: (n: number) => `${n} soʻz`,
     questionsCount: (n: number) => `${n} ta savol`,
@@ -872,14 +919,15 @@ export const uz = {
     glossary: "Lugʻat",
     glossaryEn: "Words",
     questions: "Matn boʻyicha savollar",
-    questionsHint: "Har bir savolning javobi matnda bor. Javob bergach, izohni oʻqing.",
+    questionsHint:
+      "Javobni matndan izlang. True — matnda shunday deyilgan, False — matnda buning aksi aytilgan, Not given — matnda bu haqda hech narsa yoʻq. Javob bergach, izohni oʻqing.",
     backToText: "Matnni qayta oʻqish",
     backToList: "Barcha matnlar",
     stationLink: "Bekatga",
     readAfterTitle: "Shu bekatdan keyin oʻqing",
     readAfterHint: "Matnda faqat shu bekatgacha oʻrganilgan grammatika bor.",
     mapLink: "Oʻqish matnlari",
-    mapLinkHint: "Bekatlarga bogʻlangan qisqa matnlar: lugʻat, tarjima, savollar",
+    mapLinkHint: "Bekatlarga bogʻlangan darajali matnlar: lugʻat, tarjima, savollar",
     extrasLabel: "Butun xarita uchun boʻlimlar",
     open: "Oʻqish",
   },

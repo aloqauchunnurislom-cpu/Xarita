@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { t } from "@/i18n";
 import { site } from "@/lib/site";
 import { LogoMark } from "./Logo";
@@ -17,6 +18,11 @@ export function SiteFooter() {
           <p className="mt-3 max-w-md text-sm text-ink-2">{t.site.footer}</p>
           <p className="mt-1 text-sm text-ink-3">
             {t.home.createdBy}: <span className="font-semibold text-ink-2">{site.author}</span>
+          </p>
+          <p className="mt-1 text-sm">
+            <Link href="/maxfiylik" className="text-ink-3 underline underline-offset-4 hover:text-ink">
+              {t.footer.privacy}
+            </Link>
           </p>
         </div>
         <div>

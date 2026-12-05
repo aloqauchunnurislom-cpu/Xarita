@@ -5,10 +5,11 @@
  * Errors: broken test items, unbalanced [ ] marks, wrong Uzbek letters, a lesson id that is not a module on the map.
  * Warnings: English that may use grammar from a later station (docs/daraja-mezoni.md) — read and decide.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { diskret } from "../src/content/lessons/diskret/index.ts";
 import { english } from "../src/content/lessons/english/index.ts";
-import { checkLessons, checkMathLessons, checkReading, checkReviews, checkThemes, checkVerbs } from "../src/content/lessons/check.ts";
+import { checkLessons, checkMathLessons, checkReading, checkReviews, checkThemes, checkVerbs, type ReadingPlace } from "../src/content/lessons/check.ts";
+import { baseForms, levelWords, wordsAbove, type WordLists } from "../src/content/practice/vocab.ts";
 import { englishReviews } from "../src/content/lessons/english/reviews.ts";
 import { englishThemeWork } from "../src/content/themes/english.ts";
 import { irregularVerbs, verbSentences } from "../src/content/verbs/english.ts";
@@ -45,15 +46,35 @@ const reviewErrors = reviewIssues.filter((i) => i.severity === "error").length;
 console.log(`  → ${reviewErrors} error · ${reviewIssues.length - reviewErrors} warning`);
 errors += reviewErrors;
 
-// reading texts (plan §4 R): the level of a station is the CEFR name at the start of its line title ("A1 · 1-qism")
+// reading texts (docs/daraja-mezoni.md §3): the norms follow the line of the station, the word level its CEFR name
+// ("A1 · 1-qism" → A1)
 const titles = JSON.parse(readFileSync("data/xarita_titles.uz.json", "utf8")) as Record<string, unknown>;
-const levelOf = (nodeId: string) => {
-  const line = map.levels.find((l) => l.nodes.some((n) => n.id === nodeId));
-  const t = line && titles[line.id];
-  const title = (typeof t === "string" ? t : typeof t === "object" && t && "uz" in t ? String((t as { uz: unknown }).uz) : "") || line?.title || "";
-  return /\b(A1|A2|B1|B2|C1)\b/.exec(title)?.[1];
+const placeOf = (nodeId: string): ReadingPlace | undefined => {
+  const line = map.levels.findIndex((l) => l.nodes.some((n) => n.id === nodeId));
+  if (line === -1) return undefined;
+  const t = titles[map.levels[line].id];
+  const title = (typeof t === "string" ? t : typeof t === "object" && t && "uz" in t ? String((t as { uz: unknown }).uz) : "") || map.levels[line].title || "";
+  const level = /\b(A1|A2|B1)\b/.exec(title)?.[1] as ReadingPlace["level"] | undefined;
+  return level ? { line, level } : undefined;
 };
-const readingIssues = checkReading(englishReading, order, levelOf);
+// Cambridge word lists (git-ignored, scripts/build-wordlists.py): without them the word level of the texts is not checked
+const WORDS = "manba/tashqi/wordlists.json";
+const lists = existsSync(WORDS) ? (JSON.parse(readFileSync(WORDS, "utf8")) as WordLists) : undefined;
+const irregular: Record<string, string> = {};
+for (const v of irregularVerbs) for (const f of [...v.v2.split(" / "), ...v.v3.split(" / ")]) irregular[f.trim()] = v.v1;
+let above: ((s: string, level: ReadingPlace["level"]) => string[]) | undefined;
+if (lists) {
+  const lessonText: Record<"A1" | "A2" | "B1", string[]> = { A1: [], A2: [], B1: [] };
+  for (const [id, l] of Object.entries(english)) {
+    const t = lessonText[id.slice(0, 2) as "A1" | "A2" | "B1"];
+    if (!t) continue;
+    l.examples.forEach((g) => g.items.forEach((x) => t.push(x.en.replace(/\[|\]/g, ""))));
+    l.rules.forEach((r) => r.examples?.forEach((x) => t.push(x.en.replace(/\[|\]/g, ""))));
+  }
+  const known = levelWords(lists, lessonText);
+  above = (s, level) => wordsAbove(s, level, known, irregular);
+} else console.log(`\n(${WORDS} not found: the word level of the reading texts is not checked)`);
+const readingIssues = checkReading(englishReading, order, placeOf, above, (w) => baseForms(w, irregular));
 console.log(`\nsrc/content/reading/english.ts: ${englishReading.length} texts · ${englishReading.reduce((n, r) => n + r.questions.length, 0)} questions`);
 for (const severity of ["error", "warning"] as const)
   for (const i of readingIssues.filter((x) => x.severity === severity)) console.log(`  ${severity.toUpperCase().padEnd(8)} ${i.lesson.padEnd(22)} ${i.at.padEnd(18)} ${i.message}`);

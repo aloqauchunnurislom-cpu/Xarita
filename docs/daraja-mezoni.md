@@ -85,6 +85,7 @@ Tekshiruv: `vocab`.
 | Suhbat javobi (soʻz) | ≤ 12, ≤ 2 gap | ≤ 18 | ≤ 26 | ≤ 36 |
 | Gap tuzilishi | sodda gap yoki and / but / or / so / because bilan ikki sodda gap | + bitta ergash gap (when, before, if, who…) | + ikki ergash gap, sabab va natija | + murakkab, fikr va dalil |
 | Yozish namunasi (soʻz) | 25–55 | 40–90 | 80–140 | 140–200 |
+| Yodlash gapi (soʻz, §4) | ≤ 9 | ≤ 13 | ≤ 18 | — |
 
 Tekshiruv: `length`, `clause`.
 
@@ -115,3 +116,50 @@ Tekshiruv: `length`, `clause`.
 `npm run validate:practice` — natija **0 xato · 0 ogohlantirish**. Har ogohlantirish oʻqiladi: gap almashtiriladi
 yoki yuqoriroq darajaga koʻchiriladi; mezonni yumshatish uchun roʻyxatga soʻz qoʻshilmaydi (faqat `ADULT_A1` /
 `LOCAL` ga, agar soʻz haqiqatan A1 darsliklarida boʻlsa yoki oʻzbek hayotining nomi boʻlsa).
+
+---
+
+## 3. Oʻqish matnlari (`src/content/reading/texts/`)
+
+Foydalanuvchi talabi (2026-12-04): «matnlar qisqa va darajalarga mos emas». Har bir matn xaritadagi bitta bekatdan
+keyin oʻqiladi (`after`) va shu bekat turgan liniya meʼyoriga boʻysunadi. Hajmlar Cambridge (A2 Key, B1 Preliminary)
+va British Council LearnEnglish darajali matnlariga qarab olingan.
+
+| | A1 · 1-qism | A1 · 2-qism | A2 | B1 |
+|---|---|---|---|---|
+| Hajm (soʻz) | 120–200 | 200–300 | 300–450 | 450–650 |
+| Gapning oʻrtacha uzunligi (soʻz) | ≤ 9 | ≤ 11 | ≤ 14 | ≤ 18 |
+| Eng uzun gap (soʻz) | ≤ 19 | ≤ 24 | ≤ 30 | ≤ 39 |
+| Savollar | ≥ 6 | ≥ 7 | ≥ 8 | ≥ 9 |
+| Daraja ustidagi soʻzlar | ≤ 6 | ≤ 8 | ≤ 12 | ≤ 15 |
+
+1. **Grammatika** — faqat `after` bekatigacha oʻrganilganlar (`LEVEL_RULES`); savol va variantlar ham shunga kiradi.
+2. **Lugʻat** — daraja roʻyxatidan (2.2) tashqaridagi har bir soʻz lugʻatda tarjimasi bilan turadi; lugʻatdagi har
+   bir soʻz matnda bor. Ismlar va joy nomlari hisobga kirmaydi.
+3. **Savollar** — asosiy fikr (A2 dan), tafsilot, matndagi soʻz yoki iboraning maʼnosi va True / False / Not given
+   (variantlar shu tartibda turadi, aralashtirilmaydi). Har savol izohi matndan iqtibos keltiradi; notoʻgʻri
+   variantlar ham matndagi soʻzlardan tuziladi, lekin matnga zid.
+4. **Mazmun** — har matnda oʻz qahramonlari (ism takrorlanmaydi), hikoya mantiqan toʻgʻri; Oʻzbekiston haqidagi
+   maʼlumotlar tekshirilgan (sana, oʻlcham, joy).
+5. **Tarjima** — abzatsma-abzats, tabiiy adabiy oʻzbek tilida, soʻzma-soʻz emas.
+
+Tekshiruv: `npm run validate:lessons` (`checkReading`) — natija **0 xato · 0 ogohlantirish**.
+
+## 4. Mavzu daftaridagi yodlash gaplari (`src/content/themes/`)
+
+Foydalanuvchi talabi (2026-12-04): «yodlaydigan gaplar ham, tematik gaplar ham ala-chalkash». Har mavzuda 50 gap:
+
+1. **Vaziyatlar** — 5 guruh × 10 gap, har guruhning oʻzbekcha sarlavhasi bor (masalan «Ertalab», «Ojiz tomonlarim»).
+   Oxirgi guruh — suhbat uchun savollar va javob iboralari. Bir guruhdagi gaplar bir-biriga zid emas; tanlov
+   tabiiy boʻlgan joyda (maktab / talaba / bitiruvchi) guruhga izoh yoziladi.
+2. **Oddiydan murakkabga** — guruh ichida A1 → A2 → B1. Har gapning darajasi (`level`) soʻzlari (2.2) va
+   grammatikasi (2.1) boʻyicha qoʻyiladi va `validate:practice` da tekshiriladi; uzunligi 2.3 jadvalida.
+3. **Shaxsiy qism** — oʻquvchi oʻziga moslab almashtiradigan soʻz `[ ]` ichida, inglizchada ham, oʻzbekchada ham
+   (sahifada nuqtali chiziq bilan koʻrinadi).
+4. **Takror va qolip yoʻq** — gap mavzuning matni, suhbati, yozma namunasi va soʻz misollarini, boshqa mavzularni,
+   darslarni va mashqlarni takrorlamaydi (`sifat-mezonlari.md` T1–T6); bir guruhda ikki gap bir xil uch soʻz bilan
+   boshlanmaydi. Maqol va idiomalar bu yerga emas, idiomalar boʻlimiga kiradi.
+5. **Tarjima** — inglizcha gapning oʻzbekcha tabiiy aytilishi, maʼnosi bir xil.
+
+Tekshiruv: `npm run validate:lessons` (`checkThemes`: tuzilma, tartib, `[ ]`) va `npm run validate:practice`
+(daraja, uzunlik, takror) — ikkalasi ham **0 xato · 0 ogohlantirish**.

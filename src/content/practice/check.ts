@@ -174,6 +174,8 @@ export interface PracticeData {
   words?: WordLists;
   /** irregular verb forms → base form (went → go) */
   irregular?: Record<string, string>;
+  /** theme workbooks: their sentences to learn by heart, each at the level it is marked with */
+  themes?: Record<string, { memorize: { title: string; items: { en: string; uz: string; level: "A1" | "A2" | "B1" }[] }[] }>;
 }
 
 export function checkPractice(d: PracticeData): PracticeIssue[] {
@@ -291,6 +293,19 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
       );
     }
   }
+  // theme workbooks: the sentences to learn by heart (docs/daraja-mezoni.md §4); `[ ]` marks a personal part
+  if (d.themes)
+    for (const [id, wk] of Object.entries(d.themes))
+      wk.memorize.forEach((g, gi) =>
+        g.items.forEach((x, k) => {
+          const at = `tema ${id} ${gi + 1} #${k + 1}`;
+          const text = x.en.replace(/\[|\]/g, "");
+          add(en, x.level, at, at, text);
+          add(uz, x.level, at, at, x.uz.replace(/\[|\]/g, ""));
+          const n = words(text).length;
+          if (n > LENGTH[x.level][1]) warn(at, "length", `${n} words (${x.level}: at most ${LENGTH[x.level][1]}): "${text}"`);
+        }),
+      );
   for (const s of uz) if (uzLetters(s.text)) err(s.item, s.at.slice(s.item.length).trim() || "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${s.text}"`);
 
   // ── level grammar (A1–B1: forms a later station teaches) ──
