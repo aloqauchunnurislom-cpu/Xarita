@@ -82,6 +82,8 @@ export function layoutMap(view: MapView, available: number): MapLayout {
 
   view.levels.forEach((_, levelIndex) => {
     const nodes = view.nodes.filter((n) => n.levelIndex === levelIndex);
+    // a map of one level (the level picker) keeps the other levels' indexes, colours and numbers: skip them
+    if (nodes.length === 0) return;
 
     if (mode === "compact") {
       const x = s.pad + STATION_R;
@@ -96,7 +98,7 @@ export function layoutMap(view: MapView, available: number): MapLayout {
       }
       const height = y - top - s.rowGap;
       levels.push({ index: levelIndex, top, height, x, bulletY: top + 40, firstY: at.get(nodes[0].id)!.y });
-      sides.push({ left: x, right: x, bottom: top + height });
+      sides[levelIndex] = { left: x, right: x, bottom: top + height };
       top += height + s.levelGap;
       return;
     }
@@ -134,11 +136,11 @@ export function layoutMap(view: MapView, available: number): MapLayout {
     });
     const height = s.header + rows.length * pitch - s.rowGap + 4;
     levels.push({ index: levelIndex, top, height, x: Math.round(left), bulletY: top + 40, firstY: at.get(nodes[0].id)!.y });
-    sides.push({ left, right, bottom: top + height });
+    sides[levelIndex] = { left, right, bottom: top + height };
     top += height + s.levelGap;
   });
 
-  const height = top - s.levelGap;
+  const height = Math.max(0, top - s.levelGap);
 
   // the track: from every station to the next one in learning order
   const edges: MapLayout["edges"] = [];
@@ -168,7 +170,7 @@ export function layoutMap(view: MapView, available: number): MapLayout {
     id: st.id,
     x: width - s.gutter + 10 + i * (mode === "wide" ? 9 : 6),
     top: at.get(st.startsAt)!.y,
-    bottom: levels[st.lastLevel].top + levels[st.lastLevel].height - 16,
+    bottom: ((l) => l.top + l.height - 16)(levels.find((l) => l.index === st.lastLevel) ?? levels[levels.length - 1]),
   }));
 
   return { mode, width, height, usable, stations, levels, edges, strands };

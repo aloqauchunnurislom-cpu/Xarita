@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MapCanvas } from "@/components/graph/MapCanvas";
+import { LevelMap } from "@/components/graph/LevelMap";
 import { MapLegend } from "@/components/graph/MapLegend";
 import { MapProgress } from "@/components/graph/MapProgress";
 import { StationList } from "@/components/graph/StationList";
-import { LineBullet } from "@/components/ui/LineBullet";
 import { t } from "@/i18n";
 import { MapGate } from "@/components/graph/MapGate";
 import { MapExtras, type MapExtra } from "@/components/reading/MapExtras";
@@ -73,30 +72,16 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
             </ul>
           </nav>
         )}
-        <nav aria-label={t.graph.linesNav} className="mt-5">
-          <ul className="flex flex-wrap gap-2">
-            {view.levels.map((level, i) => (
-              <li key={level.id}>
-                <a
-                  href={`#level-${level.id}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-rule-2 bg-card py-1 pl-1 pr-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
-                >
-                  <LineBullet index={i} code={String(i + 1)} size="sm" />
-                  {level.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </header>
       {/* the map first, its key after it — like a printed map (design plan D3) */}
       <div className="mt-8 flex flex-col gap-6">
         {themes && <ThemesRibbon subjectId={graph.subjectId} plan={themes} lang={graph.contentLang} />}
         <MapExtras items={extras} />
         <MapGate href={mapHref(graph.subjectId)} />
-        <MapCanvas view={view}>
+        {/* first the levels only; the chosen one's map opens below (user request 2026-12-05) */}
+        <LevelMap view={view}>
           <StationList view={view} />
-        </MapCanvas>
+        </LevelMap>
         <MapLegend view={view} />
       </div>
     </div>
