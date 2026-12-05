@@ -262,6 +262,8 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   Never show book/unit references.
 
 ## Diskret tuzilmalar (/xarita/diskret, user request 2026-12-02)
+- OFF THE SITE since 2026-12-05 (user request): removed from `mapSubjects` and the lessons list, /xarita/diskret redirects to
+  /xarita/english; data, lessons and the validator stay. The notes below describe it for when it comes back.
 - Second subject on the graph map: `data/diskret_topics.json` + `data/diskret_titles.uz.json` (registered in
   `src/map/registry.ts`, contentLang "uz"), built from the user's sources in `Diskret tuzilmalar/` (9 lectures, a 0-variant
   exam, set exercises, Rosen's textbook PDF — copyrighted, keep out of git). 5 lines: D1 mulohazalar mantiqi, D2 predikatlar

@@ -74,6 +74,8 @@ const nextConfig: NextConfig = {
       "L3-M1": "B1-04", "L3-M2": "B1-02", "L3-M3": "A2-31", "L3-R1": "B1-R1", "L3-M4": "B1-14", "L3-M5": "B1-10", "L3-M6": "B1-17", "L3-R2": "B1-R6",
     };
     return [
+      // Diskret tuzilmalar left the site (2026-12-05)
+      { source: "/xarita/diskret/:path*", destination: "/xarita/english", permanent: false },
       { source: "/maps/english", missing: [{ type: "query", key: "eski" }], destination: "/xarita/english", permanent: false },
       ...Object.entries(oldA1).map(([from, to]) => ({ source: `/xarita/english/${from}`, destination: `/xarita/english/${to}`, permanent: false })),
     ];
