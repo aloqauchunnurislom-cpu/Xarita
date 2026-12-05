@@ -7,11 +7,15 @@ new subjects are added by adding data only.
 
 ## Stack
 - Next.js 15 (App Router) + TypeScript + Tailwind CSS v4 (`@theme` tokens in `src/app/globals.css`)
-- No own backend, no AI calls (yet). No real auth: the profile and progress live in the browser (`localStorage`). All pages are static.
+- No own backend, no AI calls (yet). Profile and progress live in the browser (`localStorage`); optional Google sign-in syncs them (below). All pages are static.
   Supabase (user decision 2026-11-29, `supabase/schema.sql` + README): CloudSync sends each profile's name, level, survey
   answers and progress COUNTS/IDS via `sync_learner`; signing out calls `forget_learner`. Admin reads (`admin_*`) are
   granted to service_role only and called from `/api/admin-data/[kind]` with SUPABASE_SERVICE_ROLE_KEY (server env).
   Tables are closed (RLS, no policies) — any new data path = a new validated security-definer function.
+- Google sign-in (user request 2026-12-05): Supabase Auth, plain-fetch PKCE in `lib/auth.ts` (→ /login/callback). The account's
+  profile + survey + progress live in `account_data` (account_load / account_save, schema.sql); `lib/account.ts` syncs
+  (take / save / merge by the last synced snapshot), `AccountSync` in the root layout. Local profiles still work without it.
+  Google Cloud project `xarita-516810` (OAuth client "Xarita web", consent screen in production, no logo). Privacy: /maxfiylik.
 - Admin lock (user request 2026-11-29): `src/middleware.ts` + `lib/server/admin-gate.ts` guard /admin and admin APIs on the
   server: ADMIN_LOGIN / ADMIN_PASSWORD (≥12) env → /admin/login sets an HMAC HttpOnly cookie (12 h); production without
   them = 404; dev without them = open. The Telegram bot sign-in is only for the Bot section.
@@ -192,7 +196,7 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   bot origin — add any new host there). Redirect targets from the URL go through `safeLocalPath()` (lib/safe-path.ts),
   never string checks. The bot only receives IDS (BotSnapshot v2) — titles/links come from `/bot-catalog.json`.
   Linking flows show `confirmCode()` and the bot must ask for confirmation. Stored keys are slugs only.
-- Accounts: there is NO server login. The "login" creates a profile stored in this browser (`lib/user-store.ts`; a summary goes
+- Accounts: besides Google sign-in (see Stack) there is NO server login. The local "login" creates a profile stored in this browser (`lib/user-store.ts`; a summary goes
   to Supabase for the author's statistics, see Stack);
   never add a password field or anything that looks like real authentication until a backend exists. Components
   must go through `useUserData()` / `userActions` so the storage can be swapped for a real backend later.

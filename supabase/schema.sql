@@ -166,6 +166,59 @@ language sql security definer set search_path = public as $$
   delete from public.learners where id = p_id and p_id ~ '^[a-f0-9]{32}$';
 $$;
 
+-- ---------------------------------------------------------------- Google accounts (user request 2026-12-05)
+-- A learner who signs in with Google (Supabase Auth) keeps profile + survey + progress here, one row per account,
+-- so it follows them to every device. The browser reads / writes ONLY its own row, through account_load /
+-- account_save (auth.uid() comes from the signed-in user's token; the anon key alone gets nothing).
+-- (Not "accounts" / "user_data": the cleanup at the end of this file drops those older tables.)
+
+create table if not exists public.account_data (
+  user_id    uuid primary key references auth.users(id) on delete cascade,
+  data       jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.account_data enable row level security;
+revoke all on table public.account_data from anon, authenticated;
+
+-- The signed-in user's row: { data, updatedAt } or null.
+create or replace function public.account_load() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select jsonb_build_object('data', a.data, 'updatedAt', a.updated_at)
+    from public.account_data a
+   where auth.uid() is not null and a.user_id = auth.uid();
+$$;
+
+-- Replaces the signed-in user's row; returns the new updated_at (as jsonb, the same form account_load gives). Only the known top-level keys are kept
+-- (the browser sanitizes their insides again when it reads them back). At most 120 saves a minute per account.
+create or replace function public.account_save(p jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  v_uid  uuid := auth.uid();
+  v_at   timestamptz := now();
+  v_data jsonb;
+begin
+  if v_uid is null then raise exception 'not signed in' using errcode = '42501'; end if;
+  if jsonb_typeof(p) <> 'object' or octet_length(p::text) > 200000 then
+    raise exception 'bad payload' using errcode = '22023';
+  end if;
+  if jsonb_typeof(p->'progress') is distinct from 'object' then raise exception 'bad progress' using errcode = '22023'; end if;
+  if p->'profile' is not null and jsonb_typeof(p->'profile') not in ('object', 'null') then
+    raise exception 'bad profile' using errcode = '22023';
+  end if;
+  if p->'survey' is not null and jsonb_typeof(p->'survey') not in ('object', 'null') then
+    raise exception 'bad survey' using errcode = '22023';
+  end if;
+  if not public.hit_limit('acct:' || v_uid::text, interval '1 minute', 120) then
+    raise exception 'too many saves' using errcode = '54000';
+  end if;
+  v_data := jsonb_build_object('profile', coalesce(p->'profile', 'null'::jsonb),
+                               'survey',  coalesce(p->'survey', 'null'::jsonb),
+                               'progress', p->'progress');
+  insert into public.account_data as a (user_id, data, updated_at) values (v_uid, v_data, v_at)
+  on conflict (user_id) do update set data = excluded.data, updated_at = excluded.updated_at;
+  return to_jsonb(v_at);
+end $$;
+
 -- ---------------------------------------------------------------- reads (admin only)
 
 create or replace function public.admin_stats() returns jsonb
@@ -234,6 +287,11 @@ grant execute on function public.forget_learner(text)               to anon, aut
 grant execute on function public.admin_stats()                      to service_role;
 grant execute on function public.admin_learners(integer, integer)   to service_role;
 grant execute on function public.admin_login_attempt(text)          to service_role;
+
+revoke execute on function public.account_load()                    from public, anon, authenticated;
+revoke execute on function public.account_save(jsonb)               from public, anon, authenticated;
+grant execute on function public.account_load()                     to authenticated;
+grant execute on function public.account_save(jsonb)                to authenticated;
 
 -- Removed in the 2026-11-29 revision (admin sign-in moved to the site): drop them if an older version ran.
 drop function if exists public.is_admin();

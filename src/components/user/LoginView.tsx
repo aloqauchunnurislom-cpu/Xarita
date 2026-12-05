@@ -6,6 +6,8 @@ import { t } from "@/i18n";
 import { useHydrated, useUserData } from "@/lib/user-store";
 import { Avatar } from "@/components/ui/Avatar";
 import { ProfileForm } from "./ProfileForm";
+import { GoogleButton } from "./GoogleButton";
+import { authConfigured } from "@/lib/auth";
 import { safeLocalPath } from "@/lib/safe-path";
 
 /**
@@ -48,6 +50,17 @@ export function LoginView() {
           <>
             <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{t.auth.createTitle}</h1>
             <p className="mb-7 mt-2 text-ink-2">{t.auth.createText}</p>
+            {authConfigured && (
+              <div className="mb-7">
+                <GoogleButton next={returnPath()} />
+                <p className="mt-2 text-sm text-ink-3">{t.auth.googleNote}</p>
+                <p className="mt-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">
+                  <span aria-hidden="true" className="h-px flex-1 bg-rule" />
+                  {t.auth.or}
+                  <span aria-hidden="true" className="h-px flex-1 bg-rule" />
+                </p>
+              </div>
+            )}
             <ProfileForm askLevel={false} submitLabel={t.auth.submitCreate} onSaved={() => router.push(returnPath())} />
           </>
         )}

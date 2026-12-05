@@ -59,6 +59,9 @@ async function call<T>(path: string, body: unknown, token?: string): Promise<T> 
   }
 }
 
+/** POST to a Supabase path (e.g. /auth/v1/token) with the public key, or a signed-in user's token. */
+export const cloudPost = <T>(path: string, body: unknown, token?: string) => call<T>(path, body, token);
+
 /** Calls a database function (schema.sql) with the public key. */
 export const cloudRpc = <T>(fn: string, args: Record<string, unknown> = {}, token?: string) => call<T>(`/rest/v1/rpc/${fn}`, args, token);
 

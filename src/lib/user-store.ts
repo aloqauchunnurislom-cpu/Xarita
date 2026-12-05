@@ -229,20 +229,56 @@ export const userActions = {
     const incoming = sanitize(raw);
     if (!incoming) return null;
     const cur = read();
-    const progress: UserData["progress"] = { ...cur.progress };
-    let added = 0;
-    for (const [subject, topics] of Object.entries(incoming.progress)) {
-      const merged = { ...(progress[subject] ?? {}) };
-      for (const [topic, at] of Object.entries(topics)) {
-        if (!merged[topic]) added++;
-        if (!merged[topic] || Date.parse(at) < Date.parse(merged[topic])) merged[topic] = at;
-      }
-      progress[subject] = merged;
-    }
+    const { progress, added } = mergeProgress(cur.progress, incoming.progress);
     write({ profile: cur.profile ?? incoming.profile, survey: cur.survey ?? incoming.survey, progress, reminders: cur.reminders });
     return added;
   },
+
+  /* ---- Google account (src/lib/account.ts): profile + survey + progress follow the account ---- */
+
+  /** What is kept in the account: everything but the reminders (their link code belongs to this device). */
+  accountSnapshot(): AccountData {
+    const { profile, survey, progress } = read();
+    return { profile, survey, progress };
+  },
+  /** The account was saved on another device and nothing changed here since: take it as it is. */
+  adoptAccount(remote: unknown) {
+    const incoming = sanitize(remote);
+    if (!incoming) return;
+    write({ ...incoming, reminders: read().reminders });
+  },
+  /**
+   * Both sides changed (or this device signs in to the account for the first time): keep everything —
+   * learned topics are merged (the earlier date wins); the account's profile and survey win when both have one.
+   */
+  mergeAccount(remote: unknown) {
+    const incoming = sanitize(remote);
+    if (!incoming) return;
+    const cur = read();
+    const { progress } = mergeProgress(cur.progress, incoming.progress);
+    write({ profile: incoming.profile ?? cur.profile, survey: incoming.survey ?? cur.survey, progress, reminders: cur.reminders });
+  },
+  /** Signing out of the account: nothing of it stays on this (maybe shared) device. */
+  clearAll() {
+    write(EMPTY);
+  },
 };
+
+export type AccountData = Pick<UserData, "profile" | "survey" | "progress">;
+
+function mergeProgress(a: UserData["progress"], b: UserData["progress"]): { progress: UserData["progress"]; added: number } {
+  const progress: UserData["progress"] = { ...a };
+  let added = 0;
+  for (const [subject, topics] of Object.entries(b)) {
+    const merged = { ...(progress[subject] ?? {}) };
+    for (const [topic, at] of Object.entries(topics)) {
+      if (!merged[topic]) added++;
+      if (!merged[topic] || Date.parse(at) < Date.parse(merged[topic])) merged[topic] = at;
+    }
+    progress[subject] = merged;
+  }
+  return { progress, added };
+}
 
 const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 

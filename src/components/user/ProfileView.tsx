@@ -15,6 +15,9 @@ import { ReminderCard } from "./ReminderCard";
 import { botApi, botConfigured } from "@/lib/bot-api";
 import { OPEN_SURVEY_EVENT } from "./Onboarding";
 import { SURVEY_ORDER } from "@/lib/survey";
+import { authConfigured, useAuthUser } from "@/lib/auth";
+import { signOutOfAccount } from "@/lib/account";
+import { GoogleButton } from "./GoogleButton";
 
 interface Props {
   /** The main map as a route: progress, next station and per-line progress follow it (src/map/route.ts). */
@@ -135,7 +138,9 @@ function ResetCard({ disabled }: { disabled: boolean }) {
 export function ProfileView({ route }: Props) {
   const hydrated = useHydrated();
   const { profile, progress, survey, reminders } = useUserData();
+  const account = useAuthUser();
   const [editing, setEditing] = useState(false);
+  const [leaving, setLeaving] = useState(false);
 
   // Nothing is known until the browser's storage has been read.
   if (!hydrated) return <div className="min-h-[60vh]" aria-busy="true" />;
@@ -149,6 +154,7 @@ export function ProfileView({ route }: Props) {
           <Link href="/login" className={`${btnPrimary} mt-6`}>
             {t.profile.guestCta}
           </Link>
+          <GoogleButton next="/profile" className="mx-auto mt-4 max-w-xs" />
         </div>
         {/* A new device: bring the profile and progress over from a backup file */}
         <div className={panel}>
@@ -213,12 +219,17 @@ export function ProfileView({ route }: Props) {
               </button>
               <button
                 type="button"
-                onClick={() => {
+                disabled={leaving}
+                onClick={async () => {
                   // the bot forgets this chat too (best effort; the link code is removed here anyway)
                   if (botConfigured && reminders?.linked) botApi.unlink(reminders.linkCode).catch(() => {});
-                  userActions.signOut();
+                  if (account) {
+                    setLeaving(true);
+                    await signOutOfAccount();
+                    setLeaving(false);
+                  } else userActions.signOut();
                 }}
-                title={t.profile.signOutHint}
+                title={account ? t.profile.signOutAccountHint : t.profile.signOutHint}
                 className="rounded-full border border-rule-2 px-4 py-2 text-sm text-ink-2 transition-colors hover:border-danger hover:text-danger"
               >
                 {t.profile.signOut}
@@ -343,6 +354,13 @@ export function ProfileView({ route }: Props) {
           {t.account.settingsTitle}
         </h2>
         <div className="divide-y divide-rule">
+          {authConfigured && (
+            <div className="p-5">
+              <h3 className="font-semibold text-ink">{t.auth.accountTitle}</h3>
+              <p className="mt-1 break-words text-sm text-ink-3">{account ? t.auth.accountOn(account.email) : t.auth.accountOff}</p>
+              {!account && <GoogleButton next="/profile" label={t.auth.googleLink} className="mt-3 max-w-xs" />}
+            </div>
+          )}
           <BackupCard />
           <ResetCard disabled={learned === 0} />
         </div>
