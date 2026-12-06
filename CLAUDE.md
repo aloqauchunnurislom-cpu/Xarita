@@ -54,7 +54,8 @@ src/
       xarita/[subject]/     GRAPH MAP (2026-11-25): open to everyone, driven by data/<subject>_topics.json; [node]/ = one
                             station's page. THE MAIN MAP: every "Xarita" link uses mainMapHref (map/links.ts)
                             mavzular/ = "Tematik mavzular" (2026-11-29): weekly themes, vocabulary → speaking → Q&A,
-                            data/xarita_themes.json (draft, sources later) via src/map/themes.ts; linked from the map header;
+                            data/xarita_themes.json via src/map/themes.ts (2026-12-06, user request: replaced by Food & Cooking, Shopping & Money,
+                            Travel & Transport, Health & Body; no companion name); linked from the map header;
                             each week has a workbook (words, reading, dialogue, 50 sentences to learn, model writing) from
                             src/content/themes (2026-12-01)
                             oqish/ = graded reading texts (2026-12-01): list public, oqish/[text] members only; data in

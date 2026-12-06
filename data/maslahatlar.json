@@ -1,12 +1,4 @@
 {
   "note": "Maslahatlar (iqtiboslar). Yangisini roʻyxat BOSHIGA qoʻshing: id — lotin harflari va tire, sana — YYYY-MM-DD.",
-  "items": [
-    {
-      "id": "kichik-qadamlar",
-      "date": "2026-11-29",
-      "author": "Eʼzozashirin",
-      "title": "Kichik qadamlardan boshlang",
-      "text": "Balki biroz charchagandirsiz. Baʼzida hammada ham shunday davrlar boʻlib turadi. Muhimi, bu holat uzoq davom etishiga yoʻl qoʻymaslik. Avvalgi tartibingizga birdaniga qaytishga urinmang, kichik qadamlardan boshlang. Har kuni oz boʻlsa ham oʻzingiz uchun belgilagan maqsad sari harakat qiling. Eng muhimi, nima uchun boshlaganingizni unutmang. Sizda hammasini yana iziga solish uchun yetarlicha imkoniyat bor."
-    }
-  ]
+  "items": []
 }

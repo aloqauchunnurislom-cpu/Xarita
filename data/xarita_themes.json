@@ -1,84 +1,127 @@
 {
-  "note": "Thematic topics (vocabulary → speaking → Q&A). DRAFT: words and questions are placeholders; sources come later.",
-  "status": "draft",
-  "period": "1-oy",
-  "companion": "Eʼzozashirin",
-  "themes": [
-    {
-      "id": "about-myself",
-      "week": 1,
-      "title": "About Myself & Personality",
-      "uz": "Oʻzini tanishtirish, xarakter va shaxsiy fazilatlar",
-      "vocabulary": ["name", "age", "hometown", "family", "friendly", "shy", "hard-working", "honest", "patient", "curious"],
-      "speaking": [
-        "Oʻzingizni 1 daqiqa davomida tanishtiring: ism, yosh, qayerdan ekaningiz, oilangiz.",
-        "Oʻz xarakteringizni 3 ta sifat bilan tasvirlang va har biriga bittadan misol keltiring.",
-        "Eng yaqin doʻstingizni tasvirlang: u qanday odam?"
-      ],
-      "questions": [
-        "Can you tell me about yourself?",
-        "What are three words that describe you?",
-        "What do your friends like about you?",
-        "Is there anything you want to change about yourself?"
-      ],
-      "resources": []
-    },
-    {
-      "id": "daily-routine",
-      "week": 2,
-      "title": "Daily Routine & Lifestyle",
-      "uz": "Kundalik hayot, odatlar va boʻsh vaqt",
-      "vocabulary": ["wake up", "get dressed", "have breakfast", "commute", "do homework", "cook dinner", "go to bed", "usually", "sometimes", "never"],
-      "speaking": [
-        "Oddiy ish kuningizni ertalabdan kechgacha aytib bering.",
-        "Ish kuni va dam olish kunini solishtiring: nima farq qiladi?",
-        "Bitta foydali va bitta zararli odatingiz haqida gapiring."
-      ],
-      "questions": [
-        "What time do you usually get up?",
-        "What do you do in the evenings?",
-        "How do you spend your weekends?",
-        "Do you have a healthy lifestyle? Why or why not?"
-      ],
-      "resources": []
-    },
-    {
-      "id": "education-future",
-      "week": 3,
-      "title": "Education & Future Plans",
-      "uz": "Taʼlim, maqsadlar va kelajak rejalari",
-      "vocabulary": ["school", "university", "subject", "exam", "degree", "teacher", "goal", "career", "plan", "dream"],
-      "speaking": [
-        "Maktabingiz yoki universitetingiz haqida gapiring: eng yoqqan fan qaysi?",
-        "Besh yildan keyin oʻzingizni qayerda koʻrasiz?",
-        "Ingliz tilini nima uchun oʻrganyapsiz — maqsadingizni tushuntiring."
-      ],
-      "questions": [
-        "What is your favourite subject and why?",
-        "What do you want to be in the future?",
-        "What are your plans for next year?",
-        "Why is education important for you?"
-      ],
-      "resources": []
-    },
-    {
-      "id": "hobbies",
-      "week": 4,
-      "title": "Hobbies, Interests & Entertainment",
-      "uz": "Qiziqishlar, sevimli mashgʻulotlar va hordiq",
-      "vocabulary": ["hobby", "reading", "drawing", "playing football", "watching films", "music", "travel", "free time", "enjoy", "be interested in"],
-      "speaking": [
-        "Sevimli mashgʻulotingiz haqida gapiring: qachon va qanday boshlagansiz?",
-        "Oxirgi koʻrgan filmingiz yoki oʻqigan kitobingizni qisqacha aytib bering.",
-        "Ideal dam olish kuningizni tasvirlang."
-      ],
-      "questions": [
-        "What do you like doing in your free time?",
-        "Do you prefer films or books? Why?",
-        "What new hobby would you like to try?",
-        "Where do you like to go with your friends?"
-      ],
-      "resources": []
-    }
-  ]
+ "note": "Thematic topics (vocabulary → speaking → Q&A). Replaced 2026-12-06 (user request): food, shopping, travel, health. Workbooks in src/content/themes/english.ts.",
+ "status": "draft",
+ "period": "1-oy",
+ "themes": [
+  {
+   "id": "food-cooking",
+   "week": 1,
+   "title": "Food & Cooking",
+   "uz": "Ovqat, oshxona va mehmondorchilik",
+   "vocabulary": [
+    "meal",
+    "dish",
+    "recipe",
+    "ingredients",
+    "boil",
+    "fry",
+    "chop",
+    "spicy",
+    "fresh",
+    "delicious"
+   ],
+   "speaking": [
+    "Sevimli taomingizni tasvirlang: u qanday tayyorlanadi va qachon yeysiz?",
+    "Oilangizda kim ovqat pishiradi? Oshxonada sizning vazifangiz nima?",
+    "Kafeda buyurtma berishni sherigingiz bilan sahnalashtiring."
+   ],
+   "questions": [
+    "What's your favourite dish?",
+    "Can you cook? What can you make?",
+    "Do you prefer home food or fast food? Why?",
+    "What do people in your region usually eat at weddings?"
+   ],
+   "resources": []
+  },
+  {
+   "id": "shopping-money",
+   "week": 2,
+   "title": "Shopping & Money",
+   "uz": "Xarid, narxlar va pul",
+   "vocabulary": [
+    "price",
+    "cheap",
+    "expensive",
+    "cash",
+    "change",
+    "receipt",
+    "discount",
+    "size",
+    "try on",
+    "save"
+   ],
+   "speaking": [
+    "Bozorda yoki doʻkonda oxirgi xaridingiz haqida gapirib bering.",
+    "Internetdan xarid qilish va bozordan xarid qilishni solishtiring.",
+    "Sotuvchi va xaridor boʻlib savdolashishni sahnalashtiring."
+   ],
+   "questions": [
+    "Where do you usually buy food?",
+    "Do you like shopping for clothes?",
+    "What's the best thing you've ever bought?",
+    "Is it important to save money? Why?"
+   ],
+   "resources": []
+  },
+  {
+   "id": "travel-transport",
+   "week": 3,
+   "title": "Travel & Transport",
+   "uz": "Sayohat, transport va yoʻl soʻrash",
+   "vocabulary": [
+    "journey",
+    "ticket",
+    "platform",
+    "arrive",
+    "delay",
+    "luggage",
+    "book",
+    "sightseeing",
+    "crowded",
+    "get lost"
+   ],
+   "speaking": [
+    "Esda qolarli safaringiz haqida gapirib bering: qayerga, kim bilan, nima bilan?",
+    "Shahringizda bir joydan boshqasiga qanday borishni tushuntiring.",
+    "Chipta kassasida yoki mehmonxonada suhbatni sahnalashtiring."
+   ],
+   "questions": [
+    "How do you usually travel around your city?",
+    "Where did you go on your last trip?",
+    "Do you prefer trains or planes? Why?",
+    "Which place in Uzbekistan would you show a foreign friend?"
+   ],
+   "resources": []
+  },
+  {
+   "id": "health-body",
+   "week": 4,
+   "title": "Health & Body",
+   "uz": "Sogʻliq, tana va sogʻlom odatlar",
+   "vocabulary": [
+    "head",
+    "stomach",
+    "throat",
+    "ill",
+    "cold",
+    "temperature",
+    "cough",
+    "medicine",
+    "appointment",
+    "exercise"
+   ],
+   "speaking": [
+    "Oxirgi marta kasal boʻlganingizni aytib bering: nima boʻldi, qanday davolandingiz?",
+    "Shifokor va bemor suhbatini sahnalashtiring.",
+    "Sogʻlom turmush uchun uchta maslahat bering."
+   ],
+   "questions": [
+    "How do you stay healthy?",
+    "What do you do when you have a cold?",
+    "How many hours do you usually sleep?",
+    "Do you think sport is important? Why?"
+   ],
+   "resources": []
+  }
+ ]
 }
