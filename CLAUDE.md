@@ -50,6 +50,10 @@ src/
     (site)/                 public pages with SiteHeader (main menu) + SiteFooter
       page.tsx              home: hero + RouteDiagram, ResumeCard, how it works, the lines, CTA
       maslahatlar/          tips & quotes (2026-11-29): data/maslahatlar.json (newest first) via src/content/tips.ts, TipCard frames
+      yol-2027/             «Yoʻl 2027» habit tracker (user request 2026-12-06): 12 habits, one per month
+                            (src/content/habits/2027.ts), every day marked done / missed; marks in localStorage
+                            `xarita:odatlar:v1` (lib/habits-store.ts, not in backups or the account yet); HabitYear component.
+                            In the main menu — the desktop menu now starts at lg (6 items)
       level-check/          self-assessment (2026-11-29): 4 can-do statements per main-map line → start line (LevelCheck)
       xarita/[subject]/     GRAPH MAP (2026-11-25): open to everyone, driven by data/<subject>_topics.json; [node]/ = one
                             station's page. THE MAIN MAP: every "Xarita" link uses mainMapHref (map/links.ts)

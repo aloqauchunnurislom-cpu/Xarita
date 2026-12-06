@@ -19,6 +19,7 @@ const NAV = [
   { href: mainMapHref, label: t.nav.map },
   { href: mainPracticeHref, label: t.nav.practice },
   { href: "/level-check", label: t.nav.levelCheck },
+  { href: "/yol-2027", label: t.nav.habits },
   { href: "/maslahatlar", label: t.nav.tips },
 ];
 
@@ -116,7 +117,7 @@ export function SiteHeader() {
         <Logo />
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <nav aria-label={t.nav.label} className="relative hidden md:block">
+          <nav aria-label={t.nav.label} className="relative hidden lg:block">
             {/* the rail every item sits on */}
             <span aria-hidden="true" className="absolute inset-x-2 -bottom-2 h-0.5 rounded-full bg-rule" />
             <ul ref={listRef} className="flex items-center text-sm font-medium">
@@ -152,7 +153,7 @@ export function SiteHeader() {
             aria-controls="mobile-menu"
             aria-label={open ? t.nav.menuClose : t.nav.menuOpen}
             onClick={() => setOpen((o) => !o)}
-            className="-mr-1 flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-card-2 md:hidden"
+            className="-mr-1 flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-card-2 lg:hidden"
           >
             <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
               <path className="menu-bar" style={{ transform: open ? "translateY(4px) rotate(45deg)" : undefined }} d="M3.5 6h13" />
@@ -164,7 +165,7 @@ export function SiteHeader() {
       </div>
 
       {/* Mobile menu: a vertical line, the items are its stations */}
-      <div id="mobile-menu" data-open={open} inert={!open} className="mobile-menu md:hidden">
+      <div id="mobile-menu" data-open={open} inert={!open} className="mobile-menu lg:hidden">
         <div className="overflow-hidden">
           <nav aria-label={t.nav.label} className="relative border-t border-rule bg-paper">
             <span aria-hidden="true" className="menu-line absolute bottom-7 left-[2.125rem] top-7 w-1 -translate-x-1/2 rounded-full bg-ink" />
