@@ -36,3 +36,6 @@ export const qa = (question: string, answer: string, ...steps: string[]) => ({ q
 export function techLesson(l: { intro: string; rules: LessonRule[]; examples: ExampleGroup[]; quiz: QuizQuestion[]; qa?: { q: string; a: string; steps?: string[] }[] }): StationLesson {
   return { mode: "tech", intro: l.intro, rules: l.rules, examples: l.examples, quiz: l.quiz, practice: l.qa ? { solve: l.qa } : undefined };
 }
+
+/** A command's form (2026-12-06): `\\[ \\]` optional, `...` repeatable, CAPITALS = your own value, `a|b` = one of them. */
+export const sx = (form: string, note = "sintaksis") => cmd(form, note);

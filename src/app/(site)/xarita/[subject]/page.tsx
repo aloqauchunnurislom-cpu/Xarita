@@ -75,13 +75,13 @@ export default async function GraphMapPage({ params }: { params: Promise<Params>
       </header>
       {/* the map first, its key after it — like a printed map (design plan D3) */}
       <div className="mt-8 flex flex-col gap-6">
-        {themes && <ThemesRibbon subjectId={graph.subjectId} plan={themes} lang={graph.contentLang} />}
-        <MapExtras items={extras} />
         <MapGate href={mapHref(graph.subjectId)} />
-        {/* first the levels only; the chosen one's map opens below (user request 2026-12-05) */}
+        {/* first the level names only; a level's map opens below when its card is pressed (user requests 2026-12-05/06) */}
         <LevelMap view={view}>
           <StationList view={view} />
         </LevelMap>
+        {themes && <ThemesRibbon subjectId={graph.subjectId} plan={themes} lang={graph.contentLang} />}
+        <MapExtras items={extras} />
         <MapLegend view={view} />
       </div>
     </div>

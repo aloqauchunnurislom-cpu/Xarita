@@ -7,7 +7,8 @@
    "2026-12-05: first map built from the guide (user request): lines follow chapters 1–7 and 10 in order, one station per topic (5.7 and 7.6 are stations too).",
    "Chapters 8–9 (OSINT, scanning, exploitation, web, passwords, Wi-Fi) are not on the map yet: the user asked for the Linux part.",
    "cefr = the source chapter (bob); status official = in the guide.",
-   "Station ids LX-01… are stable; a new station gets the next free id."
+   "Station ids LX-01… are stable; a new station gets the next free id.",
+   "2026-12-06 (user request): the chapter column gave no command forms. Every topic now carries `syntax`; command groups got their own stations LX-47…LX-57 (one per group, before the line's review), topics 200–245."
   ],
   "node_types": {
    "module": "one topic, lesson = theory + commands · hands-on examples · test + Q&A",
@@ -36,7 +37,8 @@
   "3": {
    "name": "Tizim chaqiruvlari (syscall)",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "strace [-f] [-e trace=CHAQIRUV] BUYRUQ"
   },
   "4": {
    "name": "Monolit yadro va mikroyadro",
@@ -46,7 +48,8 @@
   "5": {
    "name": "Yuklanadigan yadro modullari (LKM)",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "lsmod · modinfo MODUL · sudo modprobe [-r] MODUL"
   },
   "6": {
    "name": "UNIX va C tili (1969)",
@@ -66,17 +69,20 @@
   "9": {
    "name": "Linux, Windows va macOS qiyosi",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "uname [-a | -r | -m]"
   },
   "10": {
    "name": "Distributiv oilalari: Debian, Red Hat, Arch",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "cat /etc/os-release"
   },
   "11": {
    "name": "Kali Linux tarixi va Debian bazasi",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "cat /etc/debian_version · lsb_release -a"
   },
   "12": {
    "name": "White, Gray va Black Hat",
@@ -96,7 +102,8 @@
   "15": {
    "name": "Gipervizor: Host va Guest tizim",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "VBoxManage list vms · VBoxManage startvm NOM [--type headless]"
   },
   "16": {
    "name": "Live va Forensic rejimlari",
@@ -106,517 +113,620 @@
   "17": {
    "name": "Virtual tarmoq rejimlari: NAT, Bridged, Host-Only",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ip addr · VBoxManage modifyvm NOM --nic1 nat|bridged|hostonly"
   },
   "18": {
    "name": "ISO obrazning SHA256 xeshini tekshirish",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sha256sum FAYL.iso · sha256sum -c SHA256SUMS"
   },
   "19": {
    "name": "kali-rolling va xizmatlar siyosati",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "cat /etc/apt/sources.list · systemctl list-unit-files --state=enabled"
   },
   "20": {
    "name": "GPG imzo bilan obraz haqiqiyligini tekshirish",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "gpg --import KALIT.asc · gpg --verify SHA256SUMS.gpg SHA256SUMS"
   },
   "21": {
    "name": "LUKS va LVM bilan diskni shifrlash",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo cryptsetup luksFormat QURILMA · sudo cryptsetup open QURILMA NOM"
   },
   "22": {
    "name": "Shifrlangan Live USB persistence",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo cryptsetup open /dev/sdX3 NOM · mount /dev/mapper/NOM KATALOG"
   },
   "23": {
    "name": "Preseed bilan avtomatik oʻrnatish",
    "cefr": "1-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "d-i KALIT TUR QIYMAT   (preseed.cfg satri)"
   },
   "24": {
    "name": "Terminal emulyatori va Shell farqi",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "echo $SHELL · ps -p $$"
   },
   "25": {
    "name": "Bash va Zsh qobiqlari",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "cat /etc/shells · chsh -s /bin/zsh|/bin/bash"
   },
   "26": {
    "name": "Prompt tuzilmasi",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "echo $PS1 · whoami · hostname"
   },
   "27": {
    "name": "Bayroqlar va argumentlar",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "buyruq [-qisqa]... [--uzun[=QIYMAT]]... [ARGUMENT]..."
   },
   "28": {
    "name": "Terminal tezkor tugmalari",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "Tab · Ctrl+C · Ctrl+Z · Ctrl+D · Ctrl+R · Ctrl+L"
   },
   "29": {
    "name": "man sahifalarining 9 boʻlimi",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "man [BOʻLIM] NOM"
   },
   "30": {
    "name": "apropos va man -k",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "man -k KALIT_SOʻZ · apropos KALIT_SOʻZ"
   },
   "31": {
    "name": "--help va whatis",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "BUYRUQ --help · whatis NOM · man -f NOM"
   },
   "32": {
    "name": "type, which va whereis",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "type NOM · which NOM · whereis NOM"
   },
   "33": {
    "name": "Yagona ildiz katalogi va FHS",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ls / · man hier"
   },
   "34": {
    "name": "/etc, /var, /home, /tmp va boshqalar",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ls -l /etc /var/log /home /tmp"
   },
   "35": {
    "name": "/proc va /sys virtual tizimlari",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "cat /proc/cpuinfo · cat /proc/PID/status · ls /sys/class/net"
   },
   "36": {
    "name": "Blokli va belgili qurilmalar",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ls -l /dev   (b — blokli, c — belgili)"
   },
   "37": {
    "name": "/dev/null, /dev/zero, /dev/urandom",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "BUYRUQ 2>/dev/null · head -c N /dev/urandom"
   },
   "38": {
    "name": "Absolyut va nisbiy yoʻl",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "cd /ABSOLYUT/YOʻL · cd NISBIY/YOʻL · cd .. · cd ~ · cd -"
   },
   "39": {
    "name": "pwd, cd, ls, tree",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "pwd · cd [YOʻL] · ls [-lahtSRi] [YOʻL]... · tree [-L N] [YOʻL]"
   },
   "40": {
    "name": "mkdir, touch, cp, mv, rm",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "mkdir [-p] KAT... · touch FAYL... · cp [-rpi] MANBA... MAQSAD · mv MANBA... MAQSAD · rm [-rfi] FAYL..."
   },
   "41": {
    "name": "file: faylning haqiqiy turi",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "file [-i] FAYL..."
   },
   "42": {
    "name": "Inode va metamaʼlumotlar",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ls -i FAYL · stat FAYL"
   },
   "43": {
    "name": "Qattiq havola (ln)",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ln NISHON HAVOLA"
   },
   "44": {
    "name": "Ramziy havola (ln -s)",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ln -s NISHON HAVOLA · readlink -f HAVOLA"
   },
   "45": {
    "name": "Uzilgan havola",
    "cefr": "2-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "find YOʻL -xtype l"
   },
   "46": {
    "name": "cat, tac, nl",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "cat [-n] FAYL... · tac FAYL · nl FAYL"
   },
   "47": {
    "name": "head va tail -f",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "head [-n N] FAYL · tail [-n N] [-f] FAYL"
   },
   "48": {
    "name": "less va more",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "less FAYL · more FAYL   (/soʻz — qidirish, q — chiqish)"
   },
   "49": {
    "name": "nano muharriri",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "nano FAYL   (Ctrl+O — saqlash, Ctrl+X — chiqish)"
   },
   "50": {
    "name": "vim rejimlari",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "vim FAYL   (i — yozish, Esc, :w · :q · :wq · :q!)"
   },
   "51": {
    "name": "stdin, stdout, stderr (0, 1, 2)",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "BUYRUQ 0<KIRISH 1>CHIQISH 2>XATOLAR"
   },
   "52": {
    "name": "Yoʻnaltirish: >, >>, 2>, &>",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "BUYRUQ > FAYL · >> FAYL · 2> FAYL · &> FAYL · 2>&1"
   },
   "53": {
    "name": "Quvur (|) va tee",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "BUYRUQ1 | BUYRUQ2 · BUYRUQ | tee [-a] FAYL"
   },
   "54": {
    "name": "Zanjir operatorlari: ;, &&, ||",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "B1 ; B2 · B1 && B2 · B1 || B2"
   },
   "55": {
    "name": "locate va updatedb",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo updatedb · locate [-i] NAQSH"
   },
   "56": {
    "name": "find: nom, tur, hajm",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "find YOʻL -name NAQSH -type f|d -size +N[kMG]"
   },
   "57": {
    "name": "find: egasi, ruxsat, vaqt",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "find YOʻL -user NOM -perm -REJIM -mtime -N"
   },
   "58": {
    "name": "find -exec",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "find YOʻL SHART -exec BUYRUQ {} \\;"
   },
   "59": {
    "name": "grep bayroqlari",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "grep [-i -v -n -r -c -w -o] NAQSH [FAYL]..."
   },
   "60": {
    "name": "Wildcard (globbing) belgilari",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "*  ?  [abc]  [a-z]  {a,b}   (masalan: ls *.log)"
   },
   "61": {
    "name": "Regex: ^, $, ., *, +",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "grep '^BOSH' · grep 'OXIR$' · grep 'a.c' · grep 'ab*'"
   },
   "62": {
    "name": "grep -E va kengaytirilgan regex",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "grep -E 'NAQSH1|NAQSH2' FAYL · grep -E '[0-9]+' FAYL"
   },
   "63": {
    "name": "wc, sort, uniq",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "wc [-l -w -c] FAYL · sort [-n -r -u -k N] FAYL · uniq [-c -d] FAYL"
   },
   "64": {
    "name": "cut va tr",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "cut -d BELGI -f N[,M] FAYL · tr 'ESKI' 'YANGI' · tr -d 'BELGI'"
   },
   "65": {
    "name": "awk ustunlari",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "awk [-F BELGI] '{ print $N }' FAYL"
   },
   "66": {
    "name": "sed bilan almashtirish",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sed [-i] 's/ESKI/YANGI/[g]' FAYL"
   },
   "67": {
    "name": "strings, diff, comm",
    "cefr": "3-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "strings [-n N] FAYL · diff [-u] FAYL1 FAYL2 · comm [-12] FAYL1 FAYL2"
   },
   "68": {
    "name": "Root, xizmat va oddiy hisoblar",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "cat /etc/passwd · getent passwd NOM"
   },
   "69": {
    "name": "UID va GID",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "id [NOM]"
   },
   "70": {
    "name": "/etc/passwd tuzilishi",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "NOM:x:UID:GID:IZOH:UY_KATALOG:QOBIQ"
   },
   "71": {
    "name": "/etc/shadow va parol xeshlari",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "NOM:$ID$TUZ$XESH:… · sudo cat /etc/shadow"
   },
   "72": {
    "name": "/etc/group",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "GURUH:x:GID:AʼZO1,AʼZO2"
   },
   "73": {
    "name": "useradd va adduser",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo useradd -m [-s QOBIQ] [-G GURUH] NOM · sudo adduser NOM"
   },
   "74": {
    "name": "usermod -aG va bloklash",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo usermod -aG GURUH NOM · sudo usermod -L|-U NOM"
   },
   "75": {
    "name": "userdel, passwd, chage",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo userdel [-r] NOM · passwd [NOM] · sudo chage [-l] [-M KUN] NOM"
   },
   "76": {
    "name": "groupadd, gpasswd, id, su",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo groupadd GURUH · sudo gpasswd -a|-d NOM GURUH · id [NOM] · su [-] [NOM]"
   },
   "77": {
    "name": "sudo nima uchun kerak",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo BUYRUQ · sudo -i"
   },
   "78": {
    "name": "/etc/sudoers qoidasi tuzilishi",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "KIM XOST=(QAYSI_USER) [NOPASSWD:] BUYRUQLAR"
   },
   "79": {
    "name": "visudo bilan xavfsiz tahrirlash",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo visudo · sudo visudo -f /etc/sudoers.d/FAYL"
   },
   "80": {
    "name": "sudo -l auditi",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo -l [-U NOM]"
   },
   "81": {
    "name": "u, g, o va rwx",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ls -l FAYL   (-rwxr-x--- = tur · u · g · o)"
   },
   "82": {
    "name": "Fayl va katalog uchun rwx maʼnosi",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "r=4 · w=2 · x=1   (katalogda x — ichiga kirish)"
   },
   "83": {
    "name": "chmod: ramziy va oktal usul",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "chmod [-R] [ugoa][+-=][rwx] FAYL · chmod [-R] NNN FAYL"
   },
   "84": {
    "name": "chown va chgrp",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo chown [-R] EGA[:GURUH] FAYL · chgrp [-R] GURUH FAYL"
   },
   "85": {
    "name": "umask",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "umask [NNN]"
   },
   "86": {
    "name": "SUID (4000)",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "chmod u+s FAYL · chmod 4755 FAYL"
   },
   "87": {
    "name": "SGID (2000)",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "chmod g+s KATALOG · chmod 2775 KATALOG"
   },
   "88": {
    "name": "Sticky Bit (1000)",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "chmod +t KATALOG · chmod 1777 KATALOG"
   },
   "89": {
    "name": "SUID auditi va GTFOBins xavfi",
    "cefr": "4-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "find / -perm -4000 -type f 2>/dev/null"
   },
   "90": {
    "name": "Dastur va jarayon, PID va PPID",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "echo $$ · ps -o pid,ppid,cmd [-p PID]"
   },
   "91": {
    "name": "ps, pstree, top, htop",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ps aux · ps -ef · pstree [-p] · top · htop"
   },
   "92": {
    "name": "Fon vazifalari: &, jobs, fg, bg",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "BUYRUQ & · jobs · fg [%N] · bg [%N]"
   },
   "93": {
    "name": "kill, SIGTERM va SIGKILL",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "kill [-SIGNAL] PID... · kill -l · pkill NOM"
   },
   "94": {
    "name": "nohup, w, watch",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "nohup BUYRUQ & · w · watch [-n SEK] BUYRUQ"
   },
   "95": {
    "name": "dpkg — pastki pogʻona",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo dpkg -i FAYL.deb · dpkg -l [NAQSH] · dpkg -L PAKET · dpkg -S FAYL"
   },
   "96": {
    "name": "Bogʻliqliklar (Dependency Hell)",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "apt-cache depends PAKET · sudo apt -f install"
   },
   "97": {
    "name": "APT va sources.list",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "deb URL DISTRIBUTIV KOMPONENTLAR   (/etc/apt/sources.list)"
   },
   "98": {
    "name": "apt update, install, purge, autoremove",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo apt update · sudo apt install|remove|purge PAKET · sudo apt autoremove"
   },
   "99": {
    "name": "Arxivlash va siqish farqi",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "tar (arxiv) · gzip / bzip2 / xz (siqish)"
   },
   "100": {
    "name": "tar bayroqlari",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "tar -c|-x|-t [-z|-j|-J] [-v] -f ARXIV [FAYL]... [-C KATALOG]"
   },
   "101": {
    "name": "gzip, bzip2, xz",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "gzip|bzip2|xz [-d] [-k] [-1…-9] FAYL"
   },
   "102": {
    "name": "zip va 7z",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "zip [-r] ARXIV.zip FAYL... · unzip ARXIV.zip [-d KATALOG] · 7z a|x ARXIV.7z"
   },
   "103": {
    "name": "free, df, du",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "free [-h] · df [-h] [YOʻL] · du [-sh] [YOʻL]"
   },
   "104": {
    "name": "Inode limiti (df -i)",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "df -i [YOʻL]"
   },
   "105": {
    "name": "lsblk, fdisk, mkfs",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "lsblk [-f] · sudo fdisk -l · sudo mkfs.ext4 QURILMA"
   },
   "106": {
    "name": "mount, umount va /etc/fstab",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo mount [-t TUR] [-o OPSIYA] QURILMA KATALOG · sudo umount KATALOG"
   },
   "107": {
    "name": "lspci, lsusb, lshw",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "lspci [-v] · lsusb · sudo lshw [-short]"
   },
   "108": {
    "name": "/var/log katalogi",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ls -l /var/log · sudo tail -f /var/log/FAYL"
   },
   "109": {
    "name": "auth.log va syslog",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo grep 'Failed password' /var/log/auth.log"
   },
   "110": {
    "name": "wtmp, btmp: last va lastb",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "last [-n N] · sudo lastb [-n N]"
   },
   "111": {
    "name": "journalctl va dmesg",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "journalctl [-u UNIT] [-f] [-p DARAJA] [--since VAQT] · sudo dmesg [-T]"
   },
   "112": {
    "name": "cron demoni",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "systemctl status cron"
   },
   "113": {
    "name": "crontab -e va -l",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "crontab -e · crontab -l · crontab -r · sudo crontab -u NOM -l"
   },
   "114": {
    "name": "Besh vaqt maydoni",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "DAQIQA SOAT KUN OY HAFTA_KUNI BUYRUQ"
   },
   "115": {
    "name": "*/15 kabi qadamlar",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "*/N · A-B · A,B   (masalan: */15 * * * * BUYRUQ)"
   },
   "116": {
    "name": ".deb paket tuzilishi",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "dpkg-deb -c FAYL.deb · dpkg-deb -I FAYL.deb · dpkg-deb -x FAYL.deb KATALOG"
   },
   "117": {
    "name": "control maydonlari va maintainer skriptlari",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "Package: · Version: · Depends:   (DEBIAN/control) · preinst / postinst"
   },
   "118": {
    "name": "APT Pinning va Multi-Arch",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "apt-cache policy PAKET · sudo dpkg --add-architecture ARX"
   },
   "119": {
    "name": "dpkg -V va AIDE",
    "cefr": "5-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo dpkg -V [PAKET] · sudo aide --check"
   },
   "120": {
    "name": "OSI ning 7 pogʻonasi",
@@ -626,7 +736,8 @@
   "121": {
    "name": "TCP/IP modeli",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ip addr · ip route"
   },
   "122": {
    "name": "Enkapsulyatsiya",
@@ -636,387 +747,740 @@
   "123": {
    "name": "PDU: bit, kadr, paket, segment",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo tcpdump -i INTERFEYS -c N"
   },
   "124": {
    "name": "IPv4 va oktetlar",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ip -4 addr show"
   },
   "125": {
    "name": "Subnet mask va CIDR",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "MANZIL/PREFIKS   (192.168.1.0/24)"
   },
   "126": {
    "name": "Xostlar sonini hisoblash",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "xostlar = 2^(32 − PREFIKS) − 2"
   },
   "127": {
    "name": "Xususiy IP diapazonlari va NAT",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16"
   },
   "128": {
    "name": "IPv6 va MAC manzil",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ip -6 addr · ip link show"
   },
   "129": {
    "name": "ip addr va ip link",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ip addr [show [dev INTERFEYS]] · ip link set INTERFEYS up|down"
   },
   "130": {
    "name": "ip route va shlyuz",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ip route [show] · sudo ip route add TARMOQ via SHLYUZ"
   },
   "131": {
    "name": "DHCP: DORA",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo dhclient [-r] INTERFEYS"
   },
   "132": {
    "name": "ARP va ip neigh",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ip neigh [show]"
   },
   "133": {
    "name": "macchanger",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo macchanger -s|-r|-p INTERFEYS"
   },
   "134": {
    "name": "TCP: Three-Way Handshake",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ss -t · sudo tcpdump 'tcp[tcpflags] & tcp-syn != 0'"
   },
   "135": {
    "name": "UDP",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ss -u · ss -uln"
   },
   "136": {
    "name": "Port diapazonlari",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "0–1023 · 1024–49151 · 49152–65535"
   },
   "137": {
    "name": "Muhim portlar jadvali",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "grep -w PORT /etc/services"
   },
   "138": {
    "name": "Name Resolution bosqichlari",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "getent hosts NOM"
   },
   "139": {
    "name": "/etc/hosts va resolv.conf",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "cat /etc/hosts · cat /etc/resolv.conf"
   },
   "140": {
    "name": "DNS yozuvlari: A, AAAA, MX, NS, TXT",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "dig NOM A|AAAA|MX|NS|TXT [+short]"
   },
   "141": {
    "name": "dig va Zone Transfer (AXFR)",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "dig [@SERVER] NOM [TUR] · dig axfr @SERVER ZONA   (faqat oʻz zonangiz)"
   },
   "142": {
    "name": "ping va traceroute",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ping [-c N] XOST · traceroute XOST"
   },
   "143": {
    "name": "ss -tulnp",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo ss -tulnp"
   },
   "144": {
    "name": "netdiscover va nmap",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo netdiscover -r TARMOQ/PREFIKS · nmap [-sV] [-p PORTLAR] XOST   (faqat oʻz laboratoriyangiz)"
   },
   "145": {
    "name": "tcpdump va ARP spoofing",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo tcpdump -i INTERFEYS [-n] [-w FAYL.pcap] [FILTR]"
   },
   "146": {
    "name": "URL qismlari",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "SXEMA://XOST[:PORT]/YOʻL[?SOʻROV][#FRAGMENT]"
   },
   "147": {
    "name": "HTTP metodlari",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "curl -X GET|POST|PUT|DELETE URL"
   },
   "148": {
    "name": "Status kodlar",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "curl -s -o /dev/null -w '%{http_code}' URL"
   },
   "149": {
    "name": "Sarlavhalar va xavfsizlik sarlavhalari",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "curl -I URL"
   },
   "150": {
    "name": "curl, wget, gobuster",
    "cefr": "6-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "curl [-I -L -o FAYL -H SARLAVHA] URL · wget [-O FAYL] URL"
   },
   "151": {
    "name": "Demonlar",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "systemctl list-units --type=service"
   },
   "152": {
    "name": "SysVinit runlevel va systemd target",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "systemctl get-default · sudo systemctl isolate TARGET"
   },
   "153": {
    "name": "systemctl buyruqlari",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo systemctl start|stop|restart|status|enable|disable UNIT"
   },
   "154": {
    "name": ".service unit fayli",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "[Unit] · [Service] ExecStart=BUYRUQ · [Install] WantedBy=multi-user.target"
   },
   "155": {
    "name": "SSH va kalit juftligi",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ssh [-p PORT] [-i KALIT] NOM@XOST"
   },
   "156": {
    "name": "ssh-keygen va ssh-copy-id",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ssh-keygen -t ed25519 [-C IZOH] · ssh-copy-id [-i KALIT.pub] NOM@XOST"
   },
   "157": {
    "name": "sshd_config xavfsizligi",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo sshd -t · PermitRootLogin no · PasswordAuthentication no"
   },
   "158": {
    "name": "scp bilan fayl koʻchirish",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "scp [-P PORT] [-r] MANBA NOM@XOST:YOʻL"
   },
   "159": {
    "name": "FTP: boshqaruv va maʼlumot kanali",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ftp XOST · ss -tln | grep :21"
   },
   "160": {
    "name": "Active va Passive FTP",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "ftp -p XOST"
   },
   "161": {
    "name": "Apache2",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo systemctl start apache2 · sudo apache2ctl configtest"
   },
   "162": {
    "name": "python3 -m http.server",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "python3 -m http.server [PORT] [-d KATALOG] [-b MANZIL]"
   },
   "163": {
    "name": "nc bilan port tinglash",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "nc -lvnp PORT · nc [-v] XOST PORT"
   },
   "164": {
    "name": "nc bilan fayl uzatish",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "nc -lvnp PORT > FAYL · nc XOST PORT < FAYL"
   },
   "165": {
    "name": "Bind shell va reverse shell",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "nc -lvnp PORT   (faqat oʻz laboratoriyangizda)"
   },
   "166": {
    "name": "socat va proxychains",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "socat TCP-LISTEN:PORT,fork TCP:XOST:PORT · proxychains BUYRUQ"
   },
   "167": {
    "name": "Netfilter",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo iptables -L [-n] [-v]"
   },
   "168": {
    "name": "INPUT, OUTPUT, FORWARD zanjirlari",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo iptables -L INPUT|OUTPUT|FORWARD"
   },
   "169": {
    "name": "ACCEPT, REJECT, DROP",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo iptables -A ZANJIR [-p tcp --dport PORT] -j ACCEPT|REJECT|DROP"
   },
   "170": {
    "name": "conntrack holatlari",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT"
   },
   "171": {
    "name": "UFW",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo ufw enable · sudo ufw allow|deny PORT[/tcp] · sudo ufw status [verbose]"
   },
   "172": {
    "name": "PostgreSQL va pg_hba.conf",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "sudo -u postgres psql · /etc/postgresql/VERSIYA/main/pg_hba.conf"
   },
   "173": {
    "name": "Paketni manbadan qayta yigʻish",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "apt source PAKET · sudo apt build-dep PAKET · dpkg-buildpackage -us -uc"
   },
   "174": {
    "name": "Yadroni kompilyatsiya qilish",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "make menuconfig · make -j$(nproc) · sudo make modules_install install"
   },
   "175": {
    "name": "live-build va SaltStack",
    "cefr": "7-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "lb config · sudo lb build · salt '*' test.ping"
   },
   "176": {
    "name": "Qobiq va muhit oʻzgaruvchilari",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "env · printenv [NOM] · export NOM=QIYMAT"
   },
   "177": {
    "name": "$PATH",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "echo $PATH · export PATH=\"$PATH:KATALOG\""
   },
   "178": {
    "name": "$? — chiqish kodi",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "BUYRUQ; echo $?"
   },
   "179": {
    "name": "alias va source",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "alias NOM='BUYRUQ' · unalias NOM · source ~/.bashrc"
   },
   "180": {
    "name": "Shebang va chmod +x",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "#!/bin/bash · chmod +x SKRIPT.sh · ./SKRIPT.sh"
   },
   "181": {
    "name": "Oʻzgaruvchilar va $(...)",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "NOM=QIYMAT · \"$NOM\" · NOM=$(BUYRUQ)"
   },
   "182": {
    "name": "read va arifmetika",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "read [-p MATN] [-s] NOM · $(( A + B ))"
   },
   "183": {
    "name": "Pozitsion argumentlar: $1, $#, $@",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "$0 $1 … $9 · $# · \"$@\""
   },
   "184": {
    "name": "if, elif, else, fi",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "if SHART; then …; elif SHART; then …; else …; fi"
   },
   "185": {
    "name": "Son taqqoslash: -eq, -gt …",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "[ A -eq|-ne|-gt|-lt|-ge|-le B ]"
   },
   "186": {
    "name": "Matn va fayl tekshiruvlari",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "[ -f|-d|-e|-r|-w|-x FAYL ] · [ -z|-n \"$S\" ] · [ \"$A\" = \"$B\" ]"
   },
   "187": {
    "name": "case … esac",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "case \"$X\" in NAQSH1) …;; NAQSH2|NAQSH3) …;; *) …;; esac"
   },
   "188": {
    "name": "for sikli",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "for X in ROʻYXAT; do …; done · for ((i=0; i<N; i++)); do …; done"
   },
   "189": {
    "name": "while va satrma-satr oʻqish",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "while SHART; do …; done · while IFS= read -r QATOR; do …; done < FAYL"
   },
   "190": {
    "name": "Ping sweeper skripti",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "for i in {1..254}; do ping -c1 -W1 TARMOQ.$i & done; wait"
   },
   "191": {
    "name": "Log tahlili skripti",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "awk '{print $1}' FAYL | sort | uniq -c | sort -rn | head"
   },
   "192": {
    "name": "set -e, -u, -o pipefail",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "set -euo pipefail"
   },
   "193": {
    "name": "bash -x bilan izlash",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "bash -x SKRIPT.sh · set -x … set +x"
   },
   "194": {
    "name": "trap va ERR",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "trap 'BUYRUQ' EXIT|ERR|INT"
   },
   "195": {
    "name": "Yakuniy amaliy loyihalar",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "bash SKRIPT.sh ARGUMENTLAR"
   },
   "196": {
    "name": "Maʼlumot turlari va type casting",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "type(X) · int(X) · str(X) · float(X)"
   },
   "197": {
    "name": "Satr kesish (slicing)",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "S[BOSH:OXIR:QADAM]"
   },
   "198": {
    "name": "List, dict va fayllar",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "with open(FAYL, 'r'|'w'|'a') as f: …"
   },
   "199": {
    "name": "socket bilan TCP mijoz",
    "cefr": "10-bob",
-   "status": "official"
+   "status": "official",
+   "syntax": "socket.socket(AF_INET, SOCK_STREAM) · s.connect((XOST, PORT))"
+  },
+  "200": {
+   "name": "Sintaksisni oʻqish: [ ], …, KATTA HARF, a|b",
+   "cefr": "2-bob",
+   "status": "official",
+   "syntax": "buyruq [BAYROQ]... ARGUMENT..."
+  },
+  "201": {
+   "name": "pwd, cd, ls",
+   "cefr": "2-bob",
+   "status": "official",
+   "syntax": "ls [-l -a -h -t -S -r -R -i -d] [YOʻL]..."
+  },
+  "202": {
+   "name": "mkdir, rmdir, touch",
+   "cefr": "2-bob",
+   "status": "official",
+   "syntax": "mkdir [-p] [-m REJIM] KATALOG... · touch [-d SANA] FAYL..."
+  },
+  "203": {
+   "name": "cp, mv, rm",
+   "cefr": "2-bob",
+   "status": "official",
+   "syntax": "cp [-r -p -i -v] MANBA... MAQSAD · mv [-i -n] MANBA... MAQSAD · rm [-r -f -i] FAYL..."
+  },
+  "204": {
+   "name": "ln, stat, file",
+   "cefr": "2-bob",
+   "status": "official",
+   "syntax": "ln [-s] [-f] NISHON HAVOLA · stat FAYL · file FAYL"
+  },
+  "205": {
+   "name": "cat, less, head, tail",
+   "cefr": "3-bob",
+   "status": "official",
+   "syntax": "head|tail [-n N] FAYL · tail -f FAYL"
+  },
+  "206": {
+   "name": "grep sintaksisi va bayroqlari",
+   "cefr": "3-bob",
+   "status": "official",
+   "syntax": "grep [-i -v -n -c -r -w -o -l -E] NAQSH [FAYL]..."
+  },
+  "207": {
+   "name": "sort, uniq, wc",
+   "cefr": "3-bob",
+   "status": "official",
+   "syntax": "sort [-n -r -u -h] [-t BELGI] [-k N] FAYL · uniq [-c -d -u] · wc [-l -w -c]"
+  },
+  "208": {
+   "name": "cut, tr, paste",
+   "cefr": "3-bob",
+   "status": "official",
+   "syntax": "cut -d BELGI -f N[,M][-K] FAYL · tr [-d -s] TOʻPLAM1 [TOʻPLAM2]"
+  },
+  "209": {
+   "name": "find sintaksisi: yoʻl · shart · amal",
+   "cefr": "3-bob",
+   "status": "official",
+   "syntax": "find [YOʻL]... [SHART]... [-exec BUYRUQ {} \\; | -delete | -print]"
+  },
+  "210": {
+   "name": "xargs va tee",
+   "cefr": "3-bob",
+   "status": "official",
+   "syntax": "BUYRUQ | xargs [-0] [-n N] [-I {}] BUYRUQ · BUYRUQ | tee [-a] FAYL"
+  },
+  "211": {
+   "name": "sed: almashtirish, oʻchirish, chop etish",
+   "cefr": "3-bob",
+   "status": "official",
+   "syntax": "sed [-n] [-i] [-E] 's/ESKI/YANGI/[g]' | 'Nd' | 'N,Mp' FAYL"
+  },
+  "212": {
+   "name": "awk: ajratgich, shart va amal",
+   "cefr": "3-bob",
+   "status": "official",
+   "syntax": "awk [-F BELGI] '[SHART] { AMAL }' FAYL"
+  },
+  "213": {
+   "name": "useradd, usermod, userdel",
+   "cefr": "4-bob",
+   "status": "official",
+   "syntax": "useradd [-m] [-s QOBIQ] [-G GURUH,...] [-c IZOH] NOM · usermod -aG GURUH NOM · userdel [-r] NOM"
+  },
+  "214": {
+   "name": "passwd va chage",
+   "cefr": "4-bob",
+   "status": "official",
+   "syntax": "passwd [-l -u -e] [NOM] · chage [-l] [-M KUN] [-m KUN] [-W KUN] [-E SANA] NOM"
+  },
+  "215": {
+   "name": "groupadd, gpasswd, groups, id",
+   "cefr": "4-bob",
+   "status": "official",
+   "syntax": "groupadd GURUH · gpasswd -a|-d NOM GURUH · groups [NOM] · id [-u -g -G] [NOM]"
+  },
+  "216": {
+   "name": "su va sudo",
+   "cefr": "4-bob",
+   "status": "official",
+   "syntax": "su [-] [NOM] · sudo [-u NOM] [-i] [-l] [BUYRUQ]"
+  },
+  "217": {
+   "name": "chmod: ramziy yozuv",
+   "cefr": "4-bob",
+   "status": "official",
+   "syntax": "chmod [-R] [ugoa][+-=][rwxXst][,...] FAYL..."
+  },
+  "218": {
+   "name": "chmod: oktal yozuv",
+   "cefr": "4-bob",
+   "status": "official",
+   "syntax": "chmod [-R] [S]UGO FAYL...   (S = 4 SUID, 2 SGID, 1 sticky)"
+  },
+  "219": {
+   "name": "chown va chgrp",
+   "cefr": "4-bob",
+   "status": "official",
+   "syntax": "chown [-R] [EGA][:GURUH] FAYL... · chgrp [-R] GURUH FAYL..."
+  },
+  "220": {
+   "name": "umask va ruxsatlarni tekshirish",
+   "cefr": "4-bob",
+   "status": "official",
+   "syntax": "umask [-S] [NNN] · stat -c '%a %U:%G %n' FAYL · find YOʻL -perm -REJIM"
+  },
+  "221": {
+   "name": "ps, pgrep, top",
+   "cefr": "5-bob",
+   "status": "official",
+   "syntax": "ps aux | ps -ef | ps -o MAYDON[,...] [-p PID] · pgrep [-a -u NOM] NAQSH · top [-u NOM]"
+  },
+  "222": {
+   "name": "kill, pkill, killall",
+   "cefr": "5-bob",
+   "status": "official",
+   "syntax": "kill [-SIGNAL] PID... · pkill [-SIGNAL] [-u NOM] NAQSH · killall NOM"
+  },
+  "223": {
+   "name": "&, jobs, fg, bg, nohup",
+   "cefr": "5-bob",
+   "status": "official",
+   "syntax": "BUYRUQ & · jobs [-l] · fg|bg [%N] · nohup BUYRUQ [> FAYL] &"
+  },
+  "224": {
+   "name": "nice va renice",
+   "cefr": "5-bob",
+   "status": "official",
+   "syntax": "nice [-n N] BUYRUQ · renice [-n] N -p PID"
+  },
+  "225": {
+   "name": "apt sintaksisi",
+   "cefr": "5-bob",
+   "status": "official",
+   "syntax": "apt update|upgrade|full-upgrade · apt install|remove|purge PAKET... · apt search|show NOM"
+  },
+  "226": {
+   "name": "dpkg sintaksisi",
+   "cefr": "5-bob",
+   "status": "official",
+   "syntax": "dpkg -i FAYL.deb · dpkg -l [NAQSH] · dpkg -L PAKET · dpkg -S FAYL · dpkg -r|-P PAKET"
+  },
+  "227": {
+   "name": "tar sintaksisi",
+   "cefr": "5-bob",
+   "status": "official",
+   "syntax": "tar -c|-x|-t [-z|-j|-J] [-v] -f ARXIV [FAYL]... [-C KATALOG]"
+  },
+  "228": {
+   "name": "gzip, zip, unzip",
+   "cefr": "5-bob",
+   "status": "official",
+   "syntax": "gzip [-d -k -l -1…-9] FAYL · zip [-r] ARXIV.zip FAYL... · unzip [-l] ARXIV.zip [-d KATALOG]"
+  },
+  "229": {
+   "name": "df, du, free",
+   "cefr": "5-bob",
+   "status": "official",
+   "syntax": "df [-h -i -T] [YOʻL] · du [-s -h] [--max-depth=N] [YOʻL] · free [-h]"
+  },
+  "230": {
+   "name": "lsblk, mount, umount",
+   "cefr": "5-bob",
+   "status": "official",
+   "syntax": "lsblk [-f] · mount [-t TUR] [-o OPSIYA,...] QURILMA KATALOG · umount KATALOG|QURILMA"
+  },
+  "231": {
+   "name": "journalctl sintaksisi",
+   "cefr": "5-bob",
+   "status": "official",
+   "syntax": "journalctl [-u UNIT] [-f] [-n N] [-p DARAJA] [-b] [--since VAQT] [--until VAQT]"
+  },
+  "232": {
+   "name": "crontab sintaksisi",
+   "cefr": "5-bob",
+   "status": "official",
+   "syntax": "crontab [-u NOM] -e|-l|-r · DAQIQA SOAT KUN OY HAFTA_KUNI BUYRUQ"
+  },
+  "233": {
+   "name": "ip sintaksisi: obyekt va amal",
+   "cefr": "6-bob",
+   "status": "official",
+   "syntax": "ip [-4|-6] [-br] addr|link|route|neigh [show|add|del|set] ..."
+  },
+  "234": {
+   "name": "ping va traceroute",
+   "cefr": "6-bob",
+   "status": "official",
+   "syntax": "ping [-c N] [-i SEK] [-W SEK] XOST · traceroute [-n] XOST"
+  },
+  "235": {
+   "name": "ss sintaksisi",
+   "cefr": "6-bob",
+   "status": "official",
+   "syntax": "ss [-t -u -l -n -p -a] [state HOLAT] [( sport = :PORT )]"
+  },
+  "236": {
+   "name": "dig va host",
+   "cefr": "6-bob",
+   "status": "official",
+   "syntax": "dig [@SERVER] NOM [TUR] [+short] · dig -x IP · host [-t TUR] NOM"
+  },
+  "237": {
+   "name": "curl va wget",
+   "cefr": "6-bob",
+   "status": "official",
+   "syntax": "curl [-I -L -s -o FAYL -X METOD -H SARLAVHA -d MAʼLUMOT] URL · wget [-O FAYL] [-c] URL"
+  },
+  "238": {
+   "name": "systemctl sintaksisi",
+   "cefr": "7-bob",
+   "status": "official",
+   "syntax": "systemctl start|stop|restart|reload|status UNIT · enable|disable [--now] UNIT · is-active UNIT"
+  },
+  "239": {
+   "name": "ssh, ssh-keygen, ssh-copy-id",
+   "cefr": "7-bob",
+   "status": "official",
+   "syntax": "ssh [-p PORT] [-i KALIT] [-L L_PORT:XOST:PORT] NOM@XOST [BUYRUQ] · ssh-keygen -t ed25519 [-f FAYL]"
+  },
+  "240": {
+   "name": "scp va rsync",
+   "cefr": "7-bob",
+   "status": "official",
+   "syntax": "scp [-P PORT] [-r] MANBA [NOM@XOST:]MAQSAD · rsync -a [-v -z --delete] MANBA MAQSAD"
+  },
+  "241": {
+   "name": "ufw sintaksisi",
+   "cefr": "7-bob",
+   "status": "official",
+   "syntax": "ufw enable|disable · ufw default deny|allow incoming · ufw allow|deny [from IP] [to any port] PORT[/tcp] · ufw status [numbered] · ufw delete N"
+  },
+  "242": {
+   "name": "Oʻzgaruvchi, qoʻshtirnoq va $( )",
+   "cefr": "10-bob",
+   "status": "official",
+   "syntax": "NOM=QIYMAT · \"$NOM\" · '$NOM' · NOM=$(BUYRUQ) · ${NOM:-STANDART}"
+  },
+  "243": {
+   "name": "test, [ ] va [[ ]]",
+   "cefr": "10-bob",
+   "status": "official",
+   "syntax": "[ SHART ] · [[ SHART ]] · [[ $S == NAQSH* ]] · (( ARIFMETIKA ))"
+  },
+  "244": {
+   "name": "Sikl va tanlov shakllari",
+   "cefr": "10-bob",
+   "status": "official",
+   "syntax": "for X in ROʻYXAT; do …; done · while SHART; do …; done · case \"$X\" in NAQSH) …;; esac"
+  },
+  "245": {
+   "name": "Funksiya, return va exit",
+   "cefr": "10-bob",
+   "status": "official",
+   "syntax": "NOM() { …; return N; } · NOM ARG1 ARG2 · exit N"
   }
  },
  "levels": [
@@ -1209,6 +1673,23 @@
      ]
     },
     {
+     "id": "LX-47",
+     "type": "module",
+     "title": "Buyruqlar: kataloglar va fayllar",
+     "anchor": [
+      200
+     ],
+     "satellites": [
+      201,
+      202,
+      203,
+      204
+     ],
+     "prerequisites": [
+      "LX-10"
+     ]
+    },
+    {
      "id": "LX-R2",
      "type": "review",
      "title": "Takrorlash: terminal va fayl tizimi",
@@ -1217,10 +1698,11 @@
       29,
       33,
       38,
-      42
+      42,
+      200
      ],
      "prerequisites": [
-      "LX-10"
+      "LX-47"
      ]
     }
    ]
@@ -1312,6 +1794,38 @@
      ]
     },
     {
+     "id": "LX-48",
+     "type": "module",
+     "title": "Buyruqlar: matnni koʻrish va filtrlash",
+     "anchor": [
+      205
+     ],
+     "satellites": [
+      206,
+      207,
+      208
+     ],
+     "prerequisites": [
+      "LX-15"
+     ]
+    },
+    {
+     "id": "LX-49",
+     "type": "module",
+     "title": "Buyruqlar: find, xargs, sed, awk",
+     "anchor": [
+      209
+     ],
+     "satellites": [
+      210,
+      211,
+      212
+     ],
+     "prerequisites": [
+      "LX-48"
+     ]
+    },
+    {
      "id": "LX-R3",
      "type": "review",
      "title": "Takrorlash: matn, oqimlar va qidiruv",
@@ -1320,10 +1834,12 @@
       51,
       55,
       59,
-      63
+      63,
+      205,
+      209
      ],
      "prerequisites": [
-      "LX-15"
+      "LX-49"
      ]
     }
    ]
@@ -1415,6 +1931,38 @@
      ]
     },
     {
+     "id": "LX-50",
+     "type": "module",
+     "title": "Buyruqlar: foydalanuvchilar va guruhlar",
+     "anchor": [
+      213
+     ],
+     "satellites": [
+      214,
+      215,
+      216
+     ],
+     "prerequisites": [
+      "LX-20"
+     ]
+    },
+    {
+     "id": "LX-51",
+     "type": "module",
+     "title": "Buyruqlar: ruxsatlar va egalik",
+     "anchor": [
+      217
+     ],
+     "satellites": [
+      218,
+      219,
+      220
+     ],
+     "prerequisites": [
+      "LX-50"
+     ]
+    },
+    {
      "id": "LX-R4",
      "type": "review",
      "title": "Takrorlash: foydalanuvchilar va ruxsatlar",
@@ -1423,10 +1971,12 @@
       73,
       77,
       81,
-      86
+      86,
+      213,
+      217
      ],
      "prerequisites": [
-      "LX-20"
+      "LX-51"
      ]
     }
    ]
@@ -1485,16 +2035,50 @@
      ]
     },
     {
+     "id": "LX-52",
+     "type": "module",
+     "title": "Buyruqlar: jarayonlar",
+     "anchor": [
+      221
+     ],
+     "satellites": [
+      222,
+      223,
+      224
+     ],
+     "prerequisites": [
+      "LX-23"
+     ]
+    },
+    {
+     "id": "LX-53",
+     "type": "module",
+     "title": "Buyruqlar: paketlar va arxivlar",
+     "anchor": [
+      225
+     ],
+     "satellites": [
+      226,
+      227,
+      228
+     ],
+     "prerequisites": [
+      "LX-52"
+     ]
+    },
+    {
      "id": "LX-R5",
      "type": "review",
      "title": "Takrorlash: jarayonlar, paketlar va arxivlar",
      "covers": [
       90,
       95,
-      99
+      99,
+      221,
+      225
      ],
      "prerequisites": [
-      "LX-23"
+      "LX-53"
      ]
     },
     {
@@ -1563,6 +2147,22 @@
      ]
     },
     {
+     "id": "LX-54",
+     "type": "module",
+     "title": "Buyruqlar: disklar, jurnallar va cron",
+     "anchor": [
+      229
+     ],
+     "satellites": [
+      230,
+      231,
+      232
+     ],
+     "prerequisites": [
+      "LX-27"
+     ]
+    },
+    {
      "id": "LX-R6",
      "type": "review",
      "title": "Takrorlash: disklar, jurnallar va cron",
@@ -1570,10 +2170,11 @@
       103,
       108,
       112,
-      116
+      116,
+      229
      ],
      "prerequisites": [
-      "LX-27"
+      "LX-54"
      ]
     }
    ]
@@ -1712,16 +2313,34 @@
      ]
     },
     {
+     "id": "LX-55",
+     "type": "module",
+     "title": "Buyruqlar: tarmoq",
+     "anchor": [
+      233
+     ],
+     "satellites": [
+      234,
+      235,
+      236,
+      237
+     ],
+     "prerequisites": [
+      "LX-34"
+     ]
+    },
+    {
      "id": "LX-R8",
      "type": "review",
      "title": "Takrorlash: DNS, diagnostika va HTTP",
      "covers": [
       138,
       142,
-      146
+      146,
+      233
      ],
      "prerequisites": [
-      "LX-34"
+      "LX-55"
      ]
     }
    ]
@@ -1828,6 +2447,22 @@
      ]
     },
     {
+     "id": "LX-56",
+     "type": "module",
+     "title": "Buyruqlar: xizmatlar, SSH va firewall",
+     "anchor": [
+      238
+     ],
+     "satellites": [
+      239,
+      240,
+      241
+     ],
+     "prerequisites": [
+      "LX-40"
+     ]
+    },
+    {
      "id": "LX-R9",
      "type": "review",
      "title": "Takrorlash: tarmoq xizmatlari va firewall",
@@ -1837,10 +2472,11 @@
       159,
       163,
       167,
-      172
+      172,
+      238
      ],
      "prerequisites": [
-      "LX-40"
+      "LX-56"
      ]
     }
    ]
@@ -1946,6 +2582,22 @@
      ]
     },
     {
+     "id": "LX-57",
+     "type": "module",
+     "title": "Buyruqlar: Bash sintaksisi",
+     "anchor": [
+      242
+     ],
+     "satellites": [
+      243,
+      244,
+      245
+     ],
+     "prerequisites": [
+      "LX-46"
+     ]
+    },
+    {
      "id": "LX-R10",
      "type": "review",
      "title": "Yakuniy takrorlash: Bash va Python",
@@ -1955,10 +2607,11 @@
       184,
       188,
       192,
-      196
+      196,
+      242
      ],
      "prerequisites": [
-      "LX-46"
+      "LX-57"
      ]
     }
    ]

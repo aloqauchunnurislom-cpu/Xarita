@@ -56,11 +56,11 @@ function checkShape(input: unknown, bad: (at: string, msg: string) => void, unkn
         bad(at, "must be an object");
         continue;
       }
-      only(at, tp, ["name", "cefr", "status", "note", "placed_at"]);
+      only(at, tp, ["name", "cefr", "status", "note", "placed_at", "syntax"]);
       if (!text(tp.name)) bad(at, "name is missing");
       if (!text(tp.cefr)) bad(at, "cefr is missing");
       if (!STATUSES.includes(tp.status as string)) bad(at, `status must be one of: ${STATUSES.join(", ")}`);
-      for (const k of ["note", "placed_at"]) if (tp[k] !== undefined && !text(tp[k])) bad(at, `${k} must be non-empty text`);
+      for (const k of ["note", "placed_at", "syntax"]) if (tp[k] !== undefined && !text(tp[k])) bad(at, `${k} must be non-empty text`);
     }
 
   if (!Array.isArray(input.strands)) bad("strands", "must be a list");

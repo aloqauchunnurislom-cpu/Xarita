@@ -53,11 +53,26 @@ export function LevelMap({ view, children }: { view: MapView; children: React.Re
     if (!byCefr) return view.levels.map((l, i) => ({ code: String(i + 1), name: l.title, lines: [i], nodeIds: idsOf([i]) }));
     return CEFR.map((code) => {
       const lines = view.levels.flatMap((l, i) => (cefrOf(l.title) === code ? [i] : []));
-      return { code, lines, nodeIds: idsOf(lines) };
+      return { code, name: t.graph.cefrNames[code], lines, nodeIds: idsOf(lines) };
     });
   }, [view, byCefr]);
   const [chosen, setChosen] = useState<string | null>(null);
   const mapRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  /** opening a level added a history entry: closing goes back over it, so the browser's Back closes the map too */
+  const pushed = useRef(false);
+
+  // the browser's Back / Forward: follow ?daraja= (2026-12-06: Back used to leave the map open)
+  useEffect(() => {
+    const onPop = () => {
+      const code = new URL(window.location.href).searchParams.get(PARAM);
+      const g = groups.find((x) => x.code.toLowerCase() === code && x.lines.length);
+      pushed.current = false;
+      setChosen(g ? g.code : null);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [groups]);
 
   // from the URL: ?daraja=… or a link into a line / station
   useEffect(() => {
@@ -82,12 +97,33 @@ export function LevelMap({ view, children }: { view: MapView; children: React.Re
     [hydrated, profile, progress, view],
   );
 
+  // a card opens its level's map; the open one's card folds it again, leaving only the level names (2026-12-06)
+  function close() {
+    setChosen(null);
+    // back to the level names at the top of the picker
+    requestAnimationFrame(() => navRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
+    if (pushed.current) {
+      pushed.current = false;
+      window.history.back();
+      return;
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.delete(PARAM);
+    url.hash = "";
+    window.history.replaceState(window.history.state, "", url);
+  }
+
   function choose(code: string) {
-    setChosen(code);
+    if (code === chosen) return close();
     const url = new URL(window.location.href);
     url.searchParams.set(PARAM, code.toLowerCase());
     url.hash = "";
-    window.history.replaceState(window.history.state, "", url);
+    // the first level opened gets its own history entry (Back closes it); switching levels replaces it
+    if (chosen === null) {
+      window.history.pushState(window.history.state, "", url);
+      pushed.current = true;
+    } else window.history.replaceState(window.history.state, "", url);
+    setChosen(code);
     // the map opens below the buttons: bring its top into view
     requestAnimationFrame(() => mapRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
   }
@@ -97,7 +133,7 @@ export function LevelMap({ view, children }: { view: MapView; children: React.Re
 
   return (
     <div className="flex flex-col gap-6">
-      <nav aria-label={byCefr ? t.graph.levelPick : t.graph.linePick}>
+      <nav ref={navRef} aria-label={byCefr ? t.graph.levelPick : t.graph.linePick} className="scroll-mt-20">
         <h2 className="text-xl font-extrabold text-ink sm:text-2xl">{byCefr ? t.graph.levelPick : t.graph.linePick}</h2>
         <p className="mt-1 text-sm text-ink-3">{byCefr ? t.graph.levelPickHint : t.graph.linePickHint}</p>
         <ul className={`mt-4 grid gap-3 ${byCefr ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
@@ -135,11 +171,20 @@ export function LevelMap({ view, children }: { view: MapView; children: React.Re
         </ul>
       </nav>
 
-      <div ref={mapRef} className="scroll-mt-20">
+      <div ref={mapRef} id="level-map" className="scroll-mt-20">
         {shown ? (
-          <MapCanvas key={chosen} view={shown}>
-            {children}
-          </MapCanvas>
+          <>
+            <button
+              type="button"
+              onClick={close}
+              className="mb-4 inline-flex items-center gap-2 rounded-full border border-rule-2 bg-card px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink"
+            >
+              <span aria-hidden="true">←</span> {byCefr ? t.graph.levelBack : t.graph.lineBack}
+            </button>
+            <MapCanvas key={chosen} view={shown}>
+              {children}
+            </MapCanvas>
+          </>
         ) : (
           // no level chosen yet: nothing drawn; without JavaScript the plain list still lists every station
           <noscript>{children}</noscript>

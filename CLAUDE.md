@@ -227,7 +227,9 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   station signs without names or links (MapCanvas `gated`), plus `MapGate` ("create a profile"); station pages
   `/xarita/<subject>/<node>` are wrapped in `MemberGate`, links to them from public pages use `GateLink`. The map page itself
   is public: link to it with a plain `Link` + `mainMapHref`. Station pages are not in the sitemap.
-- Thematic topics are shown on the map page as `ThemesRibbon` (4 week cards, above the map; user request 2026-11-29).
+- Thematic topics are shown on the map page as `ThemesRibbon` (4 week cards; user request 2026-11-29) — since 2026-12-06 BELOW
+  the level picker: the page opens with the level names only (`LevelMap`: A1 Boshlangʻich … C1 Yuqori, Linux: its lines); pressing
+  a card draws that level's map, pressing it again folds it (user request 2026-12-06).
 - Metro style, NOT space (user, 2026-11-25). Levels = lines, modules = stations, reviews = interchanges, satellites only on
   their module's page, strands = thin lines beside the map. Parked topics are dropped in `load.ts`. `meta` is never shown.
 - Order (2026-12-01, user approved): checked against the coursebooks in `ingliz tili/` (git-ignored) → manba/mavzular-tartibi.md.
@@ -281,8 +283,12 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - Third subject: `data/linux_topics.json` + `data/linux_titles.uz.json` (registry, contentLang "uz"), built from the user's guide
   «Linux_va_Kiberxavfsizlik_Mukammal_Qollanma» (docx in the repo root, untracked). Chapters 1–7 and 10 only; chapters 8–9
   (OSINT, exploitation, passwords, Wi-Fi) are NOT on the site. 8 lines LX1…LX8 (line = chapter, LX8 = chapter 10), stations
-  LX-01…LX-46, reviews LX-R1…LX-R10; ids stable. The topic table's column = «Bob» (`t.graph.topicLabels.linux`).
+  LX-01…LX-57, reviews LX-R1…LX-R10; ids stable. `cefr` = the chapter (kept in the data, no longer shown).
 - No CEFR levels → `LevelMap` offers one card per line («Boʻlimni tanlang»).
+- Every topic carries `syntax` (the command form; `TopicTable` shows it in the «Sintaksis» column instead of the chapter —
+  user request 2026-12-06; theory topics show «nazariya»). Command groups have their own stations LX-47…LX-57 «Buyruqlar: …»
+  (topics 200–245), one or two before each line's review; lessons in linux/buyruq-*.ts, formulas start with `sx()` (the form:
+  `\\[ \\]` optional, `...` repeatable, CAPITALS = your value, `a|b` one of them).
 - Lessons: `src/content/lessons/linux/` (build.ts helpers: rule/cmd/tbl/wx/group/q/qa/techLesson; one file per chapter group,
   list in index.ts). `mode: "tech"`: parts Nazariya / Amaliy misollar / Test va savol-javob, `formulas` = terminal commands
   (monospace, kept as typed), `practice.solve` = Savol-javob. In rule text, commands, tables, examples and Q&A `[…]` is a

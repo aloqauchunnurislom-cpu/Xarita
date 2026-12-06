@@ -20,6 +20,8 @@ export interface RawTopic {
   note?: string;
   /** The level it is taught at, when that differs from `cefr`. */
   placed_at?: string;
+  /** The command form (Linux, 2026-12-06): shown on station pages instead of the source chapter. */
+  syntax?: string;
 }
 
 export interface Strand {

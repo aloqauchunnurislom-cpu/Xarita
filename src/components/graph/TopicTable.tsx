@@ -19,7 +19,7 @@ export function TopicTable({ rows, lang, caption, subjectId }: { rows: TopicTabl
       <thead>
         <tr className="border-b border-rule text-xs uppercase tracking-[0.12em] text-ink-3">
           <th scope="col" className="py-2 pr-3 font-semibold">{t.graph.colTopic}</th>
-          <th scope="col" className="w-24 py-2 pr-3 font-semibold sm:w-36">{own?.col ?? t.graph.colCefr}</th>
+          <th scope="col" className={`py-2 pr-3 font-semibold ${own?.syntax ? "w-[45%]" : "w-24 sm:w-36"}`}>{own?.col ?? t.graph.colCefr}</th>
           <th scope="col" className="w-20 py-2 font-semibold sm:w-24">{t.graph.colStatus}</th>
         </tr>
       </thead>
@@ -37,10 +37,21 @@ export function TopicTable({ rows, lang, caption, subjectId }: { rows: TopicTabl
                 </Link>
               )}
             </td>
-            <td className="tabular py-3 pr-3 text-ink-2">
-              {topic.cefr}
-              {topic.placed_at && topic.placed_at !== topic.cefr && <span className="block text-xs text-ink-3">{t.graph.placedAt(topic.placed_at)}</span>}
-            </td>
+            {own?.syntax ? (
+              // Linux: the command's form instead of the guide's chapter (user request 2026-12-06)
+              <td className="py-3 pr-3">
+                {topic.syntax ? (
+                  <code className="block break-words font-mono text-[0.8rem] font-semibold leading-snug text-ink">{topic.syntax}</code>
+                ) : (
+                  <span className="text-ink-3">{own.syntax}</span>
+                )}
+              </td>
+            ) : (
+              <td className="tabular py-3 pr-3 text-ink-2">
+                {topic.cefr}
+                {topic.placed_at && topic.placed_at !== topic.cefr && <span className="block text-xs text-ink-3">{t.graph.placedAt(topic.placed_at)}</span>}
+              </td>
+            )}
             {/* parked topics are dropped by load.ts, so every status left has a label */}
             <td className="py-3 text-ink-2">{status[topic.status as keyof typeof status]}</td>
           </tr>
