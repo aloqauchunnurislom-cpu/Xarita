@@ -260,7 +260,8 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   their module's page, strands = thin lines beside the map. Parked topics are dropped in `load.ts`. `meta` is never shown.
 - Order (2026-12-01, user approved): checked against the coursebooks in `ingliz tili/` (git-ignored) → manba/mavzular-tartibi.md.
   Lines: L0 «A1 · 1-qism» (A1-01…15), L1 «A1 · 2-qism» (A1-37, A1-16…35 with A1-36 after A1-24, A1-38 after A1-29, A1-39
-  after A1-33), L2 «A2» (A2-01…38), L3 «B1» (B1-01…30); a review after every 5 stations. Station ids are stable — the map
+  after A1-33), L2 «A2» (A2-01…38 + A2-39 «Be able to» before the final review), L3 «B1» (B1-01…30 + B1-31 «Unless and in
+  case» after B1-10; 2026-12-08 audit, the user allowed fixing gaps); a review after every 5 stations (A1 line 2: 6). Station ids are stable — the map
   shows positions ("2.3"), ids only appear in URLs — so a new station gets the next free id, never a renumbering.
   Old L0–L3 marks are migrated by migrateMapProgress (src/map/progress.ts), old URLs redirect (next.config.ts).
   Station lessons: src/content/lessons (rules · examples · tests + practice; A1-01…A1-35 written 2026-11-30 in english/a1-g1…g7, A1-36…39 in a1-g8;

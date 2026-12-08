@@ -420,4 +420,45 @@ export const b1g1: Record<string, StationLesson> = {
       ],
     },
   }),
+
+  // ── B1-31 Unless and in case (2026-12-08, learner-side audit; on the map after B1-10)
+  "B1-31": lesson({
+    intro: introOf("B1-31"),
+    rules: rulesOf("B1-31"),
+    examples: [
+      group("unless", "unless", [ex("[Unless] we leave now, we'll be late.", "Hozir chiqmasak, kechikamiz."), ex("You can't park here [unless] you live in this street.", "Shu koʻchada yashamasangiz, bu yerda mashina qoʻya olmaysiz."), ex("I'll be at home all day [unless] my boss calls me.", "Rahbarim chaqirmasa, kun boʻyi uydaman.")]),
+      group("incase", "in case", [ex("Take some money [in case] you need a taxi.", "Taksi kerak boʻlib qolsa deb, biroz pul oling."), ex("I'll give you my address [in case] you want to visit.", "Kelmoqchi boʻlib qolsangiz deb, manzilimni beraman."), ex("Save your work often [in case] the computer crashes.", "Kompyuter ishdan chiqib qolsa deb, ishingizni tez-tez saqlang.")]),
+      group("ifcase", "if yoki in case?", [ex("I'll buy a cake [if] Aziz comes.", "Aziz kelsa, tort olaman (kelgandan keyin)."), ex("I'll buy a cake [in case] Aziz comes.", "Aziz kelib qolsa deb, tort olib qoʻyaman (oldindan)."), ex("Call me [if] you have a problem.", "Muammo boʻlsa, qoʻngʻiroq qiling.")]),
+    ],
+    quiz: [
+      q("___ you set an alarm, you won't wake up in time.", "Budilnik qoʻymasangiz, vaqtida uygʻonmaysiz.", ["Unless", "If", "In case"], 0, "«…masangiz» — unless (= if … not)."),
+      q("I won't call you unless there ___ a problem.", "Muammo boʻlmasa, qoʻngʻiroq qilmayman.", ["is", "isn't", "will be"], 0, "unless dan keyin tasdiq va Present Simple."),
+      q("Take a map ___ your phone stops working.", "Telefoningiz ishlamay qolsa deb, xarita oling.", ["in case", "unless", "until"], 0, "Ehtiyot uchun, oldindan — in case."),
+      q("We'll eat outside ___ it rains.", "Yomgʻir yogʻmasa, tashqarida ovqatlanamiz.", ["unless", "in case", "if"], 0, "«…masa» — unless."),
+      q("I'll write the address down in case I ___ it.", "Unutib qoʻysam deb, manzilni yozib qoʻyaman.", ["forget", "will forget", "forgot"], 0, "in case + Present Simple (kelajak uchun)."),
+      q("Qaysi gap toʻgʻri?", "Mashq qilmasangiz, gʻalaba qozonmaysiz.", ["Unless you practise, you won't win.", "Unless you don't practise, you won't win.", "Unless you will practise, you won't win."], 0, "unless ning oʻzi inkor; undan keyin Present Simple."),
+      q("You can't get in ___ you have a ticket.", "Chiptangiz boʻlmasa, kira olmaysiz.", ["unless", "in case", "if"], 0, "«…masa» — unless; if bilan: if you don't have a ticket."),
+      q("Buy some extra water ___ it's very hot tomorrow.", "Ertaga juda issiq boʻlib qolsa deb, qoʻshimcha suv oling.", ["in case", "unless", "until"], 0, "Oldindan, ehtiyot uchun — in case."),
+    ],
+    practice: {
+      translate: [
+        tr("Yomgʻir yogʻmasa, biz piyoda boramiz.", "We'll walk unless it rains.", "Unless it rains, we'll walk.", "We'll go on foot unless it rains.", "Unless it rains, we'll go on foot."),
+        tr("Och qolsam deb, sumkamga olma solaman.", "I'll put an apple in my bag in case I get hungry.", "I'm putting an apple in my bag in case I get hungry."),
+        tr("Siz rozi boʻlmasangiz, men bu ishni olmayman.", "I won't take this job unless you agree.", "Unless you agree, I won't take this job."),
+        tr("Uyda boʻlmay qolsam deb, kalitni qoʻshniga beraman.", "I'll give the key to my neighbour in case I'm not at home.", "I'll give my neighbour the key in case I'm not at home.", "I'll leave the key with my neighbour in case I'm not at home."),
+      ],
+      fix: [
+        fix("Unless you don't study, you'll fail.", ["Unless you study, you'll fail.", "If you don't study, you'll fail."], "unless ning oʻzi inkor — ikkinchi not kerak emas."),
+        fix("Take a coat in case it will be cold.", "Take a coat in case it is cold.", "in case + Present Simple."),
+        fix("We'll start at nine unless the teacher will be late.", "We'll start at nine unless the teacher is late.", "unless + Present Simple."),
+        fix("Keep some cash unless the card doesn't work.", "Keep some cash in case the card doesn't work.", "Ehtiyot uchun — in case; unless «…masa» degani."),
+      ],
+      order: [order("Let's buy more bread in case guests come."), order("Unless you hurry, we'll miss the start."), order("Don't open the door unless you know the person.")],
+      speaking: [
+        speak("What do you always carry in case you need it?", "Kerak boʻlib qolsa deb, doim yoningizda nima olib yurasiz?", "I always carry … in case … ."),
+        speak("What will you do this weekend unless the weather is bad?", "Havo yomon boʻlmasa, dam olish kunlari nima qilasiz?", "Unless the weather is bad, I'll … ."),
+        speak("What can't you do unless you have a passport?", "Pasportingiz boʻlmasa, nima qila olmaysiz?", "You can't … unless you have a passport."),
+      ],
+    },
+  }),
 };

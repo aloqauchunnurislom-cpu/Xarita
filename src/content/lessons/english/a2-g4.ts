@@ -330,4 +330,45 @@ export const a2g4: Record<string, StationLesson> = {
       ],
     },
   }),
+
+  // ── A2-39 Be able to (2026-12-08, learner-side audit)
+  "A2-39": lesson({
+    intro: introOf("A2-39"),
+    rules: rulesOf("A2-39"),
+    examples: [
+      group("fut", "Kelajakda: will be able to", [ex("You'll [be able to] read this book in a month.", "Bir oydan keyin bu kitobni oʻqiy olasiz."), ex("I [won't be able to] meet you on Friday.", "Juma kuni siz bilan uchrasha olmayman."), ex("[Will] you [be able to] carry this box?", "Bu qutini koʻtara olasizmi?")]),
+      group("past", "Oʻtmishda: was able to", [ex("The shop was busy, but I [was able to] buy everything.", "Doʻkon gavjum edi, lekin hammasini sotib ola oldim."), ex("They [weren't able to] open the door.", "Ular eshikni ocha olishmadi."), ex("[Were] you [able to] sleep on the plane?", "Samolyotda uxlay oldingizmi?")]),
+      group("other", "Boshqa shakllar", [ex("I'd like to [be able to] cook plov.", "Palov pishira olishni xohlardim."), ex("You might [be able to] see the mountains from here.", "Bu yerdan togʻlarni koʻra olishingiz mumkin."), ex("She [hasn't been able to] visit her parents.", "U ota-onasining oldiga bora olmadi.")]),
+    ],
+    quiz: [
+      q("I ___ come on Saturday. I'm working.", "Shanba kuni kela olmayman. Ishlayman.", ["won't be able to", "can't to", "won't can"], 0, "Kelajak: won't be able to."),
+      q("Next year my son will be able ___ swim.", "Kelasi yil oʻgʻlim suza oladi.", ["to", "—", "for"], 0, "be able + to + feʼl."),
+      q("The bus was full, but we ___ get on.", "Avtobus toʻla edi, lekin chiqib ola oldik.", ["were able to", "could", "can"], 0, "Bir martalik natija (uddaladik) — were able to; could — umumiy qobiliyat."),
+      q("I'd love to ___ play the guitar.", "Gitara chala olishni juda xohlardim.", ["be able to", "can", "could"], 0, "to dan keyin can boʻlmaydi — be able to."),
+      q("___ you be able to finish the report by Monday?", "Hisobotni dushanbagacha tugata olasizmi?", ["Will", "Can", "Are"], 0, "Kelajak savoli: Will you be able to…?"),
+      q("I haven't ___ able to sleep well this week.", "Bu hafta yaxshi uxlay olmadim.", ["been", "be", "being"], 0, "Present Perfect: have been able to."),
+      q("Qaysi gap toʻgʻri?", "Ertaga ishga kela olmayman.", ["I won't be able to come to work tomorrow.", "I won't can come to work tomorrow.", "I can't to come to work tomorrow."], 0, "will dan keyin — be able to."),
+      q("As a child, Aziz ___ run very fast.", "Bolaligida Aziz juda tez yugura olardi.", ["could", "was able", "can be able"], 0, "Oʻtmishdagi umumiy qobiliyat — could."),
+    ],
+    practice: {
+      translate: [
+        tr("Ertaga sizga qoʻngʻiroq qila olmayman.", "I won't be able to call you tomorrow.", "I won't be able to phone you tomorrow."),
+        tr("Bir yildan keyin inglizcha yaxshi gapira olasiz.", "You'll be able to speak English well in a year.", "In a year, you'll be able to speak English well."),
+        tr("Biz poyezdga ulgura oldik.", "We were able to catch the train."),
+        tr("Men hali u bilan gaplasha olmadim.", "I haven't been able to talk to him yet.", "I haven't been able to talk to her yet.", "I haven't been able to speak to him yet.", "I haven't been able to speak to her yet."),
+      ],
+      fix: [
+        fix("I will can help you next week.", "I will be able to help you next week.", "will dan keyin can emas — be able to."),
+        fix("She wants to can drive.", "She wants to be able to drive.", "to dan keyin — be able to."),
+        fix("We haven't could find the keys.", "We haven't been able to find the keys.", "have dan keyin — been able to."),
+        fix("Will you able to come?", "Will you be able to come?", "be tushib qolmaydi: will you be able to."),
+      ],
+      order: [order("I won't be able to see you tonight."), order("Were you able to find the hotel?"), order("We might be able to help you.")],
+      speaking: [
+        speak("What will you be able to do in English next year?", "Kelasi yil ingliz tilida nima qila olasiz?", "Next year I'll be able to … ."),
+        speak("What would you like to be able to do?", "Nimani qila olishni xohlardingiz?", "I'd like to be able to … ."),
+        speak("Were you able to do everything you planned last week?", "Oʻtgan hafta rejalashtirgan hamma ishni qila oldingizmi?", "Yes, I was able to … . / No, I wasn't able to … ."),
+      ],
+    },
+  }),
 };

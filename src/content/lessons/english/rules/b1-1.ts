@@ -337,4 +337,38 @@ export const b1Rules1: Record<string, RulesOnly> = {
       },
     ],
   },
+
+  // ── B1-31 Unless and in case (2026-12-08: added in the learner-side audit, next free id; placed after B1-10)
+  "B1-31": {
+    intro: "Shartning ikki yangi bogʻlovchisi: unless — «agar … boʻlmasa», in case — «… boʻlib qolsa deb, oldindan».",
+    rules: [
+      {
+        title: "unless = if … not",
+        titleEn: "Unless you hurry, you'll miss the bus.",
+        text:
+          "«Shoshilmasangiz, avtobusga ulgurmaysiz» gapini ingliz tilida ikki xil aytish mumkin: [If] you [don't] hurry, you'll miss the bus = [Unless] you hurry, you'll miss the bus. [unless] — «agar … boʻlmasa»: inkor bogʻlovchining ichida, shuning uchun undan keyingi feʼl tasdiq shaklida turadi.\n" +
+          "unless dan keyin ham, if dagidek, kelajak uchun Present Simple ishlatiladi.",
+        examples: [ex("[Unless] you water these flowers, they'll die.", "Bu gullarni sugʻormasangiz, ular quriydi."), ex("I won't go [unless] you come with me.", "Siz men bilan bormasangiz, men ham bormayman.")],
+        warn: "✗ Unless you don't hurry, you'll be late. → ✓ [Unless] you hurry, you'll be late. unless ning oʻzi «…masa» degani — ikkinchi inkor kerak emas.",
+      },
+      {
+        title: "in case — ehtiyot uchun",
+        titleEn: "Take a jacket in case it gets cold.",
+        text:
+          "[in case] — «… boʻlib qolishi mumkin, shuning uchun oldindan»: biror ishni ehtiyot uchun qilamiz. Take a jacket [in case] it [gets] cold — «Sovuq boʻlib qolsa deb, kurtka oling». Bu if emas: if bilan ish shart bajarilgandan keyin qilinadi, in case bilan — oldindan.\n" +
+          "in case dan keyin ham kelajak uchun Present Simple keladi, will emas.",
+        table: {
+          head: ["", "Qachon?", "Misol"],
+          rows: [
+            ["if", "shart bajarilsa — keyin", "I'll call you if I'm late."],
+            ["in case", "ehtiyot uchun — oldindan", "I'll take my phone in case I'm late."],
+          ],
+          enCols: [0, 2],
+        },
+        examples: [ex("Write down my number [in case] you get lost.", "Adashib qolsangiz deb, raqamimni yozib oling."), ex("I always carry some water [in case] I get thirsty.", "Chanqab qolsam deb, doim yonimda suv olib yuraman.")],
+        warn: "✗ Take a coat in case it will be cold. → ✓ … [in case] it [is] cold.",
+        tip: "unless ni «…masa», in case ni «…ib qolsa deb» deb tarjima qilib koʻring — qaysi biri kerakligi darhol bilinadi.",
+      },
+    ],
+  },
 };

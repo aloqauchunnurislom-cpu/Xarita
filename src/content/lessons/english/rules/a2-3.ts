@@ -507,4 +507,46 @@ export const a2Rules3: Record<string, RulesOnly> = {
       },
     ],
   },
+
+  // ── A2-39 Be able to (2026-12-08: added in the learner-side audit, next free id)
+  "A2-39": {
+    intro: "can ning yordamchisi: can faqat ikki shaklga ega (can, could), qolgan joylarda be able to ishlatiladi.",
+    rules: [
+      {
+        title: "can ning kelasi zamoni yoʻq",
+        titleEn: "I'll be able to help you tomorrow.",
+        text:
+          "Oʻzbekchada «qila olaman», «qila olaman (ertaga)», «qila oldim» — hammasi bitta «ola-» bilan yasaladi. Ingliz tilida esa [can] ning faqat ikki shakli bor: can va could. will can, to can deb boʻlmaydi. Bunday joylarda [be able to] + feʼl ishlatiladi: I [will be able to] help you tomorrow — «Ertaga sizga yordam bera olaman».\n" +
+          "Inkori: I [won't be able to] come — «Kela olmayman».",
+        formula: formula("Ega", "will / won't", "key:be able to", "feʼl"),
+        examples: [ex("I'll [be able to] drive next year.", "Kelasi yil mashina hayday olaman."), ex("She [won't be able to] come to the party.", "U ziyofatga kela olmaydi.")],
+        warn: "✗ I will can help you. → ✓ I [will be able to] help you.",
+      },
+      {
+        title: "Oʻtmishda: could yoki was able to?",
+        titleEn: "It was hard, but I was able to finish.",
+        text:
+          "Oʻtmishdagi umumiy qobiliyat haqida — [could]: I could swim when I was six. Lekin bir martalik, qiyin vaziyatda «uddaladim, eplay oldim» demoqchi boʻlsak — [was / were able to]: The test was difficult, but I [was able to] answer every question.\n" +
+          "Inkorda ikkalasi ham boʻladi: I [couldn't] / [wasn't able to] sleep last night.",
+        table: {
+          head: ["", "Umumiy qobiliyat", "Bir martalik natija"],
+          rows: [
+            ["tasdiq", "could", "was / were able to"],
+            ["inkor", "couldn't", "couldn't / wasn't able to"],
+          ],
+          enCols: [1, 2],
+        },
+        examples: [ex("The road was closed, but we [were able to] find another way.", "Yoʻl yopiq edi, lekin boshqa yoʻl topa oldik."), ex("I [wasn't able to] call you yesterday.", "Kecha sizga qoʻngʻiroq qila olmadim.")],
+        warn: "✗ The exam was hard, but I could pass it. → ✓ …but I [was able to] pass it (bir martalik natija).",
+      },
+      {
+        title: "Boshqa feʼllardan keyin ham",
+        titleEn: "I'd like to be able to swim.",
+        text:
+          "can dan oldin to, might yoki have qoʻyib boʻlmaydi — bu oʻrinlarda ham [be able to] keladi: I'd like to [be able to] swim — «Suza olishni xohlardim». You might [be able to] get a ticket. I [haven't been able to] call my grandmother this week.",
+        examples: [ex("I want to [be able to] speak English with tourists.", "Turistlar bilan inglizcha gaplasha olishni xohlayman."), ex("We [haven't been able to] find a flat yet.", "Hali kvartira topa olmadik.")],
+        tip: "Qoida oddiy: can — hozir, could — oʻtmishdagi umumiy qobiliyat. Boshqa hamma joyda — be able to.",
+      },
+    ],
+  },
 };
