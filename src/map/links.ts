@@ -40,6 +40,8 @@ export function strandHref(subjectId: string, strandId: string): string | null {
 }
 /** «Farqlar» (2026-12-08): similar forms side by side — the list and one difference. */
 export const differencesHref = (subjectId: string) => `/xarita/${subjectId}/farqlar`;
+/** «Xatolar daftari» (2026-12-08): the wrong answers of the station and difference tests, asked again over days. */
+export const mistakesHref = (subjectId: string) => `/xarita/${subjectId}/xatolar`;
 export const differenceHref = (subjectId: string, id: string) => `/xarita/${subjectId}/farqlar/${id}`;
 
 export const nodeHref = (subjectId: string, nodeId: string) => `/xarita/${subjectId}/${encodeURIComponent(nodeId)}`;

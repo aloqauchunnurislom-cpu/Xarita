@@ -5,7 +5,7 @@ import { listeningCount, listeningData } from "@/content/listening";
 import { readingTexts } from "@/content/reading";
 import { verbsData } from "@/content/verbs";
 import { t } from "@/i18n";
-import { conversationHref, differencesHref, idiomsHref, listeningHref, numbersHref, readingHref, themesHref, translationHref, verbsHref, writingHref } from "@/map/links";
+import { conversationHref, differencesHref, idiomsHref, listeningHref, mistakesHref, numbersHref, readingHref, themesHref, translationHref, verbsHref, writingHref } from "@/map/links";
 import { getThemes } from "@/map/themes";
 
 /**
@@ -35,5 +35,7 @@ export function practiceExtras(subjectId: string): MapExtra[] {
     ...(reading.length > 0 ? [{ href: readingHref(subjectId), title: t.reading.mapLink, titleEn: t.reading.titleEn, hint: t.reading.mapLinkHint, meta: t.reading.count(reading.length), lineIndex: 2, code: "Aa" }] : []),
     ...(themes ? [{ href: themesHref(subjectId), title: t.themes.title, titleEn: t.themes.titleEn, hint: t.themes.metaDescription, meta: t.themes.count(themes.themes.length), lineIndex: 5, code: "T" }] : []),
     ...(verbs ? [{ href: verbsHref(subjectId), title: t.verbs.title, titleEn: t.verbs.titleEn, hint: t.verbs.mapHint, meta: t.verbs.count(verbs.verbs.length), lineIndex: 4, code: "V2", gated: true }] : []),
+    // the learner's own wrong test answers, asked again over days (every map subject has station tests)
+    { href: mistakesHref(subjectId), title: t.mistakes.title, titleEn: t.mistakes.titleEn, hint: t.mistakes.hint, meta: t.mistakes.meta, lineIndex: 0, code: "✗", gated: true },
   ];
 }

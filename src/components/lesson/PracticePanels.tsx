@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { LessonPractice, QuizQuestion } from "@/content/lessons/types";
 import { t } from "@/i18n";
 import type { LineColor } from "@/lib/lines";
+import type { QuizTrack } from "@/lib/quiz-store";
 import { Marked } from "./Marked";
 import type { LessonNav } from "./NextStation";
 import { QuizPanel } from "./QuizPanel";
@@ -12,7 +13,7 @@ type Kind = "quiz" | "translate" | "fix" | "order" | "speaking" | "solve";
 
 /**
  * "Bilimni sinash": the multiple-choice test plus the other practice kinds a lesson has (translate, fix the mistake,
- * word order, speaking), as small tabs. Nothing is saved or sent.
+ * word order, speaking), as small tabs. Only the test's result is kept (with `track`, lib/quiz-store); nothing is sent.
  */
 export function TestHub({
   quiz,
@@ -22,6 +23,7 @@ export function TestHub({
   nav,
   lang = "en",
   tech = false,
+  track,
 }: {
   quiz: QuizQuestion[];
   practice?: LessonPractice;
@@ -32,6 +34,7 @@ export function TestHub({
   lang?: string;
   /** a Linux lesson: the "solve" items are questions with answers (Savol-javob) */
   tech?: boolean;
+  track?: QuizTrack;
 }) {
   const kinds: Kind[] = ["quiz", ...(["translate", "fix", "order", "speaking", "solve"] as const).filter((k) => (practice?.[k]?.length ?? 0) > 0)];
   const [kind, setKind] = useState<Kind>("quiz");
@@ -54,7 +57,7 @@ export function TestHub({
         </div>
       )}
       <div key={kind} className="lesson-slide from-right">
-        {kind === "quiz" && <QuizPanel quiz={quiz} c={c} onRules={onRules} nav={nav} lang={lang} />}
+        {kind === "quiz" && <QuizPanel quiz={quiz} c={c} onRules={onRules} nav={nav} lang={lang} track={track} />}
         {kind !== "quiz" && <p className="mb-4 text-sm text-ink-2">{tech && kind === "solve" ? t.lesson.solveTechHint : t.lesson.practiceHint[kind]}</p>}
         {kind === "translate" && (
           <ol className="space-y-3">

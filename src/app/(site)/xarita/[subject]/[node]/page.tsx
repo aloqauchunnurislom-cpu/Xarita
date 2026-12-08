@@ -7,6 +7,7 @@ import { StationLessonView } from "@/components/lesson/StationLessonView";
 import { StationExtras } from "@/components/reading/StationExtras";
 import { reviewLesson, reviewQuiz, stationLesson } from "@/content/lessons";
 import { MarkStation } from "@/components/graph/MarkStation";
+import { StationScore } from "@/components/graph/StationScore";
 import { MemberGate } from "@/components/user/MemberGate";
 import { getSubject } from "@/content";
 import { topicHref } from "@/content/links";
@@ -18,7 +19,8 @@ import { TopicTable } from "@/components/graph/TopicTable";
 import { lineColor } from "@/lib/lines";
 import { t } from "@/i18n";
 import { impliedPrerequisites, nextNodes, strandsOf } from "@/map/graph";
-import { mapHref, nodeHref, strandHref } from "@/map/links";
+import { mapHref, mistakesHref, nodeHref, strandHref } from "@/map/links";
+import { stationKey } from "@/map/progress";
 import { getMap } from "@/map/load";
 import { stationPrompts } from "@/map/prompts";
 import { mapSubjects } from "@/map/registry";
@@ -101,6 +103,8 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
     nodeId: node.id,
     next: nextNode && { href: nodeHref(subjectId, nextNode.id), title: nextNode.title, number: stationNumber(graph, nextNode.id) },
   };
+  // the test's result and wrong answers are kept in the browser (lib/quiz-store → «Xatolar daftari»)
+  const track = { key: `${subjectId}:${stationKey(node.id)}`, title: node.title, href: nodeHref(subjectId, node.id), notebook: true, notebookHref: mistakesHref(subjectId) };
   // ready AI prompts, built from the station's lesson (English map only: the prompts speak of learning English)
   const cefr = /\b(A1|A2|B1|B2|C1|C2)\b/.exec(level.title)?.[1] ?? null;
   const covered = node.type === "review" ? [...new Set(node.covers.flatMap((tp) => homeOf(graph, tp)?.title ?? []))] : undefined;
@@ -171,8 +175,9 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
           <h1 lang={node.type === "module" ? graph.contentLang : undefined} className="mt-1 text-balance text-2xl font-extrabold tracking-tight sm:text-4xl">
             {node.title}
           </h1>
-          <div className="mt-5">
+          <div className="mt-5 flex flex-wrap items-center gap-2">
             <MarkStation subjectId={subjectId} nodeId={node.id} levelIndex={node.levelIndex} href={nodeHref(subjectId, node.id)} />
+            {stationLessonData && <StationScore subjectId={subjectId} nodeId={node.id} />}
           </div>
         </div>
         </div>
@@ -188,7 +193,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
         <div>
           {stationLessonData && (
             <div className="mb-10">
-              <StationLessonView lesson={stationLessonData} levelIndex={node.levelIndex} nav={nav} />
+              <StationLessonView lesson={stationLessonData} levelIndex={node.levelIndex} nav={nav} track={track} />
             </div>
           )}
           <StationPrompts prompts={prompts} c={line} />

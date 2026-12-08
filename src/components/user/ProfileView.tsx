@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { t } from "@/i18n";
-import { earlierMapHref, mainMapHref } from "@/map/links";
+import { earlierMapHref, mainMapHref, mistakesHref } from "@/map/links";
+import { PASS, dueMistakes, quizActions, subjectOf, useQuizData } from "@/lib/quiz-store";
 import { lineColor, softLine } from "@/lib/lines";
 import { currentStreak, useHydrated, useUserData, userActions } from "@/lib/user-store";
 import type { MapRoute } from "@/map/route";
@@ -106,6 +107,7 @@ function ResetCard({ disabled }: { disabled: boolean }) {
               type="button"
               onClick={() => {
                 userActions.resetProgress();
+                quizActions.clear();
                 setConfirm(false);
               }}
               className="rounded-full bg-danger px-4 py-2 text-sm font-semibold text-paper transition-opacity hover:opacity-85"
@@ -131,6 +133,28 @@ function ResetCard({ disabled }: { disabled: boolean }) {
   );
 }
 
+/** The mistakes notebook in short (lib/quiz-store): how many questions, how many today, which tests to take again. */
+function MistakesCard({ subjectId }: { subjectId: string }) {
+  const data = useQuizData();
+  const total = Object.values(data.mistakes).filter((m) => subjectOf(m.src) === subjectId).length;
+  const due = dueMistakes(data, subjectId).length;
+  const weak = Object.entries(data.results).filter(([k, r]) => subjectOf(k) === subjectId && r.best < r.n * PASS).length;
+  return (
+    <section aria-labelledby="mistakes-title" className={`${panel} flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6`}>
+      <div className="min-w-0 flex-1">
+        <h2 id="mistakes-title" className="font-bold text-ink">
+          {t.mistakes.profileTitle}
+        </h2>
+        <p className="mt-1 text-sm text-ink-2">{t.mistakes.profileText(total, due)}</p>
+        {weak > 0 && <p className="mt-1 text-sm font-semibold text-danger">{t.mistakes.profileWeak(weak)}</p>}
+      </div>
+      <Link href={mistakesHref(subjectId)} className={`${due > 0 ? btnPrimary : btn} self-start sm:self-center`}>
+        {t.mistakes.open} <span aria-hidden="true">→</span>
+      </Link>
+    </section>
+  );
+}
+
 /**
  * The account panel (separate from the public site): who you are, what is next,
  * progress per level, and settings. Plain on purpose — no decorative motion.
@@ -139,6 +163,7 @@ export function ProfileView({ route }: Props) {
   const hydrated = useHydrated();
   const { profile, progress, survey, reminders } = useUserData();
   const account = useAuthUser();
+  const quiz = useQuizData();
   const [editing, setEditing] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
@@ -263,6 +288,8 @@ export function ProfileView({ route }: Props) {
         )}
       </section>
 
+      <MistakesCard subjectId={route.subjectId} />
+
       {/* Numbers */}
       <ul className={`${panel} grid grid-cols-2 md:grid-cols-4`}>
         {stats.map((s, i) => (
@@ -363,7 +390,7 @@ export function ProfileView({ route }: Props) {
           )}
           {/* with an account the results are saved there; the file is for profiles kept only in this browser */}
           {!account && <BackupCard />}
-          <ResetCard disabled={learned === 0} />
+          <ResetCard disabled={learned === 0 && Object.keys(quiz.results).length === 0 && Object.keys(quiz.mistakes).length === 0} />
         </div>
       </section>
 

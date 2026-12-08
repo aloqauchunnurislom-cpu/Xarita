@@ -1,15 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment, useState } from "react";
 import type { QuizQuestion } from "@/content/lessons/types";
 import { t } from "@/i18n";
 import type { LineColor } from "@/lib/lines";
+import { PASS, quizActions, type QuizResult, type QuizTrack } from "@/lib/quiz-store";
 import { Marked } from "./Marked";
 import { NextStation, type LessonNav } from "./NextStation";
 
 /**
  * A short test, one question at a time: pick an answer → it is checked at once with a one-line reason → next.
- * The dots above are the test's own little line (green = right, red = wrong). Nothing is saved or sent yet.
+ * The dots above are the test's own little line (green = right, red = wrong). With `track` the finished test is kept in
+ * this browser (lib/quiz-store: best and last score, wrong answers into the mistakes notebook); nothing is sent.
  */
 /** A scale whose order means something (True / False / Not given): it is never shuffled. */
 const FIXED_SCALES = ["True|False|Not given", "True|False"];
@@ -35,6 +38,7 @@ export function QuizPanel({
   nav,
   backLabel,
   lang = "en",
+  track,
 }: {
   quiz: QuizQuestion[];
   c: LineColor;
@@ -43,11 +47,15 @@ export function QuizPanel({
   backLabel?: string;
   /** language of the prompts and options; undefined = the page's (Uzbek, math lessons) */
   lang?: string;
+  /** keep the result (and the mistakes) of this test */
+  track?: QuizTrack;
 }) {
   const [quiz, setQuiz] = useState(() => shuffled(source));
   const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() => quiz.map(() => null));
   const [finished, setFinished] = useState(false);
+  /** the saved result before this attempt (undefined = not tracked or not finished yet) */
+  const [prev, setPrev] = useState<QuizResult | null | undefined>(undefined);
   const q = quiz[at];
   const picked = answers[at];
   const right = answers.filter((a, i) => a === quiz[i].answer).length;
@@ -61,6 +69,11 @@ export function QuizPanel({
     setAnswers(quiz.map(() => null));
     setAt(0);
     setFinished(false);
+    setPrev(undefined);
+  };
+  const finish = () => {
+    if (track) setPrev(quizActions.finish(track, quiz, answers));
+    setFinished(true);
   };
 
   return (
@@ -85,7 +98,7 @@ export function QuizPanel({
       </ol>
 
       {finished ? (
-        <Result quiz={quiz} answers={answers} right={right} c={c} onRetry={restart} onRules={onRules} nav={nav} backLabel={backLabel} lang={lang} />
+        <Result quiz={quiz} answers={answers} right={right} c={c} onRetry={restart} onRules={onRules} nav={nav} backLabel={backLabel} lang={lang} track={track} prev={prev} />
       ) : (
         <div key={at} className="lesson-slide from-right mt-5">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-3">{t.lesson.question(at + 1, quiz.length)}</p>
@@ -149,7 +162,7 @@ export function QuizPanel({
             <button
               type="button"
               disabled={picked === null}
-              onClick={() => (at === quiz.length - 1 ? setFinished(true) : setAt(at + 1))}
+              onClick={() => (at === quiz.length - 1 ? finish() : setAt(at + 1))}
               className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-paper disabled:opacity-40"
             >
               {at === quiz.length - 1 ? t.lesson.finish : t.lesson.nextQuestion} <span aria-hidden="true">→</span>
@@ -165,7 +178,7 @@ export function QuizPanel({
  * The prompt with its gaps: empty slots until answered, then the right words in them. A prompt may have several gaps;
  * its answer then names one word per gap, split by " / " ("I ___ coffee. My sister ___ tea." ← "drink / drinks").
  */
-function Gap({ text, fill, c, lang }: { text: string; fill: string | null; c: LineColor; lang?: string }) {
+export function Gap({ text, fill, c, lang }: { text: string; fill: string | null; c: LineColor; lang?: string }) {
   const parts = text.split("___");
   if (parts.length === 1) return <span>{text}</span>;
   const gaps = parts.length - 1;
@@ -203,6 +216,8 @@ function Result({
   nav,
   backLabel,
   lang,
+  track,
+  prev,
 }: {
   quiz: QuizQuestion[];
   answers: (number | null)[];
@@ -213,6 +228,8 @@ function Result({
   nav?: LessonNav;
   backLabel?: string;
   lang?: string;
+  track?: QuizTrack;
+  prev?: QuizResult | null;
 }) {
   const n = quiz.length;
   const r = 34;
@@ -244,6 +261,7 @@ function Result({
           </p>
           <p className="text-sm text-ink-2">{t.lesson.score(right, n)}</p>
           <p className="mt-2 font-semibold text-ink">{t.lesson.verdict(right, n)}</p>
+          {prev && prev.n === n && <p className="mt-1 text-sm text-ink-3">{t.lesson.prevBest(prev.best, n, right > prev.best)}</p>}
         </div>
       </div>
 
@@ -262,6 +280,14 @@ function Result({
               </li>
             ))}
           </ul>
+          {track?.notebook && (
+            <p className="mt-3 text-sm text-ink-2">
+              {t.lesson.savedToNotebook(wrong.length)}{" "}
+              <Link href={track.notebookHref} className="font-semibold text-ink underline underline-offset-4 hover:no-underline">
+                {t.mistakes.title} <span aria-hidden="true">→</span>
+              </Link>
+            </p>
+          )}
         </div>
       )}
 
@@ -272,11 +298,11 @@ function Result({
         <button
           type="button"
           onClick={onRetry}
-          className={`rounded-full px-5 py-2 text-sm font-semibold ${nav && right >= n * 0.7 ? "border border-rule-2 text-ink hover:border-ink" : "bg-ink text-paper"}`}
+          className={`rounded-full px-5 py-2 text-sm font-semibold ${nav && right >= n * PASS ? "border border-rule-2 text-ink hover:border-ink" : "bg-ink text-paper"}`}
         >
           {t.lesson.retry}
         </button>
-        {nav && <NextStation nav={nav} passed={right >= n * 0.7} />}
+        {nav && <NextStation nav={nav} passed={right >= n * PASS} />}
       </div>
     </div>
   );

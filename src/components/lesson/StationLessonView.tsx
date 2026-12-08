@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import type { StationLesson } from "@/content/lessons/types";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
+import type { QuizTrack } from "@/lib/quiz-store";
 import { ExamplesPanel } from "./ExamplesPanel";
 import Link from "next/link";
 import type { LessonNav } from "./NextStation";
@@ -25,7 +26,7 @@ const icons: Record<Part, React.ReactNode> = {
  * A station's lesson in three parts — Qoidalar, Misollar, Bilimni sinash. Three big buttons; the chosen part opens
  * under them (pressing it again closes it). Data: src/content/lessons, one station per page.
  */
-export function StationLessonView({ lesson, levelIndex, nav }: { lesson: StationLesson; levelIndex: number; nav?: LessonNav }) {
+export function StationLessonView({ lesson, levelIndex, nav, track }: { lesson: StationLesson; levelIndex: number; nav?: LessonNav; track?: QuizTrack }) {
   const c = lineColor(levelIndex);
   const [open, setOpen] = useState<Part | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -113,7 +114,7 @@ export function StationLessonView({ lesson, levelIndex, nav }: { lesson: Station
               />
             )}
             {open === "examples" && <ExamplesPanel groups={lesson.examples} c={c} math={math} onDone={() => go("quiz")} />}
-            {open === "quiz" && <TestHub quiz={lesson.quiz} practice={lesson.practice} c={c} lang={lang} tech={tech} onRules={() => go(lesson.rules.length ? "rules" : "quiz")} nav={nav} />}
+            {open === "quiz" && <TestHub quiz={lesson.quiz} practice={lesson.practice} c={c} lang={lang} tech={tech} onRules={() => go(lesson.rules.length ? "rules" : "quiz")} nav={nav} track={track} />}
           </div>
         )}
       </div>

@@ -4,6 +4,7 @@ import { getMap } from "./load";
 import { mapProgressKey, stationKey } from "./progress";
 
 export interface MapRoute {
+  subjectId: string;
   /** Progress key in the browser store ("<subject>-xarita"). */
   progressKey: string;
   title: string;
@@ -52,6 +53,7 @@ export function mapRoute(subjectId: string): MapRoute | null {
   const last = g.levels.at(-1)!.id;
   for (const p of ["a1", "a2", "b1", "b2", "c1"]) startLine[p] ??= last;
   return {
+    subjectId,
     progressKey: mapProgressKey(subjectId),
     title: g.subjectTitle,
     levels: g.levels.map((l, i) => ({

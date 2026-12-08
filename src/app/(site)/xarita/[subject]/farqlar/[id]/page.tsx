@@ -9,7 +9,7 @@ import { GateLink } from "@/components/user/MemberGate";
 import { difference, differenceSubjects, differences, type DiffLevel } from "@/content/differences";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
-import { differenceHref, differencesHref, nodeHref } from "@/map/links";
+import { differenceHref, differencesHref, mistakesHref, nodeHref } from "@/map/links";
 import { getMap } from "@/map/load";
 import { stationNumber } from "@/map/view";
 
@@ -243,7 +243,10 @@ export default async function DifferencePage({ params }: { params: Promise<Param
         </h2>
         <p className="mt-1 text-sm text-ink-3">{c.quizText(d.quiz.length)}</p>
         <div className="mt-5">
-          <DiffQuiz quiz={d.quiz.map(({ prompt, options, answer, explain }) => ({ prompt, options, answer, explain }))} levelIndex={LEVEL_INDEX[d.level]} rulesId={RULES_ID} />
+          <DiffQuiz quiz={d.quiz.map(({ prompt, options, answer, explain }) => ({ prompt, options, answer, explain }))} levelIndex={LEVEL_INDEX[d.level]}
+            rulesId={RULES_ID}
+            track={{ key: `${subject}:farq-${d.id}`, title: d.title, href: differenceHref(subject, d.id), notebook: true, notebookHref: mistakesHref(subject) }}
+          />
         </div>
       </section>
 
