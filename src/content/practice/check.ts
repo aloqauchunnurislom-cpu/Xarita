@@ -2,6 +2,7 @@ import { ASCII_TUTUQ, LEVEL_RULES, OKINA, type LessonIssue } from "../lessons/ch
 import type { StationLesson } from "../lessons/types.ts";
 import type { Difference } from "../differences/types.ts";
 import type { PlacementItem } from "../placement/english.ts";
+import type { VocabSet } from "../vocabulary/english.ts";
 import type { ConversationSection, Idiom, PracticeLevel, Tense, TranslationSet, WritingSample } from "./types.ts";
 import { levelWords, wordsAbove, type WordLists } from "./vocab.ts";
 
@@ -182,6 +183,8 @@ export interface PracticeData {
   differences?: Difference[];
   /** the placement test of «Darajani aniqlash»: six new sentences per line of the main map */
   placement?: PlacementItem[];
+  /** «Soʻz boyligi»: everyday words by topic */
+  vocabulary?: VocabSet[];
 }
 
 /** Stative verbs never take -ing in the differences (M3), except in a sentence shown as a mistake. */
@@ -425,6 +428,25 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
     perLine.forEach((n, i) => n !== 6 && err(`placement line ${i + 1}`, "count", `${n} questions (6)`));
   }
 
+  // ── «Soʻz boyligi» (src/content/vocabulary): stable set ids, every word once, Uzbek letters ──
+  if (d.vocabulary) {
+    const ids = new Set<string>();
+    const seen = new Map<string, string>();
+    for (const set of d.vocabulary) {
+      const at = `sozlar ${set.id}`;
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(set.id) || ids.has(set.id)) err(at, "id", "the id must be a unique lower-case slug");
+      ids.add(set.id);
+      if (set.words.length < 10) warn(at, "count", `${set.words.length} words (at least 10)`);
+      for (const s of [set.title, ...set.words.flatMap((x) => [x.uz, x.hint ?? ""])]) if (uzLetters(s)) err(at, "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${s}"`);
+      for (const x of set.words) {
+        const key = x.en.toLowerCase();
+        if (!x.en.trim() || !x.uz.trim()) err(at, "word", "en and uz are required");
+        if (seen.has(key)) err(at, "T1", `"${x.en}" is also in ${seen.get(key)}`);
+        seen.set(key, at);
+      }
+    }
+  }
+
   for (const s of uz) if (uzLetters(s.text)) err(s.item, s.at.slice(s.item.length).trim() || "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${s.text}"`);
 
   // ── level grammar (A1–B1: forms a later station teaches) ──
@@ -471,6 +493,12 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
     }
     const known = levelWords(d.words, lessonText);
     const irr = d.irregular ?? {};
+    for (const set of d.vocabulary ?? [])
+      for (const x of set.words) {
+        const level = x.level ?? set.level;
+        const above = wordsAbove(x.en, level, known, irr);
+        if (above.length) warn(`sozlar ${set.id}`, "vocab", `${above.join(", ")} — above ${level}: "${x.en}"`);
+      }
     for (const s of en) {
       const skip = new Set((idiomWords.get(s.at) ?? "").toLowerCase().match(/[a-z]+/g) ?? []);
       const above = wordsAbove(s.text, s.level, known, irr).filter((w) => !skip.has(w));

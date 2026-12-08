@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { t } from "@/i18n";
 import { earlierMapHref, mainMapHref, mistakesHref } from "@/map/links";
 import { PASS, dueMistakes, quizActions, subjectOf, useQuizData } from "@/lib/quiz-store";
+import { useVocabData, vocabActions } from "@/lib/vocab-store";
 import { lineColor, softLine } from "@/lib/lines";
 import { currentStreak, useHydrated, useUserData, userActions } from "@/lib/user-store";
 import type { MapRoute } from "@/map/route";
@@ -108,6 +109,7 @@ function ResetCard({ disabled }: { disabled: boolean }) {
               onClick={() => {
                 userActions.resetProgress();
                 quizActions.clear();
+                vocabActions.clear();
                 setConfirm(false);
               }}
               className="rounded-full bg-danger px-4 py-2 text-sm font-semibold text-paper transition-opacity hover:opacity-85"
@@ -164,6 +166,7 @@ export function ProfileView({ route }: Props) {
   const { profile, progress, survey, reminders } = useUserData();
   const account = useAuthUser();
   const quiz = useQuizData();
+  const vocab = useVocabData();
   const [editing, setEditing] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
@@ -390,7 +393,7 @@ export function ProfileView({ route }: Props) {
           )}
           {/* with an account the results are saved there; the file is for profiles kept only in this browser */}
           {!account && <BackupCard />}
-          <ResetCard disabled={learned === 0 && Object.keys(quiz.results).length === 0 && Object.keys(quiz.mistakes).length === 0} />
+          <ResetCard disabled={learned === 0 && Object.keys(quiz.results).length === 0 && Object.keys(quiz.mistakes).length === 0 && Object.keys(vocab).length === 0} />
         </div>
       </section>
 

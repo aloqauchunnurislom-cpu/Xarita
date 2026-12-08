@@ -5,7 +5,8 @@ import { listeningCount, listeningData } from "@/content/listening";
 import { readingTexts } from "@/content/reading";
 import { verbsData } from "@/content/verbs";
 import { t } from "@/i18n";
-import { conversationHref, differencesHref, idiomsHref, listeningHref, mistakesHref, numbersHref, readingHref, themesHref, translationHref, verbsHref, writingHref } from "@/map/links";
+import { conversationHref, differencesHref, idiomsHref, listeningHref, mistakesHref, numbersHref, readingHref, themesHref, translationHref, verbsHref, vocabularyHref, writingHref } from "@/map/links";
+import { vocabularyData } from "@/content/vocabulary";
 import { getThemes } from "@/map/themes";
 
 /**
@@ -19,6 +20,7 @@ export function practiceExtras(subjectId: string): MapExtra[] {
   const verbs = verbsData(subjectId);
   const listening = listeningData(subjectId);
   const diffs = differences(subjectId);
+  const vocab = vocabularyData(subjectId);
   const p = t.practice;
   return [
     ...(practice
@@ -30,6 +32,7 @@ export function practiceExtras(subjectId: string): MapExtra[] {
         ]
       : []),
     ...(diffs.length > 0 ? [{ href: differencesHref(subjectId), title: p.differences.title, titleEn: p.differences.titleEn, hint: p.differences.hint, meta: p.differences.count(diffs.length), lineIndex: 0, code: "≠" }] : []),
+    ...(vocab.length > 0 ? [{ href: vocabularyHref(subjectId), title: p.vocabulary.title, titleEn: p.vocabulary.titleEn, hint: p.vocabulary.hint, meta: p.vocabulary.count(vocab.length, vocab.reduce((n, s) => n + s.words.length, 0)), lineIndex: 2, code: "abc" }] : []),
     ...(subjectId === "english" ? [{ href: numbersHref(subjectId), title: p.numbers.title, titleEn: p.numbers.titleEn, hint: p.numbers.hint, meta: p.numbers.count, lineIndex: 3, code: "123" }] : []),
     ...(listening ? [{ href: listeningHref(subjectId), title: p.listening.title, titleEn: p.listening.titleEn, hint: p.listening.hint, meta: p.listening.count(listeningCount(listening)), lineIndex: 1, code: "♪" }] : []),
     ...(reading.length > 0 ? [{ href: readingHref(subjectId), title: t.reading.mapLink, titleEn: t.reading.titleEn, hint: t.reading.mapLinkHint, meta: t.reading.count(reading.length), lineIndex: 2, code: "Aa" }] : []),
