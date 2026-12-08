@@ -27,5 +27,8 @@ export const idiomsHref = (subjectId: string) => `/xarita/${subjectId}/idiomalar
 export const translationHref = (subjectId: string) => `/xarita/${subjectId}/tarjima`;
 export const writingHref = (subjectId: string) => `/xarita/${subjectId}/yozish`;
 export const listeningHref = (subjectId: string) => `/xarita/${subjectId}/tinglash`;
+/** «Farqlar» (2026-12-08): similar forms side by side — the list and one difference. */
+export const differencesHref = (subjectId: string) => `/xarita/${subjectId}/farqlar`;
+export const differenceHref = (subjectId: string, id: string) => `/xarita/${subjectId}/farqlar/${id}`;
 
 export const nodeHref = (subjectId: string, nodeId: string) => `/xarita/${subjectId}/${encodeURIComponent(nodeId)}`;

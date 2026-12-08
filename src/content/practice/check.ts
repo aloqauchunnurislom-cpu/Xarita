@@ -1,5 +1,6 @@
 import { ASCII_TUTUQ, LEVEL_RULES, OKINA, type LessonIssue } from "../lessons/check.ts";
 import type { StationLesson } from "../lessons/types.ts";
+import type { Difference } from "../differences/types.ts";
 import type { ConversationSection, Idiom, PracticeLevel, Tense, TranslationSet, WritingSample } from "./types.ts";
 import { levelWords, wordsAbove, type WordLists } from "./vocab.ts";
 
@@ -176,7 +177,14 @@ export interface PracticeData {
   irregular?: Record<string, string>;
   /** theme workbooks: their sentences to learn by heart, each at the level it is marked with */
   themes?: Record<string, { memorize: { title: string; items: { en: string; uz: string; level: "A1" | "A2" | "B1" }[] }[] }>;
+  /** «Farqlar» (docs/farqlar-mezonlari.md): every sentence joins the checks; each difference is held to its `after` station */
+  differences?: Difference[];
 }
+
+/** Stative verbs never take -ing in the differences (M3), except in a sentence shown as a mistake. */
+const STATIVE_ING = /\b(am|is|are|was|were|'m|'s|'re|be|been)\s+(not\s+)?(knowing|liking|wanting|needing|understanding|believing|meaning|belonging|preferring|owning|remembering|seeming|hating)\b/i;
+/** Test items per difference: 8, or two per form when there are five forms. */
+export const diffQuizCount = (forms: number) => Math.max(8, forms * 2);
 
 export function checkPractice(d: PracticeData): PracticeIssue[] {
   const issues: PracticeIssue[] = [];
@@ -306,6 +314,93 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
           if (n > LENGTH[x.level][1]) warn(at, "length", `${n} words (${x.level}: at most ${LENGTH[x.level][1]}): "${text}"`);
         }),
       );
+  // «Farqlar»: structure (docs/farqlar-mezonlari.md §3), meaning rules M2 / M3 / M6, sentences into the common checks
+  const diffLimit: { at: string; text: string; after: string }[] = [];
+  if (d.differences) {
+    const ids = new Set<string>();
+    const strip = (x: string) => x.replace(/\[|\]/g, "");
+    /** the prompt with an option in its gap; "'ll buy" joins the word before it (I'll buy) */
+    const fill = (prompt: string, option: string) => (option.startsWith("'") ? prompt.replace(/\s?___/g, option) : prompt.replace(/___/g, option));
+    const lower = (x: string) => strip(x).toLowerCase().replace(/[’‘]/g, "'");
+    /** Uzbek text without its quoted English («o'clock», *I am go*): only the Uzbek words are checked for ʻ / ʼ */
+    const uzOnly = (x: string) => x.replace(/«[^»]*»/g, "").replace(/\*[^*]*\*/g, "");
+    for (const f of d.differences) {
+      const at = `farq ${f.id}`;
+      const lv = f.level as PracticeLevel;
+      if (ids.has(f.id)) err(at, "id", "the same id twice");
+      ids.add(f.id);
+      if (!d.order.includes(f.after)) err(at, "after", `${f.after} is not a station`);
+      else if (!f.after.startsWith(`${f.level}-`)) err(at, "after", `${f.after} is not on the ${f.level} line`);
+      for (const st of f.stations)
+        if (!d.order.includes(st)) err(at, "stations", `${st} is not a station`);
+        else if (d.order.indexOf(st) > d.order.indexOf(f.after)) err(at, "stations", `${st} comes after ${f.after}`);
+      const n = f.forms.length;
+      if (n < 2 || n > 5) err(at, "forms", `${n} forms (2–5)`);
+      f.forms.forEach((x, k) => {
+        if (!x.name.trim() || !x.formula.trim() || !x.use.trim() || !x.uz.trim()) err(at, "forms", `form ${k + 1}: name, formula, use and uz are required`);
+        if (x.signals.length < 2) err(at, "forms", `form ${k + 1} "${x.name}": at least 2 signals`);
+      });
+      // scene: one line per form, in order; one item (its lines are a deliberate set, M5)
+      if (f.scene.length !== n || f.scene.some((x, k) => x.form !== k)) err(at, "scene", `one line per form, in the order of the forms`);
+      const sceneUz = new Set<string>();
+      f.scene.forEach((x, k) => {
+        const where = `${at} scene #${k + 1}`;
+        const key = normUz(x.uz);
+        if (sceneUz.has(key)) err(where, "M6", `the same Uzbek as another line of the scene: "${x.uz}"`);
+        sceneUz.add(key);
+        const sig = [...x.why.matchAll(/«([^»]+)»/g)].map((m) => m[1].toLowerCase());
+        if (sig.length === 0 || !sig.some((s2) => lower(x.en).includes(s2))) err(where, "M2", `"why" must quote a signal of the sentence in «…»: "${x.en}" — ${x.why}`);
+        add(en, lv, where, `${at} scene`, strip(x.en));
+        add(uz, lv, where, `${at} scene`, x.uz);
+        diffLimit.push({ at: where, text: strip(x.en), after: f.after });
+      });
+      for (let k = 0; k < n; k++) {
+        const c = f.examples.filter((x) => x.form === k).length;
+        if (c !== 2) err(at, "examples", `form ${k + 1}: ${c} examples, expected 2`);
+      }
+      f.examples.forEach((x, k) => {
+        const where = `${at} example #${k + 1}`;
+        add(en, lv, where, where, strip(x.en));
+        add(uz, lv, where, where, x.uz);
+        diffLimit.push({ at: where, text: strip(x.en), after: f.after });
+      });
+      if (f.mistakes.length !== 3) err(at, "mistakes", `${f.mistakes.length} mistakes, expected 3`);
+      f.mistakes.forEach((x, k) => {
+        const where = `${at} mistake #${k + 1}`;
+        if (normEn(x.wrong) === normEn(x.right)) err(where, "mistakes", "wrong and right are the same");
+        add(en, lv, where, where, strip(x.right));
+        diffLimit.push({ at: where, text: strip(x.right), after: f.after });
+        if (uzLetters(uzOnly(x.why))) err(where, "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${x.why}"`);
+      });
+      const want = diffQuizCount(n);
+      if (f.quiz.length !== want) err(at, "quiz", `${f.quiz.length} test items, expected ${want}`);
+      for (let k = 0; k < n; k++) {
+        const c = f.quiz.filter((q) => q.form === k).length;
+        if (c < 2) err(at, "quiz", `form ${k + 1} "${f.forms[k]?.name}" is the answer ${c} times (≥ 2)`);
+      }
+      f.quiz.forEach((q, k) => {
+        const where = `${at} quiz #${k + 1}`;
+        if (!q.prompt.includes("___")) err(where, "quiz", `no ___ gap: "${q.prompt}"`);
+        if (q.answer < 0 || q.answer >= q.options.length) err(where, "quiz", "answer out of range");
+        if (new Set(q.options.map((o) => o.toLowerCase())).size !== q.options.length) err(where, "quiz", "the same option twice");
+        if (q.options.length < 2) err(where, "quiz", "at least 2 options");
+        const sig = [...q.explain.matchAll(/«([^»]+)»/g)].map((m) => m[1].toLowerCase());
+        if (sig.length === 0 || !sig.some((s2) => lower(q.prompt).includes(s2))) err(where, "M2", `the explanation must quote a signal of the prompt in «…»: "${q.prompt}" — ${q.explain}`);
+        if (uzLetters(uzOnly(q.explain)) || (q.uz && uzLetters(q.uz))) err(where, "uz", "Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC)");
+        const right = fill(q.prompt, q.options[q.answer] ?? "");
+        add(en, lv, where, where, right);
+        if (q.uz) add(uz, lv, where, where, q.uz);
+        // every option, filled in, stays inside the difference's grammar (a distractor may not teach a later form)
+        for (const o of q.options) diffLimit.push({ at: where, text: fill(q.prompt, o), after: f.after });
+        for (const o of q.options) if (STATIVE_ING.test(fill(q.prompt, o))) err(where, "M3", `a stative verb with -ing: "${fill(q.prompt, o)}"`);
+      });
+      for (const x of [...f.scene, ...f.examples, ...f.mistakes.map((m) => ({ en: m.right }))])
+        if (STATIVE_ING.test(strip(x.en))) err(at, "M3", `a stative verb with -ing: "${x.en}"`);
+      for (const v of [f.title, f.idea, f.uzNote, ...f.forms.flatMap((x) => [x.use, x.uz]), ...f.scene.map((x) => x.why)])
+        if (uzLetters(uzOnly(v))) err(at, "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${v}"`);
+    }
+  }
+
   for (const s of uz) if (uzLetters(s.text)) err(s.item, s.at.slice(s.item.length).trim() || "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${s.text}"`);
 
   // ── level grammar (A1–B1: forms a later station teaches) ──
@@ -321,6 +416,16 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
     const max = pos(x.station);
     for (const r of LEVEL_RULES) if (pos(r.from) > max && r.re.test(x.text)) warn(x.at, "section", `${r.what} comes after the ${x.tense} station: "${x.text}"`);
   }
+  for (const x of diffLimit) {
+    const max = pos(x.after);
+    for (const r of LEVEL_RULES) if (pos(r.from) > max && r.re.test(x.text)) err(x.at, "D1", `${r.what} comes after ${x.after}: "${x.text}"`);
+  }
+  for (const s of en)
+    if (s.at.startsWith("farq ")) {
+      const n = words(s.text).length;
+      const [lo, hi] = LENGTH[s.level];
+      if (n < lo || n > hi) warn(s.at, "length", `${n} words (${s.level}: ${lo}–${hi}): "${s.text}"`);
+    }
   // ── A1 sentence structure: one clause, or clauses joined by and / but / or / so / because ──
   for (const s of en) {
     if (s.level !== "A1") continue;
@@ -390,7 +495,8 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
   // ── T4: the same opening in a level ──
   const openings = new Map<string, string[]>();
   for (const s of en) {
-    if (s.writing) continue;
+    // writing samples and «Farqlar» (where the form itself opens the sentence) are left out
+    if (s.writing || s.at.startsWith("farq ")) continue;
     const key = `${s.level} ${words(s.text).slice(0, 3).join(" ")}`;
     if (words(s.text).length < 4) continue;
     openings.set(key, [...(openings.get(key) ?? []), s.at]);

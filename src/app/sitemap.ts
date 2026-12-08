@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { practiceSubjects } from "@/content/practice";
+import { differenceSubjects } from "@/content/differences";
 import { listeningSubjects } from "@/content/listening";
 import { readingSubjects } from "@/content/reading";
-import { conversationHref, idiomsHref, listeningHref, mapHref, practiceHref, readingHref, themesHref, translationHref, writingHref } from "@/map/links";
+import { conversationHref, differencesHref, idiomsHref, listeningHref, mapHref, practiceHref, readingHref, themesHref, translationHref, writingHref } from "@/map/links";
 import { mapSubjects } from "@/map/registry";
 import { themeSubjects } from "@/map/themes";
 
@@ -20,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // the practice section: the hub, the conversation and idiom lists, the translation page (its trainer needs a profile)
     ...practiceSubjects.flatMap((id) => [url(practiceHref(id), 0.7), url(conversationHref(id), 0.6), url(idiomsHref(id), 0.6), url(writingHref(id), 0.6), url(translationHref(id), 0.5)]),
     ...listeningSubjects.map((id) => url(listeningHref(id), 0.6)),
+    // «Farqlar»: the list (the differences themselves are public too; their tests need a profile)
+    ...differenceSubjects.flatMap((id) => [url(differencesHref(id), 0.6)]),
     url("/level-check", 0.5),
     url("/yol-2027", 0.6),
     url("/maslahatlar", 0.6),

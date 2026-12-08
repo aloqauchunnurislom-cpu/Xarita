@@ -1,10 +1,11 @@
 import type { MapExtra } from "@/components/reading/MapExtras";
 import { conversationCount, idiomCount, practiceData, translationCount } from "@/content/practice";
+import { differences } from "@/content/differences";
 import { listeningCount, listeningData } from "@/content/listening";
 import { readingTexts } from "@/content/reading";
 import { verbsData } from "@/content/verbs";
 import { t } from "@/i18n";
-import { conversationHref, idiomsHref, listeningHref, readingHref, themesHref, translationHref, verbsHref, writingHref } from "@/map/links";
+import { conversationHref, differencesHref, idiomsHref, listeningHref, readingHref, themesHref, translationHref, verbsHref, writingHref } from "@/map/links";
 import { getThemes } from "@/map/themes";
 
 /**
@@ -17,6 +18,7 @@ export function practiceExtras(subjectId: string): MapExtra[] {
   const themes = getThemes(subjectId);
   const verbs = verbsData(subjectId);
   const listening = listeningData(subjectId);
+  const diffs = differences(subjectId);
   const p = t.practice;
   return [
     ...(practice
@@ -27,6 +29,7 @@ export function practiceExtras(subjectId: string): MapExtra[] {
           { href: translationHref(subjectId), title: p.translation.title, titleEn: p.translation.titleEn, hint: p.translation.hint, meta: p.translation.count(translationCount(practice)), lineIndex: 3, code: "Tr" },
         ]
       : []),
+    ...(diffs.length > 0 ? [{ href: differencesHref(subjectId), title: p.differences.title, titleEn: p.differences.titleEn, hint: p.differences.hint, meta: p.differences.count(diffs.length), lineIndex: 0, code: "≠" }] : []),
     ...(listening ? [{ href: listeningHref(subjectId), title: p.listening.title, titleEn: p.listening.titleEn, hint: p.listening.hint, meta: p.listening.count(listeningCount(listening)), lineIndex: 1, code: "♪" }] : []),
     ...(reading.length > 0 ? [{ href: readingHref(subjectId), title: t.reading.mapLink, titleEn: t.reading.titleEn, hint: t.reading.mapLinkHint, meta: t.reading.count(reading.length), lineIndex: 2, code: "Aa" }] : []),
     ...(themes ? [{ href: themesHref(subjectId), title: t.themes.title, titleEn: t.themes.titleEn, hint: t.themes.metaDescription, meta: t.themes.count(themes.themes.length), lineIndex: 5, code: "T" }] : []),

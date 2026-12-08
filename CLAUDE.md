@@ -35,6 +35,8 @@ new subjects are added by adding data only.
 - `npm run validate:practice` — checks the conversation pairs, idioms, translation sentences and writing samples (docs/sifat-mezonlari.md):
   counts, tense of each pair, level grammar (A1–B1), and NO repeats or templates — across all three files, all levels and
   the station lessons (T1 same sentence, T2 near-same, T3 same frame / content, T6 lesson sentences). Keep it at 0 / 0
+  It also checks the «Farqlar» data (docs/farqlar-mezonlari.md): grammar ≤ the `after` station on EVERY option (D1), the
+  signal of each quiz / scene line quoted in «…» and present in the sentence (M2), no stative -ing (M3), counts
   Level criteria (2026-12-02): docs/daraja-mezoni.md §2 — grammar (A1 conversation sections follow the stations), vocabulary
   (Cambridge Starters+Movers → A1, Flyers+A2 Key → A2, B1 Preliminary → B1; `manba/tashqi/wordlists.json`, git-ignored, built by
   `python3 -I scripts/build-wordlists.py`; extras in src/content/practice/vocab.ts), sentence length and A1 clauses
@@ -75,6 +77,11 @@ src/
                             tinglash/ = Listening (user request 2026-12-08, public): 60 A1 shadowing videos from the YouTube playlist
                             of the channel English Shadowing (src/content/listening), short topics then longer stories; links open
                             YouTube (no embed), the channel is credited
+                            farqlar/ = «Farqlar» (user request 2026-12-08, public; test members only): similar forms side by side
+                            (I go / I'm going / I went / I've been, some / any, used to / be used to …), 40 differences A1 13 · A2 14 ·
+                            B1 13 in src/content/differences (a1/a2/b1.ts). Each: forms, one situation in every form, 2 examples per
+                            form, Uzbek note, 3 mistakes, 8+ test items; each opens `after` a station (shown on that station page via
+                            StationExtras). Criteria docs/farqlar-mezonlari.md, plan docs/farqlar-reja.md; checked by validate:practice
     (admin)/admin/          ADMIN PANEL (user request 2026-11-24), own frame (AdminShell), noindex, not linked, LOCKED (middleware):
                             dashboard, content/ (subject JSON editor), site/ (home texts), users/ (stats, survey,
                             learners), bot/ (broadcast, send log). Local editors → /api/admin/* (dev only);
