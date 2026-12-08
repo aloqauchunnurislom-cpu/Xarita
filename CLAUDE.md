@@ -285,6 +285,8 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - The map page shows a subject switcher (all `mapSubjects`).
 
 ## Linux (/xarita/linux, user request 2026-12-05)
+- OFF THE SITE since 2026-12-08 (user request): removed from `mapSubjects` and the lessons list, /xarita/linux redirects to
+  /xarita/english; data, lessons and the validator stay. The notes below describe it for when it comes back.
 - Third subject: `data/linux_topics.json` + `data/linux_titles.uz.json` (registry, contentLang "uz"), built from the user's guide
   «Linux_va_Kiberxavfsizlik_Mukammal_Qollanma» (docx in the repo root, untracked). Chapters 1–7 and 10 only; chapters 8–9
   (OSINT, exploitation, passwords, Wi-Fi) are NOT on the site. 8 lines LX1…LX8 (line = chapter, LX8 = chapter 10), stations
