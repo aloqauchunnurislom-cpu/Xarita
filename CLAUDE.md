@@ -56,7 +56,10 @@ src/
                             (src/content/habits/2027.ts), every day marked done / missed; marks in localStorage
                             `xarita:odatlar:v1` (lib/habits-store.ts, not in backups or the account yet); HabitYear component.
                             In the main menu — the desktop menu now starts at lg (6 items)
-      level-check/          self-assessment (2026-11-29): 4 can-do statements per main-map line → start line (LevelCheck)
+      level-check/          two tabs (LevelCheckTabs): «Qisqa test» (2026-12-08, default) = PlacementTest, 6 new questions per
+                            main-map line (src/content/placement, checked by validate:practice), it stops at the first line with
+                            < 5 / 6 right → start line; wrong answers link to their stations. «Oʻzimni baholayman» = the
+                            self-assessment (2026-11-29): 4 can-do statements per line (LevelCheck)
       xarita/[subject]/     GRAPH MAP (2026-11-25): open to everyone, driven by data/<subject>_topics.json; [node]/ = one
                             station's page. THE MAIN MAP: every "Xarita" link uses mainMapHref (map/links.ts)
                             mavzular/ = "Tematik mavzular" (2026-11-29): weekly themes, vocabulary → speaking → Q&A,

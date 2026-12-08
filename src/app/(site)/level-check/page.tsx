@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
-import { LevelCheck, type CheckLine } from "@/components/level/LevelCheck";
+import type { CheckLine } from "@/components/level/LevelCheck";
+import { LevelCheckTabs } from "@/components/level/LevelCheckTabs";
+import type { PlacementStation } from "@/components/level/PlacementTest";
+import { englishPlacement } from "@/content/placement/english";
 import { t } from "@/i18n";
 import { mainMapHref, nodeHref } from "@/map/links";
 import { getMap } from "@/map/load";
 import { lineProfileLevel } from "@/map/route";
+import { stationNumber } from "@/map/view";
 
 export const metadata: Metadata = { title: t.levelCheck.title, description: t.levelCheck.text };
 
@@ -16,6 +20,12 @@ export default function LevelCheckPage() {
     firstHref: l.nodeIds[0] ? nodeHref("english", l.nodeIds[0]) : null,
     profileLevel: lineProfileLevel(i),
   }));
+  // the stations the test's questions come from (a wrong answer links to its lesson)
+  const stations: Record<string, PlacementStation> = {};
+  for (const item of englishPlacement) {
+    const node = graph?.nodes.get(item.station);
+    if (graph && node) stations[item.station] = { href: nodeHref("english", node.id), number: stationNumber(graph, node.id), title: node.title };
+  }
   const lastLevel = graph?.levels.at(-1);
   const finalId = lastLevel?.nodeIds.at(-1);
 
@@ -28,7 +38,7 @@ export default function LevelCheckPage() {
         </p>
         <p className="mt-4 text-ink-2">{t.levelCheck.text}</p>
       </header>
-      <LevelCheck lines={lines} finalHref={finalId ? nodeHref("english", finalId) : null} />
+      <LevelCheckTabs items={englishPlacement} lines={lines} stations={stations} finalHref={finalId ? nodeHref("english", finalId) : null} />
     </div>
   );
 }

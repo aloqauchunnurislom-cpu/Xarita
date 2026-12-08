@@ -1,6 +1,7 @@
 import { ASCII_TUTUQ, LEVEL_RULES, OKINA, type LessonIssue } from "../lessons/check.ts";
 import type { StationLesson } from "../lessons/types.ts";
 import type { Difference } from "../differences/types.ts";
+import type { PlacementItem } from "../placement/english.ts";
 import type { ConversationSection, Idiom, PracticeLevel, Tense, TranslationSet, WritingSample } from "./types.ts";
 import { levelWords, wordsAbove, type WordLists } from "./vocab.ts";
 
@@ -179,6 +180,8 @@ export interface PracticeData {
   themes?: Record<string, { memorize: { title: string; items: { en: string; uz: string; level: "A1" | "A2" | "B1" }[] }[] }>;
   /** «Farqlar» (docs/farqlar-mezonlari.md): every sentence joins the checks; each difference is held to its `after` station */
   differences?: Difference[];
+  /** the placement test of «Darajani aniqlash»: six new sentences per line of the main map */
+  placement?: PlacementItem[];
 }
 
 /** Stative verbs never take -ing in the differences (M3), except in a sentence shown as a mistake. */
@@ -399,6 +402,27 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
       for (const v of [f.title, f.idea, f.uzNote, ...f.forms.flatMap((x) => [x.use, x.uz]), ...f.scene.map((x) => x.why)])
         if (uzLetters(uzOnly(v))) err(at, "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${v}"`);
     }
+  }
+
+  // ── the placement test (src/content/placement): new sentences too, each at its line's level ──
+  if (d.placement) {
+    const LINE_LEVEL: PracticeLevel[] = ["A1", "A1", "A2", "B1"];
+    const perLine = LINE_LEVEL.map(() => 0);
+    d.placement.forEach((x, k) => {
+      const at = `placement #${k + 1}`;
+      const lv = LINE_LEVEL[x.line];
+      if (!lv) return err(at, "line", `line ${x.line} (0–${LINE_LEVEL.length - 1})`);
+      perLine[x.line] += 1;
+      if (!d.order.includes(x.station)) err(at, "station", `${x.station} is not a station`);
+      else if (!x.station.startsWith(`${lv}-`)) err(at, "station", `${x.station} is not on the ${lv} line`);
+      if (new Set(x.options).size !== 3) err(at, "options", "three different options");
+      if ((x.prompt.match(/___/g) ?? []).length !== 1) err(at, "prompt", "one ___ gap");
+      const text = x.options[0].startsWith("'") ? x.prompt.replace(/\s?___/, x.options[0]) : x.prompt.replace("___", x.options[0]);
+      add(en, lv, at, at, text);
+      add(uz, lv, `${at} uz`, at, x.uz);
+      if (uzLetters(x.explain)) err(at, "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${x.explain}"`);
+    });
+    perLine.forEach((n, i) => n !== 6 && err(`placement line ${i + 1}`, "count", `${n} questions (6)`));
   }
 
   for (const s of uz) if (uzLetters(s.text)) err(s.item, s.at.slice(s.item.length).trim() || "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${s.text}"`);

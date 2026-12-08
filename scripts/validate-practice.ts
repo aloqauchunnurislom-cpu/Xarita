@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { englishDifferences } from "../src/content/differences/index.ts";
 import { englishConversation } from "../src/content/conversation/english.ts";
 import { englishIdioms } from "../src/content/idioms/english.ts";
+import { englishPlacement } from "../src/content/placement/english.ts";
 import { english } from "../src/content/lessons/english/index.ts";
 import { checkPractice } from "../src/content/practice/check.ts";
 import { englishTranslation } from "../src/content/translation/english.ts";
@@ -30,7 +31,7 @@ const irregular: Record<string, string> = {};
 for (const v of irregularVerbs)
   for (const f of [...v.v2.split(" / "), ...v.v3.split(" / ")]) irregular[f.trim()] = v.v1;
 
-const issues = checkPractice({ conversation: englishConversation, idioms: englishIdioms, translation: englishTranslation, writing: englishWriting, themes: englishThemeWork, differences: englishDifferences, lessons: english, order, words, irregular });
+const issues = checkPractice({ conversation: englishConversation, idioms: englishIdioms, translation: englishTranslation, writing: englishWriting, themes: englishThemeWork, differences: englishDifferences, placement: englishPlacement, lessons: english, order, words, irregular });
 const pairs = englishConversation.reduce((n, s) => n + s.pairs.length, 0);
 const idioms = Object.values(englishIdioms).reduce((n, l) => n + l.length, 0);
 const sentences = englishTranslation.reduce((n, t) => n + t.toEn.length + t.toUz.length, 0);

@@ -304,8 +304,28 @@ export const uz = {
   levelCheck: {
     title: "Darajani aniqlash",
     titleEn: "Where do I start?",
-    text: "Har bir liniya uchun toʻrtta gap bor. Ishonch bilan qila oladiganlaringizni belgilang — qaysi liniyadan boshlashni tavsiya qilamiz.",
-    note: "Bu test emas, oʻzingizni baholash: bir daqiqa oladi va hech qayerga yuborilmaydi. AI bilan tekshiradigan test keyin qoʻshiladi.",
+    text: "Ikki yoʻl bor: qisqa test (24 tagacha savol, 5–8 daqiqa) yoki oʻzingizni baholash (1 daqiqa). Ikkalasi ham xaritaning qaysi liniyasidan boshlashni tavsiya qiladi.",
+    note: "Bu test emas, oʻzingizni baholash: bir daqiqa oladi va hech qayerga yuborilmaydi. Aniqroq natija uchun «Qisqa test»ni ishlang.",
+    modes: { test: "Qisqa test", self: "Oʻzimni baholayman" },
+    modesLabel: "Darajani aniqlash usuli",
+    // the placement test (2026-12-08): six questions per line, it stops at the first line that is not known
+    test: {
+      intro:
+        "Har liniyadan 6 ta savol, osondan qiyinga. Liniyaning 6 ta savolidan kamida 5 tasini topsangiz, keyingi liniyaga oʻtasiz; topa olmasangiz, test shu yerda toʻxtaydi va shu liniyadan boshlashni tavsiya qilamiz. Javobni bilmasangiz, «Bilmayman»ni bosing — taxmin qilish natijani buzadi. Hech narsa yuborilmaydi.",
+      start: "Testni boshlash",
+      progress: (line: number, i: number) => `${line}-liniya · ${i}-savol (6 tadan)`,
+      dontKnow: "Bilmayman",
+      lineScore: (line: number, ok: number) => `${line}-liniya: 6 tadan ${ok} tasi`,
+      known: "oʻzlashtirilgan",
+      notKnown: "shu yerdan boshlang",
+      wrongTitle: "Xato javoblar — shu bekatlarga eʼtibor bering",
+      yourAnswer: "Sizning javobingiz",
+      skipped: "bilmayman",
+      station: (n: string) => `${n}-bekat`,
+      retake: "Testni qayta ishlash",
+      allDone: "Toʻrtala liniyada ham yaxshi natija! B1 yakuniy takrorlashida oʻzingizni tekshirib koʻring.",
+      why: (line: number) => (line === 1 ? "Birinchi liniyadan boshlash eng toʻgʻri yoʻl: keyingi hamma bekatlar unga tayanadi." : `Oldingi liniyalarni bilasiz. ${line}-liniyaning bekatlarini tartib bilan oʻting; bilganlaringizni testi bilan tez tekshirib oʻtsangiz boʻladi.`),
+    },
     lineLabel: (n: number) => `${n}-liniya`,
     canDo: [
       [
@@ -341,6 +361,7 @@ export const uz = {
     allDone: "Hamma gaplar tanish — B1 yakuniy takrorlashidan oʻzingizni tekshiring.",
     openLine: "Liniyani xaritada ochish",
     openFirst: "Birinchi bekatni ochish",
+    openFinal: "Yakuniy takrorlashni ochish",
     save: "Profilimga saqlash",
     saved: "Saqlandi: xarita va kabinet shu darajadan boshlaydi.",
     reset: "Tozalash",

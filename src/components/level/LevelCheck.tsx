@@ -51,7 +51,7 @@ export function LevelCheck({ lines, finalHref }: { lines: CheckLine[]; finalHref
   }
 
   return (
-    <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <ol className="space-y-6">
         {lines.map((line, i) => {
           const c = lineColor(i);
@@ -121,7 +121,7 @@ export function LevelCheck({ lines, finalHref }: { lines: CheckLine[]; finalHref
             <p className="mt-3 text-lg font-bold text-ink">{L.allDone}</p>
             {finalHref && (
               <GateLink href={finalHref} className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper hover:opacity-85">
-                {L.openFirst} <span aria-hidden="true">→</span>
+                {L.openFinal} <span aria-hidden="true">→</span>
               </GateLink>
             )}
           </>
