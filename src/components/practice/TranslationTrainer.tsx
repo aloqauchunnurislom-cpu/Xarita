@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { sameAnswer } from "@/components/lesson/PracticePanels";
-import type { PracticeLevel, ToEnItem, ToUzItem, TranslationSet } from "@/content/practice/types";
+import type { ToEnItem, ToUzItem, TranslationSet } from "@/content/practice/types";
 import { t } from "@/i18n";
-import { Chips, LevelChips, RoundBar, shuffle } from "./ui";
+import { Chips, LevelChips, RoundBar, shuffle, usePracticeLevel } from "./ui";
 
 type Direction = "toEn" | "toUz";
 const ROUND = 10;
@@ -16,7 +16,7 @@ const visible = (en: string[]) => en.filter((a) => !a.startsWith("~"));
  * the model. Rounds are made only after a click, never on the server. Nothing is saved.
  */
 export function TranslationTrainer({ sets, lang }: { sets: TranslationSet[]; lang: string }) {
-  const [level, setLevel] = useState<PracticeLevel>("A1");
+  const [level, setLevel] = usePracticeLevel();
   const [dir, setDir] = useState<Direction>("toEn");
   const set = sets.find((s) => s.level === level);
   if (!set) return null;

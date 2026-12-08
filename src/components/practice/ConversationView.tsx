@@ -5,7 +5,7 @@ import { MemberGate } from "@/components/user/MemberGate";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import type { ConversationPair, ConversationSection, PracticeLevel, Tense } from "@/content/practice/types";
 import { t } from "@/i18n";
-import { Chips, LevelChips, LevelSign, RoundBar, chip, levelIndex, shuffle } from "./ui";
+import { Chips, LevelChips, LevelSign, RoundBar, chip, levelIndex, shuffle, usePracticeLevel } from "./ui";
 
 type Mode = "list" | "practice";
 const ROUND = 10;
@@ -15,7 +15,7 @@ const ROUND = 10;
  * question → answer aloud → compare with the sample) needs a profile. Nothing is saved or sent.
  */
 export function ConversationView({ sections, lang }: { sections: ConversationSection[]; lang: string }) {
-  const [level, setLevel] = useState<PracticeLevel>("A1");
+  const [level, setLevel] = usePracticeLevel();
   const [mode, setMode] = useState<Mode>("list");
   const [tense, setTense] = useState<Tense | "all">("all");
   const [showUz, setShowUz] = useState(false);

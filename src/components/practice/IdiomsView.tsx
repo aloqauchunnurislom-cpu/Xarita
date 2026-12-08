@@ -4,14 +4,14 @@ import { useState } from "react";
 import { MemberGate } from "@/components/user/MemberGate";
 import type { Idiom, PracticeLevel } from "@/content/practice/types";
 import { t } from "@/i18n";
-import { Chips, LevelChips, RoundBar, levelIndex, shuffle } from "./ui";
+import { Chips, LevelChips, RoundBar, levelIndex, shuffle, usePracticeLevel } from "./ui";
 
 type Mode = "list" | "practice";
 const ROUND = 10;
 
 /** Idioms by level (user request 2026-12-01): the list is public, the quiz needs a profile. Nothing is saved. */
 export function IdiomsView({ idioms, lang }: { idioms: Record<PracticeLevel, Idiom[]>; lang: string }) {
-  const [level, setLevel] = useState<PracticeLevel>("A1");
+  const [level, setLevel] = usePracticeLevel();
   const [mode, setMode] = useState<Mode>("list");
   const list = idioms[level] ?? [];
 

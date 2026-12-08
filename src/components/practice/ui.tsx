@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { PRACTICE_LEVELS, type PracticeLevel } from "@/content/practice/types";
 import { t } from "@/i18n";
 
@@ -8,6 +9,20 @@ export const chip = (on: boolean) =>
   `shrink-0 rounded-full border px-3 py-1 text-sm font-semibold transition-colors ${on ? "border-ink bg-ink text-paper" : "border-rule-2 text-ink hover:border-ink"}`;
 
 export const levelIndex = (level: PracticeLevel) => PRACTICE_LEVELS.indexOf(level);
+
+/**
+ * The level of a practice page, A1 first. A link may open another level with `?daraja=B2` (2026-12-08: the end of
+ * the map sends B1 finishers to the B2 material); it is read after the first render, because the pages are static.
+ */
+export function usePracticeLevel(): [PracticeLevel, (level: PracticeLevel) => void] {
+  const [level, setLevel] = useState<PracticeLevel>("A1");
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("daraja")?.toUpperCase();
+    const found = PRACTICE_LEVELS.find((l) => l === asked);
+    if (found) setLevel(found);
+  }, []);
+  return [level, setLevel];
+}
 
 export function shuffle<T>(xs: T[]): T[] {
   const a = [...xs];

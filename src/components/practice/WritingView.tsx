@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { MemberGate } from "@/components/user/MemberGate";
-import type { PracticeLevel, WritingGenre, WritingSample } from "@/content/practice/types";
+import type { WritingGenre, WritingSample } from "@/content/practice/types";
 import { t } from "@/i18n";
-import { Chips, LevelChips, chip, levelIndex } from "./ui";
+import { Chips, LevelChips, chip, levelIndex, usePracticeLevel } from "./ui";
 
 const label = "text-xs font-semibold uppercase tracking-[0.12em] text-ink-3";
 const countWords = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
@@ -14,7 +14,7 @@ const countWords = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
  * phrases, checklist and a "write your own" box opens with a profile. Nothing is saved or sent.
  */
 export function WritingView({ samples, lang }: { samples: WritingSample[]; lang: string }) {
-  const [level, setLevel] = useState<PracticeLevel>("A1");
+  const [level, setLevel] = usePracticeLevel();
   const [genre, setGenre] = useState<WritingGenre | "all">("all");
   const [open, setOpen] = useState<string | null>(null);
   const ofLevel = useMemo(() => samples.filter((s) => s.level === level), [samples, level]);
