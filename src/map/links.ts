@@ -27,6 +27,17 @@ export const idiomsHref = (subjectId: string) => `/xarita/${subjectId}/idiomalar
 export const translationHref = (subjectId: string) => `/xarita/${subjectId}/tarjima`;
 export const writingHref = (subjectId: string) => `/xarita/${subjectId}/yozish`;
 export const listeningHref = (subjectId: string) => `/xarita/${subjectId}/tinglash`;
+/** Numbers, dates, time (2026-12-08) */
+export const numbersHref = (subjectId: string) => `/xarita/${subjectId}/sonlar`;
+
+/**
+ * Where a strand of the map is practised (2026-12-08: the strands were names only). Pronunciation → listening and
+ * shadowing, survival phrases → conversation, vocabulary → the weekly themes, numbers → their own page.
+ */
+export function strandHref(subjectId: string, strandId: string): string | null {
+  const page: Record<string, (s: string) => string> = { "S-PHON": listeningHref, "S-CHUNK": conversationHref, "S-VOCAB": themesHref, "S-NUM": numbersHref };
+  return subjectId === "english" ? (page[strandId]?.(subjectId) ?? null) : null;
+}
 /** «Farqlar» (2026-12-08): similar forms side by side — the list and one difference. */
 export const differencesHref = (subjectId: string) => `/xarita/${subjectId}/farqlar`;
 export const differenceHref = (subjectId: string, id: string) => `/xarita/${subjectId}/farqlar/${id}`;

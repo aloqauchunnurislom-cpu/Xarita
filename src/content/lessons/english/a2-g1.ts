@@ -109,7 +109,7 @@ export const a2g1: Record<string, StationLesson> = {
       q("I ___ sleeping. I was reading.", "Uxlayotganim yoʻq edi. Kitob oʻqiyotgan edim.", ["didn't", "wasn't", "weren't"], 1, "I bilan wasn't."),
       q("It ___ heavily at six o'clock.", "Soat oltida kuchli yomgʻir yogʻayotgan edi.", ["was raining", "raining", "were raining"], 0, "it bilan was raining."),
       q("___ you working at five? — Yes, I was.", "Soat beshda ishlayotgan edingizmi?", ["Did", "Were", "Was"], 1, "you bilan Were."),
-      q("We ___ in the park at three.", "Soat uchda bogʻda yurgan edik.", ["was walking", "were walking", "are walking"], 1, "we bilan were walking."),
+      q("We ___ in the park at three.", "Soat uchda bogʻda sayr qilayotgan edik.", ["was walking", "were walking", "are walking"], 1, "we bilan were walking."),
       q("Qaysi gap toʻgʻri?", "U kitob oʻqiyotgan edi.", ["She was reading a book.", "She reading a book.", "She were reading a book."], 0, "was + -ing; was tushib qolmaydi."),
     ],
     practice: {

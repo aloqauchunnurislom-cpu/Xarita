@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonSlot } from "@/components/graph/LessonSlot";
+import { StationPrompts } from "@/components/graph/StationPrompts";
 import { StationLessonView } from "@/components/lesson/StationLessonView";
 import { StationExtras } from "@/components/reading/StationExtras";
 import { reviewLesson, reviewQuiz, stationLesson } from "@/content/lessons";
@@ -17,8 +18,9 @@ import { TopicTable } from "@/components/graph/TopicTable";
 import { lineColor } from "@/lib/lines";
 import { t } from "@/i18n";
 import { impliedPrerequisites, nextNodes, strandsOf } from "@/map/graph";
-import { mapHref, nodeHref } from "@/map/links";
+import { mapHref, nodeHref, strandHref } from "@/map/links";
 import { getMap } from "@/map/load";
+import { stationPrompts } from "@/map/prompts";
 import { mapSubjects } from "@/map/registry";
 import type { GraphNode, MapGraph } from "@/map/types";
 import { stationNumber } from "@/map/view";
@@ -99,6 +101,23 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
     nodeId: node.id,
     next: nextNode && { href: nodeHref(subjectId, nextNode.id), title: nextNode.title, number: stationNumber(graph, nextNode.id) },
   };
+  // ready AI prompts, built from the station's lesson (English map only: the prompts speak of learning English)
+  const cefr = /\b(A1|A2|B1|B2|C1|C2)\b/.exec(level.title)?.[1] ?? null;
+  const covered = node.type === "review" ? [...new Set(node.covers.flatMap((tp) => homeOf(graph, tp)?.title ?? []))] : undefined;
+  const prompts =
+    graph.contentLang === "en" && stationLessonData
+      ? stationPrompts({
+          title: node.title,
+          level: cefr,
+          focus: stationLessonData.rules.map((r) => (r.titleEn ? `${r.title} (${r.titleEn})` : r.title)),
+          mistakes: stationLessonData.rules.flatMap((r) => (r.warn ? [r.warn] : [])),
+          before: order
+            .slice(0, Math.max(0, order.indexOf(node.id)))
+            .flatMap((id) => (graph.nodes.get(id)?.type === "module" ? [graph.nodes.get(id)!.title] : []))
+            .slice(-4),
+          covers: covered,
+        })
+      : [];
   const content = getSubject(subjectId);
   const lessons = lessonsOf(subjectId, node.id).flatMap((topicId) => {
     const topic = content?.levels.flatMap((l) => l.topics).find((tp) => tp.id === topicId);
@@ -172,6 +191,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
               <StationLessonView lesson={stationLessonData} levelIndex={node.levelIndex} nav={nav} />
             </div>
           )}
+          <StationPrompts prompts={prompts} c={line} />
           <StationExtras subjectId={subjectId} nodeId={node.id} levelIndex={node.levelIndex} lang={graph.contentLang} />
           {node.type === "module" ? (
             <>
@@ -196,12 +216,21 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
               <h2 id="strands-title" className={h2}>{t.graph.strandsTitle}</h2>
               <p className="mt-2 text-sm text-ink-3">{t.graph.strandsText}</p>
               <ul className="mt-3 space-y-2 text-sm text-ink-2">
-                {strands.map((s) => (
-                  <li key={s.id} className="flex gap-3">
-                    <StrandMark index={graph.strands.indexOf(s)} />
-                    <span className="min-w-0">{s.title}</span>
-                  </li>
-                ))}
+                {strands.map((s) => {
+                  const href = strandHref(subjectId, s.id);
+                  return (
+                    <li key={s.id} className="flex gap-3">
+                      <StrandMark index={graph.strands.indexOf(s)} />
+                      {href ? (
+                        <Link href={href} className="min-w-0 font-semibold text-ink underline decoration-rule-2 underline-offset-2 hover:decoration-ink">
+                          {s.title} <span aria-hidden="true">→</span>
+                        </Link>
+                      ) : (
+                        <span className="min-w-0">{s.title}</span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           )}

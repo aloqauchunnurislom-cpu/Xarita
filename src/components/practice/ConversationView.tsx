@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { MemberGate } from "@/components/user/MemberGate";
+import { SpeakButton } from "@/components/ui/SpeakButton";
 import type { ConversationPair, ConversationSection, PracticeLevel, Tense } from "@/content/practice/types";
 import { t } from "@/i18n";
 import { Chips, LevelChips, LevelSign, RoundBar, chip, levelIndex, shuffle } from "./ui";
@@ -76,24 +77,26 @@ function PairCard({ n, p, showUz, lang, level }: { n: number; p: ConversationPai
     <li className="rounded-2xl border border-rule bg-card p-4" style={{ borderLeft: `5px solid var(--l${levelIndex(level)})` }}>
       <p className="flex gap-2">
         <span className="tabular w-6 shrink-0 text-sm font-bold text-ink-3">{n}.</span>
-        <span>
+        <span className="min-w-0 flex-1">
           <span lang={lang} className="block font-semibold text-ink">
             {p.q}
           </span>
           {showUz && <span className="mt-0.5 block text-sm text-ink-3">{p.qUz}</span>}
         </span>
+        <SpeakButton text={p.q} className="-mt-1" />
       </p>
       <p className="mt-2 flex gap-2">
         <span aria-hidden="true" className="w-6 shrink-0 text-sm font-bold text-ink-3">
           —
         </span>
         <span className="sr-only">{t.practice.conversation.answer}: </span>
-        <span>
+        <span className="min-w-0 flex-1">
           <span lang={lang} className="block text-ink-2">
             {p.a}
           </span>
           {showUz && <span className="mt-0.5 block text-sm text-ink-3">{p.aUz}</span>}
         </span>
+        <SpeakButton text={p.a} className="-mt-1" />
       </p>
     </li>
   );

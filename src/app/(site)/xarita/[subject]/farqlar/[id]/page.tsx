@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SpeakButton } from "@/components/ui/SpeakButton";
 import { notFound } from "next/navigation";
 import { DiffQuiz } from "@/components/differences/DiffQuiz";
 import { Marked } from "@/components/lesson/Marked";
@@ -132,8 +133,9 @@ export default async function DifferencePage({ params }: { params: Promise<Param
                 return (
                   <li key={k} className="rounded-xl border border-rule bg-card py-3 pl-4 pr-4" style={{ borderLeft: `6px solid ${fc.base}` }}>
                     <p className="text-xs font-semibold text-ink-3">{d.forms[s.form].name}</p>
-                    <p className="mt-1 text-lg font-bold text-ink">
+                    <p className="mt-1 flex items-start justify-between gap-2 text-lg font-bold text-ink">
                       <Marked text={s.en} c={fc} lang={lang} />
+                      <SpeakButton text={s.en} className="-mr-2 -mt-0.5" />
                     </p>
                     <p className="mt-0.5 text-sm text-ink-2">{s.uz}</p>
                     <p className="mt-2 text-sm text-ink-2">
@@ -162,8 +164,9 @@ export default async function DifferencePage({ params }: { params: Promise<Param
                     <ul className="mt-2 space-y-2">
                       {items.map((e) => (
                         <li key={e.en} className="border-l-2 border-rule pl-3">
-                          <p className="font-semibold text-ink">
+                          <p className="flex items-start justify-between gap-2 font-semibold text-ink">
                             <Marked text={e.en} c={fc} lang={lang} />
+                            <SpeakButton text={e.en} className="-mt-1" />
                           </p>
                           <p className="text-sm text-ink-3">{e.uz}</p>
                         </li>

@@ -136,7 +136,7 @@ export const a2g4: Record<string, StationLesson> = {
     ],
     quiz: [
       q("I gave ___ a present.", "Malikaga sovgʻa berdim.", ["Malika", "to Malika", "for Malika"], 0, "kimga + nimani: gave Malika a present."),
-      q("Can you give ___, please?", "Uni menga bera olasizmi?", ["it to me", "me it", "to me it"], 0, "it boʻlsa — give it to me."),
+      q("Can you give ___, please?", "Uni menga bera olasizmi?", ["it to me", "it for me", "to me it"], 0, "it boʻlsa — give it to me."),
       q("She sent a letter ___ her friend.", "U doʻstiga xat yubordi.", ["to", "for", "at"], 0, "send … to."),
       q("I bought a toy ___ my son.", "Oʻgʻlimga oʻyinchoq oldim.", ["for", "to", "at"], 0, "buy … for."),
       q("Show ___ your new phone!", "Yangi telefoningizni menga koʻrsating!", ["me", "to me", "for me"], 0, "kimga + nimani: show me your phone."),

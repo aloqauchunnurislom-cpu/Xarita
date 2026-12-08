@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { LessonRule } from "@/content/lessons/types";
 import { t } from "@/i18n";
 import { type LineColor, softLine } from "@/lib/lines";
+import { SpeakButton } from "@/components/ui/SpeakButton";
 import { Marked } from "./Marked";
 
 /**
@@ -172,9 +173,12 @@ export function RulesPanel({
         {rule.examples && (
           <ul className="mt-4 space-y-2">
             {rule.examples.map((e, i) => (
-              <li key={e.en} className="lesson-row rounded-xl border-l-4 bg-paper px-3 py-2" style={{ borderColor: c.base, "--d": `${150 + i * 80}ms` } as React.CSSProperties}>
-                <span className="block font-semibold text-ink"><Marked text={e.en} c={c} lang={lang} /></span>
-                <span className="block text-sm text-ink-3">{e.uz}</span>
+              <li key={e.en} className="lesson-row flex items-start gap-2 rounded-xl border-l-4 bg-paper px-3 py-2" style={{ borderColor: c.base, "--d": `${150 + i * 80}ms` } as React.CSSProperties}>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold text-ink"><Marked text={e.en} c={c} lang={lang} /></span>
+                  <span className="block text-sm text-ink-3">{e.uz}</span>
+                </span>
+                {lang === "en" && <SpeakButton text={e.en} className="-mr-1 -mt-0.5" />}
               </li>
             ))}
           </ul>

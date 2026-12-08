@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { IrregularVerb, VerbLevel, VerbSentence } from "@/content/verbs/english";
+import { SpeakButton } from "@/components/ui/SpeakButton";
 import { t } from "@/i18n";
 
 type Tab = "table" | "cards" | "choose" | "type" | "sentences";
@@ -151,7 +152,12 @@ function VerbTable({ verbs, total }: { verbs: IrregularVerb[]; total: number }) 
             <tbody className="divide-y divide-rule">
               {shown.map((v) => (
                 <tr key={v.v1}>
-                  <th scope="row" lang="en" className="px-4 py-2.5 font-bold text-ink">{v.v1}</th>
+                  <th scope="row" lang="en" className="px-4 py-1.5 font-bold text-ink">
+                    <span className="flex items-center gap-1">
+                      {v.v1}
+                      <SpeakButton text={`${v.v1}, ${v.v2}, ${v.v3}`} />
+                    </span>
+                  </th>
                   <td lang="en" className="px-4 py-2.5 text-ink">{v.v2}</td>
                   <td lang="en" className="px-4 py-2.5 text-ink">{v.v3}</td>
                   <td className="px-4 py-2.5 text-ink-2">{v.uz}</td>
@@ -226,9 +232,12 @@ function Cards({ verbs }: { verbs: IrregularVerb[] }) {
         <p className="mt-2 text-ink-2">{v.uz}</p>
         <div className="mt-6 min-h-[4.5rem]" aria-live="polite">
           {open ? (
-            <p lang="en" className="text-2xl font-bold text-ink">
-              {v.v2} <span className="text-ink-3">·</span> {v.v3}
-            </p>
+            <div className="flex items-center justify-center gap-2">
+              <p lang="en" className="text-2xl font-bold text-ink">
+                {v.v2} <span className="text-ink-3">·</span> {v.v3}
+              </p>
+              <SpeakButton text={`${v.v1}, ${v.v2}, ${v.v3}`} />
+            </div>
           ) : (
             <button type="button" onClick={() => setOpen(true)} className="rounded-full border border-rule-2 px-5 py-2 font-semibold text-ink hover:border-ink">
               {t.verbs.cardShow}

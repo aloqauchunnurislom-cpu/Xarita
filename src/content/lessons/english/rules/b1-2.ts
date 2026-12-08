@@ -104,10 +104,12 @@ export const b1Rules2: Record<string, RulesOnly> = {
         examples: [ex("[Are] we [allowed to] take photos here?", "Bu yerda suratga olishga ruxsat bormi?"), ex("When I was young, I [wasn't allowed to] stay out late.", "Yoshligimda kechgacha koʻchada qolishga ruxsat yoʻq edi."), ex("You [needn't] wash the dishes. I'll do it.", "Idishlarni yuvishingiz shart emas. Men yuvaman.")],
       },
       {
-        title: "Maslahat: should, ought to",
-        titleEn: "You ought to rest.",
+        title: "Maslahat: should, ought to, had better",
+        titleEn: "You ought to rest. You'd better hurry.",
         text:
-          "Maslahat uchun [should] ning rasmiyroq egizagi bor — [ought to]: You [ought to] see a doctor = You [should] see a doctor. ought to faqat tasdiqda koʻproq ishlatiladi; inkor va savolda should qulayroq.",
+          "Maslahat uchun [should] ning rasmiyroq egizagi bor — [ought to]: You [ought to] see a doctor = You [should] see a doctor. ought to faqat tasdiqda koʻproq ishlatiladi; inkor va savolda should qulayroq.\n" +
+          "Maslahat ogohlantirishga aylansa — «shunday qilganingiz maʼqul, aks holda yomon boʻladi» — [had better] ishlatiladi, jonli nutqda qisqa shakli ['d better]: You['d better] hurry, or you'll miss the bus. Inkori — [had better not]. Shakli oʻtgan zamonga oʻxshasa ham, maʼnosi hozir va kelajak haqida; undan keyin feʼl to siz keladi.",
+        examples: [ex("You['d better] charge your phone before the trip.", "Safardan oldin telefoningizni quvvatlab olganingiz maʼqul."), ex("We['d better not] be late for the exam.", "Imtihonga kechikmaganimiz maʼqul.")],
         warn: "✗ You mustn't come — agar «shart emas» demoqchi boʻlsangiz. → ✓ You [needn't] / [don't have to] come. mustn't — taqiq!",
         tip: "Uch eshikni tasavvur qiling: must — eshik ochiq, kirish shart; needn't — eshik ochiq, xohlasangiz kirasiz; mustn't — eshik qulf.",
       },
@@ -317,7 +319,7 @@ export const b1Rules2: Record<string, RulesOnly> = {
 
   // ── B1-20 Relative clauses: whose, where
   "B1-20": {
-    intro: "Aniqlovchi ergash gap davomi: whose — «kimningki», where — «qayerdaki», who / that ning tushib qolishi.",
+    intro: "Aniqlovchi ergash gap davomi: whose — «kimningki», where — «qayerdaki», who / that ning tushib qolishi va vergul bilan ajratilgan qoʻshimcha maʼlumot.",
     rules: [
       {
         title: "whose — egalik",
@@ -343,6 +345,16 @@ export const b1Rules2: Record<string, RulesOnly> = {
         },
         warn: "✗ The man who his car was stolen… ✗ The town where I live in… → ✓ The man [whose] car… The town [where] I live (in siz).",
         tip: "whose dan keyin doim ot keladi: whose car, whose sister, whose idea.",
+      },
+      {
+        title: "Vergul bilan: qoʻshimcha maʼlumot",
+        titleEn: "My brother, who lives in London, is a doctor.",
+        text:
+          "Baʼzan ergash gap «qaysi biri?» degan savolga javob bermaydi — kim yoki nima haqida gapirayotganimiz allaqachon maʼlum, biz shunchaki qoʻshimcha maʼlumot qoʻshamiz. Bunday ergash gap ikki tomondan [vergul] bilan ajratiladi, unda faqat [who] (odam) va [which] (narsa) ishlatiladi: that kelmaydi va who / which tushib qolmaydi.\n" +
+          "My brother, [who] lives in London, is a doctor — akam bitta, qaysi aka ekanini aniqlash shart emas. Oʻzbekchada buni koʻpincha tire bilan beramiz: «Akam — u Londonda yashaydi — shifokor».",
+        examples: [ex("Malika, [who] is my best friend, lives next door.", "Eng yaqin dugonam Malika qoʻshnimizda yashaydi."), ex("Our car, [which] is very old, broke down again.", "Juda eski mashinamiz yana buzildi.")],
+        warn: "✗ My father, that is a teacher, plays chess. → ✓ My father, [who] is a teacher, plays chess. Vergul boʻlsa — that emas, who / which.",
+        tip: "Vergullar orasidagi qismni olib tashlang: gap baribir toʻliq va tushunarli qolsa, bu — qoʻshimcha maʼlumot.",
       },
     ],
   },

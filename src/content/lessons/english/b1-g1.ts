@@ -228,7 +228,7 @@ export const b1g1: Record<string, StationLesson> = {
       q("English ___ all over the world.", "Ingliz tilida butun dunyoda gapiriladi.", ["is spoken", "speaks", "is speaking"], 0, "Passiv: is + V3 (spoken)."),
       q("This film ___ in 2015.", "Bu film 2015-yilda suratga olingan.", ["was made", "made", "is made"], 0, "Oʻtmishda, passiv: was made."),
       q("The rooms ___ every morning.", "Xonalar har kuni ertalab tozalanadi.", ["are cleaned", "clean", "is cleaned"], 0, "Koʻplik + odat: are cleaned."),
-      q("The telephone was invented ___ Alexander Bell.", "Telefonni Aleksandr Bell ixtiro qilgan.", ["by", "from", "with"], 0, "Bajaruvchi — by."),
+      q("The telephone was invented ___ Alexander Graham Bell.", "Telefonni Aleksandr Grem Bell ixtiro qilgan.", ["by", "from", "with"], 0, "Bajaruvchi — by."),
       q("Qaysi gap toʻgʻri?", "Uy 1990-yilda qurilgan.", ["The house was built in 1990.", "The house built in 1990.", "The house was build in 1990."], 0, "was + V3 (built)."),
       q("Our car ___ last night.", "Mashinamiz kecha kechasi oʻgʻirlandi.", ["was stolen", "stole", "was stealing"], 0, "Kim oʻgʻirlagani nomaʼlum: was stolen."),
       q("Where ___ the tickets sold?", "Chiptalar qayerda sotiladi?", ["are", "do", "is"], 0, "Savol: are + ega + V3."),

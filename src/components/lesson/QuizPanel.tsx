@@ -170,11 +170,13 @@ function Gap({ text, fill, c, lang }: { text: string; fill: string | null; c: Li
   if (parts.length === 1) return <span>{text}</span>;
   const gaps = parts.length - 1;
   const words = fill === null ? [] : gaps > 1 && fill.split(" / ").length === gaps ? fill.split(" / ") : [fill];
+  // a contraction fills the gap without the space before it: "I ___ a tea" + "'d like" → "I'd like a tea"
+  const glued = (i: number) => fill !== null && i < gaps && (words[i] ?? "").startsWith("'");
   return (
     <span lang={lang}>
       {parts.map((part, i) => (
         <Fragment key={i}>
-          {part}
+          {glued(i) ? part.replace(/\s+$/, "") : part}
           {i < gaps &&
             (fill !== null ? (
               <span className="lesson-swap inline-block">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SpeakButton } from "@/components/ui/SpeakButton";
 import { notFound } from "next/navigation";
 import { ReadingQuiz } from "@/components/reading/ReadingQuiz";
 import { MemberGate } from "@/components/user/MemberGate";
@@ -77,9 +78,12 @@ export default async function ReadingTextPage({ params }: { params: Promise<Para
             <div className="mt-4 space-y-5">
               {r.paragraphs.map((para, i) => (
                 <div key={i}>
-                  <p lang={lang} className="whitespace-pre-line text-lg leading-relaxed text-ink">
-                    {para.en}
-                  </p>
+                  <div className="flex items-start gap-2">
+                    <p lang={lang} className="min-w-0 flex-1 whitespace-pre-line text-lg leading-relaxed text-ink">
+                      {para.en}
+                    </p>
+                    <SpeakButton text={para.en} />
+                  </div>
                   <details className="group mt-2">
                     <summary className="inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border border-rule-2 px-3 py-1 text-xs font-semibold text-ink-2 hover:border-ink">
                       <span aria-hidden="true" className="transition-transform group-open:rotate-90">›</span> {t.reading.translation}

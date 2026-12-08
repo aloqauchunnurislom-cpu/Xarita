@@ -4,6 +4,8 @@ import { useState } from "react";
 import type { ExampleGroup } from "@/content/lessons/types";
 import { t } from "@/i18n";
 import type { LineColor } from "@/lib/lines";
+import { SpeakButton } from "@/components/ui/SpeakButton";
+import { useCanSpeak } from "@/lib/speech";
 import { Marked } from "./Marked";
 
 /**
@@ -11,6 +13,8 @@ import { Marked } from "./Marked";
  * small self-check: read the English, guess the meaning, tap to see it.
  */
 export function ExamplesPanel({ groups, c, onDone, math = false }: { groups: ExampleGroup[]; c: LineColor; onDone: () => void; math?: boolean }) {
+  // room for the speaker button only when it is drawn (an English lesson in a browser with an English voice)
+  const voice = useCanSpeak() && !math;
   const [group, setGroup] = useState<string>("all");
   const [hideUz, setHideUz] = useState(false);
   const [shown, setShown] = useState<Set<string>>(new Set());
@@ -87,19 +91,20 @@ export function ExamplesPanel({ groups, c, onDone, math = false }: { groups: Exa
                   </>
                 );
                 return (
-                  <li key={key} className="lesson-row" style={{ "--d": `${i * 60}ms` } as React.CSSProperties}>
+                  <li key={key} className="lesson-row relative" style={{ "--d": `${i * 60}ms` } as React.CSSProperties}>
                     {hideUz ? (
                       <button
                         type="button"
                         aria-expanded={open}
                         onClick={() => reveal(key)}
-                        className="h-full w-full rounded-xl border border-rule bg-paper px-3 py-2.5 text-left transition-colors hover:border-ink"
+                        className={`h-full w-full rounded-xl border border-rule bg-paper py-2.5 pl-3 text-left transition-colors hover:border-ink ${voice ? "pr-10" : "pr-3"}`}
                       >
                         {body}
                       </button>
                     ) : (
-                      <div className="h-full rounded-xl border border-rule bg-paper px-3 py-2.5">{body}</div>
+                      <div className={`h-full rounded-xl border border-rule bg-paper py-2.5 pl-3 ${voice ? "pr-10" : "pr-3"}`}>{body}</div>
                     )}
+                    {voice && <SpeakButton text={e.en} className="absolute right-1.5 top-1.5" />}
                   </li>
                 );
               })}

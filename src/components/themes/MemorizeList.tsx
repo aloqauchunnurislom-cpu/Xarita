@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { MemorizeGroup } from "@/content/themes";
 import { t } from "@/i18n";
+import { SpeakButton } from "@/components/ui/SpeakButton";
 import type { LineColor } from "@/lib/lines";
 
 /** A sentence with its `[ ]` parts — the words learners change to fit their own life — underlined with dots. */
@@ -84,6 +85,7 @@ export function MemorizeList({ id, groups, lang, line }: { id: string; groups: M
                         <Slots text={m.uz} />
                       </span>
                     </span>
+                    {!covered && <SpeakButton text={m.en} className="-mt-1" />}
                     <span className="tabular mt-0.5 h-fit shrink-0 rounded-md border border-rule-2 px-1.5 text-xs font-bold text-ink-2">
                       <span className="sr-only">{work.levelTitle(m.level)}</span>
                       <span aria-hidden="true">{m.level}</span>

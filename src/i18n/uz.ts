@@ -762,7 +762,7 @@ export const uz = {
     legendImplied: "Bu ham kerak, lekin boshqa bekat orqali allaqachon talab qilingan",
     legendHint: "Har bir bekat oldidan nimani bilish kerakligi uning sahifasida yozilgan.",
     strandsTitle: "Yondosh yoʻnalishlar",
-    strandsText: "Bular alohida bekat emas: modullar bilan yonma-yon boradi.",
+    strandsText: "Bular alohida bekat emas: modullar bilan yonma-yon boradi. Nomini bossangiz, ularni mashq qiladigan boʻlim ochiladi.",
     strandRange: (from: string, to: string) => (from === to ? from : `${from} → ${to}`),
     // node page
     nodeDescription: (title: string, level: string) => `${title} — ${level}. Avval nimani bilish kerak va undan keyin nima ochiladi.`,
@@ -1097,6 +1097,38 @@ export const uz = {
     roundOf: (i: number, n: number) => `${i} / ${n}`,
     score: (ok: number, n: number) => `${n} tadan ${ok} tasi toʻgʻri`,
     membersNote: "Roʻyxat hammaga ochiq; mashq rejimi profil bilan ishlaydi (profil bepul va bir daqiqada yaratiladi).",
+    // numbers, dates, time (2026-12-08): the map's strand S-NUM
+    numbers: {
+      title: "Sonlar, sanalar, vaqt",
+      titleEn: "Numbers, dates and time",
+      intro:
+        "Narx, telefon raqami, uchrashuv vaqti, tugʻilgan kun — bularsiz A1 darajasi ham boʻlmaydi. Avval qisqa qoidalarni koʻring, keyin mashq qiling: savollar har safar yangidan tuziladi.",
+      metaDescription: "Inglizcha sonlar, tartib sonlar, sanalar, yillar, soat va narxlarni aytish: qisqa qoidalar va cheksiz mashq.",
+      hint: "Sonlar, tartib sonlar, sanalar, soat va narxlar",
+      count: "5 ta qoida · cheksiz mashq",
+      rulesTitle: "Qoidalar",
+      written: "Yozilishi",
+      said: "Aytilishi",
+      note: "Izoh",
+      practiceTitle: "Mashq",
+      modeLabel: "Mashq",
+      modes: { number: "Sonlar", time: "Vaqt", date: "Sanalar", listen: "Tinglab yozing" },
+      modeHints: {
+        number: "Raqam bilan yozilgan son qanday aytilishini tanlang.",
+        time: "Soatdagi vaqt qanday aytilishini tanlang: past — oʻtdi, to — qoldi.",
+        date: "Oʻzbekcha yozilgan sana inglizcha qanday aytilishini tanlang.",
+        listen: "Qurilma sonni aytadi — siz uni raqamlar bilan yozasiz. Ayniqsa 13 / 30 kabi juftlarga quloq soling.",
+      },
+      askNumber: "Bu son qanday aytiladi?",
+      askTime: "Soat necha? Qanday aytiladi?",
+      askDate: "Bu sana inglizcha qanday aytiladi?",
+      askListen: "Tinglang va eshitgan sonni raqamlar bilan yozing.",
+      listen: "Eshitish",
+      typeLabel: "Son (raqamlar bilan)",
+      right: "✓ Toʻgʻri!",
+      wrong: "Toʻgʻrisi:",
+      strandLink: "Mashq qilish",
+    },
     mapHint: "Suhbat, idiomalar, farqlar, tarjima, oʻqish, mavzular va feʼllar",
     tenses: {
       "present-simple": "Hozirgi oddiy zamon",
@@ -1301,6 +1333,26 @@ export const uz = {
         "Oxirida natijangizni koʻrasiz va yangi 10 ta gap bilan davom etasiz.",
       ],
     },
+  },
+
+  // reading English aloud with the browser's own voice (2026-12-08, lib/speech.ts)
+  speech: {
+    listen: "Tinglash",
+    stop: "Toʻxtatish",
+    title: "Inglizcha oʻqib berish (qurilmangizdagi ovoz bilan)",
+  },
+
+  // "Continue with AI" on a station page (2026-12-08)
+  stationAi: {
+    title: "AI bilan davom eting",
+    hint: "Promptni nusxalang yoki bir bosishda AI yordamchida oching: unda shu bekatning mavzusi, darajangiz, oldingi bekatlar va oʻzbek tilida soʻzlashuvchilar koʻp qiladigan xatolar yozilgan.",
+    kinds: {
+      explain: { label: "Tushuntir", hint: "Qoida boshqa soʻzlar va yangi misollar bilan" },
+      practice: { label: "Mashq qildir", hint: "10 ta mashq — har bir javobingiz tekshiriladi" },
+      talk: { label: "Suhbatlash", hint: "Mavzuni jonli suhbatda ishlatish; ovozli rejimda talaffuz ham" },
+      check: { label: "Meni tekshir", hint: "8 ta savol: keyingi bekatga tayyormisiz?" },
+    },
+    note: "AI ham xato qilishi mumkin. Javobi shu bekatdagi qoidaga zid boʻlsa, darsdagi qoidaga ishoning.",
   },
 
   notFound: {

@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { t } from "@/i18n";
+import { strandHref } from "@/map/links";
 import type { MapView } from "@/map/view";
 import { Marker } from "./Marker";
 import { StrandMark } from "./StrandMark";
@@ -49,17 +51,26 @@ export function MapLegend({ view }: { view: MapView }) {
           </h2>
           <p className="mt-1 text-sm text-ink-3">{t.graph.strandsText}</p>
           <ul className="mt-3 space-y-2 text-sm text-ink-2">
-            {view.strands.map((s, i) => (
+            {view.strands.map((s, i) => {
+              const href = strandHref(view.subjectId, s.id);
+              return (
               <li key={s.id} className="flex gap-3">
                 <StrandMark index={i} />
                 <span className="min-w-0">
-                  {s.title}
+                  {href ? (
+                    <Link href={href} className="font-semibold text-ink underline decoration-rule-2 underline-offset-2 hover:decoration-ink">
+                      {s.title} <span aria-hidden="true">→</span>
+                    </Link>
+                  ) : (
+                    s.title
+                  )}
                   <span className="block text-xs text-ink-3">
                     {t.graph.strandRange(view.levels[levelOf(s.startsAt)].title, view.levels[s.lastLevel].title)}
                   </span>
                 </span>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </section>
       )}

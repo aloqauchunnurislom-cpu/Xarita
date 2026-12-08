@@ -79,6 +79,7 @@ export const b1Rules3: Record<string, RulesOnly> = {
         text:
           "Oʻzbek tilida «U: «Men charchadim», — dedi» (koʻchirma gap) va «U charchaganini aytdi» (oʻzlashtirma gap) farqlanadi. Ingliz tilida oʻzlashtirma gapda [said] yoki [told] + kimgadir ishlatiladi va eng muhimi — feʼl zamoni [bir qadam orqaga] suriladi, chunki aytilgan gap endi oʻtmishda qoldi.\n" +
           "\"I am tired,\" he said. → He said (that) he [was] tired. that ni tushirib qoldirish mumkin.",
+        tip: "Zamon har doim ham surilmaydi. Aytilgan gap hozir ham toʻgʻri boʻlsa, uni oʻzgartirmaslik mumkin: He said he lives in Tashkent (hali ham oʻsha yerda yashaydi). Yetkazuvchi feʼl hozirgi zamonda boʻlsa ham zamon oʻzgarmaydi: She says she is tired.",
         table: {
           head: ["Koʻchirma gap", "Oʻzlashtirma gap"],
           rows: [
