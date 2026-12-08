@@ -72,6 +72,9 @@ src/
                             (200 per level: 150 uz→en, 50 en→uz) + reading, themes, verbs. Lists public, practice modes and
                             the translation trainer members only. Data: src/content/conversation|idioms|translation|writing
                             (english.ts each, types in src/content/practice), cards from components/practice/extras.ts
+                            tinglash/ = Listening (user request 2026-12-08, public): 60 A1 shadowing videos from the YouTube playlist
+                            of the channel English Shadowing (src/content/listening), short topics then longer stories; links open
+                            YouTube (no embed), the channel is credited
     (admin)/admin/          ADMIN PANEL (user request 2026-11-24), own frame (AdminShell), noindex, not linked, LOCKED (middleware):
                             dashboard, content/ (subject JSON editor), site/ (home texts), users/ (stats, survey,
                             learners), bot/ (broadcast, send log). Local editors → /api/admin/* (dev only);

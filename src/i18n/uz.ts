@@ -1146,6 +1146,31 @@ export const uz = {
       sayIt: "Javobingizni ovoz chiqarib ayting",
       done: "Raund tugadi. Qiyin boʻlgan savollarni roʻyxatdan qayta oʻqib chiqing.",
     },
+    listening: {
+      title: "Tinglash",
+      titleEn: "Listening",
+      metaDescription: "A1 darajadagi ingliz tilidagi videolar: tinglang va takrorlang (shadowing). Qisqa kundalik mavzular va uzunroq hikoyalar.",
+      intro:
+        "Quloq ham mashq bilan oʻrganadi. Bu videolarda ingliz tili sekin va aniq gapiriladi — har bir gapni tinglang, soʻng xuddi shunday ohangda takrorlang. Qisqa mavzulardan boshlang, keyin uzunroq hikoyalarga oʻting.",
+      count: (n: number) => `${n} ta video`,
+      hint: "Tinglang va takrorlang (shadowing)",
+      credit: (channel: string) => `Videolar muallifi: ${channel} kanali.`,
+      playlist: "Pleylistni YouTubeʼda ochish",
+      newTab: "(YouTubeʼda, yangi oynada ochiladi)",
+      level: (l: string) => `Daraja: ${l}`,
+      groups: {
+        short: { title: "Qisqa mavzular", text: "2–7 daqiqa: oila, sayohat, ovqat, ish va boshqa kundalik mavzular." },
+        long: { title: "Uzunroq hikoyalar", text: "8–15 daqiqa: hayot, kayfiyat va odatlar haqida sekin oʻqilgan hikoyalar." },
+      },
+      howTitle: "Qanday mashq qilish kerak",
+      how: [
+        "Avval videoni toʻxtatmasdan bir marta tinglang — umumiy maʼnoni tushunishga harakat qiling.",
+        "Ikkinchi marta har gapdan keyin toʻxtating va uni ovoz chiqarib takrorlang.",
+        "Uchinchi marta diktor bilan bir vaqtda, uning ohangi va tezligida gapiring.",
+        "Notanish soʻzlarni daftarga yozing; bitta videoni bir necha kun takrorlash ham foydali.",
+      ],
+      minutes: (d: string) => `${d} daqiqa`,
+    },
     idioms: {
       title: "Idiomalar",
       titleEn: "Idioms",

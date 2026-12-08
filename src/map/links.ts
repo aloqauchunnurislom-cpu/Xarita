@@ -26,5 +26,6 @@ export const conversationHref = (subjectId: string) => `/xarita/${subjectId}/suh
 export const idiomsHref = (subjectId: string) => `/xarita/${subjectId}/idiomalar`;
 export const translationHref = (subjectId: string) => `/xarita/${subjectId}/tarjima`;
 export const writingHref = (subjectId: string) => `/xarita/${subjectId}/yozish`;
+export const listeningHref = (subjectId: string) => `/xarita/${subjectId}/tinglash`;
 
 export const nodeHref = (subjectId: string, nodeId: string) => `/xarita/${subjectId}/${encodeURIComponent(nodeId)}`;
