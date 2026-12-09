@@ -155,7 +155,7 @@ export const practiceA1: Record<string, StationLesson> = {
       group("text", "Matn: My School Bag", [
         ex("Hello! I am Malika. This is my school bag. It is blue and big.", "Salom! Men Malikaman. Bu mening maktab sumkam. U koʻk va katta."),
         ex("[A] book is in my bag. It is green. [A] notebook is in my bag. It is red. [A] pen is black. [A] pencil is yellow.", "Sumkamda bitta kitob bor. U yashil. Sumkamda daftar bor. U qizil. Ruchka qora. Qalam sariq."),
-        ex("I have [an] orange ruler. [An] eraser is small. [A] pencil case is blue. It is nice.", "Mening toʻq sariq chizgʻichim bor. Oʻchirgʻich kichkina. Penal koʻk. U chiroyli."),
+        ex("I have [an] orange ruler. [An] eraser is small. [An] English book is in my bag too. [A] pencil case is blue. It is nice.", "Mening toʻq sariq chizgʻichim bor. Oʻchirgʻich kichkina. Sumkamda ingliz tili kitobi ham bor. Penal koʻk. U chiroyli."),
         ex("My school bag is very important. It is [a] good school bag!", "Maktab sumkam juda muhim. U yaxshi maktab sumkasi!"),
       ]),
     ],
@@ -176,7 +176,7 @@ export const practiceA1: Record<string, StationLesson> = {
     ],
     practice: {
       speaking: [
-        speak("Find words with A and with An in the text.", "Matndan a va an bilan kelgan soʻzlarni toping.", "A: a book, a notebook, a pen, a pencil, a pencil case, a good school bag. An: an orange ruler, an eraser."),
+        speak("Find five words with A and three words with An in the text.", "Matndan a bilan kelgan beshta va an bilan kelgan uchta soʻzni toping.", "A: a book, a notebook, a pen, a pencil, a pencil case. An: an orange ruler, an eraser, an English book."),
       ],
     },
   }),

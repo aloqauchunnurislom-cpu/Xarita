@@ -212,8 +212,8 @@ Hello! I am Malika. This is my school bag. It is blue and big.
 A book is in my bag. It is green. A notebook is in my bag. It is red. A pen is black. A pencil is yellow.  
 *Sumkamda bitta kitob bor. U yashil. Sumkamda daftar bor. U qizil. Ruchka qora. Qalam sariq.*
 
-I have an orange ruler. An eraser is small. A pencil case is blue. It is nice.  
-*Mening toʻq sariq chizgʻichim bor. Oʻchirgʻich kichkina. Penal koʻk. U chiroyli.*
+I have an orange ruler. An eraser is small. An English book is in my bag too. A pencil case is blue. It is nice.  
+*Mening toʻq sariq chizgʻichim bor. Oʻchirgʻich kichkina. Sumkamda ingliz tili kitobi ham bor. Penal koʻk. U chiroyli.*
 
 My school bag is very important. It is a good school bag!  
 *Maktab sumkam juda muhim. U yaxshi maktab sumkasi!*
