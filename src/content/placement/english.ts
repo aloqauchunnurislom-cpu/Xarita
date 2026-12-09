@@ -22,9 +22,9 @@ export const englishPlacement: PlacementItem[] = [
   p(0, "A1-01", "My grandparents ___ from Khiva.", "Buvim bilan bobom Xivadan.", ["are", "is", "am"], "Koʻplik (my grandparents) bilan — are."),
   p(0, "A1-03", "Aziz has got ___ umbrella.", "Azizning soyaboni bor.", ["an", "a", "—"], "Unli tovush (umbrella) oldidan — an."),
   p(0, "A1-06", "___ boots are new.", "Bu etiklar yangi.", ["These", "This", "That"], "Koʻplik (boots) va yaqin narsa — these."),
-  p(0, "A1-07", "___ cat is black and white.", "Sardorning mushugi oq-qora.", ["Sardor's", "Sardors", "Sardor"], "Egalik — ism + 's: Sardor's cat."),
+  p(0, "A1-05", "Aziz is my friend. ___ sister is a nurse.", "Aziz mening doʻstim. Uning singlisi hamshira.", ["His", "He", "Her"], "Aziz — erkak: his."),
   p(0, "A1-09", "___ an old piano in my grandmother's flat.", "Buvimning kvartirasida eski pianino bor.", ["There is", "There are", "Has"], "Birlikda «bor» — there is."),
-  p(0, "A1-12", "___ your sister got a bike?", "Opangizning velosipedi bormi?", ["Has", "Have", "Does"], "U (your sister) bilan — has … got."),
+  p(0, "A1-18", "My cousins ___ in a small town.", "Amakivachchalarim kichik shaharda yashaydi.", ["live", "lives", "living"], "Koʻplik (they): live, -s yoʻq."),
 
   // ── line 2: A1, part 2
 

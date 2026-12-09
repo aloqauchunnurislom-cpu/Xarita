@@ -78,7 +78,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
   const strands = strandsOf(graph, node.id);
   const stationLessonData =
     stationLesson(subjectId, node.id) ??
-    (node.type === "review"
+    (node.type === "review" && !node.practice
       ? reviewLesson(node.covers.flatMap((tp) => {
           const home = homeOf(graph, tp);
           const l = home && stationLesson(subjectId, home.id);
@@ -169,7 +169,7 @@ export default async function GraphNodePage({ params }: { params: Promise<Params
         </span>
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] opacity-85">
-            {t.graph.lineLabel(node.levelIndex + 1)} · {node.type === "review" ? t.graph.review : t.graph.module} ·{" "}
+            {t.graph.lineLabel(node.levelIndex + 1)} · {node.type === "review" ? (node.practice ? t.graph.practice : t.graph.review) : t.graph.module} ·{" "}
             <span className="tabular">{stationNumber(graph, node.id)}</span>
           </p>
           <h1 lang={node.type === "module" ? graph.contentLang : undefined} className="mt-1 text-balance text-2xl font-extrabold tracking-tight sm:text-4xl">

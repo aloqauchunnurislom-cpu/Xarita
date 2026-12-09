@@ -270,7 +270,11 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   a card draws that level's map, pressing it again folds it (user request 2026-12-06).
 - Metro style, NOT space (user, 2026-11-25). Levels = lines, modules = stations, reviews = interchanges, satellites only on
   their module's page, strands = thin lines beside the map. Parked topics are dropped in `load.ts`. `meta` is never shown.
-- A1 line 1 re-ordered 2026-12-09 (user request, plan pasted by the user, 3 groups of 6 without separate lines): A1-01, A1-40 (personal
+- A1 ROADMAP (user request 2026-12-09, supersedes the order below): ONE line L0 «A1» = 18 grammar stations alternating with 18 practice
+  checkpoints (review nodes with `practice: true`, ids A1-P01…P18, label «Amaliyot», no lessons yet; they don't end a map row). Grammar ids:
+  A1-01, 42, 41, 02, 03, 06, 18, 19, 43, 05, 09, 44, 21, 45, 22, 23, 14, 13 (list A1_ON_MAP in lessons/english/index.ts). Lessons of the
+  other A1 stations stay in the files but are off the site; A1-18/19 are on the map without a lesson (they use my / your too early).
+  Older note: A1 line 1 re-ordered 2026-12-09 (user request, plan pasted by the user, 3 groups of 6 without separate lines): A1-01, A1-40 (personal
   pronouns, new), A1-41 (to be: questions and negatives, new; both split from A1-01), A1-02, A1-03, A1-06, R1 · A1-05, A1-09, A1-10, A1-12,
   A1-14, A1-13, R2 · A1-11, A1-15, A1-04, A1-07, A1-08, R3. Lessons of A1-01/06 and R1–R3 tests rewritten (no my / your before A1-05);
   reading our-flat / malikas-bag now after A1-08. Topics 118–119 added. The older order below is otherwise still valid.

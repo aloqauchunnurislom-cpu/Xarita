@@ -93,7 +93,8 @@ function checkShape(input: unknown, bad: (at: string, msg: string) => void, unkn
         if (!topicIds(n.anchor) || (n.anchor as number[]).length === 0) bad(at, "anchor must list at least one topic number");
         if (!topicIds(n.satellites)) bad(at, "satellites must be a list of topic numbers");
       } else if (n.type === "review") {
-        only(at, n, [...base, "covers"]);
+        only(at, n, [...base, "covers", "practice"]);
+        if (n.practice !== undefined && typeof n.practice !== "boolean") bad(at, "practice must be true or false");
         if (!topicIds(n.covers) || (n.covers as number[]).length === 0) bad(at, "covers must list at least one topic number");
       } else bad(at, `type must be "module" or "review"`);
     });

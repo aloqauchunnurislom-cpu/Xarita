@@ -33,7 +33,7 @@ export const LEVEL_RULES: LevelRule[] = [
   { from: "A1-08", what: "mine / yours… (A1-08)", re: /\b(mine|yours|hers|ours|theirs)\b/i },
   { from: "A1-09", what: "there is / are (A1-09)", re: /\b(there (is|are|isn't|aren't|'s)|(is|are) there)\b/i },
   { from: "A1-12", what: "have got (A1-12)", re: /\b(have|has|haven't|hasn't|'ve|'s) got\b/i },
-  { from: "A1-13", what: "imperative Don't / Let's (A1-13)", re: /(^|[.!?]\s+)Don't\b|\blet's\b/i },
+  { from: "A1-13", what: "imperative Don't / Let's (A1-13)", re: /(^|[.!?]\s+)Don't\b|\b[Ll]et's\b/ },
   { from: "A1-14", what: "can (A1-14)", re: /\b(can|can't|cannot)\b/i },
   { from: "A1-37", what: "would like / 'd like (A1-37)", re: /\b(would|wouldn't)\b|'d like\b/i },
   { from: "A1-16", what: "some / any (A1-16)", re: /\b(some|any)\b/i },

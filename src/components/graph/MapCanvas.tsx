@@ -288,7 +288,7 @@ function StationView({ id, data }: NodeProps<StationNode>) {
               <span
                 className={`inline-block rounded-full px-2 text-[0.65rem] font-semibold leading-[18px] ${node.start ? "bg-ink text-paper" : "border border-rule-2 leading-4 text-ink-2"}`}
               >
-                {node.start ? t.graph.start : t.graph.review}
+                {node.start ? t.graph.start : node.practice ? t.graph.practice : t.graph.review}
               </span>
             </span>
           )}

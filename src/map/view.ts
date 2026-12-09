@@ -15,6 +15,8 @@ export interface MapView {
 export interface ViewNode {
   id: string;
   type: "module" | "review";
+  /** A practice checkpoint (a review node that does not end a row of the map). */
+  practice: boolean;
   title: string;
   levelIndex: number;
   /** "2.3" = third station of the second line. */
@@ -46,6 +48,7 @@ export function toView(graph: MapGraph): MapView {
     nodes: nodes.map((n) => ({
       id: n.id,
       type: n.type,
+      practice: n.type === "review" && n.practice === true,
       title: n.title,
       levelIndex: n.levelIndex,
       number: stationNumber(graph, n.id),

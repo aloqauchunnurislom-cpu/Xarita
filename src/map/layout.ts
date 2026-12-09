@@ -58,7 +58,7 @@ function rowsOf(nodes: ViewNode[], cols: number): ViewNode[][] {
   let cur: ViewNode[] = [];
   for (const n of nodes) {
     cur.push(n);
-    if (n.type === "review" || cur.length === cols) {
+    if ((n.type === "review" && !n.practice) || cur.length === cols) {
       rows.push(cur);
       cur = [];
     }
@@ -94,7 +94,7 @@ export function layoutMap(view: MapView, available: number): MapLayout {
         const h = labelExtra(n) + textLines(n.title, labelWidth, s.font) * s.line;
         at.set(n.id, { x, y, dir: 1, turnX: x, levelIndex });
         stations.push({ id: n.id, x, y, labelX, labelWidth, height: Math.max(STATION_R * 2, h), order: order++ });
-        y += Math.max(STATION_R * 2, h) + s.rowGap + (n.type === "review" ? 14 : 0);
+        y += Math.max(STATION_R * 2, h) + s.rowGap + (n.type === "review" && !n.practice ? 14 : 0);
       }
       const height = y - top - s.rowGap;
       levels.push({ index: levelIndex, top, height, x, bulletY: top + 40, firstY: at.get(nodes[0].id)!.y });

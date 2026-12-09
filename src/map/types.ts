@@ -54,6 +54,8 @@ export interface ReviewNode extends BaseNode {
   type: "review";
   /** Topic ids from earlier nodes that this review mixes. */
   covers: number[];
+  /** A1 roadmap (2026-12-09): a practice checkpoint between grammar stations; drawn like a review but labelled «Amaliyot». */
+  practice?: boolean;
 }
 
 export type MapNode = ModuleNode | ReviewNode;

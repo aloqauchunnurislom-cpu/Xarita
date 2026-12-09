@@ -23,10 +23,14 @@ import { b1g3 } from "./b1-g3.ts";
  * Relative imports carry `.ts` so the validator runs on plain Node (like src/map).
  */
 /**
- * 2026-12-09 (user request): A1 holds only the 18 topics of the new plan (A1-01…15, 40, 41). The lessons of A1-16…A1-39 stay in
- * the files but are NOT part of the site; put their ids back into the map and drop them from OFF_MAP to bring them back.
+ * A1 roadmap of 2026-12-09 (user request): 18 grammar stations alternate with 18 practice checkpoints (A1-P01…P18, no lessons yet).
+ * Lessons of other A1 stations stay in the files but are NOT part of the site; add an id here when it returns to the map.
+ * A1-42 (to be: negative), A1-43 (have / has), A1-44 (there is / are: negative, questions) and A1-45 (doesn't) have no lesson yet.
  */
-const OFF_MAP = new Set(Array.from({ length: 24 }, (_, i) => `A1-${String(16 + i).padStart(2, "0")}`));
+export const A1_ON_MAP = new Set(["A1-01", "A1-42", "A1-41", "A1-02", "A1-03", "A1-06", "A1-18", "A1-19", "A1-43", "A1-05", "A1-09", "A1-44", "A1-21", "A1-45", "A1-22", "A1-23", "A1-14", "A1-13"]);
+
+/** On the map but without a lesson for now: their old lessons use my / your before possessive adjectives (A1-05) and wait for a rewrite. */
+const NO_LESSON_YET = new Set(["A1-18", "A1-19"]);
 
 const all: Record<string, StationLesson> = {
   "A1-01": toBe,
@@ -38,4 +42,4 @@ const all: Record<string, StationLesson> = {
 /** Every lesson including the ones off the map (their words still count as known A1 vocabulary). */
 export const englishAllLessons = all;
 
-export const english: Record<string, StationLesson> = Object.fromEntries(Object.entries(all).filter(([id]) => !OFF_MAP.has(id)));
+export const english: Record<string, StationLesson> = Object.fromEntries(Object.entries(all).filter(([id]) => !id.startsWith("A1-") || (A1_ON_MAP.has(id) && !NO_LESSON_YET.has(id))));
