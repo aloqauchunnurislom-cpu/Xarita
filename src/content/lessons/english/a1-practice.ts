@@ -1,4 +1,4 @@
-import { ex, fix, group, lesson, q } from "../build.ts";
+import { ex, fix, group, lesson, q, speak } from "../build.ts";
 import type { StationLesson } from "../types.ts";
 
 /**
@@ -111,6 +111,107 @@ export const practiceA1: Record<string, StationLesson> = {
       q("Is Mr Karim from Tashkent? No, ___.", "Karim janob Toshkentdanmi? Yoʻq.", ["he isn't", "he is", "he not"], 0, "No, he isn't."),
       q("Are Ali and Aziz friends? Yes, ___.", "Ali bilan Aziz doʻstmi? Ha.", ["they aren't", "we are", "they are"], 2, "Yes, they are."),
       q("Are Otabek and Samira classmates? Yes, ___.", "Otabek bilan Samira sinfdoshmi? Ha.", ["they are", "they is", "we are"], 0, "Ular haqida: Yes, they are."),
+    ],
+  }),
+
+  // ── 1.8 Things in My Classroom · singular and plural nouns
+  "A1-P04": lesson({
+    intro: "Matnni oʻqing: unda birlik va koʻplik otlar ishlatilgan. Soʻng mashqlarni bajaring.",
+    rules: [],
+    examples: [
+      group("text", "Matn: Things in My Classroom", [
+        ex("Hello! I am Ali. I am in Class 5. I am happy at school.", "Salom! Men Aliman. Men 5-sinfdaman. Men maktabda xursandman."),
+        ex("Look at the classroom!", "Sinfxonaga qarang!"),
+        ex("One [book] is blue. Two [books] are green. One [pen] is black. Three [pens] are blue. One [desk] is big. Four [desks] are brown. One [chair] is small. Six [chairs] are black.", "Bitta kitob koʻk. Ikkita kitob yashil. Bitta ruchka qora. Uchta ruchka koʻk. Bitta parta katta. Toʻrtta parta jigarrang. Bitta stul kichkina. Oltita stul qora."),
+        ex("One [window] is big. Two [windows] are open. One [door] is brown. Two [pictures] are beautiful.", "Bitta deraza katta. Ikkita deraza ochiq. Bitta eshik jigarrang. Ikkita rasm chiroyli."),
+        ex("[Books], [pens], [desks], [chairs] and [windows] are classroom objects. They are important at school.", "Kitoblar, ruchkalar, partalar, stullar va derazalar — sinfxona buyumlari. Ular maktabda muhim."),
+        ex("Class 5 is nice. Students are happy. Teachers are kind.", "5-sinf yaxshi. Oʻquvchilar xursand. Oʻqituvchilar mehribon."),
+      ]),
+    ],
+    quiz: [
+      tf("One book is blue.", "Bitta kitob koʻk.", true, "Matnda: One book is blue."),
+      tf("Three pens are black.", "Uchta ruchka qora.", false, "Uchta ruchka koʻk: Three pens are blue."),
+      tf("Four desks are brown.", "Toʻrtta parta jigarrang.", true, "Matnda: Four desks are brown."),
+      tf("Six chairs are blue.", "Oltita stul koʻk.", false, "Stullar qora: Six chairs are black."),
+      tf("Two windows are open.", "Ikkita deraza ochiq.", true, "Matnda: Two windows are open."),
+      q("One book, two ___.", "Bitta kitob, ikkita …", ["books", "bookes", "book"], 0, "Oddiy ot: + s."),
+      q("One pen, three ___.", "Bitta ruchka, uchta …", ["pen", "pens", "penes"], 1, "Oddiy ot: + s."),
+      q("One desk, four ___.", "Bitta parta, toʻrtta …", ["deskes", "desk", "desks"], 2, "Oddiy ot: + s."),
+      q("One chair, six ___.", "Bitta stul, oltita …", ["chairs", "chaires", "chair"], 0, "Oddiy ot: + s."),
+      q("One window, two ___.", "Bitta deraza, ikkita …", ["window", "windows", "windowes"], 1, "Oddiy ot: + s."),
+      q("Books → ___ (birlik)", "kitoblar → …", ["book", "bookes", "books"], 0, "Birlikda -s tushadi."),
+      q("Chairs → ___ (birlik)", "stullar → …", ["chaire", "chair", "chairss"], 1, "Birlikda -s tushadi."),
+      q("Pens → ___ (birlik)", "ruchkalar → …", ["pene", "pens", "pen"], 2, "Birlikda -s tushadi."),
+      q("Windows → ___ (birlik)", "derazalar → …", ["window", "windowe", "windows"], 0, "Birlikda -s tushadi."),
+      q("Desks → ___ (birlik)", "partalar → …", ["deske", "desk", "desks"], 1, "Birlikda -s tushadi."),
+    ],
+  }),
+
+  // ── 1.10 My School Bag · a / an
+  "A1-P05": lesson({
+    intro: "Matnni oʻqing: unda a va an ishlatilgan. Soʻng mashqlarni bajaring.",
+    rules: [],
+    examples: [
+      group("text", "Matn: My School Bag", [
+        ex("Hello! I am Malika. This is my school bag. It is blue and big.", "Salom! Men Malikaman. Bu mening maktab sumkam. U koʻk va katta."),
+        ex("[A] book is in my bag. It is green. [A] notebook is in my bag. It is red. [A] pen is black. [A] pencil is yellow.", "Sumkamda bitta kitob bor. U yashil. Sumkamda daftar bor. U qizil. Ruchka qora. Qalam sariq."),
+        ex("I have [an] orange ruler. [An] eraser is small. [A] pencil case is blue. It is nice.", "Mening toʻq sariq chizgʻichim bor. Oʻchirgʻich kichkina. Penal koʻk. U chiroyli."),
+        ex("My school bag is very important. It is [a] good school bag!", "Maktab sumkam juda muhim. U yaxshi maktab sumkasi!"),
+      ]),
+    ],
+    quiz: [
+      tf("Malika's school bag is blue.", "Malikaning maktab sumkasi koʻk.", true, "Matnda: It is blue and big."),
+      tf("A book is red.", "Kitob qizil.", false, "Kitob yashil: It is green."),
+      tf("A notebook is green.", "Daftar yashil.", false, "Daftar qizil: It is red."),
+      tf("An orange ruler is in her school bag.", "Uning sumkasida toʻq sariq chizgʻich bor.", true, "Matnda: I have an orange ruler."),
+      tf("Her pencil case is blue.", "Uning penali koʻk.", true, "Matnda: A pencil case is blue."),
+      q("___ book", "kitob", ["A", "An", "The"], 0, "book undosh bilan boshlanadi: a."),
+      q("___ orange", "apelsin", ["A", "An", "The"], 1, "orange unli bilan boshlanadi: an."),
+      q("___ pen", "ruchka", ["An", "The", "A"], 2, "pen undosh bilan boshlanadi: a."),
+      q("___ apple", "olma", ["An", "A", "The"], 0, "apple unli bilan boshlanadi: an."),
+      q("___ ruler", "chizgʻich", ["A", "An", "The"], 0, "ruler undosh bilan boshlanadi: a."),
+      q("___ eraser", "oʻchirgʻich", ["A", "An", "The"], 1, "eraser unli bilan boshlanadi: an."),
+      q("___ English book", "ingliz tili kitobi", ["A", "An", "The"], 1, "English unli tovush bilan boshlanadi: an."),
+      q("___ pencil", "qalam", ["An", "A", "The"], 1, "pencil undosh bilan boshlanadi: a."),
+    ],
+    practice: {
+      speaking: [
+        speak("Find words with A and with An in the text.", "Matndan a va an bilan kelgan soʻzlarni toping.", "A: a book, a notebook, a pen, a pencil, a pencil case, a good school bag. An: an orange ruler, an eraser."),
+      ],
+    },
+  }),
+
+  // ── 1.12 Things Around Me · this / that / these / those
+  "A1-P06": lesson({
+    intro: "Matnni oʻqing: unda this, that, these, those ishlatilgan. Soʻng mashqlarni bajaring.",
+    rules: [],
+    examples: [
+      group("text", "Matn: Things Around Me", [
+        ex("Hello! I am Aziz. I am in a classroom. Look at these things!", "Salom! Men Azizman. Men sinfxonadaman. Mana bu narsalarga qarang!"),
+        ex("[This] is a book. [This] book is blue. [That] is a notebook. [That] notebook is green.", "Bu kitob. Bu kitob koʻk. Anavi daftar. Anavi daftar yashil."),
+        ex("[These] are pens. [These] pens are black. [Those] are pencils. [Those] pencils are yellow.", "Bular ruchkalar. Bu ruchkalar qora. Anavilar qalamlar. Anavi qalamlar sariq."),
+        ex("[This] is an apple. [That] is an orange. [These] are books. [Those] are bags.", "Bu olma. Anavi apelsin. Bular kitoblar. Anavilar sumkalar."),
+        ex("[This] bag is red. [That] bag is black. [These] chairs are brown. [Those] desks are big.", "Bu sumka qizil. Anavi sumka qora. Bu stullar jigarrang. Anavi partalar katta."),
+        ex("I am happy. This is a nice classroom!", "Men xursandman. Bu yaxshi sinfxona!"),
+      ]),
+    ],
+    quiz: [
+      tf("This book is blue.", "Bu kitob koʻk.", true, "Matnda: This book is blue."),
+      tf("That notebook is red.", "Anavi daftar qizil.", false, "Anavi daftar yashil: That notebook is green."),
+      tf("These pens are black.", "Bu ruchkalar qora.", true, "Matnda: These pens are black."),
+      tf("Those pencils are green.", "Anavi qalamlar yashil.", false, "Qalamlar sariq: Those pencils are yellow."),
+      tf("This bag is red.", "Bu sumka qizil.", true, "Matnda: This bag is red."),
+      tf("Those desks are big.", "Anavi partalar katta.", true, "Matnda: Those desks are big."),
+      q("___ is a book. (yaqinda, bitta)", "Bu kitob.", ["This", "That", "These"], 0, "Yaqin + bitta: this."),
+      q("___ is a bag. (uzoqda, bitta)", "Anavi sumka.", ["Those", "That", "This"], 1, "Uzoq + bitta: that."),
+      q("___ are pens. (yaqinda, koʻp)", "Bular ruchkalar.", ["Those", "This", "These"], 2, "Yaqin + koʻp: these."),
+      q("___ are chairs. (uzoqda, koʻp)", "Anavilar stullar.", ["Those", "These", "That"], 0, "Uzoq + koʻp: those."),
+      q("___ is an apple. (yaqinda, bitta)", "Bu olma.", ["These", "This", "Those"], 1, "Yaqin + bitta: this."),
+      q("This ___ a book.", "Bu kitob.", ["is", "are", "am"], 0, "this bilan is."),
+      q("These ___ pens.", "Bular ruchkalar.", ["is", "am", "are"], 2, "these bilan are."),
+      q("That ___ a notebook.", "Anavi daftar.", ["is", "are", "am"], 0, "that bilan is."),
+      q("Those ___ chairs.", "Anavilar stullar.", ["are", "is", "am"], 0, "those bilan are."),
+      q("This is ___ apple.", "Bu olma.", ["a", "an", "the"], 1, "apple unli bilan boshlanadi: an."),
     ],
   }),
 };
