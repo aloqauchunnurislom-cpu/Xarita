@@ -220,9 +220,9 @@ export const practiceA1: Record<string, StationLesson> = {
     rules: [],
     examples: [
       group("text", "Matn: My Daily Activities", [
-        ex("Hello! I am Dilnoza. I am a student. This is a normal day.", "Salom! Men Dilnozaman. Men talabaman. Bu oddiy kunim."),
+        ex("Hello! I am Dilnoza. I am a student. This is a normal day.", "Salom! Men Dilnozaman. Men talabaman. Bu oddiy kun."),
         ex("I [get up] at six o'clock. I [wash] and I [eat] breakfast. I [go] to school by bus.", "Men soat oltida turaman. Yuvinaman va nonushta qilaman. Maktabga avtobusda boraman."),
-        ex("Aziz and Madina are friends. They [study] English. We [read] and we [write] in class.", "Aziz bilan Madina doʻst. Ular ingliz tilini oʻrganadi. Biz sinfda oʻqiymiz va yozamiz."),
+        ex("Aziz and Madina are classmates. They [study] English too. We [read] and we [write] in class.", "Aziz bilan Madina — sinfdoshlarim. Ular ham ingliz tilini oʻrganadi. Biz sinfda oʻqiymiz va yozamiz."),
         ex("After school we [play] football in the park. In the evening I [watch] TV and I [read] a book. I [sleep] at ten o'clock.", "Darsdan keyin biz bogʻda futbol oʻynaymiz. Kechqurun televizor koʻraman va kitob oʻqiyman. Soat oʻnda uxlayman."),
         ex("And you? You [study] English too!", "Siz-chi? Siz ham ingliz tilini oʻrganasiz!"),
       ]),
@@ -251,7 +251,7 @@ export const practiceA1: Record<string, StationLesson> = {
     examples: [
       group("text", "Matn: My Family and What We Have", [
         ex("Hello! I am Sardor. I am 12 years old. I [have] a big family.", "Salom! Men Sardorman. Men 12 yoshdaman. Oilam katta."),
-        ex("I [have] a mother and a father. I [have] a brother and a sister. My brother is Temur. He [has] a bike. My sister is Zarina. She [has] a cat.", "Mening onam va dadam bor. Mening akam va singlim bor. Akam — Temur. Uning velosipedi bor. Singlim — Zarina. Uning mushugi bor."),
+        ex("I [have] a mother and a father. I [have] a brother, Temur. He [has] a bike. I [have] a sister, Zarina. She [has] a cat.", "Mening onam va dadam bor. Mening akam bor, uning ismi Temur. Uning velosipedi bor. Mening singlim bor, uning ismi Zarina. Uning mushugi bor."),
         ex("We [have] a small house. It [has] a garden. The garden [has] three trees.", "Bizning kichik uyimiz bor. Uning bogʻi bor. Bogʻda uchta daraxt bor."),
         ex("I [have] a grandmother too. She [has] a nice dog. The dog is big and kind.", "Buvim ham bor. Uning chiroyli iti bor. It katta va mehribon."),
       ]),
@@ -268,7 +268,7 @@ export const practiceA1: Record<string, StationLesson> = {
         ex("[My] father is a driver. [His] car is white. [My] mother is a teacher. [Her] school is near. [My] brother is Temur. [His] bag is blue.", "Dadam haydovchi. Uning mashinasi oq. Onam oʻqituvchi. Uning maktabi yaqin. Akam — Temur. Uning sumkasi koʻk."),
         ex("We have a cat. [Its] name is Mosh. [Our] house is small, but [our] garden is big.", "Bizning mushugimiz bor. Uning ismi — Mosh. Uyimiz kichik, lekin bogʻimiz katta."),
         ex("Aziz and Ali are neighbours. [Their] house is big. [Their] dog is white.", "Aziz bilan Ali qoʻshni. Ularning uyi katta. Ularning iti oq."),
-        ex("And you? What is [your] name? What is [your] family like?", "Siz-chi? Ismingiz nima? Oilangiz qanday?"),
+        ex("And you? What is [your] name? Is [your] family big?", "Siz-chi? Ismingiz nima? Oilangiz kattami?"),
       ]),
     ],
     quiz: [],
@@ -282,7 +282,7 @@ export const practiceA1: Record<string, StationLesson> = {
         ex("Hello! I am Jasur. This is my room. It is small, but it is nice.", "Salom! Men Jasurman. Bu mening xonam. U kichkina, lekin yaxshi."),
         ex("[There is] a bed in the room. [There is] a desk and a chair. [There are] two windows. [There are] three pictures on the wall.", "Xonada karavot bor. Parta va stul bor. Ikkita deraza bor. Devorda uchta rasm bor."),
         ex("[There are] five books on the desk. [There is] a lamp and a computer too.", "Partada beshta kitob bor. Chiroq va kompyuter ham bor."),
-        ex("I like my room. It is a good place to study and to sleep!", "Xonam menga yoqadi. Bu oʻqish va uxlash uchun yaxshi joy!"),
+        ex("I do homework at the desk every evening. I like my room!", "Har kuni kechqurun partada uy vazifasini qilaman. Xonam menga yoqadi!"),
       ]),
     ],
     quiz: [],
@@ -293,8 +293,8 @@ export const practiceA1: Record<string, StationLesson> = {
     rules: [],
     examples: [
       group("text", "Matn: Where Are My Things?", [
-        ex("Lola is in her room. She looks for her phone. Where is it?", "Lola xonasida. U telefonini qidiryapti. U qayerda?"),
-        ex("Is there a phone on the desk? No, [there isn't]. Is there a phone on the bed? No, [there isn't]. [There aren't] books on the bed.", "Partada telefon bormi? Yoʻq. Karavotda telefon bormi? Yoʻq. Karavotda kitoblar yoʻq."),
+        ex("Lola is in her room. She looks for her phone. Where is it?", "Lola xonasida. U telefonini qidiradi. Telefon qayerda?"),
+        ex("Is there a phone on the desk? No, [there isn't]. Is there a phone on the bed? No, [there isn't]. Are there pens on the bed? No, [there aren't].", "Partada telefon bormi? Yoʻq. Karavotda telefon bormi? Yoʻq. Karavotda ruchkalar bormi? Yoʻq."),
         ex("[Are there] shoes under the bed? Yes, [there are]. [Is there] a phone in the bag? No, [there isn't].", "Karavot ostida poyabzal bormi? Ha. Sumkada telefon bormi? Yoʻq."),
         ex("Look! The phone is next to the notebook. Lola is happy!", "Qarang! Telefon daftarning yonida. Lola xursand!"),
       ]),
@@ -310,8 +310,8 @@ export const practiceA1: Record<string, StationLesson> = {
         ex("Hello! I am Bobur. I am a student. I like a quiet life.", "Salom! Men Boburman. Men talabaman. Menga tinch hayot yoqadi."),
         ex("I [don't get up] at five. I [don't drink] coffee. I [don't watch] TV in the morning.", "Men beshda turmayman. Men qahva ichmayman. Men ertalab televizor koʻrmayman."),
         ex("Aziz and Ali are friends. They play games, but I [don't play] games. They [don't read] books. But I read books!", "Aziz bilan Ali doʻst. Ular oʻyin oʻynaydi, men esa oʻynamayman. Ular kitob oʻqimaydi. Men esa kitob oʻqiyman!"),
-        ex("We [don't live] near the school. We [don't walk] to school. We take a bus.", "Biz maktab yaqinida yashamaymiz. Biz maktabga piyoda bormaymiz. Biz avtobusda boramiz."),
-        ex("And you? You [don't know] my day. Now you know!", "Siz-chi? Siz mening kunimni bilmas edingiz. Endi bilasiz!"),
+        ex("My family and I [don't live] near the school. We [don't walk] to school. We take a bus.", "Oilam bilan maktab yaqinida yashamaymiz. Biz maktabga piyoda bormaymiz. Biz avtobusda boramiz."),
+        ex("We [don't like] noise. We like a quiet day!", "Biz shovqinni yoqtirmaymiz. Bizga tinch kun yoqadi!"),
       ]),
     ],
     quiz: [],
@@ -322,7 +322,7 @@ export const practiceA1: Record<string, StationLesson> = {
     rules: [],
     examples: [
       group("text", "Matn: About My Friend", [
-        ex("This is Umid. He is a student. He is a friend. He is different from me.", "Bu Umid. U talaba. U doʻstim. U mendan farq qiladi."),
+        ex("This is Umid. He is a student. He is my friend, but he is very different.", "Bu Umid. U talaba. U mening doʻstim, lekin u juda boshqacha."),
         ex("He [doesn't get up] early. He [doesn't eat] breakfast at home. He [doesn't walk] to school. He takes a bus.", "U erta turmaydi. U uyda nonushta qilmaydi. U maktabga piyoda bormaydi. U avtobusda boradi."),
         ex("Umid has a bike, but it [doesn't work]. He [doesn't play] football. He plays chess.", "Umidning velosipedi bor, lekin u ishlamaydi. U futbol oʻynamaydi. U shaxmat oʻynaydi."),
         ex("His sister [doesn't study] English. She studies French. I like Umid. We are good friends.", "Uning singlisi ingliz tilini oʻrganmaydi. U fransuz tilini oʻrganadi. Menga Umid yoqadi. Biz yaxshi doʻstmiz."),
@@ -351,11 +351,11 @@ export const practiceA1: Record<string, StationLesson> = {
     rules: [],
     examples: [
       group("text", "Matn: Ask About Daily Life", [
-        ex("There is a new student in the class. His name is Karim. Madina asks about his day.", "Sinfda yangi oʻquvchi bor. Uning ismi — Karim. Madina uning kuni haqida soʻraydi."),
-        ex("Madina: [Where do] you live? Karim: I live near the park.", "Madina: Qayerda yashaysiz? Karim: Men bogʻ yaqinida yashayman."),
-        ex("Madina: [When do] you get up? Karim: I get up at seven. Madina: [What do] you eat for breakfast? Karim: I eat bread and eggs.", "Madina: Soat nechada turasiz? Karim: Yettida turaman. Madina: Nonushtaga nima yeysiz? Karim: Non va tuxum yeyman."),
-        ex("Madina: [Where does] your sister study? Karim: She studies at a university. Madina: [What does] she study? Karim: She studies English.", "Madina: Singlingiz qayerda oʻqiydi? Karim: U universitetda oʻqiydi. Madina: U nimani oʻqiydi? Karim: U ingliz tilini oʻqiydi."),
-        ex("Madina: [When does] your father work? Karim: He works in the day. Now we are friends!", "Madina: Dadangiz qachon ishlaydi? Karim: U kunduzi ishlaydi. Endi biz doʻstmiz!"),
+        ex("There is a new student in the class. His name is Jamshid. Madina asks about his day.", "Sinfda yangi oʻquvchi bor. Uning ismi — Jamshid. Madina uning kuni haqida soʻraydi."),
+        ex("Madina: [Where do] you live? Jamshid: I live near the park.", "Madina: Qayerda yashaysiz? Jamshid: Men bogʻ yaqinida yashayman."),
+        ex("Madina: [When do] you get up? Jamshid: I get up at seven. Madina: [What do] you eat for breakfast? Jamshid: I eat bread and eggs.", "Madina: Qachon turasiz? Jamshid: Yettida turaman. Madina: Nonushtaga nima yeysiz? Jamshid: Non va tuxum yeyman."),
+        ex("Madina: [Where does] your sister study? Jamshid: She studies at a university. Madina: [What does] she study? Jamshid: She studies English.", "Madina: Opangiz qayerda oʻqiydi? Jamshid: U universitetda oʻqiydi. Madina: U nimani oʻqiydi? Jamshid: U ingliz tilini oʻqiydi."),
+        ex("Madina: [Where does] your father work? Jamshid: He works in a hospital. Madina: Thank you, Jamshid! Now we are friends!", "Madina: Dadangiz qayerda ishlaydi? Jamshid: U kasalxonada ishlaydi. Madina: Rahmat, Jamshid! Endi biz doʻstmiz!"),
       ]),
     ],
     quiz: [],
@@ -366,7 +366,7 @@ export const practiceA1: Record<string, StationLesson> = {
     rules: [],
     examples: [
       group("text", "Matn: What Can You Do?", [
-        ex("It is a talent show at school. Many students are on the stage.", "Maktabda iqtidor tanlovi. Sahnada koʻp oʻquvchi bor."),
+        ex("It is a talent show at school. Ten students are on the stage.", "Maktabda iqtidor tanlovi. Sahnada oʻnta oʻquvchi bor."),
         ex("Aziz [can] swim and he [can] play the guitar. He [can't] dance. Madina [can] sing and she [can] draw. She [can't] play football.", "Aziz suza oladi va gitara chala oladi. U raqsga tusha olmaydi. Madina qoʻshiq ayta oladi va rasm chiza oladi. U futbol oʻynay olmaydi."),
         ex("The teacher asks: [Can you] sing? Lola says: Yes, [I can]. [Can you] dance? No, [I can't], but I can read poems!", "Oʻqituvchi soʻraydi: Qoʻshiq ayta olasizmi? Lola aytadi: Ha. Raqsga tusha olasizmi? Yoʻq, lekin men sheʼr oʻqiy olaman!"),
         ex("The cat is a star too. It [can] jump high, but it [can't] swim. Everybody is happy!", "Mushuk ham yulduz. U baland sakray oladi, lekin suza olmaydi. Hamma xursand!"),

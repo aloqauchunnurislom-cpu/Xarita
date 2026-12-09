@@ -1,6 +1,6 @@
 # A1 amaliyot matnlari
 Bu fayl `scripts/export-practice-texts.py` bilan avtomatik yigʻiladi (manba: `src/content/lessons/english/a1-practice.ts`). Qoʻlda tahrirlamang.
-Matnlar: 1.2, 1.4, 1.6, 1.8, 1.10, 1.12 — foydalanuvchi matnlari; 1.14–1.36 — Claude yozgan hikoyalar. Mashqlar hozircha faqat dastlabki oltitasida.
+Raqamlar — xaritadagi joyi (umumiy takrorlashlar ham raqam oladi). A1-P01…P06 — foydalanuvchi matnlari va mashqlari; A1-P07…P18 — Claude yozgan hikoyalar, mashqlari keyin qoʻshiladi.
 
 ---
 
@@ -159,7 +159,7 @@ Otabek: Yes, I am!
 ---
 
 ## 1.8. Things in My Classroom
-*Sinfxonamdagi buyumlar*  ·  `A1-P04`
+*Sinfxonadagi buyumlar*  ·  `A1-P04`
 
 **Matn**
 
@@ -286,13 +286,13 @@ I am happy. This is a nice classroom!
 **Matn**
 
 Hello! I am Dilnoza. I am a student. This is a normal day.  
-*Salom! Men Dilnozaman. Men talabaman. Bu oddiy kunim.*
+*Salom! Men Dilnozaman. Men talabaman. Bu oddiy kun.*
 
 I get up at six o'clock. I wash and I eat breakfast. I go to school by bus.  
 *Men soat oltida turaman. Yuvinaman va nonushta qilaman. Maktabga avtobusda boraman.*
 
-Aziz and Madina are friends. They study English. We read and we write in class.  
-*Aziz bilan Madina doʻst. Ular ingliz tilini oʻrganadi. Biz sinfda oʻqiymiz va yozamiz.*
+Aziz and Madina are classmates. They study English too. We read and we write in class.  
+*Aziz bilan Madina — sinfdoshlarim. Ular ham ingliz tilini oʻrganadi. Biz sinfda oʻqiymiz va yozamiz.*
 
 After school we play football in the park. In the evening I watch TV and I read a book. I sleep at ten o'clock.  
 *Darsdan keyin biz bogʻda futbol oʻynaymiz. Kechqurun televizor koʻraman va kitob oʻqiyman. Soat oʻnda uxlayman.*
@@ -332,8 +332,8 @@ The school starts at eight o'clock. It finishes at two. After school I play with
 Hello! I am Sardor. I am 12 years old. I have a big family.  
 *Salom! Men Sardorman. Men 12 yoshdaman. Oilam katta.*
 
-I have a mother and a father. I have a brother and a sister. My brother is Temur. He has a bike. My sister is Zarina. She has a cat.  
-*Mening onam va dadam bor. Mening akam va singlim bor. Akam — Temur. Uning velosipedi bor. Singlim — Zarina. Uning mushugi bor.*
+I have a mother and a father. I have a brother, Temur. He has a bike. I have a sister, Zarina. She has a cat.  
+*Mening onam va dadam bor. Mening akam bor, uning ismi Temur. Uning velosipedi bor. Mening singlim bor, uning ismi Zarina. Uning mushugi bor.*
 
 We have a small house. It has a garden. The garden has three trees.  
 *Bizning kichik uyimiz bor. Uning bogʻi bor. Bogʻda uchta daraxt bor.*
@@ -360,8 +360,8 @@ We have a cat. Its name is Mosh. Our house is small, but our garden is big.
 Aziz and Ali are neighbours. Their house is big. Their dog is white.  
 *Aziz bilan Ali qoʻshni. Ularning uyi katta. Ularning iti oq.*
 
-And you? What is your name? What is your family like?  
-*Siz-chi? Ismingiz nima? Oilangiz qanday?*
+And you? What is your name? Is your family big?  
+*Siz-chi? Ismingiz nima? Oilangiz kattami?*
 
 ---
 
@@ -379,8 +379,8 @@ There is a bed in the room. There is a desk and a chair. There are two windows. 
 There are five books on the desk. There is a lamp and a computer too.  
 *Partada beshta kitob bor. Chiroq va kompyuter ham bor.*
 
-I like my room. It is a good place to study and to sleep!  
-*Xonam menga yoqadi. Bu oʻqish va uxlash uchun yaxshi joy!*
+I do homework at the desk every evening. I like my room!  
+*Har kuni kechqurun partada uy vazifasini qilaman. Xonam menga yoqadi!*
 
 ---
 
@@ -390,10 +390,10 @@ I like my room. It is a good place to study and to sleep!
 **Matn**
 
 Lola is in her room. She looks for her phone. Where is it?  
-*Lola xonasida. U telefonini qidiryapti. U qayerda?*
+*Lola xonasida. U telefonini qidiradi. Telefon qayerda?*
 
-Is there a phone on the desk? No, there isn't. Is there a phone on the bed? No, there isn't. There aren't books on the bed.  
-*Partada telefon bormi? Yoʻq. Karavotda telefon bormi? Yoʻq. Karavotda kitoblar yoʻq.*
+Is there a phone on the desk? No, there isn't. Is there a phone on the bed? No, there isn't. Are there pens on the bed? No, there aren't.  
+*Partada telefon bormi? Yoʻq. Karavotda telefon bormi? Yoʻq. Karavotda ruchkalar bormi? Yoʻq.*
 
 Are there shoes under the bed? Yes, there are. Is there a phone in the bag? No, there isn't.  
 *Karavot ostida poyabzal bormi? Ha. Sumkada telefon bormi? Yoʻq.*
@@ -417,11 +417,11 @@ I don't get up at five. I don't drink coffee. I don't watch TV in the morning.
 Aziz and Ali are friends. They play games, but I don't play games. They don't read books. But I read books!  
 *Aziz bilan Ali doʻst. Ular oʻyin oʻynaydi, men esa oʻynamayman. Ular kitob oʻqimaydi. Men esa kitob oʻqiyman!*
 
-We don't live near the school. We don't walk to school. We take a bus.  
-*Biz maktab yaqinida yashamaymiz. Biz maktabga piyoda bormaymiz. Biz avtobusda boramiz.*
+My family and I don't live near the school. We don't walk to school. We take a bus.  
+*Oilam bilan maktab yaqinida yashamaymiz. Biz maktabga piyoda bormaymiz. Biz avtobusda boramiz.*
 
-And you? You don't know my day. Now you know!  
-*Siz-chi? Siz mening kunimni bilmas edingiz. Endi bilasiz!*
+We don't like noise. We like a quiet day!  
+*Biz shovqinni yoqtirmaymiz. Bizga tinch kun yoqadi!*
 
 ---
 
@@ -430,8 +430,8 @@ And you? You don't know my day. Now you know!
 
 **Matn**
 
-This is Umid. He is a student. He is a friend. He is different from me.  
-*Bu Umid. U talaba. U doʻstim. U mendan farq qiladi.*
+This is Umid. He is a student. He is my friend, but he is very different.  
+*Bu Umid. U talaba. U mening doʻstim, lekin u juda boshqacha.*
 
 He doesn't get up early. He doesn't eat breakfast at home. He doesn't walk to school. He takes a bus.  
 *U erta turmaydi. U uyda nonushta qilmaydi. U maktabga piyoda bormaydi. U avtobusda boradi.*
@@ -471,20 +471,20 @@ Nodira: Do your parents work? Sardor: Yes, they do. Nodira: Thank you, Sardor!
 
 **Matn**
 
-There is a new student in the class. His name is Karim. Madina asks about his day.  
-*Sinfda yangi oʻquvchi bor. Uning ismi — Karim. Madina uning kuni haqida soʻraydi.*
+There is a new student in the class. His name is Jamshid. Madina asks about his day.  
+*Sinfda yangi oʻquvchi bor. Uning ismi — Jamshid. Madina uning kuni haqida soʻraydi.*
 
-Madina: Where do you live? Karim: I live near the park.  
-*Madina: Qayerda yashaysiz? Karim: Men bogʻ yaqinida yashayman.*
+Madina: Where do you live? Jamshid: I live near the park.  
+*Madina: Qayerda yashaysiz? Jamshid: Men bogʻ yaqinida yashayman.*
 
-Madina: When do you get up? Karim: I get up at seven. Madina: What do you eat for breakfast? Karim: I eat bread and eggs.  
-*Madina: Soat nechada turasiz? Karim: Yettida turaman. Madina: Nonushtaga nima yeysiz? Karim: Non va tuxum yeyman.*
+Madina: When do you get up? Jamshid: I get up at seven. Madina: What do you eat for breakfast? Jamshid: I eat bread and eggs.  
+*Madina: Qachon turasiz? Jamshid: Yettida turaman. Madina: Nonushtaga nima yeysiz? Jamshid: Non va tuxum yeyman.*
 
-Madina: Where does your sister study? Karim: She studies at a university. Madina: What does she study? Karim: She studies English.  
-*Madina: Singlingiz qayerda oʻqiydi? Karim: U universitetda oʻqiydi. Madina: U nimani oʻqiydi? Karim: U ingliz tilini oʻqiydi.*
+Madina: Where does your sister study? Jamshid: She studies at a university. Madina: What does she study? Jamshid: She studies English.  
+*Madina: Opangiz qayerda oʻqiydi? Jamshid: U universitetda oʻqiydi. Madina: U nimani oʻqiydi? Jamshid: U ingliz tilini oʻqiydi.*
 
-Madina: When does your father work? Karim: He works in the day. Now we are friends!  
-*Madina: Dadangiz qachon ishlaydi? Karim: U kunduzi ishlaydi. Endi biz doʻstmiz!*
+Madina: Where does your father work? Jamshid: He works in a hospital. Madina: Thank you, Jamshid! Now we are friends!  
+*Madina: Dadangiz qayerda ishlaydi? Jamshid: U kasalxonada ishlaydi. Madina: Rahmat, Jamshid! Endi biz doʻstmiz!*
 
 ---
 
@@ -493,8 +493,8 @@ Madina: When does your father work? Karim: He works in the day. Now we are frien
 
 **Matn**
 
-It is a talent show at school. Many students are on the stage.  
-*Maktabda iqtidor tanlovi. Sahnada koʻp oʻquvchi bor.*
+It is a talent show at school. Ten students are on the stage.  
+*Maktabda iqtidor tanlovi. Sahnada oʻnta oʻquvchi bor.*
 
 Aziz can swim and he can play the guitar. He can't dance. Madina can sing and she can draw. She can't play football.  
 *Aziz suza oladi va gitara chala oladi. U raqsga tusha olmaydi. Madina qoʻshiq ayta oladi va rasm chiza oladi. U futbol oʻynay olmaydi.*

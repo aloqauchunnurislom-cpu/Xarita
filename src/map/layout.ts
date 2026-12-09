@@ -52,13 +52,17 @@ export function textLines(text: string, width: number, font: number): number {
   return lines;
 }
 
-/** A level's stations cut into rows: a row ends after a review, and never holds more than `cols`. */
+/** A level with practice checkpoints (A1 roadmap): its rows are full, a review neither ends a row nor adds air after it. */
+const continuous = (nodes: ViewNode[]) => nodes.some((n) => n.practice);
+
+/** A level's stations cut into rows: a row ends after a review (not on a continuous level), and never holds more than `cols`. */
 function rowsOf(nodes: ViewNode[], cols: number): ViewNode[][] {
   const rows: ViewNode[][] = [];
   let cur: ViewNode[] = [];
+  const free = continuous(nodes);
   for (const n of nodes) {
     cur.push(n);
-    if ((n.type === "review" && !n.practice) || cur.length === cols) {
+    if ((n.type === "review" && !free) || cur.length === cols) {
       rows.push(cur);
       cur = [];
     }
@@ -90,11 +94,12 @@ export function layoutMap(view: MapView, available: number): MapLayout {
       const labelX = x + STATION_R + s.labelGap;
       const labelWidth = usable - labelX;
       let y = top + s.header + STATION_R;
+      const free = continuous(nodes);
       for (const n of nodes) {
         const h = labelExtra(n) + textLines(n.title, labelWidth, s.font) * s.line;
         at.set(n.id, { x, y, dir: 1, turnX: x, levelIndex });
         stations.push({ id: n.id, x, y, labelX, labelWidth, height: Math.max(STATION_R * 2, h), order: order++ });
-        y += Math.max(STATION_R * 2, h) + s.rowGap + (n.type === "review" && !n.practice ? 14 : 0);
+        y += Math.max(STATION_R * 2, h) + s.rowGap + (n.type === "review" && !free ? 14 : 0);
       }
       const height = y - top - s.rowGap;
       levels.push({ index: levelIndex, top, height, x, bulletY: top + 40, firstY: at.get(nodes[0].id)!.y });

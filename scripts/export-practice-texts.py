@@ -10,7 +10,7 @@ num = {n["id"]: i + 1 for i, n in enumerate(nodes)}
 strip = lambda s: s.replace("[", "").replace("]", "")
 def strs(s): return [json.loads('"%s"' % m) for m in re.findall(r'"((?:[^"\\]|\\.)*)"', s)]
 out = ["# A1 amaliyot matnlari\n", "Bu fayl `scripts/export-practice-texts.py` bilan avtomatik yigʻiladi (manba: `src/content/lessons/english/a1-practice.ts`). Qoʻlda tahrirlamang.\n",
-       "Matnlar: 1.2, 1.4, 1.6, 1.8, 1.10, 1.12 — foydalanuvchi matnlari; 1.14–1.36 — Claude yozgan hikoyalar. Mashqlar hozircha faqat dastlabki oltitasida.\n"]
+       "Raqamlar — xaritadagi joyi (umumiy takrorlashlar ham raqam oladi). A1-P01…P06 — foydalanuvchi matnlari va mashqlari; A1-P07…P18 — Claude yozgan hikoyalar, mashqlari keyin qoʻshiladi.\n"]
 for m in re.finditer(r'  "(A1-P\d+)": lesson\(\{(.*?)\n  \}\),', src, re.S):
     pid, body = m.group(1), m.group(2)
     t = titles[pid]
