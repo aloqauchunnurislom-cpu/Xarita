@@ -1,0 +1,116 @@
+import { ex, fix, group, lesson, q } from "../build.ts";
+import type { StationLesson } from "../types.ts";
+
+/**
+ * Practice checkpoints of the A1 roadmap (user request 2026-12-09): a reading text built from the grammar just taught, then the
+ * reading exercises. The texts and exercises are the user's (1.2, 1.4, 1.6); the Uzbek lines are translations. «Misollar» = the
+ * text (with an Uzbek line under each paragraph), «Bilimni sinash» = the exercises A / B (tests) and C (change the sentence).
+ */
+const tf = (prompt: string, uz: string, right: boolean, explain: string) => q(prompt, uz, ["True", "False"], right ? 0 : 1, explain);
+
+export const practiceA1: Record<string, StationLesson> = {
+  // ── 1.2 Introducing Myself · To be: positive
+  "A1-P01": lesson({
+    intro: "Matnni oʻqing: unda am / is / are ishlatilgan. Soʻng mashqlarni bajaring.",
+    rules: [],
+    examples: [
+      group("text", "Matn: Introducing Myself", [
+        ex("Hello! My name is Aziz. I [am] 18 years old. I [am] from Tashkent, Uzbekistan. I [am] a student.", "Salom! Mening ismim Aziz. Men 18 yoshdaman. Men Oʻzbekistonning Toshkent shahridanman. Men talabaman."),
+        ex("My friend [is] Umid. He [is] 19 years old. He [is] from Samarkand. He [is] a student too. His English teacher [is] Mr Karim. Mr Karim [is] very kind.", "Doʻstim — Umid. U 19 yoshda. U Samarqanddan. U ham talaba. Uning ingliz tili oʻqituvchisi — Karim janob. Karim janob juda mehribon."),
+        ex("My other friend [is] Madina. She [is] 18 years old. She [is] from Bukhara. She [is] a student.", "Boshqa doʻstim — Madina. U 18 yoshda. U Buxorodan. U talaba."),
+        ex("We [are] good friends. We [are] in the same English class. The class [is] small. The students [are] friendly. We [are] happy together.", "Biz yaxshi doʻstmiz. Biz bir xil ingliz tili sinfidamiz. Sinf kichik. Talabalar samimiy. Biz birga xursandmiz."),
+        ex("I [am] very happy. English [is] interesting!", "Men juda xursandman. Ingliz tili qiziqarli!"),
+      ]),
+    ],
+    quiz: [
+      tf("Aziz is 18 years old.", "Aziz 18 yoshda.", true, "Matnda: I am 18 years old."),
+      tf("Umid is from Tashkent.", "Umid Toshkentdan.", false, "Umid Samarqanddan: He is from Samarkand."),
+      tf("Madina is from Bukhara.", "Madina Buxorodan.", true, "Matnda: She is from Bukhara."),
+      tf("Mr Karim is an English teacher.", "Karim janob — ingliz tili oʻqituvchisi.", true, "Matnda: His English teacher is Mr Karim."),
+      tf("The English class is big.", "Ingliz tili sinfi katta.", false, "Matnda: The class is small."),
+      q("I ___ a student.", "Men talabaman.", ["am", "is", "are"], 0, "I bilan faqat am."),
+      q("Umid ___ 19 years old.", "Umid 19 yoshda.", ["is", "am", "are"], 0, "Umid = he: is."),
+      q("Madina ___ from Bukhara.", "Madina Buxorodan.", ["are", "is", "am"], 1, "Madina = she: is."),
+      q("We ___ good friends.", "Biz yaxshi doʻstmiz.", ["are", "is", "am"], 0, "We bilan are."),
+      q("The students ___ friendly.", "Talabalar samimiy.", ["is", "am", "are"], 2, "Koʻplik (the students = they): are."),
+    ],
+  }),
+
+  // ── 1.4 People Around Me · To be: negative
+  "A1-P02": lesson({
+    intro: "Matnni oʻqing: unda inkor shakllar (isn't, aren't) ishlatilgan. Soʻng mashqlarni bajaring.",
+    rules: [],
+    examples: [
+      group("text", "Matn: People Around Me", [
+        ex("My name is Lola. I am 19 years old. I am from Fergana. My family is small.", "Mening ismim Lola. Men 19 yoshdaman. Men Fargʻonadanman. Oilam kichik."),
+        ex("My father [isn't] a doctor. He is a driver. My mother [isn't] a driver. She is a teacher. She [isn't] 35 years old. She is 42.", "Dadam shifokor emas. U haydovchi. Onam haydovchi emas. U oʻqituvchi. U 35 yoshda emas. U 42 yoshda."),
+        ex("My brother is 15 years old. He [isn't] a university student. He is a school pupil. He [isn't] a teacher. My little sister is 8 years old. She [isn't] a school pupil yet.", "Akam 15 yoshda. U universitet talabasi emas. U maktab oʻquvchisi. U oʻqituvchi emas. Kichik singlim 8 yoshda. U hali maktab oʻquvchisi emas."),
+        ex("My grandparents [aren't] in Fergana. They are in Tashkent. My grandfather [isn't] 60 years old. He is 70. My grandmother [isn't] young. She is 67.", "Bobom bilan buvim Fargʻonada emas. Ular Toshkentda. Bobom 60 yoshda emas. U 70 yoshda. Buvim yosh emas. U 67 yoshda."),
+        ex("My family [isn't] big, but we are happy. We [aren't] a perfect family, but we are very close.", "Oilam katta emas, lekin biz xursandmiz. Biz mukammal oila emasmiz, lekin juda inoqmiz."),
+      ]),
+    ],
+    quiz: [
+      tf("Lola's father isn't a doctor.", "Lolaning dadasi shifokor emas.", true, "Matnda: My father isn't a doctor."),
+      tf("Her mother isn't a teacher.", "Uning onasi oʻqituvchi emas.", false, "Onasi oʻqituvchi: She is a teacher."),
+      tf("Her brother isn't a university student.", "Uning akasi universitet talabasi emas.", true, "Matnda: He isn't a university student."),
+      tf("Her sister isn't 8 years old.", "Uning singlisi 8 yoshda emas.", false, "Singlisi 8 yoshda: She is 8 years old."),
+      tf("Her grandparents aren't in Fergana.", "Uning bobo-buvisi Fargʻonada emas.", true, "Matnda: My grandparents aren't in Fergana."),
+      q("Lola's father ___ a doctor.", "Lolaning dadasi shifokor emas.", ["isn't", "aren't", "am not"], 0, "Father = he: isn't."),
+      q("Her mother ___ a driver.", "Uning onasi haydovchi emas.", ["aren't", "isn't", "am not"], 1, "Mother = she: isn't."),
+      q("Her brother ___ a university student.", "Uning akasi universitet talabasi emas.", ["am not", "aren't", "isn't"], 2, "Brother = he: isn't."),
+      q("Her grandparents ___ in Fergana.", "Uning bobo-buvisi Fargʻonada emas.", ["aren't", "isn't", "am not"], 0, "Koʻplik (grandparents = they): aren't."),
+      q("The family ___ big.", "Oila katta emas.", ["aren't", "isn't", "am not"], 1, "The family = it: isn't."),
+    ],
+    practice: {
+      fix: [
+        fix("My father is a doctor.", ["My father isn't a doctor.", "My father is not a doctor."], "Inkor: is + not."),
+        fix("My brother is a teacher.", ["My brother isn't a teacher.", "My brother is not a teacher."], "Inkor: is + not."),
+        fix("My grandparents are in Fergana.", ["My grandparents aren't in Fergana.", "My grandparents are not in Fergana."], "Inkor: are + not."),
+        fix("My sister is 10 years old.", ["My sister isn't 10 years old.", "My sister is not 10 years old."], "Inkor: is + not."),
+        fix("We are at school.", ["We aren't at school.", "We are not at school."], "Inkor: are + not."),
+      ],
+    },
+  }),
+
+  // ── 1.6 Meet a New Friend · To be: questions and short answers
+  "A1-P03": lesson({
+    intro: "Suhbatni oʻqing: unda savollar va qisqa javoblar bor. Soʻng mashqlarni bajaring.",
+    rules: [],
+    examples: [
+      group("dialogue", "Suhbat: Meet a New Friend", [
+        ex("It is the first day of an English class. Two students meet in the classroom. Their names are Otabek and Samira.", "Ingliz tili kursining birinchi kuni. Ikki talaba sinfxonada uchrashadi. Ularning ismlari — Otabek va Samira."),
+        ex("Otabek: Hello! [Are] you a new student?", "Otabek: Salom! Siz yangi talabamisiz?"),
+        ex("Samira: Yes, I [am]. [Are] you a student here too?", "Samira: Ha. Siz ham shu yerda oʻqiysizmi?"),
+        ex("Otabek: Yes, I [am]. [Are] you from Tashkent?", "Otabek: Ha. Siz Toshkentdanmisiz?"),
+        ex("Samira: No, I'm [not]. I'm from Bukhara. [Are] you from Tashkent?", "Samira: Yoʻq. Men Buxorodanman. Siz Toshkentdanmisiz?"),
+        ex("Otabek: Yes, I [am]. [Are] you 18 years old?", "Otabek: Ha. Siz 18 yoshdamisiz?"),
+        ex("Samira: No, I'm [not]. I'm 19. [Are] you 19 too?", "Samira: Yoʻq. Men 19 yoshdaman. Siz ham 19 yoshdamisiz?"),
+        ex("Otabek: No, I'm [not]. I'm 18.", "Otabek: Yoʻq. Men 18 yoshdaman."),
+        ex("Samira: [Is] Mr Karim our English teacher?", "Samira: Karim janob bizning ingliz tili oʻqituvchimizmi?"),
+        ex("Otabek: Yes, he [is]. [Is] he from Tashkent?", "Otabek: Ha. U Toshkentdanmi?"),
+        ex("Samira: No, he [isn't]. He is from Samarkand.", "Samira: Yoʻq. U Samarqanddan."),
+        ex("Otabek: [Are] Ali and Aziz in our class?", "Otabek: Ali bilan Aziz bizning sinfdami?"),
+        ex("Samira: Yes, they [are]. [Are] they friends?", "Samira: Ha. Ular doʻstmi?"),
+        ex("Otabek: Yes, they [are]. [Are] we classmates now?", "Otabek: Ha. Biz endi sinfdoshmizmi?"),
+        ex("Samira: Yes, we [are]!", "Samira: Ha!"),
+        ex("Otabek: [Are] you happy here?", "Otabek: Bu yerda xursandmisiz?"),
+        ex("Samira: Yes, I [am]. [Are] you happy too?", "Samira: Ha. Siz ham xursandmisiz?"),
+        ex("Otabek: Yes, I [am]!", "Otabek: Ha!"),
+      ]),
+    ],
+    quiz: [
+      q("Is Samira a new student?", "Samira yangi talabami?", ["Yes, she is.", "No, she isn't.", "Yes, he is."], 0, "Matnda: Yes, I am — Samira haqida: Yes, she is."),
+      q("Is Samira from Tashkent?", "Samira Toshkentdanmi?", ["Yes, she is.", "No, she isn't.", "No, he isn't."], 1, "Samira Buxorodan: No, she isn't."),
+      q("Is Otabek 19 years old?", "Otabek 19 yoshdami?", ["No, he isn't.", "Yes, he is.", "No, she isn't."], 0, "Otabek 18 yoshda: No, he isn't."),
+      q("Is Mr Karim from Samarkand?", "Karim janob Samarqanddanmi?", ["No, he isn't.", "No, she isn't.", "Yes, he is."], 2, "Matnda: He is from Samarkand: Yes, he is."),
+      q("Are Ali and Aziz in their class?", "Ali bilan Aziz oʻz sinfidami?", ["Yes, they are.", "No, they aren't.", "Yes, we are."], 0, "Matnda: Yes, they are."),
+      q("Are Otabek and Samira classmates?", "Otabek bilan Samira sinfdoshmi?", ["No, they aren't.", "Yes, they are.", "Yes, we are."], 1, "Matnda: Yes, we are! — ular haqida: Yes, they are."),
+      q("Are they happy?", "Ular xursandmi?", ["Yes, they are.", "No, they aren't.", "Yes, they is."], 0, "Ikkalasi ham xursand: Yes, they are."),
+      q("Are you a student? Yes, ___.", "Siz talabamisiz? Ha.", ["I am", "I'm", "you are"], 0, "Ijobiy qisqa javobda qisqartma yoʻq: Yes, I am."),
+      q("Is Samira 18 years old? No, ___.", "Samira 18 yoshdami? Yoʻq.", ["she is", "she isn't", "I'm not"], 1, "Samira 19 yoshda: No, she isn't."),
+      q("Is Mr Karim from Tashkent? No, ___.", "Karim janob Toshkentdanmi? Yoʻq.", ["he isn't", "he is", "he not"], 0, "No, he isn't."),
+      q("Are Ali and Aziz friends? Yes, ___.", "Ali bilan Aziz doʻstmi? Ha.", ["they aren't", "we are", "they are"], 2, "Yes, they are."),
+      q("Are Otabek and Samira classmates? Yes, ___.", "Otabek bilan Samira sinfdoshmi? Ha.", ["they are", "they is", "we are"], 0, "Ular haqida: Yes, they are."),
+    ],
+  }),
+};

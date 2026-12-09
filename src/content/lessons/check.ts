@@ -135,7 +135,12 @@ export function checkLessons(lessons: Record<string, StationLesson>, order: stri
   for (const [id, l] of Object.entries(lessons)) {
     const err = (at: string, message: string) => issues.push({ severity: "error", lesson: id, at, message });
     const warn = (at: string, message: string) => issues.push({ severity: "warning", lesson: id, at, message });
-    if (reviews.includes(id)) err("id", "a review station gets its test from its stations — no lesson of its own");
+    // A1 practice checkpoints (A1-P01…) carry their own reading text and exercises (user's text, 2026-12-09): structure is checked,
+    // but not the level rules and repeats (the texts are the author's, the tests are True / False)
+    const own = /^A1-P\d+$/.test(id);
+    if (own) {
+      if (!reviews.includes(id)) err("id", "no practice checkpoint with this id on the map");
+    } else if (reviews.includes(id)) err("id", "a review station gets its test from its stations — no lesson of its own");
     else if (!order.includes(id)) err("id", "no module station with this id on the map");
 
     // [highlight] marks must be closed; titles are not marked
@@ -160,10 +165,10 @@ export function checkLessons(lessons: Record<string, StationLesson>, order: stri
       if (q.answer < 0 || q.answer >= q.options.length) err(at, `answer ${q.answer} is not an option`);
       if (new Set(q.options.map(norm)).size !== q.options.length) err(at, `two options are the same: ${q.options.join(" | ")}`);
       if (!q.explain.trim()) err(at, "no explanation");
-      if (gaps === 0 && !q.prompt.trim().endsWith("?")) err(at, `no ___ gap and not a question: "${q.prompt}"`);
+      if (!own && gaps === 0 && !q.prompt.trim().endsWith("?")) err(at, `no ___ gap and not a question: "${q.prompt}"`);
       if (gaps > 1)
         for (const o of q.options) if (o.split(" / ").length !== gaps) err(at, `${gaps} gaps but option "${o}" has ${o.split(" / ").length} part(s)`);
-      if (q.options.length !== 3) warn(at, `${q.options.length} options (the tests use 3)`);
+      if (!own && q.options.length !== 3) warn(at, `${q.options.length} options (the tests use 3)`);
     });
 
     const p = l.practice ?? {};
@@ -215,6 +220,7 @@ export function checkLessons(lessons: Record<string, StationLesson>, order: stri
       r.switcher?.options.forEach((o, j) => shown.push([`qoida ${i + 1} tanlov ${j + 1}`, o.en]));
     });
     l.examples.forEach((g) => g.items.forEach((e, j) => shown.push([`misollar ${g.id} ${j + 1}`, e.en])));
+    if (own) continue;
     // a test item must not be a sentence the learner has just read in the rules or examples (plan §4 V3)
     const read = new Map(shown.map(([at, s]) => [words(s).join(" "), at]));
     l.quiz.forEach((q, i) => {

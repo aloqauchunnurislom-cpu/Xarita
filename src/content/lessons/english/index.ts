@@ -9,6 +9,7 @@ import { g6 } from "./a1-g6.ts";
 import { g7 } from "./a1-g7.ts";
 import { g8 } from "./a1-g8.ts";
 import { g9 } from "./a1-g9.ts";
+import { practiceA1 } from "./a1-practice.ts";
 import { a2g1 } from "./a2-g1.ts";
 import { a2g2 } from "./a2-g2.ts";
 import { a2g3 } from "./a2-g3.ts";
@@ -34,7 +35,7 @@ const NO_LESSON_YET = new Set(["A1-18", "A1-19"]);
 
 const all: Record<string, StationLesson> = {
   "A1-01": toBe,
-  ...g1, ...g2, ...g3, ...g4, ...g5, ...g6, ...g7, ...g8, ...g9,
+  ...g1, ...g2, ...g3, ...g4, ...g5, ...g6, ...g7, ...g8, ...g9, ...practiceA1,
   ...a2g1, ...a2g2, ...a2g3, ...a2g4,
   ...b1g1, ...b1g2, ...b1g3,
 };
@@ -42,4 +43,4 @@ const all: Record<string, StationLesson> = {
 /** Every lesson including the ones off the map (their words still count as known A1 vocabulary). */
 export const englishAllLessons = all;
 
-export const english: Record<string, StationLesson> = Object.fromEntries(Object.entries(all).filter(([id]) => !id.startsWith("A1-") || (A1_ON_MAP.has(id) && !NO_LESSON_YET.has(id))));
+export const english: Record<string, StationLesson> = Object.fromEntries(Object.entries(all).filter(([id]) => !id.startsWith("A1-") || ((A1_ON_MAP.has(id) && !NO_LESSON_YET.has(id)) || id.startsWith("A1-P"))));
