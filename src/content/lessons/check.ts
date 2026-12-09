@@ -125,7 +125,7 @@ export const REPEAT_SHARE = 0.8;
 /** All lessons; `order` = module node ids in learning order (file order of the map). */
 export function checkLessons(lessons: Record<string, StationLesson>, order: string[], reviews: string[] = []): LessonIssue[] {
   const issues: LessonIssue[] = [];
-  const pos = (id: string | null) => (id === null ? Infinity : order.indexOf(id) === -1 ? Infinity : order.indexOf(id));
+  const pos = (id: string | null) => (id === null ? Infinity : order.indexOf(id) === -1 ? (id.startsWith("A1-") ? -1 : Infinity) : order.indexOf(id));
   /** practice sentences of every lesson so far: normalised text → "lesson at" */
   const practiceSeen = new Map<string, string>();
   /** test sentences and speaking questions of every lesson so far (a station must not repeat another one's) */
@@ -279,8 +279,7 @@ export function checkLessons(lessons: Record<string, StationLesson>, order: stri
  * different words above the level's word list a text may use (each of them is in the glossary).
  */
 export const READING_NORMS: { words: [number, number]; sentence: number; questions: number; above: number }[] = [
-  { words: [120, 200], sentence: 9, questions: 6, above: 6 }, // A1 · 1-qism
-  { words: [200, 300], sentence: 11, questions: 7, above: 8 }, // A1 · 2-qism
+  { words: [120, 200], sentence: 9, questions: 6, above: 6 }, // A1 (the old A1 · 2-qism norms left with it, 2026-12-09)
   { words: [300, 450], sentence: 14, questions: 8, above: 12 }, // A2
   { words: [450, 650], sentence: 18, questions: 9, above: 15 }, // B1
 ];
@@ -326,7 +325,7 @@ export function checkReading(
     for (const [at, raw] of english)
       for (const rule of LEVEL_RULES) {
         const from = rule.from === null ? Infinity : order.indexOf(rule.from);
-        if ((from === -1 ? Infinity : from) > here && rule.re.test(raw)) warn(at, `${rule.what} after ${r.after}: "${raw.slice(0, 90)}"`);
+        if ((from === -1 ? (rule.from?.startsWith("A1-") ? -1 : Infinity) : from) > here && rule.re.test(raw)) warn(at, `${rule.what} after ${r.after}: "${raw.slice(0, 90)}"`);
       }
 
     const uz: [string, string][] = [["title", r.title], ["topic", r.topic]];
@@ -545,7 +544,7 @@ export function checkReviews(
       for (const raw of [q.prompt, ...q.options])
         for (const rule of LEVEL_RULES) {
           const from = rule.from === null ? Infinity : order.indexOf(rule.from);
-          if ((from === -1 ? Infinity : from) > here && rule.re.test(raw.replace(/\[|\]/g, ""))) warn(at, `${rule.what} after the review's stations: "${raw}"`);
+          if ((from === -1 ? (rule.from?.startsWith("A1-") ? -1 : Infinity) : from) > here && rule.re.test(raw.replace(/\[|\]/g, ""))) warn(at, `${rule.what} after the review's stations: "${raw}"`);
         }
     });
   }

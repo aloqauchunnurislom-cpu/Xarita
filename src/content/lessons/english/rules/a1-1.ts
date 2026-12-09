@@ -53,23 +53,71 @@ export const a1Rules1: Record<string, LessonRule[]> = {
       },
       warn: "✗ I have twenty years. → ✓ I [am] twenty. Yosh inglizchada to be bilan aytiladi.",
     },
+  ],
+
+
+  // ── A1-40 Personal pronouns (split from A1-01 on 2026-12-09: the map follows the new A1 order)
+  "A1-40": [
     {
-      title: "Qisqa shakllar",
-      titleEn: "I'm, he's, we're",
+      title: "Kim? — olmosh bilan aytamiz",
+      titleEn: "I, you, he, she, it, we, they",
       text:
-        "Jonli nutqda inglizlar soʻzlarni bir-biriga ulab, qisqa aytadi: I am → I'm, he is → he's, they are → they're. Apostrof (') — tushib qolgan harfning izi.\n" +
-        "Yozuvda ham, gapirishda ham ikkalasi toʻgʻri. Bu bekatda gaplarni toʻliq shaklda yozamiz, qisqa shakllarni esa tanib olishni oʻrganamiz.",
+        "Oʻzbek tilida «men, sen, u, biz, siz, ular» deymiz. Ingliz tilida ham xuddi shunday yetti kichik soʻz bor: [I], [you], [he], [she], [it], [we], [they]. Ular otning oʻrniga yuradi: «Malika» deyish oʻrniga she, «Aziz» oʻrniga he.\n" +
+        "Inglizcha gapda ega albatta aytiladi. Oʻzbekchada «Talabaman» desak, «men» soʻzi shart emas — «-man» uni aytib turadi. Inglizchada esa [I am a student] deymiz: olmosh tushib qolmaydi.",
       table: {
-        head: ["Toʻliq", "Qisqa", "Qisqa inkor"],
+        head: ["Kim", "Olmosh", "Oʻzbekcha"],
         rows: [
-          ["I am", "I'm", "I'm not"],
-          ["he is / she is / it is", "he's / she's / it's", "he isn't / she isn't / it isn't"],
-          ["you are / we are / they are", "you're / we're / they're", "you aren't / we aren't / they aren't"],
+          ["oʻzim", "I", "men"],
+          ["suhbatdosh", "you", "sen / siz"],
+          ["erkak", "he", "u"],
+          ["ayol", "she", "u"],
+          ["narsa, hayvon", "it", "u / bu"],
+          ["biz", "we", "biz"],
+          ["bir nechta kishi yoki narsa", "they", "ular"],
+        ],
+        enCols: [1],
+      },
+      warn: "✗ Am a student. ✗ Is a doctor. → ✓ I am a student. She is a doctor. Olmosh tushib qolmaydi.",
+    },
+    {
+      title: "Oʻzbekcha «u» inglizchada uch xil",
+      titleEn: "he / she / it",
+      text:
+        "Oʻzbekcha «u» erkak, ayol va narsaga baravar ishlaydi. Ingliz tili esa farq qiladi: erkak uchun [he], ayol uchun [she], narsa, hayvon va fikr uchun [it].\n" +
+        "Bir nechta kishi yoki narsa boʻlsa — jinsidan qatʼi nazar — [they]: Aziz and Ali = they, the books = they.",
+      table: {
+        head: ["Ot", "Olmosh"],
+        rows: [
+          ["Aziz, my father, the teacher (erkak)", "he"],
+          ["Malika, my sister, the doctor (ayol)", "she"],
+          ["the book, the car, the cat", "it"],
+          ["Aziz and Malika, my parents", "they"],
+          ["the books, the cars", "they"],
+        ],
+        enCols: [0, 1],
+      },
+      tip: "Siz bilan gaplashayotgan odam — doim [you]: bitta kishiga ham, bir nechtasiga ham.",
+    },
+    {
+      title: "Olmosh + to be",
+      titleEn: "I am, you are, he is…",
+      text:
+        "Har bir olmosh oʻzining to be shakli bilan yuradi — ular juftlik: [I am], [you are], [he is], [she is], [it is], [we are], [they are]. Bitta kishi yoki narsa — I, he, she, it. Qolganlari — you, we, they — are.",
+      table: {
+        head: ["Olmosh", "To be", "Gap"],
+        rows: [
+          ["I", "am", "I am ready."],
+          ["he / she / it", "is", "She is at home."],
+          ["you / we / they", "are", "They are friends."],
         ],
         enCols: [0, 1, 2],
       },
-      tip: "«I amn't» degan shakl yoʻq — faqat [I'm not].",
+      warn: "✗ i am happy. ✗ They is at home. → ✓ [I] am happy. They [are] at home. I har doim bosh harf bilan yoziladi.",
     },
+  ],
+
+  // ── A1-41 To be: questions and negatives (split from A1-01)
+  "A1-41": [
     {
       title: "Inkor: not",
       titleEn: "I am not, he is not",
@@ -99,6 +147,23 @@ export const a1Rules1: Record<string, LessonRule[]> = {
         enCols: [0, 1, 2],
       },
       warn: "✗ You are a student? → ✓ [Are] you a student? ✗ Yes, I'm. → ✓ Yes, I [am].",
+    },
+    {
+      title: "Qisqa shakllar",
+      titleEn: "I'm, he's, we're",
+      text:
+        "Jonli nutqda inglizlar soʻzlarni bir-biriga ulab, qisqa aytadi: I am → I'm, he is → he's, they are → they're. Apostrof (') — tushib qolgan harfning izi.\n" +
+        "Yozuvda ham, gapirishda ham ikkalasi toʻgʻri. Bu bekatda gaplarni toʻliq shaklda yozamiz, qisqa shakllarni esa tanib olishni oʻrganamiz.",
+      table: {
+        head: ["Toʻliq", "Qisqa", "Qisqa inkor"],
+        rows: [
+          ["I am", "I'm", "I'm not"],
+          ["he is / she is / it is", "he's / she's / it's", "he isn't / she isn't / it isn't"],
+          ["you are / we are / they are", "you're / we're / they're", "you aren't / we aren't / they aren't"],
+        ],
+        enCols: [0, 1, 2],
+      },
+      tip: "«I amn't» degan shakl yoʻq — faqat [I'm not].",
     },
   ],
 

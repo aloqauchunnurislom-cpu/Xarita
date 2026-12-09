@@ -270,7 +270,11 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   a card draws that level's map, pressing it again folds it (user request 2026-12-06).
 - Metro style, NOT space (user, 2026-11-25). Levels = lines, modules = stations, reviews = interchanges, satellites only on
   their module's page, strands = thin lines beside the map. Parked topics are dropped in `load.ts`. `meta` is never shown.
-- Order (2026-12-01, user approved): checked against the coursebooks in `ingliz tili/` (git-ignored) → manba/mavzular-tartibi.md.
+- A1 line 1 re-ordered 2026-12-09 (user request, plan pasted by the user, 3 groups of 6 without separate lines): A1-01, A1-40 (personal
+  pronouns, new), A1-41 (to be: questions and negatives, new; both split from A1-01), A1-02, A1-03, A1-06, R1 · A1-05, A1-09, A1-10, A1-12,
+  A1-14, A1-13, R2 · A1-11, A1-15, A1-04, A1-07, A1-08, R3. Lessons of A1-01/06 and R1–R3 tests rewritten (no my / your before A1-05);
+  reading our-flat / malikas-bag now after A1-08. Topics 118–119 added. The older order below is otherwise still valid.
+  Order (2026-12-01, user approved): checked against the coursebooks in `ingliz tili/` (git-ignored) → manba/mavzular-tartibi.md.
   Lines: L0 «A1 · 1-qism» (A1-01…15), L1 «A1 · 2-qism» (A1-37, A1-16…35 with A1-36 after A1-24, A1-38 after A1-29, A1-39
   after A1-33), L2 «A2» (A2-01…38 + A2-39 «Be able to» before the final review), L3 «B1» (B1-01…30 + B1-31 «Unless and in
   case» after B1-10; 2026-12-08 audit, the user allowed fixing gaps); a review after every 5 stations (A1 line 2: 6). Station ids are stable — the map

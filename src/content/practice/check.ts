@@ -171,6 +171,8 @@ export interface PracticeData {
   translation: TranslationSet[];
   writing?: WritingSample[];
   lessons: Record<string, StationLesson>;
+  /** all lessons incl. those off the map: their words count as known vocabulary */
+  wordLessons?: Record<string, StationLesson>;
   /** module node ids in learning order (for LEVEL_RULES) */
   order: string[];
   /** Cambridge word lists (manba/tashqi/wordlists.json); without them the vocabulary check is skipped */
@@ -409,7 +411,7 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
 
   // ── the placement test (src/content/placement): new sentences too, each at its line's level ──
   if (d.placement) {
-    const LINE_LEVEL: PracticeLevel[] = ["A1", "A1", "A2", "B1"];
+    const LINE_LEVEL: PracticeLevel[] = ["A1", "A2", "B1"];
     const perLine = LINE_LEVEL.map(() => 0);
     d.placement.forEach((x, k) => {
       const at = `placement #${k + 1}`;
@@ -456,7 +458,7 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
   for (const s of en) {
     const max = last[s.level];
     if (max === undefined) continue;
-    for (const r of LEVEL_RULES) if (pos(r.from) > max && r.re.test(s.text)) warn(s.at, "level", `${r.what} is above ${s.level}: "${s.text}"`);
+    for (const r of LEVEL_RULES) if ((r.from?.startsWith("A1-") && !d.order.includes(r.from) ? -1 : pos(r.from)) > max && r.re.test(s.text)) warn(s.at, "level", `${r.what} is above ${s.level}: "${s.text}"`);
   }
   for (const x of sectionLimit) {
     const max = pos(x.station);
@@ -464,7 +466,8 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
   }
   for (const x of diffLimit) {
     const max = pos(x.after);
-    for (const r of LEVEL_RULES) if (pos(r.from) > max && r.re.test(x.text)) err(x.at, "D1", `${r.what} comes after ${x.after}: "${x.text}"`);
+    // A1 stations that left the map (2026-12-09) count as taught before A2
+    for (const r of LEVEL_RULES) if ((r.from?.startsWith("A1-") && !d.order.includes(r.from) ? -1 : pos(r.from)) > max && r.re.test(x.text)) err(x.at, "D1", `${r.what} comes after ${x.after}: "${x.text}"`);
   }
   for (const s of en)
     if (s.at.startsWith("farq ")) {
@@ -484,7 +487,7 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
   // ── vocabulary (A1–B1): every word in the level's word list (docs/daraja-mezoni.md §2.2) ──
   if (d.words) {
     const lessonText: Record<"A1" | "A2" | "B1", string[]> = { A1: [], A2: [], B1: [] };
-    for (const [id, l] of Object.entries(d.lessons)) {
+    for (const [id, l] of Object.entries(d.wordLessons ?? d.lessons)) {
       const lv = id.slice(0, 2).toUpperCase() as "A1" | "A2" | "B1";
       if (!lessonText[lv]) continue;
       const t = lessonText[lv];

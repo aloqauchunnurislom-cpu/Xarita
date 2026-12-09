@@ -123,7 +123,7 @@ export const g3: Record<string, StationLesson> = {
     ],
     quiz: [
       q("She ___ swim.", "U suza oladi.", ["can", "cans", "can to"], 0, "can oʻzgarmaydi."),
-      q("I ___ drive. I am ten.", "Men mashina hayday olmayman. Oʻn yoshdaman.", ["can", "can't", "don't can"], 1, "Inkor: can't."),
+      q("I ___ drive. I am ten.", "Men mashina hayday olmayman. Oʻn yoshdaman.", ["can", "can't", "not can"], 1, "Inkor: can't."),
       q("___ you speak English?", "Inglizcha gapira olasizmi?", ["Can", "Are", "Is"], 0, "Savol: Can you…?"),
       q("Qaysi gap toʻgʻri?", "U yaxshi ovqat pishira oladi.", ["He can cooks well.", "He can to cook well.", "He can cook well."], 2, "can + feʼl."),
       q("Can your sister read? — Yes, she ___.", "Ha.", ["can", "cans", "is"], 0, "Yes, she can."),

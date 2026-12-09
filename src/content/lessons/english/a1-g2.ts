@@ -4,37 +4,37 @@ import { rulesOf } from "./rules/index.ts";
 
 /** A1 stations 06–10 (group 2). Before them: to be, plurals, a / an, the, my / your … */
 export const g2: Record<string, StationLesson> = {
-  // ── A1-06 this / that / these / those
+  // ── A1-06 this / that / these / those (since 2026-12-09 before my / your: no possessives in this lesson)
   "A1-06": lesson({
     intro: "this — bu (yaqinda), that — anavi (uzoqda). Koʻplikda: these, those.",
     rules: rulesOf("A1-06"),
     examples: [
-      group("near", "Yaqinda", [ex("[This] is my pen.", "Bu mening ruchkam."), ex("[These] grapes are sweet.", "Bu uzumlar shirin."), ex("[This] is my sister.", "Bu mening singlim.")]),
-      group("far", "Uzoqda", [ex("[That] house is big.", "Anavi uy katta."), ex("[Those] children are my students.", "Anavi bolalar — mening oʻquvchilarim."), ex("Is [that] your car?", "Anavi sizning mashinangizmi?")]),
+      group("near", "Yaqinda", [ex("[This] is a pen.", "Bu ruchka."), ex("[These] grapes are sweet.", "Bu uzumlar shirin."), ex("[This] is Laylo. She is a nurse.", "Bu Laylo. U hamshira.")]),
+      group("far", "Uzoqda", [ex("[That] house is big.", "Anavi uy katta."), ex("[Those] children are students.", "Anavi bolalar — oʻquvchilar."), ex("Is [that] a taxi?", "Anavi taksimi?")]),
     ],
     quiz: [
-      q("___ is my brother. (yonimda)", "Bu mening akam.", ["This", "These", "Those"], 0, "Bitta, yaqin: this."),
+      q("___ is Karim. (yonimda)", "Bu Karim.", ["This", "These", "Those"], 0, "Bitta, yaqin: this."),
       q("___ pencils are blue. (qoʻlimda)", "Bu qalamlar koʻk.", ["This", "These", "That"], 1, "Koʻplik, yaqin: these."),
       q("___ tree is very tall. (uzoqda)", "Anavi daraxt juda baland.", ["Those", "This", "That"], 2, "Bitta, uzoq: that."),
       q("___ houses are big. (uzoqda)", "Anavi uylar katta.", ["That", "Those", "These"], 1, "Koʻplik, uzoq: those."),
-      q("These ___ my friends.", "Bular mening doʻstlarim.", ["is", "am", "are"], 2, "these bilan are."),
-      q("That ___ my school.", "Anavi mening maktabim.", ["is", "are", "am"], 0, "that bilan is."),
+      q("These ___ doctors.", "Bular shifokorlar.", ["is", "am", "are"], 2, "these bilan are."),
+      q("That ___ a bank.", "Anavi bank.", ["is", "are", "am"], 0, "that bilan is."),
       q("Qaysi gap toʻgʻri?", "Bu olmalar shirin.", ["This apples are sweet.", "These apples are sweet.", "These apple is sweet."], 1, "these + koʻplik + are."),
-      q("Qaysi gapda xato bor?", undefined, ["This is my bag.", "Those are my pens.", "These is my book."], 2, "Bitta kitob: this is."),
+      q("Qaysi gapda xato bor?", undefined, ["This is a bag.", "Those are pens.", "These is a book."], 2, "Bitta kitob: this is."),
     ],
     practice: {
-      translate: [tr("Bu gullar chiroyli.", "These flowers are beautiful."), tr("Anavi qiz — mening singlim.", "That girl is my sister."), tr("Bu nima?", "What is this?"), tr("Anavi doʻkonlar yopiq.", "Those shops are closed.")],
+      translate: [tr("Bu gullar chiroyli.", "These flowers are beautiful."), tr("Anavi qiz oʻqituvchi.", "That girl is a teacher."), tr("Bu nima?", "What is this?"), tr("Anavi doʻkonlar yopiq.", "Those shops are closed.")],
       fix: [
         fix("This shoes are small.", "These shoes are small.", "Koʻplik (shoes) — these."),
-        fix("Those is my car.", "That is my car.", "Bitta narsa (uzoqda) — that."),
+        fix("Those is a car.", "That is a car.", "Bitta narsa (uzoqda) — that."),
         fix("These is a good film.", "This is a good film.", "Bitta narsa (yaqinda) — this."),
         fix("That girls are students.", "Those girls are students.", "Koʻplik (girls), uzoqda — those."),
       ],
-      order: [order("Are these bags new?"), order("That man is my uncle."), order("These are my new shoes.")],
+      order: [order("Are these bags new?"), order("That man is a doctor."), order("These are new shoes.")],
       speaking: [
-        speak("Is this your phone?", "Bu sizning telefoningizmi?", "Yes, it is. / No, it is not."),
-        speak("Are these your books?", "Bular sizning kitoblaringizmi?", "Yes, they are. / No, they are not."),
-        speak("Who is that?", "Anavi kim?", "That is my friend."),
+        speak("Is this a book?", "Bu kitobmi?", "Yes, it is. / No, it is not. It is a notebook."),
+        speak("Are these pens?", "Bular ruchkalarmi?", "Yes, they are. / No, they are not."),
+        speak("Who is that?", "Anavi kim?", "That is a teacher."),
       ],
     },
   }),

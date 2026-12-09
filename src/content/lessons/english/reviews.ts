@@ -7,43 +7,47 @@ import type { QuizQuestion } from "../types.ts";
  * The checker makes sure no item copies a sentence of the covered stations. A review without an entry here falls back to the
  * old mix (reviewLesson).
  */
-export const englishReviews: Record<string, QuizQuestion[]> = {
+const allReviews: Record<string, QuizQuestion[]> = {
   // ── A1 · 1-qism
   "A1-R1": [
-    q("My parents ___ teachers.", "Ota-onam oʻqituvchi.", ["are", "is", "am"], 0, "my parents = they: are."),
-    q("___ your sister at home? — No, she isn't.", "Opangiz uydami? — Yoʻq.", ["Is", "Are", "Am"], 0, "your sister = she: Is."),
+    q("Ten birds ___ on the roof.", "Oʻnta qush tomda.", ["are", "is", "am"], 0, "Koʻplik (children = they): are."),
+    q("It ___ a nice day.", "Yaxshi kun.", ["is", "are", "am"], 0, "It bilan is."),
+    q("Laylo is a nurse. ___ is at work.", "Laylo hamshira. U ishda.", ["She", "He", "They"], 0, "Laylo — ayol: she."),
+    q("Karim and Sardor are friends. ___ are at school.", "Karim bilan Sardor doʻst. Ular maktabda.", ["They", "He", "We"], 0, "Ikki kishi: they."),
+    q("___ the bus late? — No, it isn't.", "Avtobus kechikdimi? — Yoʻq.", ["Is", "Are", "Am"], 0, "Bus = it: Is."),
+    q("We ___ tired today.", "Biz bugun charchamadik.", ["aren't", "isn't", "am not"], 0, "We bilan are → aren't."),
     q("two ___", "ikkita likopcha", ["dishes", "dishs", "dish"], 0, "-sh bilan tugasa — -es: dishes."),
     q("Qaysi gap toʻgʻri?", "Ayollar xursand.", ["The women are happy.", "The womans are happy.", "The women is happy."], 0, "woman → women, koʻplik bilan are."),
+    q("I am ___ student, and Ali is ___ driver.", "Men talabaman, Ali esa haydovchi.", ["a / a", "an / a", "a / an"], 0, "student va driver undosh bilan boshlanadi: a, a."),
     q("It is ___ easy question.", "Bu oson savol.", ["an", "a", "—"], 0, "easy unli tovush bilan boshlanadi: an."),
-    q("I am ___ student, and my brother is ___ driver.", "Men talabaman, akam esa haydovchi.", ["a / a", "an / a", "a / an"], 0, "student va driver undosh bilan boshlanadi: a, a."),
-    q("___ moon is very bright tonight.", "Bugun kechasi oy juda yorugʻ.", ["The", "A", "—"], 0, "Oy yagona: the."),
-    q("___ Samarkand is a beautiful city.", "Samarqand — goʻzal shahar.", ["—", "The", "A"], 0, "Shahar nomi oldidan artikl yoʻq."),
-    q("Malika is here. ___ bag is very big.", "Malika shu yerda. Uning sumkasi juda katta.", ["Her", "His", "She"], 0, "Malika — ayol: her."),
-    q("We are students. ___ teacher is from London.", "Biz talabamiz. Oʻqituvchimiz Londondan.", ["Our", "We", "Their"], 0, "«Bizning» — our."),
+    q("___ shoes are very old. (qoʻlimda)", "Bu tuflilar juda eski.", ["These", "This", "That"], 0, "Koʻplik, yaqinda — these."),
+    q("Is ___ a taxi over there?", "Anavi yerdagi taksimi?", ["that", "these", "those"], 0, "Bitta, uzoqda — that."),
   ],
   "A1-R2": [
-    q("___ shoes are very old. (qoʻlimda)", "Bu tuflilar juda eski.", ["These", "This", "That"], 0, "Koʻplik, yaqinda — these."),
-    q("Is ___ your bus over there?", "Anavi yerdagi sizning avtobusingizmi?", ["that", "this", "these"], 0, "Bitta, uzoqda — that."),
-    q("This is my ___ room.", "Bu ota-onamning xonasi.", ["parents'", "parent's", "parents"], 0, "Ikki kishi (parents) — apostrof s dan keyin."),
-    q("Qaysi gap toʻgʻri?", "Bu Dilshodning kitobi.", ["This is Dilshod's book.", "This is Dilshods book.", "This is book Dilshod's."], 0, "Ism + ’s + ot."),
-    q("The small white cat is ___.", "Kichkina oq mushuk meniki.", ["mine", "my", "I"], 0, "Otsiz — mine."),
-    q("Are these keys ___?", "Bu kalitlar siznikimi?", ["yours", "your", "you"], 0, "Otsiz — yours."),
+    q("Malika is here. ___ bag is very big.", "Malika shu yerda. Uning sumkasi juda katta.", ["Her", "His", "She"], 0, "Malika — ayol: her."),
+    q("We are students. ___ teacher is from London.", "Biz talabamiz. Oʻqituvchimiz Londondan.", ["Our", "We", "Their"], 0, "«Bizning» — our."),
     q("There ___ two banks in our street.", "Koʻchamizda ikkita bank bor.", ["are", "is", "be"], 0, "Koʻplik — there are."),
     q("___ there a swimming pool in your town?", "Shahringizda suzish havzasi bormi?", ["Is", "Are", "Has"], 0, "Bitta — Is there…?"),
     q("The bus stop is ___ the bank and the park.", "Bekat bank va park orasida.", ["between", "next", "under"], 0, "Ikki narsa orasida — between."),
     q("The towels are ___ the bathroom.", "Sochiqlar hammomda.", ["in", "on", "at"], 0, "Ichida — in."),
-  ],
-  "A1-R3": [
-    q("___ is Tuesday today.", "Bugun seshanba.", ["It", "There", "This"], 0, "Kun haqida — It is…"),
-    q("___ very windy in the mountains.", "Togʻlarda shamol kuchli.", ["It's", "Is", "There's"], 0, "Ob-havo — It is (it's)."),
     q("My grandparents ___ a big garden.", "Bobom va buvimning katta bogʻi bor.", ["have got", "has got", "are got"], 0, "Koʻplik — have got."),
     q("___ your teacher got a car?", "Oʻqituvchingizning mashinasi bormi?", ["Has", "Have", "Is"], 0, "your teacher = he / she: Has."),
     q("___ touch the oven! It's hot.", "Pechga tegmang! U issiq.", ["Don't", "Not", "No"], 0, "Taqiq: Don't + feʼl."),
     q("Let's ___ a taxi.", "Taksi olaylik.", ["take", "to take", "taking"], 0, "Let's + feʼl."),
     q("My little brother ___ ride a bike.", "Ukam velosiped hayday olmaydi.", ["can't", "isn't can", "not can"], 0, "Inkor: can't."),
     q("___ you swim? — Yes, I can.", "Suza olasizmi? — Ha.", ["Can", "Do", "Are"], 0, "Javobda can — savolda ham Can."),
+  ],
+  "A1-R3": [
+    q("___ is Tuesday today.", "Bugun seshanba.", ["It", "There", "This"], 0, "Kun haqida — It is…"),
+    q("___ very windy in the mountains.", "Togʻlarda shamol kuchli.", ["It's", "Is", "There's"], 0, "Ob-havo — It is (it's)."),
     q("Can I have two ___ of water, please?", "Ikki shisha suv bera olasizmi?", ["bottles", "bottle", "waters"], 0, "Sanaladigani — bottles; water oʻzi sanalmaydi."),
     q("Qaysi gap toʻgʻri?", "Shakar shirin.", ["Sugar is sweet.", "Sugars are sweet.", "A sugar is sweet."], 0, "sugar — sanalmaydi."),
+    q("___ moon is very bright tonight.", "Bugun kechasi oy juda yorugʻ.", ["The", "A", "—"], 0, "Oy yagona: the."),
+    q("___ Samarkand is a beautiful city.", "Samarqand — goʻzal shahar.", ["—", "The", "A"], 0, "Shahar nomi oldidan artikl yoʻq."),
+    q("This is my ___ room.", "Bu ota-onamning xonasi.", ["parents'", "parent's", "parents"], 0, "Ikki kishi (parents) — apostrof s dan keyin."),
+    q("Qaysi gap toʻgʻri?", "Bu Dilshodning kitobi.", ["This is Dilshod's book.", "This is Dilshods book.", "This is book Dilshod's."], 0, "Ism + ’s + ot."),
+    q("The small white cat is ___.", "Kichkina oq mushuk meniki.", ["mine", "my", "I"], 0, "Otsiz — mine."),
+    q("Are these keys ___?", "Bu kalitlar siznikimi?", ["yours", "your", "you"], 0, "Otsiz — yours."),
   ],
 
   // ── A1 · 2-qism
@@ -274,3 +278,6 @@ export const englishReviews: Record<string, QuizQuestion[]> = {
     q("You should get your car ___ before the trip.", "Safardan oldin mashinangizni tekshirtirishingiz kerak.", ["checked", "check", "checking"], 0, "get + narsa + V3."),
   ],
 };
+
+/** A1 line 2 (A1-R4…R7) is off the map since 2026-12-09; its tests stay in the file above. */
+export const englishReviews: Record<string, QuizQuestion[]> = Object.fromEntries(Object.entries(allReviews).filter(([id]) => !/^A1-R[4-7]$/.test(id)));

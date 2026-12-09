@@ -537,7 +537,7 @@ export const b1Differences: Difference[] = [
     id: "b1-although-however",
     level: "B1",
     after: "B1-21",
-    stations: ["A1-25", "B1-21"],
+    stations: ["B1-21"],
     title: "although / however / despite",
     titleEn: "Although it was raining — However, — Despite the rain",
     idea: "Uchalasi ham «… ga qaramay» maʼnosini beradi, lekin gapga turlicha bogʻlanadi: although dan keyin ega + feʼl (toʻliq gap); however — yangi gap boshida, vergul bilan; despite dan keyin ot yoki -ing.",

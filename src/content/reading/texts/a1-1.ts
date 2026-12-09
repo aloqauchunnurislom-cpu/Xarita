@@ -59,7 +59,7 @@ export const a1Part1: ReadingText[] = [
   },
   {
     id: "our-flat",
-    after: "A1-10",
+    after: "A1-08",
     title: "Bizning kvartiramiz",
     titleEn: "Welcome to our flat",
     topic: "Uy",
@@ -113,7 +113,7 @@ export const a1Part1: ReadingText[] = [
   },
   {
     id: "malikas-bag",
-    after: "A1-12",
+    after: "A1-08",
     title: "Madinaning katta sumkasi",
     titleEn: "Madina's big bag",
     topic: "Kundalik hayot",
