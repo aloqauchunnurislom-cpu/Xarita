@@ -4,8 +4,9 @@ import { useSyncExternalStore } from "react";
 
 /**
  * Reads English aloud with the browser's own speech engine (Web Speech API, 2026-12-08): no library, no server, the
- * site sends nothing. A voice on the device is preferred (works offline, the text stays on the device), British
- * English first — the site teaches British forms (have got, at the weekend). Without an English voice no button is
+ * site itself sends nothing. The best-sounding voice wins (user request 2026-12-09: natural / neural voices first,
+ * robotic ones like eSpeak last; some of the natural ones are the browser maker's online voices), British English
+ * before American — the site teaches British forms (have got, at the weekend). Without an English voice no button is
  * drawn (`useCanSpeak`).
  */
 
@@ -13,10 +14,19 @@ const supported = () => typeof window !== "undefined" && "speechSynthesis" in wi
 
 const isEnglish = (v: SpeechSynthesisVoice) => v.lang.toLowerCase().replace("_", "-").startsWith("en");
 
+/** Neural / natural voices (Edge «Online (Natural)», Apple «Premium» / «Enhanced», Chrome «Google …»). */
+const NATURAL = /natural|neural|online|premium|enhanced|siri/i;
+const GOOD = /google|daniel|kate|serena|martha|arthur|oliver|libby|sonia|ryan|samantha|karen|moira|tessa|zira|hazel|susan|george/i;
+/** Robotic engines and the joke voices of macOS. */
+const POOR =
+  /espeak|e-speak|mbrola|festival|pico|fred|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|grandma|grandpa|rocko|shelley|eddy|flo|reed|sandy/i;
+
 function englishVoice(): SpeechSynthesisVoice | undefined {
+  // the sound first (a natural voice is far easier to listen to), then British English, then a voice on the device
   const rank = (v: SpeechSynthesisVoice) => {
     const lang = v.lang.toLowerCase().replace("_", "-");
-    return (v.localService ? 0 : 10) + (lang === "en-gb" ? 0 : lang === "en-us" ? 1 : 2);
+    const sound = NATURAL.test(v.name) ? 0 : GOOD.test(v.name) ? 10 : POOR.test(v.name) ? 40 : 20;
+    return sound + (lang === "en-gb" ? 0 : lang === "en-us" ? 2 : 4) + (v.localService ? 0 : 1);
   };
   return window.speechSynthesis
     .getVoices()
