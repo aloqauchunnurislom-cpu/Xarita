@@ -174,7 +174,8 @@
         {"id": "A1-P05", "type": "review", "practice": true, "title": "My School Bag", "covers": [16], "prerequisites": ["A1-03"]},
         {"id": "A1-06", "type": "module", "title": "This / that / these / those", "anchor": [4], "satellites": [], "prerequisites": ["A1-P05"]},
         {"id": "A1-P06", "type": "review", "practice": true, "title": "Things Around Me", "covers": [4], "prerequisites": ["A1-06"]},
-        {"id": "A1-18", "type": "module", "title": "Present Simple: I / you / we / they (positive)", "anchor": [5], "satellites": [], "prerequisites": ["A1-P06"]},
+        {"id": "A1-R1", "type": "review", "title": "Review: to be, pronouns, nouns, articles, this / that", "covers": [1, 118, 120, 119, 15, 16, 4], "prerequisites": ["A1-P06"]},
+        {"id": "A1-18", "type": "module", "title": "Present Simple: I / you / we / they (positive)", "anchor": [5], "satellites": [], "prerequisites": ["A1-R1"]},
         {"id": "A1-P07", "type": "review", "practice": true, "title": "My Daily Activities", "covers": [5], "prerequisites": ["A1-18"]},
         {"id": "A1-19", "type": "module", "title": "Present Simple: he / she / it (positive)", "anchor": [71], "satellites": [], "prerequisites": ["A1-P07"]},
         {"id": "A1-P08", "type": "review", "practice": true, "title": "A Day at School", "covers": [5, 71], "prerequisites": ["A1-19"]},
@@ -186,7 +187,8 @@
         {"id": "A1-P11", "type": "review", "practice": true, "title": "My Room", "covers": [2], "prerequisites": ["A1-09"]},
         {"id": "A1-44", "type": "module", "title": "There is / There are: negative and questions", "anchor": [122], "satellites": [], "prerequisites": ["A1-P11"]},
         {"id": "A1-P12", "type": "review", "practice": true, "title": "Where Are My Things?", "covers": [122, 2], "prerequisites": ["A1-44"]},
-        {"id": "A1-21", "type": "module", "title": "Present Simple: negative with don't", "anchor": [73], "satellites": [], "prerequisites": ["A1-P12"]},
+        {"id": "A1-R2", "type": "review", "title": "Review: Present Simple, have / has, possessives, there is / there are", "covers": [5, 71, 121, 17, 2, 122], "prerequisites": ["A1-P12"]},
+        {"id": "A1-21", "type": "module", "title": "Present Simple: negative with don't", "anchor": [73], "satellites": [], "prerequisites": ["A1-R2"]},
         {"id": "A1-P13", "type": "review", "practice": true, "title": "Things I Don't Do", "covers": [73], "prerequisites": ["A1-21"]},
         {"id": "A1-45", "type": "module", "title": "Present Simple: negative with doesn't", "anchor": [123], "satellites": [], "prerequisites": ["A1-P13"]},
         {"id": "A1-P14", "type": "review", "practice": true, "title": "About My Friend", "covers": [123, 73, 71], "prerequisites": ["A1-45"]},
@@ -197,17 +199,18 @@
         {"id": "A1-14", "type": "module", "title": "Can / Can't", "anchor": [12], "satellites": [], "prerequisites": ["A1-P16"]},
         {"id": "A1-P17", "type": "review", "practice": true, "title": "What Can You Do?", "covers": [12], "prerequisites": ["A1-14"]},
         {"id": "A1-13", "type": "module", "title": "Imperatives and Let's", "anchor": [11], "satellites": [], "prerequisites": ["A1-P17"]},
-        {"id": "A1-P18", "type": "review", "practice": true, "title": "At School and at Home", "covers": [11], "prerequisites": ["A1-13"]}
+        {"id": "A1-P18", "type": "review", "practice": true, "title": "At School and at Home", "covers": [11], "prerequisites": ["A1-13"]},
+        {"id": "A1-R3", "type": "review", "title": "A1 final review", "covers": [5, 71, 121, 17, 2, 122, 73, 123, 74, 21, 12, 11], "prerequisites": ["A1-P18"]}
       ]
     },
     {
       "id": "L2", "title": "A2",
       "nodes": [
-        {"id": "A2-01", "type": "module", "title": "Present Simple vs Present Continuous", "anchor": [7], "satellites": [], "prerequisites": ["A1-P18"]},
-        {"id": "A2-02", "type": "module", "title": "Questions: who / what as subject, whose", "anchor": [87], "satellites": [], "prerequisites": ["A1-P18"]},
-        {"id": "A2-03", "type": "module", "title": "Past Continuous", "anchor": [22], "satellites": [], "prerequisites": ["A1-P18"]},
+        {"id": "A2-01", "type": "module", "title": "Present Simple vs Present Continuous", "anchor": [7], "satellites": [], "prerequisites": ["A1-R3"]},
+        {"id": "A2-02", "type": "module", "title": "Questions: who / what as subject, whose", "anchor": [87], "satellites": [], "prerequisites": ["A1-R3"]},
+        {"id": "A2-03", "type": "module", "title": "Past Continuous", "anchor": [22], "satellites": [], "prerequisites": ["A1-R3"]},
         {"id": "A2-04", "type": "module", "title": "Past Simple vs Past Continuous: when / while", "anchor": [88], "satellites": [], "prerequisites": ["A2-03"]},
-        {"id": "A2-05", "type": "module", "title": "First, then, after that, finally", "anchor": [89], "satellites": [], "prerequisites": ["A1-P18"]},
+        {"id": "A2-05", "type": "module", "title": "First, then, after that, finally", "anchor": [89], "satellites": [], "prerequisites": ["A1-R3"]},
         {"id": "A2-R1", "type": "review", "title": "Review: present and past tenses, questions, linking words", "covers": [7, 87, 22, 88, 89], "prerequisites": ["A2-01", "A2-02", "A2-04", "A2-05"]},
         {"id": "A2-06", "type": "module", "title": "A few / a little", "anchor": [90], "satellites": [], "prerequisites": ["A2-R1"]},
         {"id": "A2-07", "type": "module", "title": "Something, anyone, nobody", "anchor": [91], "satellites": [], "prerequisites": ["A2-R1"]},

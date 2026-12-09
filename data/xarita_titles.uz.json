@@ -1,6 +1,9 @@
 {
   "L0": {"from": "A1", "uz": "A1"},
   "L2": {"from": "A2", "uz": "A2"},
+  "A1-R1": {"from": "Review: to be, pronouns, nouns, articles, this / that", "uz": "Umumiy takrorlash: to be, olmoshlar, otlar, artikllar, this / that"},
+  "A1-R2": {"from": "Review: Present Simple, have / has, possessives, there is / there are", "uz": "Umumiy takrorlash: Present Simple, have / has, egalik, there is / are"},
+  "A1-R3": {"from": "A1 final review", "uz": "A1 yakuniy takrorlash"},
   "A1-P01": {"from": "Introducing Myself", "uz": "Oʻzimni tanishtiraman"},
   "A1-P02": {"from": "People Around Me", "uz": "Atrofimdagi odamlar"},
   "A1-P03": {"from": "Meet a New Friend", "uz": "Yangi doʻst bilan tanishuv"},

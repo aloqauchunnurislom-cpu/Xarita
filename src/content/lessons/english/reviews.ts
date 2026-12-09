@@ -279,5 +279,5 @@ const allReviews: Record<string, QuizQuestion[]> = {
   ],
 };
 
-/** The A1 reviews (A1-R1…R7) are off the map since 2026-12-09 (practice checkpoints replaced them); its tests stay in the file above. */
-export const englishReviews: Record<string, QuizQuestion[]> = Object.fromEntries(Object.entries(allReviews).filter(([id]) => !/^A1-R\d$/.test(id)));
+/** Of the old A1 reviews only A1-R1 (to be, pronouns, nouns, articles, this / that) is on the map (2026-12-09); R2–R7 wait for new tests; its tests stay in the file above. */
+export const englishReviews: Record<string, QuizQuestion[]> = Object.fromEntries(Object.entries(allReviews).filter(([id]) => !/^A1-R[2-7]$/.test(id)));

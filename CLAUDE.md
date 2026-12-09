@@ -274,6 +274,10 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
   checkpoints (review nodes with `practice: true`, ids A1-P01…P18, label «Amaliyot», no lessons yet; they don't end a map row). Grammar ids:
   A1-01, 42, 41, 02, 03, 06, 18, 19, 43, 05, 09, 44, 21, 45, 22, 23, 14, 13 (list A1_ON_MAP in lessons/english/index.ts). Lessons of the
   other A1 stations stay in the files but are off the site; A1-18/19 are on the map without a lesson (they use my / your too early).
+  Since then: general reviews A1-R1 (after 1.12), A1-R2 (after 1.24), A1-R3 (end of A1, A2 follows it). Practice texts live in
+  lessons/english/a1-practice.ts (P01–P06 = the user's texts + exercises, P07–P18 = stories written by Claude, exercises still to come;
+  keep texts simple, story-like, reusing the earlier grammar). manba/amaliyot-matnlari.md collects them all: rebuild with
+  `python3 -I scripts/export-practice-texts.py` after every change.
   Older note: A1 line 1 re-ordered 2026-12-09 (user request, plan pasted by the user, 3 groups of 6 without separate lines): A1-01, A1-40 (personal
   pronouns, new), A1-41 (to be: questions and negatives, new; both split from A1-01), A1-02, A1-03, A1-06, R1 · A1-05, A1-09, A1-10, A1-12,
   A1-14, A1-13, R2 · A1-11, A1-15, A1-04, A1-07, A1-08, R3. Lessons of A1-01/06 and R1–R3 tests rewritten (no my / your before A1-05);
