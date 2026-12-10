@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { MemberGate } from "@/components/user/MemberGate";
+import { Uz } from "@/components/ui/Uz";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import type { ConversationPair, ConversationSection, PracticeLevel, Tense } from "@/content/practice/types";
 import { t } from "@/i18n";
@@ -140,7 +141,7 @@ function ConversationPractice({ pairs, level, showUz, lang }: { pairs: Conversat
       <p lang={lang} className="mt-1 text-2xl font-bold leading-snug text-ink">
         {p.q}
       </p>
-      {showUz && <p className="mt-1 text-ink-3">{p.qUz}</p>}
+      <Uz key={p.q} show={showUz}>{p.qUz}</Uz>
       {!open ? (
         <>
           <p className="mt-6 text-sm text-ink-2">{t.practice.conversation.sayIt}</p>
@@ -154,7 +155,7 @@ function ConversationPractice({ pairs, level, showUz, lang }: { pairs: Conversat
           <p lang={lang} className="mt-1 text-lg text-ink">
             {p.a}
           </p>
-          <p className="mt-1 text-ink-3">{p.aUz}</p>
+          <Uz show={showUz}>{p.aUz}</Uz>
           <button
             type="button"
             onClick={() => {

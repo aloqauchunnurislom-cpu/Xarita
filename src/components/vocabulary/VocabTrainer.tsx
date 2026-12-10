@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { shuffle } from "@/components/practice/ui";
+import { UzGroup, UzItem } from "@/components/ui/Uz";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import { MemberGate } from "@/components/user/MemberGate";
 import type { VocabSet, VocabWord } from "@/content/vocabulary/english";
@@ -138,6 +139,7 @@ export function VocabTrainer({ sets }: { sets: VocabSet[] }) {
         </div>
 
         <h3 className="mt-8 text-xs font-bold uppercase tracking-[0.14em] text-ink-3">{V.listTitle}</h3>
+        <UzGroup key={set.id} className="mt-2">
         <ul className="mt-2 divide-y divide-rule">
           {set.words.map((w) => {
             const st = data[wordKey(set.id, w.en)];
@@ -164,15 +166,22 @@ export function VocabTrainer({ sets }: { sets: VocabSet[] }) {
                         <span className="sr-only"> — {V.a2}</span>
                       </span>
                     )}
-                    <span className="text-ink-2">— {w.uz}</span>
+                    <UzItem>
+                      <span className="text-ink-2">— {w.uz}</span>
+                    </UzItem>
                   </span>
-                  {w.hint && <span className="mt-0.5 block text-xs text-ink-3">{w.hint}</span>}
+                  {w.hint && (
+                    <UzItem>
+                      <span className="mt-0.5 block text-xs text-ink-3">{w.hint}</span>
+                    </UzItem>
+                  )}
                 </span>
                 <SpeakButton text={w.en} />
               </li>
             );
           })}
         </ul>
+        </UzGroup>
       </section>
 
       <p className="text-xs text-ink-3">{V.local}</p>

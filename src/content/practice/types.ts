@@ -6,8 +6,11 @@
 export type PracticeLevel = "A1" | "A2" | "B1" | "B2";
 export const PRACTICE_LEVELS: PracticeLevel[] = ["A1", "A2", "B1", "B2"];
 
-/** Tenses the conversation pairs are sorted by; `future-arrangement` = Present Continuous for a fixed plan. */
+/** Tenses (A1: also the first forms — to be, there is, can) the conversation pairs are sorted by; `future-arrangement` = Present Continuous for a fixed plan. */
 export type Tense =
+  | "to-be"
+  | "there-is"
+  | "can"
   | "present-simple"
   | "present-continuous"
   | "past-simple"
@@ -64,8 +67,20 @@ export interface ToUzItem {
   uz: string;
 }
 
-export interface TranslationSet {
+/**
+ * The translation sentences of one topic (user request 2026-12-10: «mavzu asosida»). A1–B1: one topic per grammar station of
+ * the map, in the map's order; B2 has no line yet, so its topics carry their own title. At least 20 sentences each way,
+ * from short to long. Criteria: docs/daraja-mezoni.md §5.
+ */
+export interface TranslationTopic {
+  /** stable slug, also the URL: the station id in lower case ("a1-18"), or "b2-…" */
+  id: string;
   level: PracticeLevel;
+  /** graph node id of the station; null for B2 */
+  station: string | null;
+  /** B2 only (the others take the station's title) */
+  title?: string;
+  titleUz?: string;
   toEn: ToEnItem[];
   toUz: ToUzItem[];
 }

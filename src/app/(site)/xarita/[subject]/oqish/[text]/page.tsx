@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SpeakButton } from "@/components/ui/SpeakButton";
+import { UzGroup, UzItem } from "@/components/ui/Uz";
 import { notFound } from "next/navigation";
 import { ReadingQuiz } from "@/components/reading/ReadingQuiz";
 import { MemberGate } from "@/components/user/MemberGate";
@@ -99,16 +100,20 @@ export default async function ReadingTextPage({ params }: { params: Promise<Para
             <h2 id="reading-glossary" className={h2}>
               {t.reading.glossary} · <span lang="en">{t.reading.glossaryEn}</span>
             </h2>
-            <dl className="mt-3 divide-y divide-rule text-sm">
+            <UzGroup className="mt-3">
+            <dl className="mt-2 divide-y divide-rule text-sm">
               {r.glossary.map((g) => (
                 <div key={g.en} className="flex flex-wrap justify-between gap-x-3 py-2">
                   <dt lang={lang} className="font-semibold text-ink">
                     {g.en}
                   </dt>
-                  <dd className="text-ink-2">{g.uz}</dd>
+                  <UzItem>
+                    <dd className="text-ink-2">{g.uz}</dd>
+                  </UzItem>
                 </div>
               ))}
             </dl>
+            </UzGroup>
           </aside>
 
           <section aria-labelledby="reading-questions" className="lg:col-span-1">

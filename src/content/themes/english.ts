@@ -110,7 +110,7 @@ export const englishThemeWork: Record<string, ThemeWork> = {
     },
     memorize: [
       group("Nima yeyishni yoqtiraman", [
-        m("A1", "[Cherries] are the best fruit in summer.", "Yozda eng zoʻr meva — [gilos]."),
+        m("A1", "In June we buy [cherries] every day.", "Iyunda har kuni [gilos] sotib olamiz."),
         m("A1", "Every morning I eat two [eggs] with bread.", "Har ertalab non bilan ikkita [tuxum] yeyman."),
         m("A1", "I don't like [fish] very much.", "[Baliq]ni unchalik yoqtirmayman."),
         m("A1", "My family has soup every evening.", "Oilamiz har kecha shoʻrva ichadi."),
@@ -159,7 +159,7 @@ export const englishThemeWork: Record<string, ThemeWork> = {
       ]),
       group("Suhbat uchun: savollar va javoblar", [
         m("A1", "Do you take food to work with you?", "Ishga oʻzingiz bilan ovqat olib borasizmi?"),
-        m("A1", "Which person in your home is the best cook?", "Uyingizda kim eng yaxshi oshpaz?"),
+        m("A1", "Which person in your home cooks really well?", "Uyingizda kim juda yaxshi ovqat pishiradi?"),
         m("A1", "Can you make plov or soup?", "Osh yoki shoʻrva qila olasizmi?"),
         m("A2", "What do people in your city often cook?", "Shahringizda odamlar koʻpincha nima pishirishadi?"),
         m("A2", "Do you prefer eating out or at home?", "Tashqarida ovqatlanishni yoqtirasizmi yoki uyda?"),
@@ -286,7 +286,7 @@ export const englishThemeWork: Record<string, ThemeWork> = {
         m("B1", "Thanks for sorting this out so quickly.", "Buni tez hal qilganingiz uchun rahmat."),
       ]),
       group("Suhbat uchun: pul va xaridlar", [
-        m("A1", "Do you like going shopping?", "Xarid qilishni yoqtirasizmi?"),
+        m("A1", "Do you often go shopping?", "Xaridga tez-tez borasizmi?"),
         m("A1", "Where do you buy your clothes?", "Kiyimlaringizni qayerdan olasiz?"),
         m("A1", "I don't buy many new clothes.", "Koʻp yangi kiyim olmayman."),
         m("A2", "Do you prefer shopping online or in real shops?", "Internetda xarid qilishni afzal koʻrasizmi yoki oddiy doʻkonlarda?"),
@@ -365,7 +365,7 @@ export const englishThemeWork: Record<string, ThemeWork> = {
     },
     memorize: [
       group("Shaharda yoʻl soʻrash", [
-        m("A1", "Excuse me, I'm looking for the [Hotel Asia].", "Kechirasiz, men [Osiyo mehmonxonasi]ni qidiryapman."),
+        m("A1", "Excuse me, is the [Hotel Asia] near here?", "Kechirasiz, [Osiyo mehmonxonasi] shu yaqindami?"),
         m("A1", "Can I walk there?", "U yerga piyoda borsa boʻladimi?"),
         m("A1", "Turn right after the old mosque.", "Eski masjiddan keyin oʻngga buriling."),
         m("A1", "It's next to the big mosque.", "U katta masjidning yonida."),

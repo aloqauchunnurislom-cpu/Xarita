@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Gap } from "@/components/lesson/QuizPanel";
+import { Uz } from "@/components/ui/Uz";
 import { shuffle } from "@/components/practice/ui";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
@@ -149,7 +150,7 @@ export function MistakesNotebook({ subjectId, lang, mapHref }: { subjectId: stri
                     ✓ {m.options[m.answer]}
                   </p>
                 )}
-                {m.uz && <p className="mt-0.5 text-ink-3">{m.uz}</p>}
+                {m.uz && <Uz>{m.uz}</Uz>}
                 <p className="mt-1 text-ink-2">{m.explain}</p>
                 <p className="mt-1 text-xs text-ink-3">
                   <Link href={m.href} className="underline underline-offset-4 hover:text-ink">
@@ -221,7 +222,7 @@ function Session({ cards, subjectId, lang, onAgain, onExit }: { cards: Card[]; s
         <p className="text-xl font-extrabold text-ink sm:text-2xl">
           <Gap text={m.prompt} fill={picked !== null ? m.options[m.answer] : null} c={c} lang={lang} />
         </p>
-        {m.uz && <p className="mt-1 text-sm text-ink-3">{m.uz}</p>}
+        {m.uz && <Uz>{m.uz}</Uz>}
 
         <div className={`mt-4 grid gap-2 ${wide ? "sm:grid-cols-3" : ""}`} role="group" aria-label={t.lesson.question(i + 1, cards.length)}>
           {m.options.map((o, k) => {

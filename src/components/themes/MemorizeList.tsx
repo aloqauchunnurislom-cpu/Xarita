@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { MemorizeGroup } from "@/content/themes";
 import { t } from "@/i18n";
+import { Uz } from "@/components/ui/Uz";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import type { LineColor } from "@/lib/lines";
 
@@ -81,9 +82,9 @@ export function MemorizeList({ id, groups, lang, line }: { id: string; groups: M
                           <Slots text={m.en} />
                         </span>
                       )}
-                      <span className="block text-sm text-ink-2">
+                      <Uz show={hide} className="text-sm text-ink-2">
                         <Slots text={m.uz} />
-                      </span>
+                      </Uz>
                     </span>
                     {!covered && <SpeakButton text={m.en} className="-mt-1" />}
                     <span className="tabular mt-0.5 h-fit shrink-0 rounded-md border border-rule-2 px-1.5 text-xs font-bold text-ink-2">

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { IrregularVerb, VerbLevel, VerbSentence } from "@/content/verbs/english";
 import { SpeakButton } from "@/components/ui/SpeakButton";
+import { Uz, UzGroup, UzItem } from "@/components/ui/Uz";
 import { t } from "@/i18n";
 
 type Tab = "table" | "cards" | "choose" | "type" | "sentences";
@@ -138,6 +139,7 @@ function VerbTable({ verbs, total }: { verbs: IrregularVerb[]; total: number }) 
       {shown.length === 0 ? (
         <p className="mt-4 text-ink-2">{t.verbs.none}</p>
       ) : (
+        <UzGroup className="mt-3">
         <div className="relative mt-2 overflow-x-auto rounded-2xl border border-rule bg-card">
           <table className="w-full min-w-[34rem] text-left text-sm">
             <thead>
@@ -145,7 +147,9 @@ function VerbTable({ verbs, total }: { verbs: IrregularVerb[]; total: number }) 
                 <th scope="col" className="px-4 py-3 font-semibold">{t.verbs.colV1}</th>
                 <th scope="col" className="px-4 py-3 font-semibold">{t.verbs.colV2}</th>
                 <th scope="col" className="px-4 py-3 font-semibold">{t.verbs.colV3}</th>
-                <th scope="col" className="px-4 py-3 font-semibold">{t.verbs.colUz}</th>
+                <UzItem>
+                  <th scope="col" className="px-4 py-3 font-semibold">{t.verbs.colUz}</th>
+                </UzItem>
                 <th scope="col" className="px-4 py-3 font-semibold">{t.verbs.colLevel}</th>
               </tr>
             </thead>
@@ -160,13 +164,16 @@ function VerbTable({ verbs, total }: { verbs: IrregularVerb[]; total: number }) 
                   </th>
                   <td lang="en" className="px-4 py-2.5 text-ink">{v.v2}</td>
                   <td lang="en" className="px-4 py-2.5 text-ink">{v.v3}</td>
-                  <td className="px-4 py-2.5 text-ink-2">{v.uz}</td>
+                  <UzItem>
+                    <td className="px-4 py-2.5 text-ink-2">{v.uz}</td>
+                  </UzItem>
                   <td className="tabular px-4 py-2.5 text-ink-3">{v.level}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        </UzGroup>
       )}
     </div>
   );
@@ -229,7 +236,7 @@ function Cards({ verbs }: { verbs: IrregularVerb[] }) {
       <p className="tabular text-right text-xs text-ink-3">{t.verbs.cardsLeft(deck.length)}</p>
       <div className="mt-2 rounded-3xl border border-rule bg-card p-8 text-center shadow-sm">
         <p lang="en" className="text-4xl font-extrabold tracking-tight text-ink">{v.v1}</p>
-        <p className="mt-2 text-ink-2">{v.uz}</p>
+        <Uz key={v.v1} className="text-ink-2">{v.uz}</Uz>
         <div className="mt-6 min-h-[4.5rem]" aria-live="polite">
           {open ? (
             <div className="flex items-center justify-center gap-2">
@@ -292,8 +299,9 @@ function Choose({ verbs }: { verbs: IrregularVerb[] }) {
     <div className="mx-auto max-w-lg">
       <p className="tabular text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">{t.verbs.roundOf(at + 1, items.length)}</p>
       <p className="mt-3 text-2xl font-extrabold tracking-tight text-ink">
-        <span lang="en">{it.v.v1}</span> <span className="text-base font-semibold text-ink-2">— {it.v.uz}</span>
+        <span lang="en">{it.v.v1}</span>
       </p>
+      <Uz key={`${at}-${it.v.v1}`}>{it.v.uz}</Uz>
       <p className="mt-1 text-ink-2">{it.ask === "v2" ? t.verbs.askV2 : t.verbs.askV3}</p>
       <ul className="mt-4 space-y-2">
         {it.options.map((o) => {
@@ -371,8 +379,9 @@ function TypeForms({ verbs }: { verbs: IrregularVerb[] }) {
     <form className="mx-auto max-w-lg" onSubmit={(e) => { e.preventDefault(); if (checked) next(); else check(); }}>
       <p className="tabular text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">{t.verbs.roundOf(at + 1, items.length)}</p>
       <p className="mt-3 text-2xl font-extrabold tracking-tight text-ink">
-        <span lang="en">{v.v1}</span> <span className="text-base font-semibold text-ink-2">— {v.uz}</span>
+        <span lang="en">{v.v1}</span>
       </p>
+      <Uz key={`${at}-${v.v1}`}>{v.uz}</Uz>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row">
         {field(t.verbs.typeV2, v2, setV2, good2)}
         {field(t.verbs.typeV3, v3, setV3, good3)}
@@ -437,7 +446,7 @@ function Sentences({ sentences }: { sentences: VerbSentence[] }) {
         />
         {after}
       </p>
-      <p className="mt-2 text-sm text-ink-2">{s.uz}</p>
+      <Uz key={at}>{s.uz}</Uz>
       <div className="mt-4 flex items-center justify-between gap-3" aria-live="polite">
         <p className={`font-semibold ${checked ? (good ? "text-ok" : "text-danger") : ""}`}>{checked && (good ? t.verbs.right : t.verbs.wrongShow(s.answer.join(" / ")))}</p>
         <button type="submit" className="shrink-0 rounded-full bg-ink px-5 py-2 font-semibold text-paper">

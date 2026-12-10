@@ -72,9 +72,10 @@ src/
                             feellar/ = irregular verbs (2026-12-01, members only): table + cards, test, typing, gap sentences;
                             data in src/content/verbs. Both are linked from the map page (MapExtras) and from station pages
                             mashgulotlar/ = the PRACTICE hub (user request 2026-12-01, in the main menu as «Mashgʻulotlar»):
-                            suhbat/ (conversation Q&A, 100 per level A1–B2, by tense), idiomalar/ (25 per level), yozish/
+                            suhbat/ (conversation Q&A, A1 100 · A2 160 · B1 100 · B2 100, by tense; A1 = to be, Present Simple, there is, can only), idiomalar/ (25 per level), yozish/
                             (writing samples, 20 per level, 2026-12-02: task, sample + translation, phrases, checklist), tarjima/
-                            (200 per level: 150 uz→en, 50 en→uz) + reading, themes, verbs. Lists public, practice modes and
+                            (2026-12-10: by TOPIC — one per A1–B1 grammar station in map order, six for B2; ≥ 20 uz→en and ≥ 20 en→uz each;
+                            list public, tarjima/[topic] members only, data src/content/translation/{a1,a2,b1,b2}.ts, criteria docs/daraja-mezoni.md §5) + reading, themes, verbs. Lists public, practice modes and
                             the translation trainer members only. Data: src/content/conversation|idioms|translation|writing
                             (english.ts each, types in src/content/practice), cards from components/practice/extras.ts
                             tinglash/ = Listening (user request 2026-12-08, public): 60 A1 shadowing videos from the YouTube playlist
@@ -199,6 +200,8 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 
 ## Conventions
 - UI text → `src/i18n/uz.ts`. Learning content → `src/content/subjects/*.ts`.
+- Translations never show by themselves (user request 2026-12-09): Uzbek meanings of English sentences go in `<Uz>`, word lists in
+  `<UzGroup>` + `<UzItem>` (`components/ui/Uz.tsx`), opened by the «Tarjima» button.
 - Uzbek uses the typographic letters `oʻ`, `gʻ` (U+02BB) and `ʼ` (U+02BC) for the tutuq belgisi.
 - Topics may set `importance: "minor"`; on the map major topics are big stations, minor ones small stops with a
   "Qoʻshimcha" tag (validator still allows max 4 major topics per level).
@@ -273,7 +276,7 @@ manba/                      source notes from the user's NotebookLM + pr-*.txt r
 - A1 ROADMAP (user request 2026-12-09, supersedes the order below): ONE line L0 «A1» = 18 grammar stations alternating with 18 practice
   checkpoints (review nodes with `practice: true`, ids A1-P01…P18, label «Amaliyot», no lessons yet; they don't end a map row). Grammar ids:
   A1-01, 42, 41, 02, 03, 06, 18, 19, 43, 05, 09, 44, 21, 45, 22, 23, 14, 13 (list A1_ON_MAP in lessons/english/index.ts). Lessons of the
-  other A1 stations stay in the files but are off the site; A1-18/19 are on the map without a lesson (they use my / your too early).
+  other A1 stations stay in the files but are off the site; every A1 station on the map has rules + a lesson since 2026-12-10 (rules/a1-6.ts, a1-g10.ts).
   Since then: general reviews A1-R1 (after 1.12), A1-R2 (after 1.24), A1-R3 (end of A1, A2 follows it). Practice texts live in
   lessons/english/a1-practice.ts (P01–P06 = the user's texts + exercises, P07–P18 = stories written by Claude, exercises still to come;
   keep texts simple, story-like, reusing the earlier grammar). manba/amaliyot-matnlari.md collects them all: rebuild with

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment, useState } from "react";
 import type { QuizQuestion } from "@/content/lessons/types";
 import { t } from "@/i18n";
+import { Uz } from "@/components/ui/Uz";
 import type { LineColor } from "@/lib/lines";
 import { PASS, quizActions, type QuizResult, type QuizTrack } from "@/lib/quiz-store";
 import { Marked } from "./Marked";
@@ -105,7 +106,7 @@ export function QuizPanel({
           <p className="mt-2 text-xl font-extrabold text-ink sm:text-2xl">
             <Gap text={q.prompt} fill={picked !== null ? q.options[q.answer] : null} c={c} lang={lang} />
           </p>
-          {q.uz && <p className="mt-1 text-sm text-ink-3">{q.uz}</p>}
+          {q.uz && (lang === "en" ? <Uz>{q.uz}</Uz> : <p className="mt-1 text-sm text-ink-3">{q.uz}</p>)}
 
           <div className="mt-4 grid gap-2 sm:grid-cols-3" role="group" aria-label={t.lesson.question(at + 1, quiz.length)}>
             {q.options.map((o, k) => {

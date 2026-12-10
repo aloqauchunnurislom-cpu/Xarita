@@ -39,7 +39,8 @@ export const LEVEL_RULES: LevelRule[] = [
   { from: "A1-16", what: "some / any (A1-16)", re: /\b(some|any)\b/i },
   { from: "A1-17", what: "much / many / a lot of / how many (A1-17)", re: /\b(a lot of|many|much)\b/i },
   { from: "A1-20", what: "always / never… (A1-20)", re: /\b(always|usually|often|sometimes|never)\b/i },
-  { from: "A1-21", what: "doesn't / does (A1-21)", re: /\b(doesn't|does)\b/i },
+  { from: "A1-45", what: "doesn't / does (A1-45)", re: /\b(doesn't|does)\b/i },
+  { from: "A1-44", what: "there isn't / is there…? (A1-44)", re: /\bthere (isn't|aren't|is no|are no)\b|\b(is|are) there\b/i },
   // a sentence-initial Don't is an imperative (A1-13); don't inside a sentence is the Present Simple negative
   { from: "A1-21", what: "don't in a statement (A1-21)", re: /(?<!^|[.!?—:\n]\s?)\bdon't\b/i },
   { from: "A1-22", what: "Do / Does …? (A1-22)", re: /(^|[.!?—]\s*)(Do|Does)\s+(I|you|he|she|it|we|they|your|my|the|[A-Z][a-z]+)\b/ },

@@ -1,5 +1,6 @@
 import type { ThemeWork } from "@/content/themes";
 import { t } from "@/i18n";
+import { Uz, UzGroup, UzItem } from "@/components/ui/Uz";
 import type { LineColor } from "@/lib/lines";
 import { MemorizeList } from "./MemorizeList";
 
@@ -47,14 +48,17 @@ export function ThemeWorkbook({ id, work, lang, line }: { id: string; work: Them
       <h3 className={sub}>{t.themes.work.label}</h3>
 
       <Part title={t.themes.work.words} hint={t.themes.work.wordsHint(work.words.length)} open>
-        <dl className="grid gap-x-6 sm:grid-cols-2">
+        <UzGroup>
+        <dl className="mt-2 grid gap-x-6 sm:grid-cols-2">
           {work.words.map((x) => (
             <div key={x.en} className="border-b border-rule py-2">
               <dt className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <span lang={lang} className="font-bold text-ink">
                   {x.en}
                 </span>
-                <span className="text-sm text-ink-2">{x.uz}</span>
+                <UzItem>
+                  <span className="text-sm text-ink-2">{x.uz}</span>
+                </UzItem>
               </dt>
               <dd lang={lang} className="mt-0.5 text-sm italic text-ink-2">
                 {x.example}
@@ -62,6 +66,7 @@ export function ThemeWorkbook({ id, work, lang, line }: { id: string; work: Them
             </div>
           ))}
         </dl>
+        </UzGroup>
       </Part>
 
       <Part title={`${t.themes.work.reading}: ${work.reading.titleEn}`} hint={work.reading.title}>
@@ -76,16 +81,20 @@ export function ThemeWorkbook({ id, work, lang, line }: { id: string; work: Them
           ))}
         </div>
         <h4 className={`${sub} mt-5`}>{t.themes.work.glossary}</h4>
+        <UzGroup className="mt-2">
         <ul className="mt-2 flex flex-wrap gap-1.5 text-sm">
           {work.reading.glossary.map((g) => (
             <li key={g.en} className="rounded-full border border-rule-2 px-2.5 py-1">
               <span lang={lang} className="font-semibold text-ink">
                 {g.en}
               </span>{" "}
-              <span className="text-ink-2">— {g.uz}</span>
+              <UzItem>
+                <span className="text-ink-2">— {g.uz}</span>
+              </UzItem>
             </li>
           ))}
         </ul>
+        </UzGroup>
         <h4 className={`${sub} mt-5`}>{t.themes.work.questions}</h4>
         <ol className="mt-2 space-y-2 text-sm">
           {work.reading.questions.map((q, i) => (
@@ -117,23 +126,27 @@ export function ThemeWorkbook({ id, work, lang, line }: { id: string; work: Them
                   <p lang={lang} className="text-ink">
                     {l.en}
                   </p>
-                  <p className="mt-0.5 text-sm text-ink-3">{l.uz}</p>
+                  <Uz>{l.uz}</Uz>
                 </div>
               </li>
             );
           })}
         </ol>
         <h4 className={`${sub} mt-5`}>{t.themes.work.phrases}</h4>
+        <UzGroup className="mt-2">
         <ul className="mt-2 space-y-1 text-sm">
           {work.dialogue.phrases.map((ph) => (
             <li key={ph.en} className="flex flex-wrap gap-x-2">
               <span lang={lang} className="font-semibold text-ink">
                 {ph.en}
               </span>
-              <span className="text-ink-2">— {ph.uz}</span>
+              <UzItem>
+                <span className="text-ink-2">— {ph.uz}</span>
+              </UzItem>
             </li>
           ))}
         </ul>
+        </UzGroup>
       </Part>
 
       <Part title={t.themes.work.memorize} hint={t.themes.work.memorizeHint}>

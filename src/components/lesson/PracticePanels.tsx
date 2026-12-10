@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { LessonPractice, QuizQuestion } from "@/content/lessons/types";
 import { t } from "@/i18n";
+import { Uz } from "@/components/ui/Uz";
 import type { LineColor } from "@/lib/lines";
 import type { QuizTrack } from "@/lib/quiz-store";
 import { Marked } from "./Marked";
@@ -135,27 +136,62 @@ const AMBIGUOUS: [RegExp, string[]][] = [
 
 /** Compare answers loosely: case, punctuation, spaces and contractions (isn't = is not) don't matter. */
 /**
- * Words that mean the same thing in a typed answer (plan §9, Z2-2): family words, British / American spelling and
- * film / movie. Both sides of a comparison are normalised, so either spelling is right.
+ * Words that mean the same thing in a typed answer (plan §9, Z2-2; widened 2026-12-10 by user request: like / love …):
+ * family words, British / American words and spelling, everyday synonyms. Both sides of a comparison are normalised,
+ * so either word is right.
  */
 const SAME_WORD: Record<string, string> = {
-  mum: "mother", mom: "mother", dad: "father", movie: "film", movies: "films",
+  mum: "mother", mom: "mother", mummy: "mother", dad: "father", daddy: "father", movie: "film", movies: "films",
+  grandma: "grandmother", granny: "grandmother", grandad: "grandfather", granddad: "grandfather", grandpa: "grandfather",
+  kid: "child", kids: "children", pupil: "student", pupils: "students",
   center: "centre", color: "colour", colors: "colours", favorite: "favourite", gray: "grey", theater: "theatre",
   traveling: "travelling", traveled: "travelled", kilometers: "kilometres", kilometer: "kilometre", meters: "metres",
   apologize: "apologise", apologized: "apologised", realize: "realise", practice: "practise", neighbor: "neighbour",
   neighbors: "neighbours", program: "programme", ok: "okay",
+  // the same meaning
+  love: "like", loves: "likes", loved: "liked", sick: "ill", smart: "clever", large: "big", begin: "start", begins: "starts", began: "started",
+  ends: "finishes", ended: "finished", flat: "apartment", flats: "apartments", lift: "elevator", tv: "television",
+  bike: "bicycle", bikes: "bicycles", soccer: "football", store: "shop", stores: "shops", pants: "trousers", vacation: "holiday",
+  hi: "hello", bye: "goodbye", difficult: "hard", tall: "high", really: "very", phones: "calls", arrives: "comes", arrive: "come",
+  // "on Sunday" = "on Sundays"; "in the evening" = "in the evenings"
+  mondays: "monday", tuesdays: "tuesday", wednesdays: "wednesday", thursdays: "thursday", fridays: "friday", saturdays: "saturday",
+  sundays: "sunday", mornings: "morning", evenings: "evening", afternoons: "afternoon", weekends: "weekend",
 };
+const NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" ");
+
+/** Whole phrases that mean the same. */
+const SAME_PHRASE: [RegExp, string][] = [
+  [/\bo'?clock\b/g, ""],
+  [/\b(little|younger|small) (brother|sister)/g, "younger $2"],
+  [/\b(older|elder|big) (brother|sister)/g, "older $2"],
+  [/\beat (breakfast|lunch|dinner)\b/g, "have $1"],
+  [/\beats (breakfast|lunch|dinner)\b/g, "has $1"],
+  [/\bate (breakfast|lunch|dinner)\b/g, "had $1"],
+  [/\bwake up\b/g, "get up"],
+  [/\bwakes up\b/g, "gets up"],
+  [/\bwoke up\b/g, "got up"],
+  [/\b(a lot|lots)\b/g, "a lot"],
+  [/\byears old\b/g, ""],
+  [/\bat the moment\b|\bright now\b/g, "now"],
+  [/\b(next to|beside|by) the\b/g, "near the"],
+];
 
 export function normalize(s: string): string {
-  let x = s.toLowerCase().replace(/[’‘`]/g, "'");
+  let x = s
+    .toLowerCase()
+    .replace(/[’‘`ʻʼ]/g, "'")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
   for (const [re, to] of CONTRACTIONS) x = x.replace(re, to);
-  return x
+  x = x
     .replace(/[^a-z0-9' ]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()
     .split(" ")
-    .map((w) => SAME_WORD[w] ?? w)
+    .map((w) => (Object.hasOwn(SAME_WORD, w) ? SAME_WORD[w] : /^\d{1,2}$/.test(w) && NUMBERS[Number(w)] ? NUMBERS[Number(w)] : w))
     .join(" ");
+  for (const [re, to] of SAME_PHRASE) x = x.replace(re, to);
+  return x.replace(/\s+/g, " ").trim();
 }
 
 /** Every full reading of a sentence: one per meaning of each ambiguous contraction (a handful at most). */
@@ -167,10 +203,47 @@ function readings(s: string): string[] {
   return out;
 }
 
+/** "my younger brother" without its adjective: Uzbek «ukam» is often just "my brother" in English. */
+const sibling = (s: string) => s.replace(/\b(younger|older) (brother|sister)/g, "$2");
+
 /** True when two sentences can be read the same way (She's seen it = She has seen it; I'd gone = I had gone). */
 export function sameAnswer(a: string, b: string): boolean {
   const ra = readings(a);
-  return readings(b).some((x) => ra.includes(x));
+  // the adjective may be left out on one side, but younger ≠ older
+  return readings(b).some((x) => ra.some((y) => x === y || (sibling(x) === y) || x === sibling(y)));
+}
+
+/**
+ * What to look at in a wrong answer (user request 2026-12-10: learners correct it themselves): the learner's own words, each
+ * marked right or wrong against the closest accepted answer, and how many words are missing.
+ */
+export function answerHints(value: string, answers: string[]): { words: { text: string; ok: boolean }[]; missing: number } {
+  const typed = value.trim().split(/\s+/).filter(Boolean);
+  let best: { words: { text: string; ok: boolean }[]; missing: number; score: number } | null = null;
+  for (const answer of answers) {
+    const want = normalize(answer.replace(/^~/, "")).split(" ");
+    // one typed word may read as two ("isn't" → is not): it is right when all of its words are
+    const got = typed.map((w) => normalize(w).split(" ").filter(Boolean));
+    const flat = got.flatMap((ws, i) => ws.map((w) => ({ w, i })));
+    const n = flat.length;
+    const m = want.length;
+    const lcs = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) lcs[i][j] = flat[i].w === want[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1]);
+    const right = new Set<number>();
+    for (let i = 0, j = 0; i < n && j < m; ) {
+      if (flat[i].w === want[j]) {
+        right.add(i);
+        i++;
+        j++;
+      } else if (lcs[i + 1][j] >= lcs[i][j + 1]) i++;
+      else j++;
+    }
+    const score = lcs[0][0] * 2 - n - m;
+    if (best && best.score >= score) continue;
+    const wrong = new Set(flat.flatMap((f, k) => (right.has(k) ? [] : [f.i])));
+    best = { words: typed.map((text, i) => ({ text, ok: !wrong.has(i) })), missing: Math.max(0, m - n), score };
+  }
+  return best ?? { words: [], missing: 0 };
 }
 
 const card = "rounded-xl border border-rule bg-paper px-3 py-3 sm:px-4";
@@ -228,7 +301,14 @@ function TypeCard({ n, prompt, answers, explain, c }: { n: number; prompt: React
             ✓ {t.lesson.correct} {explain && <span className="font-normal text-ink-2">{explain}</span>}
           </p>
         )}
-        {state === "bad" && <p className="lesson-row mt-2 text-sm font-semibold text-danger">{t.lesson.tryAgain}</p>}
+        {state === "bad" && (
+          <div className="lesson-row mt-2 text-sm">
+            <p className="font-semibold text-danger">{t.lesson.tryAgain}</p>
+            <p lang="en" className="mt-0.5 flex flex-wrap gap-x-1 text-ink">
+              {answerHints(value, answers).words.map((w, k) => (w.ok ? <span key={k}>{w.text}</span> : <mark key={k} className="bg-transparent font-bold text-danger underline decoration-2 underline-offset-2">{w.text}</mark>))}
+            </p>
+          </div>
+        )}
         {state === "shown" && (
           <p className="lesson-row mt-2 text-sm text-ink-2">
             {t.lesson.rightIs}{" "}
@@ -367,7 +447,11 @@ function SpeakCard({ n, q, uz, sample, c }: { n: number; q: string; uz?: string;
         <span className={num}>{n}.</span>
         <span lang="en" className="font-semibold text-ink">{q}</span>
       </p>
-      {uz && <p className="pl-6 text-sm text-ink-3">{uz}</p>}
+      {uz && (
+        <div className="pl-6">
+          <Uz>{uz}</Uz>
+        </div>
+      )}
       <div className="mt-2 pl-6">
         <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="text-sm font-semibold text-ink underline decoration-rule-2 underline-offset-4 hover:decoration-ink">
           {open ? t.lesson.sampleHide : t.lesson.sample}

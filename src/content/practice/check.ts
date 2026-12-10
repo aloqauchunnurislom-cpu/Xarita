@@ -3,7 +3,7 @@ import type { StationLesson } from "../lessons/types.ts";
 import type { Difference } from "../differences/types.ts";
 import type { PlacementItem } from "../placement/english.ts";
 import type { VocabSet } from "../vocabulary/english.ts";
-import type { ConversationSection, Idiom, PracticeLevel, Tense, TranslationSet, WritingSample } from "./types.ts";
+import type { ConversationSection, Idiom, PracticeLevel, Tense, TranslationTopic, WritingSample } from "./types.ts";
 import { levelWords, wordsAbove, type WordLists } from "./vocab.ts";
 
 /**
@@ -22,22 +22,23 @@ interface Sentence {
   text: string;
   /** a sentence of a writing sample: no opening check (T4) — letters and descriptions start alike by nature */
   writing?: boolean;
+  /** a sentence of a translation topic (its id): drilling one form repeats small words by nature, so T2–T4 are looser */
+  topic?: string;
 }
 
-export const COUNTS = { conversation: 100, idioms: 25, toEn: 150, toUz: 50, writing: 20 } as const;
-/** Words in the shown English sentence of a translation item, per level (§2). */
+export const COUNTS = { idioms: 25, writing: 20 } as const;
+/** Conversation pairs per level: A1 = the tenses of the A1 line only, so A2 carries the rest (2026-12-10). */
+export const CONV_COUNTS: Record<PracticeLevel, number> = { A1: 100, A2: 160, B1: 100, B2: 100 };
+/** Translation: at least this many sentences each way in every topic (user, 2026-12-10). */
+export const TRANSLATION_MIN = 20;
+/** Words in a translation sentence, per level (docs/daraja-mezoni.md §5). */
+export const TR_LENGTH: Record<PracticeLevel, [number, number]> = { A1: [2, 8], A2: [3, 12], B1: [4, 16], B2: [6, 22] };
+/** The same frame (function words) at most this many times in one translation topic. */
+export const TR_FRAME_MAX: Record<PracticeLevel, number> = { A1: 5, A2: 4, B1: 3, B2: 3 };
+/** Words in a sentence of «Farqlar» and the themes, per level (§2). */
 export const LENGTH: Record<PracticeLevel, [number, number]> = { A1: [3, 9], A2: [4, 13], B1: [6, 18], B2: [8, 26] };
 /** Words in a conversation question / answer, per level (docs/daraja-mezoni.md §2.3). */
 export const CONV_LENGTH: Record<PracticeLevel, { q: number; a: number }> = { A1: { q: 9, a: 12 }, A2: { q: 12, a: 18 }, B1: { q: 16, a: 26 }, B2: { q: 22, a: 36 } };
-/**
- * A1 conversation sections follow the stations: a section uses only the grammar taught up to its tense's station
- * (§2.1 — a Present Simple pair has no past, no comparatives, no going to).
- */
-const A1_SECTION_STATION: Partial<Record<Tense, string>> = {
-  "present-simple": "A1-27",
-  "present-continuous": "A1-28",
-  "past-simple": "A1-33",
-};
 /** A1: a clause joined by a subordinating word (when I…, before he…, that she…) — A1 has only and / but / or / so / because. */
 const A1_CLAUSE = /\b(before|after|when|while|until|till|if|unless|although|that|who|which|where)\s+(I|you|he|she|it|we|they|there)\s+(?!(is|are)\s+(you|they|we|he|she)\b)[a-z']+/i;
 const A1_CLAUSE_OK = /^(when|where|who|which|what|how|why)\b[^,]*\?$|^(is|was) that\b|\bthat (is|was|'s)\b|\b(where|who|which|when) (is|are|was|were|do|does|did|can)\b/i;
@@ -146,6 +147,9 @@ function common(a: Set<string>, b: Set<string>): string[] {
 const V3 =
   "been|done|gone|seen|eaten|made|taken|given|written|bought|found|told|said|left|lost|met|had|known|read|heard|kept|spent|sent|built|chosen|broken|forgotten|grown|won|paid|brought|taught|run|cut|put|become|come|got|flown|driven|worn|begun|fallen|understood|spoken|stolen|woken|ridden|risen|shaken|hidden|frozen|sung|swum|drunk|rung|shown|thrown|drawn|slept|felt|meant|lent|learnt|stood|held|fought|caught|thought|sold|shot|fed|led|sat|set|let|shut|hit|hurt|cost|quit|spread|laid|hung|stuck|dug|\\w+ed";
 const TENSE_RE: Record<Tense, RegExp> = {
+  "to-be": /\b(am|is|are|isn't|aren't)\b|'(m|s|re)\b/i,
+  "there-is": /\bthere\b/i,
+  can: /\b(can|can't)\b/i,
   "present-simple": /./,
   "present-continuous": /\b(am|is|are|'m|'s|'re|isn't|aren't)\s+([\w']+\s+){0,4}\w+ing\b/i,
   "past-simple": new RegExp(`\\b(did|didn't|was|were|wasn't|weren't|used to|could|couldn't|went|came|saw|took|gave|got|made|had|bought|told|said|left|fell|broke|taught|grew|won|drove|met|lost|thought|felt|\\w+ed)\\b`, "i"),
@@ -168,7 +172,7 @@ const uzLetters = (text: string) => OKINA.test(text) || ASCII_TUTUQ.test(text);
 export interface PracticeData {
   conversation: ConversationSection[];
   idioms: Record<PracticeLevel, Idiom[]>;
-  translation: TranslationSet[];
+  translation: TranslationTopic[];
   writing?: WritingSample[];
   lessons: Record<string, StationLesson>;
   /** all lessons incl. those off the map: their words count as known vocabulary */
@@ -201,7 +205,6 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
 
   const en: Sentence[] = [];
   const uz: Sentence[] = [];
-  const sectionLimit: { at: string; text: string; station: string; tense: Tense }[] = [];
   /** words of an idiom: an idiom example may use them whatever their level */
   const idiomWords = new Map<string, string>();
   const add = (list: Sentence[], level: PracticeLevel, at: string, item: string, text: string, writing = false) => list.push({ at, item, level, text, writing });
@@ -210,15 +213,9 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
   for (const level of ["A1", "A2", "B1", "B2"] as PracticeLevel[]) {
     const conv = d.conversation.filter((s) => s.level === level);
     const n = conv.reduce((k, s) => k + s.pairs.length, 0);
-    if (n !== COUNTS.conversation) err(`suhbat ${level}`, "count", `${n} pairs, expected ${COUNTS.conversation}`);
+    if (n !== CONV_COUNTS[level]) err(`suhbat ${level}`, "count", `${n} pairs, expected ${CONV_COUNTS[level]}`);
     const idioms = d.idioms[level] ?? [];
     if (idioms.length !== COUNTS.idioms) err(`idioma ${level}`, "count", `${idioms.length} idioms, expected ${COUNTS.idioms}`);
-    const tr = d.translation.find((t) => t.level === level);
-    if (!tr) err(`tarjima ${level}`, "count", "no set");
-    else {
-      if (tr.toEn.length !== COUNTS.toEn) err(`tarjima ${level}`, "count", `${tr.toEn.length} uz→en, expected ${COUNTS.toEn}`);
-      if (tr.toUz.length !== COUNTS.toUz) err(`tarjima ${level}`, "count", `${tr.toUz.length} en→uz, expected ${COUNTS.toUz}`);
-    }
   }
 
   d.conversation.forEach((sec) =>
@@ -233,8 +230,6 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
       if (words(p.q).length > lim.q) warn(at, "length", `question ${words(p.q).length} words (${sec.level}: ≤ ${lim.q}): "${p.q}"`);
       if (words(p.a).length > lim.a) warn(at, "length", `answer ${words(p.a).length} words (${sec.level}: ≤ ${lim.a}): "${p.a}"`);
       if (sec.level === "A1" && p.a.split(/(?<=[.!?])\s+/).filter((x) => words(x).length > 0).length > 2) warn(at, "length", `A1 answer: at most 2 sentences: "${p.a}"`);
-      const station = sec.level === "A1" ? A1_SECTION_STATION[sec.tense] : undefined;
-      if (station) sectionLimit.push({ at, text: `${p.q} ${p.a}`, station, tense: sec.tense });
     }),
   );
   for (const level of ["A1", "A2", "B1", "B2"] as PracticeLevel[]) {
@@ -254,27 +249,33 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
         if (uzLetters(v)) err(at, k2, `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${v}"`);
     });
   }
+  // translation topics (docs/daraja-mezoni.md §5): one per module station of A1–B1, ≥ 20 each way, only the grammar taught so far
+  const topicLimit: { at: string; text: string; station: string }[] = [];
+  const topicIds = new Set<string>();
+  for (const id of d.order) if (!d.translation.some((t) => t.station === id)) err(`tarjima ${id}`, "count", "no translation topic for this station");
   for (const tr of d.translation) {
-    const [lo, hi] = LENGTH[tr.level];
+    const [lo, hi] = TR_LENGTH[tr.level];
+    const name = `tarjima ${tr.id}`;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(tr.id) || topicIds.has(tr.id)) err(name, "id", "the id must be a unique lower-case slug");
+    topicIds.add(tr.id);
+    if (tr.station ? !d.order.includes(tr.station) : !tr.title) err(name, "station", "needs a station of the map or a title");
+    if (tr.toEn.length < TRANSLATION_MIN) err(name, "count", `${tr.toEn.length} uz→en, at least ${TRANSLATION_MIN}`);
+    if (tr.toUz.length < TRANSLATION_MIN) err(name, "count", `${tr.toUz.length} en→uz, at least ${TRANSLATION_MIN}`);
+    const one = (at: string, text: string, textUz: string) => {
+      en.push({ at, item: at, level: tr.level, text, topic: tr.id });
+      uz.push({ at, item: at, level: tr.level, text: textUz, topic: tr.id });
+      const n = words(text).length;
+      if (n < lo || n > hi) warn(at, "length", `${n} words (${tr.level}: ${lo}–${hi}): "${text}"`);
+      if (uzLetters(textUz)) err(at, "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${textUz}"`);
+      if (tr.station) topicLimit.push({ at, text, station: tr.station });
+    };
     tr.toEn.forEach((x, k) => {
-      const at = `tarjima ${tr.level} uz→en #${k + 1}`;
-      const s = shown(x.en);
-      add(en, tr.level, at, at, s);
-      add(uz, tr.level, at, at, x.uz);
-      const n = words(s).length;
-      if (n < lo || n > hi) warn(at, "length", `${n} words (${tr.level}: ${lo}–${hi}): "${s}"`);
+      const at = `${name} uz→en #${k + 1}`;
+      one(at, shown(x.en), x.uz);
       const variants = x.en.map((v) => normEn(v.replace(/^~/, "")));
       if (new Set(variants).size !== variants.length) warn(at, "answers", "the same accepted answer twice");
-      if (uzLetters(x.uz)) err(at, "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${x.uz}"`);
     });
-    tr.toUz.forEach((x, k) => {
-      const at = `tarjima ${tr.level} en→uz #${k + 1}`;
-      add(en, tr.level, at, at, x.en);
-      add(uz, tr.level, at, at, x.uz);
-      const n = words(x.en).length;
-      if (n < lo || n > hi) warn(at, "length", `${n} words (${tr.level}: ${lo}–${hi}): "${x.en}"`);
-      if (uzLetters(x.uz)) err(at, "uz", `Uzbek letters: use ʻ (U+02BB) and ʼ (U+02BC) in "${x.uz}"`);
-    });
+    tr.toUz.forEach((x, k) => one(`${name} en→uz #${k + 1}`, x.en, x.uz));
   }
   // writing samples: every sentence of a sample joins the repetition checks (a sample is one item); fixed letter
   // formulas are learned as they are, so they may repeat
@@ -460,10 +461,17 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
     if (max === undefined) continue;
     for (const r of LEVEL_RULES) if ((r.from?.startsWith("A1-") && !d.order.includes(r.from) ? -1 : pos(r.from)) > max && r.re.test(s.text)) warn(s.at, "level", `${r.what} is above ${s.level}: "${s.text}"`);
   }
-  for (const x of sectionLimit) {
+  // a translation topic: no form of a later station; on the A1 line also none of the A1 forms that left the map
+  for (const x of topicLimit) {
     const max = pos(x.station);
-    for (const r of LEVEL_RULES) if (pos(r.from) > max && r.re.test(x.text)) warn(x.at, "section", `${r.what} comes after the ${x.tense} station: "${x.text}"`);
+    const a1 = x.station.startsWith("A1-");
+    for (const r of LEVEL_RULES) if ((r.from?.startsWith("A1-") && !d.order.includes(r.from) ? (a1 ? Infinity : -1) : pos(r.from)) > max && r.re.test(x.text)) warn(x.at, "topic", `${r.what} comes after ${x.station}: "${x.text}"`);
   }
+  // A1 anywhere else in the practice section: no tense or comparison that the A1 line does not teach (2026-12-10)
+  const A1_OFF = new Set(["A1-12", "A1-28", "A1-29", "A1-30", "A1-31", "A1-32", "A1-33", "A1-34", "A1-35", "A1-38"]);
+  for (const s of en)
+    if (s.level === "A1" && !s.topic && !s.at.startsWith("farq ") && !s.at.startsWith("placement"))
+      for (const r of LEVEL_RULES) if (r.from && A1_OFF.has(r.from) && !d.order.includes(r.from) && r.re.test(s.text)) warn(s.at, "a1-line", `${r.what} is not on the A1 line: "${s.text}"`);
   for (const x of diffLimit) {
     const max = pos(x.after);
     // A1 stations that left the map (2026-12-09) count as taught before A2
@@ -513,6 +521,9 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
   const prepared = en.map((s) => ({ ...s, n: normEn(s.text), w: new Set(words(s.text)), l: lemmas(s.text), c: content(s.text), k: skeleton(s.text) }));
   /** the collection a sentence belongs to, for the frame check: one level of one file (questions apart from answers) */
   const group = (at: string) => at.replace(/ #\d+/, "").replace(/ (present|past|future|going)[\w-]*/, "").replace(/ example$/, "");
+  /** translation: the same sentence = nearly the same words AND the same content words ("The milk is hot" / "The milk is not hot") */
+  const looseSame = (all: number, a: Set<string>, b: Set<string>) => all >= 0.75 && a.size > 0 && b.size > 0 && share(a, b) >= 0.75;
+  const frames = new Map<string, string[]>();
   for (let a = 0; a < prepared.length; a++)
     for (let b = a + 1; b < prepared.length; b++) {
       const A = prepared[a];
@@ -522,19 +533,32 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
         err(A.at, "T1", `the same sentence as ${B.at}: "${A.text}"`);
         continue;
       }
+      const loose = A.topic !== undefined || B.topic !== undefined;
+      // cheap bounds first: the share can never pass min / max of the sizes
+      const ratio = Math.min(A.w.size, B.w.size) / Math.max(A.w.size, B.w.size, 1);
+      if (ratio < TEMPLATE_WORDS) continue;
       const all = share(A.w, B.w);
       const both = common(A.c, B.c);
-      if (A.w.size >= 3 && B.w.size >= 3 && (all >= 0.8 || (all >= SAME_SHARE && both.length >= 1))) {
+      if (loose ? A.w.size >= 5 && B.w.size >= 5 && looseSame(all, A.c, B.c) : A.w.size >= 3 && B.w.size >= 3 && (all >= 0.8 || (all >= SAME_SHARE && both.length >= 1))) {
         err(A.at, "T2", `almost the same as ${B.at}: "${A.text}" / "${B.text}"`);
         continue;
       }
-      if (both.length >= TEMPLATE_MIN && both.length / Math.min(A.c.size, B.c.size) >= TEMPLATE_SHARE && share(A.l, B.l) >= TEMPLATE_WORDS) {
+      // T3 for translation: only inside one topic — two topics drill two forms, so one situation may serve both
+      if (loose && A.topic !== B.topic) continue;
+      if (both.length >= TEMPLATE_MIN + (loose ? 1 : 0) && both.length / Math.min(A.c.size, B.c.size) >= TEMPLATE_SHARE && share(A.l, B.l) >= TEMPLATE_WORDS) {
         err(A.at, "T3", `one template with ${B.at} (${both.join(", ")}): "${A.text}" / "${B.text}"`);
         continue;
       }
-      if (A.k === B.k && A.k.split(" ").filter((x) => x !== "_").length >= 3 && group(A.at) === group(B.at))
+      if (!loose && A.k === B.k && A.k.split(" ").filter((x) => x !== "_").length >= 3 && group(A.at) === group(B.at))
         warn(A.at, "T3b", `one frame "${A.k}" with ${B.at}: "${A.text}" / "${B.text}"`);
     }
+  // translation: one frame at most three times in a topic
+  for (const s of prepared)
+    if (s.topic && s.k.split(" ").filter((x) => x !== "_").length >= 3) {
+      const key = `${s.topic} ${s.k}`;
+      frames.set(key, [...(frames.get(key) ?? []), s.text]);
+    }
+  for (const [key, list] of frames) if (list.length > TR_FRAME_MAX[key.slice(0, 2).toUpperCase() as PracticeLevel]) warn(`tarjima ${key.split(" ")[0]}`, "T3b", `one frame ${list.length} times: ${list.join(" / ")}`);
 
   // ── T1 / T2 inside the collection (Uzbek) ──
   const preparedUz = uz.map((s) => ({ ...s, n: normUz(s.text), st: stemsUz(s.text) }));
@@ -543,15 +567,16 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
       const A = preparedUz[a];
       const B = preparedUz[b];
       if (A.item === B.item) continue;
+      const loose = A.topic !== undefined || B.topic !== undefined;
       if (A.n === B.n) err(A.at, "T1 uz", `the same Uzbek sentence as ${B.at}: "${A.text}"`);
-      else if (A.st.size >= 3 && B.st.size >= 3 && share(A.st, B.st) >= 0.7) err(A.at, "T2 uz", `almost the same as ${B.at}: "${A.text}" / "${B.text}"`);
+      else if (A.st.size >= (loose ? 4 : 3) && B.st.size >= (loose ? 4 : 3) && share(A.st, B.st) >= (loose ? 0.8 : 0.7)) err(A.at, "T2 uz", `almost the same as ${B.at}: "${A.text}" / "${B.text}"`);
     }
 
   // ── T4: the same opening in a level ──
   const openings = new Map<string, string[]>();
   for (const s of en) {
     // writing samples and «Farqlar» (where the form itself opens the sentence) are left out
-    if (s.writing || s.at.startsWith("farq ")) continue;
+    if (s.writing || s.topic || s.at.startsWith("farq ")) continue;
     const key = `${s.level} ${words(s.text).slice(0, 3).join(" ")}`;
     if (words(s.text).length < 4) continue;
     openings.set(key, [...(openings.get(key) ?? []), s.at]);
@@ -569,7 +594,7 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
       chunks.set(key, (chunks.get(key) ?? new Set()).add(s.item));
     }
   }
-  for (const [key, items] of chunks) if (items.size > 2) warn([...items][0], "T5", `"${key}" in ${items.size} items: ${[...items].join("; ")}`);
+  for (const [key, items] of chunks) if (items.size > ([...items].some((x) => x.startsWith("tarjima")) ? 5 : 2)) warn([...items][0], "T5", `"${key}" in ${items.size} items: ${[...items].join("; ")}`);
 
   // ── T6: the station lessons' sentences ──
   const lessonSentences: { at: string; text: string; n: string; w: Set<string>; c: Set<string> }[] = [];
@@ -593,7 +618,7 @@ export function checkPractice(d: PracticeData): PracticeIssue[] {
         break;
       }
       const all = share(A.w, B.w);
-      if (A.w.size >= 4 && B.w.size >= 4 && (all >= 0.8 || (all >= SAME_SHARE && common(A.c, B.c).length >= 2))) {
+      if (A.topic !== undefined ? A.w.size >= 6 && B.w.size >= 6 && looseSame(all, A.c, B.c) : A.w.size >= 4 && B.w.size >= 4 && (all >= 0.8 || (all >= SAME_SHARE && common(A.c, B.c).length >= 2))) {
         err(A.at, "T6", `almost the same as lesson ${B.at}: "${A.text}" / "${B.text}"`);
         break;
       }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { MemberGate } from "@/components/user/MemberGate";
+import { Uz } from "@/components/ui/Uz";
 import type { Idiom, PracticeLevel } from "@/content/practice/types";
 import { t } from "@/i18n";
 import { Chips, LevelChips, RoundBar, levelIndex, shuffle, usePracticeLevel } from "./ui";
@@ -59,7 +60,7 @@ function IdiomCard({ n, x, level, lang }: { n: number; x: Idiom; level: Practice
       <p lang={lang} className="mt-1 italic text-ink">
         {x.example}
       </p>
-      <p className="mt-0.5 text-sm text-ink-3">{x.exampleUz}</p>
+      <Uz>{x.exampleUz}</Uz>
       {x.uzLike && (
         <p className="mt-4 text-sm text-ink-2">
           <span className="font-semibold text-ink">{t.practice.idioms.uzLike}:</span> {x.uzLike}
@@ -156,7 +157,7 @@ function IdiomQuiz({ list, level, lang }: { list: Idiom[]; level: PracticeLevel;
           <p lang={lang} className="mt-2 italic text-ink">
             {q.idiom.example}
           </p>
-          <p className="text-sm text-ink-3">{q.idiom.exampleUz}</p>
+          <Uz>{q.idiom.exampleUz}</Uz>
           <button
             type="button"
             onClick={() => {

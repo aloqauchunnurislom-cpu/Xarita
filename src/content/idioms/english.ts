@@ -18,12 +18,12 @@ const i = (idiom: string, meaning: string, usage: string, register: Idiom["regis
 
 export const englishIdioms: Record<PracticeLevel, Idiom[]> = {
   A1: [
-    i("Never mind.", "Hechqisi yoʻq, qoʻyavering.", "Kimdir uzr soʻrasa yoki savolingiz endi keraksiz boʻlib qolsa aytiladi. Suhbatda, doʻstlar va hamkasblar orasida.", "neytral", "\"Sorry, I lost your pen.\" — \"Never mind, I've got another one.\"", "«Kechirasiz, ruchkangizni yoʻqotib qoʻydim». — «Hechqisi yoʻq, menda boshqasi bor»."),
+    i("Never mind.", "Hechqisi yoʻq, qoʻyavering.", "Kimdir uzr soʻrasa yoki savolingiz endi keraksiz boʻlib qolsa aytiladi. Suhbatda, doʻstlar va hamkasblar orasida.", "neytral", "\"Sorry, I don't have your pen with me.\" — \"Never mind, I have another one.\"", "«Kechirasiz, ruchkangiz yonimda emas». — «Hechqisi yoʻq, menda boshqasi bor»."),
     i("Take care!", "Oʻzingizni ehtiyot qiling! (xayrlashuv)", "Xayrlashayotganda «Sogʻ boʻling» maʼnosida aytiladi. Yaqin odamga, xabar oxirida ham yoziladi.", "norasmiy", "See you on Monday. Take care!", "Dushanba kuni koʻrishamiz. Oʻzingizni ehtiyot qiling!", "Sogʻ boʻling!"),
     i("Good luck!", "Omad!", "Imtihon, suhbat, musobaqa oldidan odamga omad tilaganda.", "neytral", "Your driving test is tomorrow? Good luck!", "Haydovchilik imtihoningiz ertagami? Omad!", "Yoʻlingiz ochiq boʻlsin!"),
     i("No problem.", "Hech gap emas; arzimaydi.", "«Rahmat»ga javob sifatida yoki iltimosga rozilik bildirganda. Kundalik nutqda juda koʻp ishlatiladi.", "norasmiy", "\"Thanks for the lift.\" — \"No problem.\"", "«Olib borganingiz uchun rahmat». — «Arzimaydi»."),
-    i("See you later!", "Keyin koʻrishamiz!", "Shu kuni yoki tez orada yana koʻrishadigan odam bilan xayrlashganda.", "norasmiy", "I'm going to the shop. See you later!", "Doʻkonga ketdim. Keyin koʻrishamiz!"),
-    i("By the way", "Aytgancha; darvoqe", "Suhbatda yangi, bogʻliq boʻlmagan mavzuni ochishda gap boshida.", "neytral", "By the way, your sister called this morning.", "Aytgancha, ertalab singlingiz qoʻngʻiroq qildi."),
+    i("See you later!", "Keyin koʻrishamiz!", "Shu kuni yoki tez orada yana koʻrishadigan odam bilan xayrlashganda.", "norasmiy", "My bus is here. See you later!", "Avtobusim keldi. Keyin koʻrishamiz!"),
+    i("By the way", "Aytgancha; darvoqe", "Suhbatda yangi, bogʻliq boʻlmagan mavzuni ochishda gap boshida.", "neytral", "By the way, your sister is at the door.", "Aytgancha, singlingiz eshik oldida turibdi."),
     i("Here you are.", "Mana, oling.", "Biror narsani qoʻlga uzatayotganda: doʻkonda, kassada, stol atrofida.", "neytral", "\"Can I have the salt?\" — \"Here you are.\"", "«Tuzni bera olasizmi?» — «Mana, oling»."),
     i("Help yourself.", "Olavering, tortinmang.", "Mezbon mehmonga ovqat yoki ichimlikni oʻzi olishini taklif qilganda.", "neytral", "There's tea and cake on the table. Help yourself.", "Stolda choy va tort bor. Olavering.", "Qani, olinglar!"),
     i("Make yourself at home.", "Oʻz uyingizdek boʻling.", "Uyga kelgan mehmonni bemalol oʻtirishga undash uchun.", "neytral", "Come in, sit down and make yourself at home.", "Kiring, oʻtiring, oʻz uyingizdek boʻling."),
@@ -31,10 +31,10 @@ export const englishIdioms: Record<PracticeLevel, Idiom[]> = {
     i("Hang on!", "Bir daqiqa kuting!", "Telefonda yoki yuzma-yuz «biroz toʻxtang» degan maʼnoda. Juda norasmiy.", "norasmiy", "Hang on! I need to find my ticket.", "Bir daqiqa! Chiptamni topishim kerak."),
     i("Keep in touch.", "Aloqani uzmaylik.", "Uzoq vaqt koʻrishmaydigan odam bilan xayrlashganda yoki xat oxirida.", "neytral", "Have a good time in Korea, and keep in touch!", "Koreyada yaxshi dam oling, aloqani uzmaylik!"),
     i("Sounds good.", "Yaxshi fikr; boʻpti.", "Taklif yoki rejaga rozilik bildirishda.", "norasmiy", "\"Let's meet at six near the cinema.\" — \"Sounds good.\"", "«Oltida kinoteatr yonida uchrashaylik». — «Boʻpti»."),
-    i("Not bad.", "Yomon emas.", "«Qalaysiz?» savoliga yoki biror narsaga oʻrtacha-yaxshi baho berganda. Inglizlar koʻpincha «yaxshi» maʼnosida aytadi.", "norasmiy", "\"How was the film?\" — \"Not bad. The music was great.\"", "«Film qanday ekan?» — «Yomon emas. Musiqasi zoʻr edi»."),
+    i("Not bad.", "Yomon emas.", "«Qalaysiz?» savoliga yoki biror narsaga oʻrtacha-yaxshi baho berganda. Inglizlar koʻpincha «yaxshi» maʼnosida aytadi.", "norasmiy", "\"How's the new café?\" — \"Not bad. The cakes are great.\"", "«Yangi kafe qanday ekan?» — «Yomon emas. Tortlari zoʻr»."),
     i("Same here.", "Menda ham shunday.", "Suhbatdoshning fikri yoki holatiga qoʻshilganda.", "norasmiy", "\"I'm so tired today.\" — \"Same here.\"", "«Bugun juda charchadim». — «Men ham»."),
-    i("Have fun!", "Yaxshi dam oling! Maza qiling!", "Ziyofat, sayohat yoki oʻyinga ketayotgan odamga.", "norasmiy", "You're going to the water park? Have fun!", "Akvaparkka ketyapsizmi? Maza qiling!"),
-    i("Good for you!", "Barakalla! Zoʻr!", "Birovning yutugʻi yoki toʻgʻri qaroridan xursand boʻlganda.", "norasmiy", "\"I got a new job!\" — \"Good for you!\"", "«Yangi ishga kirdim!» — «Barakalla!»"),
+    i("Have fun!", "Yaxshi dam oling! Maza qiling!", "Ziyofat, sayohat yoki oʻyinga ketayotgan odamga.", "norasmiy", "Your ticket is for the water park? Have fun!", "Chiptangiz akvaparkkami? Maza qiling!"),
+    i("Good for you!", "Barakalla! Zoʻr!", "Birovning yutugʻi yoki toʻgʻri qaroridan xursand boʻlganda.", "norasmiy", "\"I have a new job!\" — \"Good for you!\"", "«Yangi ishga kirdim!» — «Barakalla!»"),
     i("Excuse me.", "Kechirasiz (eʼtibor soʻrab).", "Begona odamga murojaat qilishdan, yoʻl soʻrashdan yoki odamlar orasidan oʻtishdan oldin.", "neytral", "Excuse me, is this the way to the zoo?", "Kechirasiz, hayvonot bogʻiga shu yoʻldan boriladimi?"),
     i("What's up?", "Nima gap? Nima boʻldi?", "Doʻstlar orasida salomlashganda yoki birov xafa koʻrinsa. Rasmiy vaziyatda aytilmaydi.", "norasmiy", "Hi, Sardor! What's up?", "Salom, Sardor! Nima gaplar?", "Nima gap?"),
     i("Of course.", "Albatta.", "Iltimosga ishonch bilan rozilik bildirganda.", "neytral", "\"Can I use your pen?\" — \"Of course, it's on the desk.\"", "«Ruchkangizdan foydalansam maylimi?» — «Albatta, stol ustida»."),
@@ -42,7 +42,7 @@ export const englishIdioms: Record<PracticeLevel, Idiom[]> = {
     i("Bless you!", "Sogʻ boʻling! (aksirganda)", "Kimdir aksirganda aytiladi. Javobi — «Thank you».", "neytral", "\"Atchoo!\" — \"Bless you!\"", "«Apchxi!» — «Sogʻ boʻling!»", "Sogʻ boʻling!"),
     i("Just a minute.", "Bir daqiqa.", "Javob berishdan yoki ishni tugatishdan oldin biroz vaqt soʻraganda.", "neytral", "Just a minute, I'm on the phone.", "Bir daqiqa, telefonda gaplashyapman."),
     i("Cheer up!", "Xafa boʻlmang! Koʻnglingizni koʻtaring!", "Xafa yoki tushkun odamni ruhlantirganda.", "norasmiy", "Cheer up! It's only one bad mark.", "Xafa boʻlmang! Bor-yoʻgʻi bitta yomon baho-ku."),
-    i("Welcome back!", "Xush kelibsiz! (qaytganingiz bilan)", "Safar, taʼtil yoki kasallikdan qaytgan odamni kutib olganda.", "neytral", "Welcome back! How was Bukhara?", "Qaytganingiz bilan! Buxoro qanday ekan?"),
+    i("Welcome back!", "Xush kelibsiz! (qaytganingiz bilan)", "Safar, taʼtil yoki kasallikdan qaytgan odamni kutib olganda.", "neytral", "Welcome back! Your room is ready.", "Qaytganingiz bilan! Xonangiz tayyor."),
   ],
   A2: [
     i("a piece of cake", "juda oson ish", "Biror ish, test yoki topshiriq kutilganidan oson boʻlganini aytishda. Kundalik suhbatda.", "norasmiy", "The test was a piece of cake — I finished in ten minutes.", "Test suvdek oson ekan — oʻn daqiqada tugatdim.", "suvdek oson"),

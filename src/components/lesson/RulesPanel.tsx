@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { LessonRule } from "@/content/lessons/types";
 import { t } from "@/i18n";
+import { Uz } from "@/components/ui/Uz";
 import { type LineColor, softLine } from "@/lib/lines";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import { Marked } from "./Marked";
@@ -176,7 +177,7 @@ export function RulesPanel({
               <li key={e.en} className="lesson-row flex items-start gap-2 rounded-xl border-l-4 bg-paper px-3 py-2" style={{ borderColor: c.base, "--d": `${150 + i * 80}ms` } as React.CSSProperties}>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold text-ink"><Marked text={e.en} c={c} lang={lang} /></span>
-                  <span className="block text-sm text-ink-3">{e.uz}</span>
+                  {lang === "en" ? <Uz>{e.uz}</Uz> : <span className="block text-sm text-ink-3">{e.uz}</span>}
                 </span>
                 {lang === "en" && <SpeakButton text={e.en} className="-mr-1 -mt-0.5" />}
               </li>
@@ -259,7 +260,7 @@ function Switcher({ sw, c }: { sw: NonNullable<LessonRule["switcher"]>; c: LineC
       <p key={i} className="lesson-swap mt-3 text-2xl font-extrabold text-ink" aria-live="polite">
         <Marked text={o.en} c={c} lang="en" />
       </p>
-      <p className="text-sm text-ink-3">{o.uz}</p>
+      <Uz>{o.uz}</Uz>
     </div>
   );
 }
@@ -353,7 +354,7 @@ function RouteSwitch({ sw, c }: { sw: NonNullable<LessonRule["switcher"]>; c: Li
       <p key={i} className="lesson-swap mt-3 text-2xl font-extrabold text-ink" aria-live="polite">
         <Marked text={o.en} c={c} lang="en" />
       </p>
-      <p className="text-sm text-ink-3">{o.uz}</p>
+      <Uz>{o.uz}</Uz>
     </div>
   );
 }

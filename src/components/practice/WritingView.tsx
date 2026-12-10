@@ -121,7 +121,7 @@ function SampleBody({ s, lang }: { s: WritingSample; lang: string }) {
                 <span lang={lang} className="block font-semibold text-ink">
                   {p.en}
                 </span>
-                <span className="block text-ink-3">{p.uz}</span>
+                {showUz && <span className="block text-ink-3">{p.uz}</span>}
               </li>
             ))}
           </ul>

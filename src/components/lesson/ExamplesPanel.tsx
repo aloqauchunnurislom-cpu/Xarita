@@ -3,20 +3,23 @@
 import { useState } from "react";
 import type { ExampleGroup } from "@/content/lessons/types";
 import { t } from "@/i18n";
+import { Uz } from "@/components/ui/Uz";
 import type { LineColor } from "@/lib/lines";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import { useCanSpeak } from "@/lib/speech";
 import { Marked } from "./Marked";
 
 /**
- * Example sentences, filtered by group (Tasdiq / Inkor / Savol / …). With the translation hidden every card becomes a
- * small self-check: read the English, guess the meaning, tap to see it.
+ * Example sentences, filtered by group (Tasdiq / Inkor / Savol / …). An English sentence shows its translation only after
+ * «Tarjima» (or the switch for all); a math / tech example shows its solution, and the switch hides it for a self-check.
  */
 export function ExamplesPanel({ groups, c, onDone, math = false }: { groups: ExampleGroup[]; c: LineColor; onDone: () => void; math?: boolean }) {
   // room for the speaker button only when it is drawn (an English lesson in a browser with an English voice)
   const voice = useCanSpeak() && !math;
   const [group, setGroup] = useState<string>("all");
-  const [hideUz, setHideUz] = useState(false);
+  /** the switch: English — show every translation; math — hide the solutions */
+  const [on, setOn] = useState(false);
+  const hide = math && on;
   const [shown, setShown] = useState<Set<string>>(new Set());
   const visible = groups.filter((g) => group === "all" || g.id === group);
 
@@ -49,17 +52,17 @@ export function ExamplesPanel({ groups, c, onDone, math = false }: { groups: Exa
         </div>
         <button
           type="button"
-          aria-pressed={hideUz}
+          aria-pressed={on}
           onClick={() => {
-            setHideUz((h) => !h);
+            setOn((v) => !v);
             setShown(new Set());
           }}
           className="inline-flex items-center gap-2 text-sm font-semibold text-ink-2 hover:text-ink"
         >
-          <span aria-hidden="true" className="relative inline-block h-5 w-9 rounded-full transition-colors" style={{ background: hideUz ? c.base : "var(--rule-2)" }}>
-            <span className={`lesson-knob absolute top-0.5 h-4 w-4 rounded-full bg-card ${hideUz ? "left-[18px]" : "left-0.5"}`} />
+          <span aria-hidden="true" className="relative inline-block h-5 w-9 rounded-full transition-colors" style={{ background: on ? c.base : "var(--rule-2)" }}>
+            <span className={`lesson-knob absolute top-0.5 h-4 w-4 rounded-full bg-card ${on ? "left-[18px]" : "left-0.5"}`} />
           </span>
-          {math ? t.lesson.hideSolution : t.lesson.hideUz}
+          {math ? t.lesson.hideSolution : t.lesson.showUz}
         </button>
       </div>
 
@@ -70,11 +73,15 @@ export function ExamplesPanel({ groups, c, onDone, math = false }: { groups: Exa
             <ul className={`mt-2 grid gap-2 ${math ? "" : "sm:grid-cols-2"}`}>
               {g.items.map((e, i) => {
                 const key = `${g.id}-${i}`;
-                const open = !hideUz || shown.has(key);
+                const open = !hide || shown.has(key);
                 const body = (
                   <>
                     <span className="block font-semibold text-ink"><Marked text={e.en} c={c} lang={math ? undefined : "en"} /></span>
-                    {open ? (
+                    {!math ? (
+                      <Uz show={on} className="lesson-swap text-sm text-ink-2">
+                        <Marked text={e.uz} c={c} />
+                      </Uz>
+                    ) : open ? (
                       <span key="uz" className="lesson-swap block text-sm text-ink-2">
                         {e.steps && e.steps.length > 0 && (
                           <ol className="my-1.5 list-decimal space-y-0.5 pl-5">
@@ -86,13 +93,13 @@ export function ExamplesPanel({ groups, c, onDone, math = false }: { groups: Exa
                         <span className={e.steps?.length ? "font-semibold text-ink" : undefined}><Marked text={e.uz} c={c} /></span>
                       </span>
                     ) : (
-                      <span className="block text-sm italic text-ink-3">{math ? t.lesson.tapToRevealSolution : t.lesson.tapToReveal}</span>
+                      <span className="block text-sm italic text-ink-3">{t.lesson.tapToRevealSolution}</span>
                     )}
                   </>
                 );
                 return (
                   <li key={key} className="lesson-row relative" style={{ "--d": `${i * 60}ms` } as React.CSSProperties}>
-                    {hideUz ? (
+                    {hide ? (
                       <button
                         type="button"
                         aria-expanded={open}

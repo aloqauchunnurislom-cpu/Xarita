@@ -4,6 +4,7 @@ import { a1Rules2 } from "./a1-2.ts";
 import { a1Rules3 } from "./a1-3.ts";
 import { a1Rules4 } from "./a1-4.ts";
 import { a1Rules5 } from "./a1-5.ts";
+import { a1Rules6 } from "./a1-6.ts";
 import { a2Rules1 } from "./a2-1.ts";
 import { a2Rules2 } from "./a2-2.ts";
 import { a2Rules3 } from "./a2-3.ts";
@@ -27,6 +28,8 @@ export const rulesByStation: Record<string, LessonRule[]> = {
   ...a1Rules3,
   ...a1Rules4,
   ...a1Rules5,
+  // the A1 roadmap (2026-12-10): newer rules of these stations replace the ones above
+  ...a1Rules6,
   ...Object.fromEntries(Object.entries(withIntro).map(([id, r]) => [id, r.rules])),
 };
 

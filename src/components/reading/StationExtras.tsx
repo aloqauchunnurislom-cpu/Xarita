@@ -1,22 +1,35 @@
 import Link from "next/link";
 import { StationVideos } from "@/components/video/StationVideos";
 import { differencesAfter } from "@/content/differences";
+import { translationOfStation } from "@/content/practice";
 import { verbStations } from "@/content/verbs";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
-import { differenceHref, verbsHref } from "@/map/links";
+import { differenceHref, translationTopicHref, verbsHref } from "@/map/links";
 import { ReadAfter } from "./ReadAfter";
 
 /**
- * What a station page offers beside its lesson: reading texts for after it, the differences («Farqlar») that open after
+ * What a station page offers beside its lesson: its translation sentences, reading texts for after it, the differences («Farqlar») that open after
  * it, and the irregular verbs trainer where it helps.
  */
 export function StationExtras({ subjectId, nodeId, levelIndex, lang }: { subjectId: string; nodeId: string; levelIndex: number; lang: string }) {
   const verbs = verbStations[subjectId]?.includes(nodeId);
   const diffs = differencesAfter(subjectId, nodeId);
+  const translation = translationOfStation(subjectId, nodeId);
   const line = lineColor(levelIndex);
   return (
     <>
+      {translation && (
+        <section aria-labelledby="translation-link" className="mb-10 rounded-2xl border border-rule bg-card p-5">
+          <h2 id="translation-link" className="text-xs font-bold uppercase tracking-[0.14em] text-ink-3">
+            {t.practice.translation.stationTitle}
+          </h2>
+          <p className="mt-1 text-sm text-ink-2">{t.practice.translation.stationHint(translation.toEn.length, translation.toUz.length)}</p>
+          <Link href={translationTopicHref(subjectId, translation.id)} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">
+            {t.practice.translation.stationOpen} <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+      )}
       <ReadAfter subjectId={subjectId} nodeId={nodeId} levelIndex={levelIndex} lang={lang} />
       <StationVideos subjectId={subjectId} nodeId={nodeId} />
       {diffs.length > 0 && (

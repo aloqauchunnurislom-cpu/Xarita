@@ -25,6 +25,7 @@ export const practiceHref = (subjectId: string) => `/xarita/${subjectId}/mashgul
 export const conversationHref = (subjectId: string) => `/xarita/${subjectId}/suhbat`;
 export const idiomsHref = (subjectId: string) => `/xarita/${subjectId}/idiomalar`;
 export const translationHref = (subjectId: string) => `/xarita/${subjectId}/tarjima`;
+export const translationTopicHref = (subjectId: string, topicId: string) => `/xarita/${subjectId}/tarjima/${topicId}`;
 export const writingHref = (subjectId: string) => `/xarita/${subjectId}/yozish`;
 export const listeningHref = (subjectId: string) => `/xarita/${subjectId}/tinglash`;
 /** Numbers, dates, time (2026-12-08) */

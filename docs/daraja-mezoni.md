@@ -80,7 +80,7 @@ Tekshiruv: `vocab`.
 
 | | A1 | A2 | B1 | B2 |
 |---|---|---|---|---|
-| Tarjima gapi (soʻz) | 3–9 | 4–13 | 6–18 | 8–26 |
+| Tarjima gapi (soʻz, §5) | 2–8 | 3–12 | 4–16 | 6–22 |
 | Suhbat savoli (soʻz) | ≤ 9 | ≤ 12 | ≤ 16 | ≤ 22 |
 | Suhbat javobi (soʻz) | ≤ 12, ≤ 2 gap | ≤ 18 | ≤ 26 | ≤ 36 |
 | Gap tuzilishi | sodda gap yoki and / but / or / so / because bilan ikki sodda gap | + bitta ergash gap (when, before, if, who…) | + ikki ergash gap, sabab va natija | + murakkab, fikr va dalil |
@@ -163,3 +163,24 @@ Foydalanuvchi talabi (2026-12-04): «yodlaydigan gaplar ham, tematik gaplar ham 
 
 Tekshiruv: `npm run validate:lessons` (`checkThemes`: tuzilma, tartib, `[ ]`) va `npm run validate:practice`
 (daraja, uzunlik, takror) — ikkalasi ham **0 xato · 0 ogohlantirish**.
+
+## 5. Tarjima mashqlari (`src/content/translation/`)
+
+Foydalanuvchi talabi (2026-12-10): «gaplar juda tartibsiz va murakkab… mavzu asosida qil, eng kamida 20 tadan, meʼyoridan
+ortiq qiyin qilib yuborma».
+
+1. **Mavzu** — A1–B1 da xaritadagi har bir grammatika bekatiga bitta mavzu (xarita tartibida); B2 da liniya yoʻq, oltita
+   yirik mavzu. Sarlavha xaritadan olinadi.
+2. **Son** — har mavzuda **≥ 20** oʻzbekcha → inglizcha va **≥ 20** inglizcha → oʻzbekcha gap.
+3. **Grammatika** — faqat shu bekat va undan oldingilar. A1 da xaritadan tushgan shakllar (Past Simple, Present Continuous,
+   going to, have got, qiyosiy daraja) **yoʻq**; A2 dan boshlab ular maʼlum hisoblanadi.
+4. **Uzunlik** (inglizchasi, soʻz) — A1 **2–8**, A2 **3–12**, B1 **4–16**, B2 **6–22**. Mavzuning boshida qisqa, oxirida uzunroq.
+5. **Lugʻat** — daraja roʻyxati (2.2). Qiyinlik grammatikada boʻlsin, notanish soʻzda emas.
+6. **Bir maʼnolilik** — oʻzbekcha gapdan inglizchasi aniq chiqsin; tabiiy variantlarning hammasi qabul qilinadi
+   (*photo / picture*, *flat / apartment*, qisqartmalar, «u» → *he* yoki *she*). *like / love*, *little / younger brother*,
+   *mum / mother* kabi yaqin soʻzlarni tekshiruvchi oʻzi tenglashtiradi (`PracticePanels.tsx`: `sameAnswer`).
+7. **Takror** — bir gap ikki mavzuda turmaydi; bir mavzuda bir qolip A1 da 5, A2 da 4, B1 va B2 da 3 martadan koʻp emas; dars
+   gaplari koʻchirilmaydi. Bitta shaklni mashq qilish mayda soʻzlarni oʻzi takrorlaydi, shuning uchun T2–T4 bu yerda yumshoqroq.
+8. **Oʻzbekchasi** — tabiiy, soʻzma-soʻz emas; qavs ichida izoh yozilmaydi.
+
+Tekshiruv: `npm run validate:practice` — **0 xato · 0 ogohlantirish**.

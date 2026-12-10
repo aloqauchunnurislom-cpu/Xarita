@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Gap } from "@/components/lesson/QuizPanel";
+import { Uz } from "@/components/ui/Uz";
 import { shuffle } from "@/components/practice/ui";
 import { LineBullet } from "@/components/ui/LineBullet";
 import { GateLink } from "@/components/user/MemberGate";
@@ -106,7 +107,7 @@ export function PlacementTest({ items, lines, stations, finalHref }: { items: Pl
         <p ref={promptRef} tabIndex={-1} className="text-xl font-extrabold text-ink outline-none sm:text-2xl">
           <Gap text={q.item.prompt} fill={null} c={c} lang="en" />
         </p>
-        <p className="mt-1 text-sm text-ink-3">{q.item.uz}</p>
+        <Uz>{q.item.uz}</Uz>
         <div className="mt-5 grid gap-2 sm:grid-cols-3" role="group" aria-label={T.progress(line + 1, at + 1)}>
           {q.options.map((o, k) => (
             <button

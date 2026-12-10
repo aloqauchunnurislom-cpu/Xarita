@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SpeakButton } from "@/components/ui/SpeakButton";
+import { Uz } from "@/components/ui/Uz";
 import { notFound } from "next/navigation";
 import { DiffQuiz } from "@/components/differences/DiffQuiz";
 import { Marked } from "@/components/lesson/Marked";
@@ -137,7 +138,7 @@ export default async function DifferencePage({ params }: { params: Promise<Param
                       <Marked text={s.en} c={fc} lang={lang} />
                       <SpeakButton text={s.en} className="-mr-2 -mt-0.5" />
                     </p>
-                    <p className="mt-0.5 text-sm text-ink-2">{s.uz}</p>
+                    <Uz>{s.uz}</Uz>
                     <p className="mt-2 text-sm text-ink-2">
                       <span className="font-semibold text-ink">{c.why}:</span> {s.why}
                     </p>
@@ -168,7 +169,7 @@ export default async function DifferencePage({ params }: { params: Promise<Param
                             <Marked text={e.en} c={fc} lang={lang} />
                             <SpeakButton text={e.en} className="-mt-1" />
                           </p>
-                          <p className="text-sm text-ink-3">{e.uz}</p>
+                          <Uz>{e.uz}</Uz>
                         </li>
                       ))}
                     </ul>

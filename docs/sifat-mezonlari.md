@@ -5,9 +5,10 @@ takrorlanmasin**. Bitta shablonni oʻzgartirib qayta yozish ham takror hisoblana
 boradi* — ikki xil gap emas, bitta shablon.
 
 Fayllar:
-- `src/content/conversation/english.ts` — suhbat: savol + javob, A1–B2 da 100 tadan, zamon boʻyicha saralangan.
+- `src/content/conversation/english.ts` — suhbat: savol + javob, A1, B1, B2 da 100 tadan, A2 da 160 ta, zamon boʻyicha saralangan. A1 da faqat A1 liniyasi
+  oʻrgatadigani: to be, Present Simple, there is, can (2026-12-10).
 - `src/content/idioms/english.ts` — idiomalar: A1–B2 da 25 tadan, maʼnosi, qayerda va qanday ishlatilishi, misol.
-- `src/content/translation/english.ts` — tarjima: A1–B2 da 200 tadan (150 oʻzbekcha → inglizcha, 50 inglizcha → oʻzbekcha).
+- `src/content/translation/` (a1, a2, b1, b2.ts) — tarjima: mavzular boʻyicha, har mavzuda ikki tomonga ≥ 20 tadan (2026-12-10).
 - `src/content/writing/english.ts` — yozish namunalari (2026-12-02): A1–B2 da 20 tadan; topshiriq (oʻzbekcha + inglizcha),
   namuna matn va paragrafma-paragraf tarjimasi, foydali iboralar, tekshirish roʻyxati.
 - Tekshiruvchi: `npm run validate:practice` (`src/content/practice/check.ts`). Natija **0 xato · 0 ogohlantirish** boʻlishi shart.
@@ -65,7 +66,8 @@ Tekshiruvchi: `level`, `section`, `clause`, `vocab`, `length`.
 
 ## 5. Tarjima
 
-- R1. Har darajada 150 ta oʻzbekcha → inglizcha va 50 ta inglizcha → oʻzbekcha.
+- R1. Har mavzuda (A1–B1: xarita bekati) ≥ 20 ta oʻzbekcha → inglizcha va ≥ 20 ta inglizcha → oʻzbekcha; toʻliq mezon:
+  `daraja-mezoni.md` §5.
 - R2. Oʻzbekcha → inglizcha: bir nechta toʻgʻri variant beriladi (soʻz tartibi, sinonim); qisqartmalar (*isn't*),
   *mum / mother*, Britaniya / Amerika yozuvi tekshiruvda tenglashtiriladi.
 - R3. Inglizcha → oʻzbekcha: namuna tarjima beriladi, oʻquvchi oʻzini oʻzi tekshiradi.
