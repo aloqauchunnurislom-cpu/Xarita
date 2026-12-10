@@ -68,7 +68,9 @@ src/
                             each week has a workbook (words, reading, dialogue, 50 sentences to learn, model writing) from
                             src/content/themes (2026-12-01)
                             oqish/ = graded reading texts (2026-12-01): list public, oqish/[text] members only; data in
-                            src/content/reading, each text tied to the station after which it can be read (`after`)
+                            src/content/reading, each text tied to the station after which it can be read (`after`); STORIES (user request
+                            2026-12-10, kind "story", texts/stories-a1|a2|b1.ts): 12 long ones (4 per level, 30+ sentences), idioms marked
+                            [ ] in the text = the `idioms` list in the same order, shown beside it; norms STORY_NORMS, docs/daraja-mezoni.md §3.1
                             feellar/ = irregular verbs (2026-12-01, members only): table + cards, test, typing, gap sentences;
                             data in src/content/verbs. Both are linked from the map page (MapExtras) and from station pages
                             mashgulotlar/ = the PRACTICE hub (user request 2026-12-01, in the main menu as «Mashgʻulotlar»):

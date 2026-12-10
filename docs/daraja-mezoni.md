@@ -145,6 +145,23 @@ va British Council LearnEnglish darajali matnlariga qarab olingan.
 
 Tekshiruv: `npm run validate:lessons` (`checkReading`) — natija **0 xato · 0 ogohlantirish**.
 
+### 3.1 Hikoyalar (qoʻshimcha oʻqish, `texts/stories-*.ts`)
+
+Foydalanuvchi talabi (2026-12-10): «koʻproq input uchun uzunroq hikoyalar, 4 ta gap emas, 30+ gap; idiomalar va lugʻat tarjimasi
+yonida alohida tursin». Hikoya `kind: "story"`, 3-boʻlim qoidalari saqlanadi, meʼyorlari boshqa (`STORY_NORMS`):
+
+| | A1 | A2 | B1 |
+|---|---|---|---|
+| Gaplar soni | ≥ 30 | ≥ 30 | ≥ 30 |
+| Hajm (soʻz) | 280–600 | 450–800 | 600–1000 |
+| Iboralar | ≥ 10 | ≥ 12 | ≥ 14 |
+| Savollar | ≥ 8 | ≥ 8 | ≥ 8 |
+| Daraja ustidagi soʻzlar (hammasi tarjimada) | ≤ 25 | ≤ 32 | ≤ 40 |
+
+- **Haqiqiy hikoya** — qahramon, muammo, kutilmagan burilish va yakun bor; dialog koʻp.
+- **Iboralar** matnda `[ ]` bilan belgilanadi va `idioms` roʻyxatida xuddi shu tartibda lugʻat shaklida turadi (belgi soni = ibora
+  soni, tekshiruvchi sanaydi). Faqat jonli, koʻp ishlatiladigan iboralar.
+
 ## 4. Mavzu daftaridagi yodlash gaplari (`src/content/themes/`)
 
 Foydalanuvchi talabi (2026-12-04): «yodlaydigan gaplar ham, tematik gaplar ham ala-chalkash». Har mavzuda 50 gap:

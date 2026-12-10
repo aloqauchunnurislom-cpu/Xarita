@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Marked } from "@/components/lesson/Marked";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import { UzGroup, UzItem } from "@/components/ui/Uz";
 import { notFound } from "next/navigation";
 import { ReadingQuiz } from "@/components/reading/ReadingQuiz";
 import { MemberGate } from "@/components/user/MemberGate";
-import { readingSubjects, readingText, readingTexts, wordCount } from "@/content/reading";
+import { plainText, readingSubjects, readingText, readingTexts, sentenceCount, wordCount } from "@/content/reading";
 import { t } from "@/i18n";
 import { lineColor } from "@/lib/lines";
 import { nodeHref, readingHref } from "@/map/links";
@@ -54,10 +55,13 @@ export default async function ReadingTextPage({ params }: { params: Promise<Para
         <header className="rise mt-6 rounded-2xl border border-rule bg-card px-5 py-6 sm:px-8" style={{ "--d": "40ms", borderLeft: `8px solid ${c.base}` } as React.CSSProperties}>
           <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">
             <span className="rounded-full px-2.5 py-0.5 normal-case tracking-normal" style={{ background: c.base, color: c.fg }}>
-              {t.reading.title}
+              {r.kind === "story" ? t.reading.stories : t.reading.title}
             </span>
             <span>{r.topic}</span>
-            <span className="tabular">· {t.reading.words(wordCount(r))}</span>
+            <span className="tabular">
+              · {r.kind === "story" && `${t.reading.sentences(sentenceCount(r))} · `}
+              {t.reading.words(wordCount(r))}
+            </span>
           </p>
           <h1 lang={lang} className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             {r.titleEn}
@@ -81,9 +85,9 @@ export default async function ReadingTextPage({ params }: { params: Promise<Para
                 <div key={i}>
                   <div className="flex items-start gap-2">
                     <p lang={lang} className="min-w-0 flex-1 whitespace-pre-line text-lg leading-relaxed text-ink">
-                      {para.en}
+                      {r.kind === "story" ? <Marked text={para.en} c={c} /> : para.en}
                     </p>
-                    <SpeakButton text={para.en} />
+                    <SpeakButton text={plainText(para.en)} />
                   </div>
                   <details className="group mt-2">
                     <summary className="inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border border-rule-2 px-3 py-1 text-xs font-semibold text-ink-2 hover:border-ink">
@@ -96,7 +100,31 @@ export default async function ReadingTextPage({ params }: { params: Promise<Para
             </div>
           </section>
 
-          <aside aria-labelledby="reading-glossary" className="rounded-2xl border border-rule bg-card p-5 lg:sticky lg:top-24">
+          {/* a story's phrases + words are taller than the screen: the column scrolls by itself beside the text */}
+          <div className="space-y-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+          {r.idioms && (
+            <section aria-labelledby="reading-idioms" className="rounded-2xl border border-rule bg-card p-5" style={{ borderTop: `6px solid ${c.base}` }}>
+              <h2 id="reading-idioms" className={h2}>
+                {t.reading.idioms} · <span lang="en">{t.reading.idiomsEn}</span>
+              </h2>
+              <p className="mt-1 text-sm text-ink-3">{t.reading.idiomsHint}</p>
+              <UzGroup className="mt-3">
+                <dl className="mt-2 divide-y divide-rule text-sm">
+                  {r.idioms.map((x) => (
+                    <div key={x.en} className="py-2">
+                      <dt lang={lang} className="font-semibold text-ink">
+                        {x.en}
+                      </dt>
+                      <UzItem>
+                        <dd className="mt-0.5 text-ink-2">{x.uz}</dd>
+                      </UzItem>
+                    </div>
+                  ))}
+                </dl>
+              </UzGroup>
+            </section>
+          )}
+          <section aria-labelledby="reading-glossary" className="rounded-2xl border border-rule bg-card p-5">
             <h2 id="reading-glossary" className={h2}>
               {t.reading.glossary} · <span lang="en">{t.reading.glossaryEn}</span>
             </h2>
@@ -114,7 +142,8 @@ export default async function ReadingTextPage({ params }: { params: Promise<Para
               ))}
             </dl>
             </UzGroup>
-          </aside>
+          </section>
+          </div>
 
           <section aria-labelledby="reading-questions" className="lg:col-span-1">
             <h2 id="reading-questions" className={h2}>

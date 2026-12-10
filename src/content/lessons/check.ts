@@ -291,6 +291,17 @@ export const READING_NORMS: { words: [number, number]; sentence: number; questio
   { words: [450, 650], sentence: 18, questions: 9, above: 15 }, // B1
 ];
 
+/**
+ * Norms of a story for extra reading (docs/daraja-mezoni.md §3.1, user request 2026-12-10: "30+ sentences, rich in phrases"):
+ * longer than a station text and with more new words, because every one of them — and every idiom — is translated beside it.
+ */
+export const STORY_NORMS: { words: [number, number]; sentence: number; questions: number; above: number; idioms: number }[] = [
+  { words: [280, 600], sentence: 9, questions: 8, above: 25, idioms: 10 }, // A1
+  { words: [450, 800], sentence: 14, questions: 8, above: 32, idioms: 12 }, // A2
+  { words: [600, 1000], sentence: 18, questions: 8, above: 40, idioms: 14 }, // B1
+];
+export const STORY_SENTENCES = 30;
+
 /** Where a station is: its line (index into READING_NORMS) and the CEFR level of that line. */
 export interface ReadingPlace {
   line: number;
@@ -322,7 +333,14 @@ export function checkReading(
     if (here === -1) err("after", `no module station ${r.after} on the map`);
 
     const english: [string, string][] = [];
-    r.paragraphs.forEach((p, i) => english.push([`abzats ${i + 1}`, p.en]));
+    const story = r.kind === "story";
+    const text = r.paragraphs.map((p) => p.en.replace(/[[\]]/g, ""));
+    text.forEach((en, i) => english.push([`abzats ${i + 1}`, en]));
+    // the idioms of a story are the [ ] marks of its text, in the same order
+    const marks = r.paragraphs.flatMap((p) => p.en.match(/\[[^\]]+\]/g) ?? []);
+    if (!story && (marks.length || r.idioms)) err("iboralar", "only a story has idioms and [ ] marks");
+    if (story && marks.length !== (r.idioms?.length ?? 0)) err("iboralar", `${marks.length} marks in the text, ${r.idioms?.length ?? 0} idioms in the list`);
+    if (r.paragraphs.some((p) => (p.en.match(/\[/g) ?? []).length !== (p.en.match(/\]/g) ?? []).length || /[[\]]/.test(p.uz))) err("matn", "unbalanced [ ] or a mark in the Uzbek");
     r.questions.forEach((q, i) => {
       english.push([`savol ${i + 1}`, q.prompt], ...q.options.map((o, k): [string, string] => [`savol ${i + 1} variant ${k + 1}`, o]));
       if (q.answer < 0 || q.answer >= q.options.length) err(`savol ${i + 1}`, `answer ${q.answer} is not an option`);
@@ -338,6 +356,7 @@ export function checkReading(
     const uz: [string, string][] = [["title", r.title], ["topic", r.topic]];
     r.paragraphs.forEach((p, i) => uz.push([`abzats ${i + 1} uz`, p.uz]));
     r.glossary.forEach((g, i) => uz.push([`lugʻat ${i + 1}`, g.uz]));
+    r.idioms?.forEach((g, i) => uz.push([`ibora ${i + 1}`, g.uz]));
     r.questions.forEach((q, i) => {
       if (q.uz) uz.push([`savol ${i + 1} uz`, q.uz]);
       uz.push([`savol ${i + 1} izoh`, q.explain]);
@@ -348,11 +367,14 @@ export function checkReading(
     if (r.paragraphs.length !== r.paragraphs.filter((p) => p.uz.trim()).length) err("matn", "a paragraph without a translation");
     const place = placeOf(r.after);
     if (!place) continue;
-    const lim = READING_NORMS[place.line] ?? READING_NORMS[READING_NORMS.length - 1];
+    const norms = story ? STORY_NORMS : READING_NORMS;
+    const lim = norms[place.line] ?? norms[norms.length - 1];
     const count = (s: string) => s.split(/\s+/).filter((x) => /[A-Za-z]/.test(x)).length;
-    const n = r.paragraphs.reduce((sum, p) => sum + count(p.en), 0);
+    const n = text.reduce((sum, en) => sum + count(en), 0);
     if (n < lim.words[0] || n > lim.words[1]) warn("matn", `${n} words — texts of this line have ${lim.words[0]}–${lim.words[1]}`);
-    const lines = r.paragraphs.flatMap((p) => p.en.split(/(?<=[.!?…])\s+|\n/)).filter((s) => count(s) > 0);
+    const lines = text.flatMap((en) => en.split(/(?<=[.!?…]['’]?)\s+|\n/)).filter((s) => count(s) > 0);
+    if (story && lines.length < STORY_SENTENCES) warn("matn", `${lines.length} sentences — a story has at least ${STORY_SENTENCES}`);
+    if (story && (r.idioms?.length ?? 0) < STORY_NORMS[place.line].idioms) warn("iboralar", `${r.idioms?.length ?? 0} idioms — at least ${STORY_NORMS[place.line].idioms} on this line`);
     const avg = n / Math.max(lines.length, 1);
     if (avg > lim.sentence) warn("matn", `${avg.toFixed(1)} words per sentence on average — at most ${lim.sentence} on this line`);
     for (const s of lines) if (count(s) > lim.sentence * 2.2) warn("matn", `a ${count(s)}-word sentence is too long for this line: "${s.slice(0, 80)}…"`);
@@ -360,7 +382,7 @@ export function checkReading(
 
     // every glossary entry is a word or phrase of the text (in any form: "get lost" = "got lost", "loaf" = "loaves")
     const bases = (w: string) => (baseOf ? baseOf(w) : [w, w.replace(/(es|s|ed|ing|d)$/, "")]);
-    const textBases = new Set(r.paragraphs.flatMap((p) => p.en.toLowerCase().match(/[a-z]+/g) ?? []).flatMap(bases));
+    const textBases = new Set(text.flatMap((en) => en.toLowerCase().match(/[a-z]+/g) ?? []).flatMap(bases));
     for (const g of r.glossary) {
       const forms = g.en.split(/\s*[/,;]\s*|\s+\(|\)/).map((x) => x.replace(/\(.*?\)|…|\.\.\./g, " ").trim()).filter(Boolean);
       const found = forms.some((f) => {
@@ -373,7 +395,7 @@ export function checkReading(
     }
     // words above the level: explained in the glossary, and not too many of them
     if (above && baseOf) {
-      const glossed = new Set(r.glossary.flatMap((g) => g.en.toLowerCase().match(/[a-z]+/g) ?? []).flatMap(baseOf));
+      const glossed = new Set([...r.glossary.map((g) => g.en), ...(r.idioms ?? []).map((g) => g.en), ...marks].flatMap((s) => s.toLowerCase().match(/[a-z]+/g) ?? []).flatMap(baseOf));
       const hard = [...new Set(lines.flatMap((s) => above(s, place.level)))];
       const unexplained = hard.filter((w) => !baseOf(w).some((b) => glossed.has(b)));
       if (unexplained.length) warn("lugʻat", `above ${place.level}, not in the glossary: ${unexplained.join(", ")}`);
